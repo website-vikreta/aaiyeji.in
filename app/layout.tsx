@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { SiteAnalytics } from "@/components/analytics/site-analytics";
 import { siteConfig } from "@/lib/site-config";
 
 // Self-hosted (app/fonts) so builds never depend on Google Fonts being reachable.
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${accent.variable} ${devanagari.variable}`}>
       <body className="bg-ivory font-body text-ink antialiased">
+        <SiteAnalytics />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
