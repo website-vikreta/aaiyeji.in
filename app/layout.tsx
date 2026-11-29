@@ -1,31 +1,35 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Instrument_Sans, Instrument_Serif, Noto_Serif_Devanagari } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { siteConfig } from "@/lib/site-config";
 
-const display = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+// Self-hosted (app/fonts) so builds never depend on Google Fonts being reachable.
+const display = localFont({
+  src: "./fonts/bricolage-grotesque-latin.woff2",
+  weight: "400 800",
   variable: "--font-bricolage",
   display: "swap",
 });
 
-const body = Instrument_Sans({
-  subsets: ["latin"],
+const body = localFont({
+  src: "./fonts/instrument-sans-latin.woff2",
+  weight: "400 700",
   variable: "--font-instrument",
   display: "swap",
 });
 
-const accent = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+const accent = localFont({
+  src: [
+    { path: "./fonts/instrument-serif-latin.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/instrument-serif-latin-italic.woff2", weight: "400", style: "italic" },
+  ],
   variable: "--font-instrument-serif",
   display: "swap",
 });
 
-const devanagari = Noto_Serif_Devanagari({
-  subsets: ["devanagari"],
+const devanagari = localFont({
+  src: "./fonts/noto-serif-devanagari.woff2",
+  weight: "100 900",
   variable: "--font-notodev",
   display: "swap",
 });
