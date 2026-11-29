@@ -235,18 +235,37 @@ html[lang="mr"] .with,html[lang="mr"] .families,html[lang="mr"] .event .dt,html[
 html[lang="mr"] .pill,html[lang="mr"] .dateline,html[lang="mr"] .beginning,html[lang="mr"] .small{letter-spacing:.02em;text-transform:none}
 html[lang="mr"] .script,html[lang="mr"] .withlove,html[lang="mr"] .quote,html[lang="mr"] .cline,html[lang="mr"] .hosts,
 html[lang="mr"] .vaddr,html[lang="mr"] .person p,html[lang="mr"] .time,html[lang="mr"] .event .tm,html[lang="mr"] .flap .msg{font-style:normal}
-html[lang="mr"] .small,html[lang="mr"] .beginning,html[lang="mr"] .dateline,html[lang="mr"] .tap .caps{font-size:14px;line-height:1.7}
-html[lang="mr"] .env-card .k,html[lang="mr"] .flap .t{font-size:13px}
-html[lang="mr"] .env-card .d{font-size:13px}
-html[lang="mr"] .event .dt{font-size:14px}
-html[lang="mr"] .event a{font-size:13px}
-html[lang="mr"] .pill{font-size:15px}
-html[lang="mr"] .celtitle{font-size:18px}
-html[lang="mr"] .vlabel{font-size:18px}
-html[lang="mr"] .families{font-size:15px}
-html[lang="mr"] .with{font-size:15px}
-html[lang="mr"] .parents{font-size:16px;line-height:1.6}
-html[lang="mr"] .together{font-size:clamp(40px,12vw,56px)}
-html[lang="mr"] .shree{font-size:24px}
+/* Devanagari glyphs run ~20% larger than Latin at the same font-size
+   (bigger x-height + matras above/below), so Marathi sizes are scaled down
+   to match the visual weight of the English page. */
+html[lang="mr"] .together{font-size:clamp(34px,10vw,46px)}
+html[lang="mr"] .names{font-size:clamp(38px,10.5vw,50px)}
+html[lang="mr"] .big{font-size:clamp(46px,12.5vw,60px)}
+html[lang="mr"] .our{font-size:22px}
+html[lang="mr"] .sv{font-size:clamp(38px,10vw,50px)}
+html[lang="mr"] .cnames{font-size:clamp(32px,8.6vw,42px)}
+html[lang="mr"] .vname{font-size:clamp(28px,7.6vw,36px)}
+html[lang="mr"] .hosts{font-size:23px}
+html[lang="mr"] .person .script{font-size:38px}
+html[lang="mr"] .cline{font-size:22px}
+html[lang="mr"] .quote{font-size:17px}
+html[lang="mr"] .event h3{font-size:26px}
+html[lang="mr"] .time{font-size:18px}
+html[lang="mr"] .when{font-size:14px}
+html[lang="mr"] .env-card .n{font-size:clamp(22px,6.2vw,28px)}
+html[lang="mr"] .flap .msg{font-size:clamp(15px,4.2vw,18px)}
+html[lang="mr"] .tap .script{font-size:21px}
+html[lang="mr"] .shree{font-size:20px}
+html[lang="mr"] .vdesc,html[lang="mr"] .vaddr{font-size:16px}
+html[lang="mr"] .withlove{font-size:15px}
+html[lang="mr"] .person p{font-size:15px}
+html[lang="mr"] .event .tm{font-size:15px}
+html[lang="mr"] .small,html[lang="mr"] .beginning,html[lang="mr"] .dateline,html[lang="mr"] .tap .caps{font-size:13px;line-height:1.7}
+html[lang="mr"] .env-card .k,html[lang="mr"] .flap .t,html[lang="mr"] .env-card .d{font-size:12px}
+html[lang="mr"] .event .dt,html[lang="mr"] .event a{font-size:13px}
+html[lang="mr"] .pill{font-size:14px}
+html[lang="mr"] .celtitle,html[lang="mr"] .vlabel{font-size:16px}
+html[lang="mr"] .families,html[lang="mr"] .with{font-size:14px}
+html[lang="mr"] .parents{font-size:15px;line-height:1.6}
 .hon{display:block;font-size:.42em;line-height:1.4;color:var(--ink-soft)}
 .lang-switch{display:inline-block;margin-top:10px;color:var(--maroon);font-weight:600;text-decoration:underline;text-underline-offset:3px}
