@@ -47,9 +47,15 @@ export function InvitationShowcase() {
             </Reveal>
           ))}
         </div>
-        <p className="mt-8 text-center text-sm text-ink/55">
-          Every demo is a real, working invitation page — all names, venues and dates are fictional.
-        </p>
+        <div className="mt-8 flex flex-col items-center gap-4">
+          <p className="text-center text-sm text-ink/55">
+            Every demo is a real, working invitation page — all names, venues and dates are fictional.
+          </p>
+          <ButtonLink href="/demo" variant="outline">
+            Explore the full demo library
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </ButtonLink>
+        </div>
       </Container>
     </section>
   );

@@ -1,8 +1,9 @@
-import { ArrowRight, Clock, IndianRupee, MessageCircle } from "lucide-react";
+import { ArrowRight, Clock, IndianRupee } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { ButtonLink } from "@/components/ui/button";
 import { ArchMotif, FloralDivider } from "@/components/ui/decor";
 import { MiniInvite } from "@/components/ui/mini-invite";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { cn } from "@/lib/utils";
 
 /**
@@ -115,7 +116,7 @@ export function Hero() {
               24–72 hour delivery
             </li>
             <li className="flex items-center gap-1.5">
-              <MessageCircle className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+              <WhatsAppIcon className="h-3.5 w-3.5 text-[#128C7E]" />
               Made for WhatsApp sharing
             </li>
           </ul>

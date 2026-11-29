@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Send, MessageCircle, Mail, Instagram, Copy, Check, AlertCircle } from "lucide-react";
+import { Send, Mail, Instagram, Copy, Check, AlertCircle } from "lucide-react";
 import { siteConfig, hasWhatsApp, hasEmail, hasInstagram, whatsappLink } from "@/lib/site-config";
 import { packages, getPackage } from "@/lib/pricing";
 import { occasionOptions } from "@/lib/occasions";
@@ -14,6 +14,7 @@ import {
 import { copyText } from "@/lib/utils";
 import { Container } from "@/components/ui/container";
 import { Button, ButtonLink } from "@/components/ui/button";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
 const initialValues: EnquiryValues = {
   name: "",
@@ -169,7 +170,7 @@ export function EnquirySection() {
           <div className="mt-8 flex flex-wrap gap-3">
             {hasWhatsApp && wa ? (
               <ButtonLink href={wa} variant="outline">
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <WhatsAppIcon className="h-4 w-4 text-[#128C7E]" />
                 Chat on WhatsApp
               </ButtonLink>
             ) : null}

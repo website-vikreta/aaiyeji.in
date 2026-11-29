@@ -6,6 +6,7 @@ import { X } from "lucide-react";
 import { navLinks, hasWhatsApp, whatsappLink } from "@/lib/site-config";
 import { ButtonLink } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
 export function MobileNav({ open, onClose }: { open: boolean; onClose: () => void }) {
   const panelRef = useRef<HTMLDivElement>(null);
@@ -96,6 +97,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
           </ButtonLink>
           {hasWhatsApp && wa ? (
             <ButtonLink href={wa} variant="outline" onClick={onClose} className="w-full">
+              <WhatsAppIcon className="h-4 w-4 text-[#128C7E]" />
               Chat on WhatsApp
             </ButtonLink>
           ) : null}
