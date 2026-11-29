@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, MessageCircle } from "lucide-react";
+import { Menu } from "lucide-react";
 import { navLinks, hasWhatsApp, whatsappLink } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/ui/container";
 import { ButtonLink } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { MobileNav } from "@/components/layout/mobile-nav";
 
 export function SiteHeader() {
@@ -65,9 +66,9 @@ export function SiteHeader() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat on WhatsApp"
-                className="hidden rounded-full border border-sage/50 p-2.5 text-sage transition-colors hover:bg-sage/10 lg:inline-flex"
+                className="hidden rounded-full border border-[#128C7E]/30 p-2.5 text-[#128C7E] transition-colors hover:bg-[#128C7E]/10 lg:inline-flex"
               >
-                <MessageCircle className="h-4.5 w-4.5" aria-hidden="true" />
+                <WhatsAppIcon className="h-4.5 w-4.5" />
               </a>
             ) : null}
             <span className="hidden sm:inline-flex">

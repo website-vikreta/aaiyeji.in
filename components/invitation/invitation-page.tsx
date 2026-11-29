@@ -68,42 +68,50 @@ export function InvitationPage({ demo }: { demo: InvitationDemo }) {
         <div className="border-b border-[var(--inv-line)]">
           <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 px-5 py-3.5">
             <Link
-              href="/"
+              href="/demo"
               className="flex items-center gap-2 text-xs font-medium text-[var(--inv-muted)] transition-colors hover:text-[var(--inv-text)]"
             >
               <AaiyejiSymbol tone={symbolTone} className="h-6 w-6" />
-              Aaiyeji sample invitation
+              Aaiyeji · Demo library
             </Link>
-            {hasRegional ? (
-              <div
-                role="group"
-                aria-label="Invitation language"
-                className="flex rounded-full border border-[var(--inv-line)] p-0.5"
+            <div className="flex items-center gap-3">
+              {hasRegional ? (
+                <div
+                  role="group"
+                  aria-label="Invitation language"
+                  className="flex rounded-full border border-[var(--inv-line)] p-0.5"
+                >
+                  <button
+                    type="button"
+                    aria-pressed={lang === "en"}
+                    onClick={() => setLang("en")}
+                    className={cn(
+                      "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors",
+                      lang === "en" ? "bg-[var(--inv-chip)] text-[var(--inv-text)]" : "text-[var(--inv-muted)]"
+                    )}
+                  >
+                    English
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={lang === "regional"}
+                    onClick={() => setLang("regional")}
+                    className={cn(
+                      "rounded-full px-3.5 py-1.5 font-devanagari text-xs font-semibold transition-colors",
+                      lang === "regional" ? "bg-[var(--inv-chip)] text-[var(--inv-text)]" : "text-[var(--inv-muted)]"
+                    )}
+                  >
+                    {demo.greeting.languageLabel}
+                  </button>
+                </div>
+              ) : null}
+              <Link
+                href="/#enquire"
+                className="hidden rounded-full bg-[var(--inv-chip)] px-3.5 py-1.5 text-xs font-semibold text-[var(--inv-text)] transition-colors hover:bg-[var(--inv-line)] sm:inline-flex"
               >
-                <button
-                  type="button"
-                  aria-pressed={lang === "en"}
-                  onClick={() => setLang("en")}
-                  className={cn(
-                    "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors",
-                    lang === "en" ? "bg-[var(--inv-chip)] text-[var(--inv-text)]" : "text-[var(--inv-muted)]"
-                  )}
-                >
-                  English
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={lang === "regional"}
-                  onClick={() => setLang("regional")}
-                  className={cn(
-                    "rounded-full px-3.5 py-1.5 font-devanagari text-xs font-semibold transition-colors",
-                    lang === "regional" ? "bg-[var(--inv-chip)] text-[var(--inv-text)]" : "text-[var(--inv-muted)]"
-                  )}
-                >
-                  {demo.greeting.languageLabel}
-                </button>
-              </div>
-            ) : null}
+                Create yours
+              </Link>
+            </div>
           </div>
         </div>
 
@@ -230,14 +238,22 @@ export function InvitationPage({ demo }: { demo: InvitationDemo }) {
             <p className="text-sm text-[var(--inv-muted)]">
               Crafted by Aaiyeji — a beautiful way to say, you’re invited.
             </p>
-            <Link
-              href="/#enquire"
-              className={cn("rounded-full px-6 py-3 text-sm font-semibold transition-colors", actionButtonClasses)}
-            >
-              Create your own invitation
-            </Link>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link
+                href="/demo"
+                className="rounded-full border border-[var(--inv-line)] px-6 py-3 text-sm font-semibold text-[var(--inv-text)] transition-colors hover:bg-[var(--inv-chip)]"
+              >
+                Explore all demos
+              </Link>
+              <Link
+                href="/#enquire"
+                className={cn("rounded-full px-6 py-3 text-sm font-semibold transition-colors", actionButtonClasses)}
+              >
+                Create your own invitation
+              </Link>
+            </div>
             <p className="max-w-md text-xs leading-relaxed text-[var(--inv-muted)]">
-              Aaiyeji sample invitation — all names, venues and dates are fictional. The RSVP is a
+              An Aaiyeji demo experience — all names, venues and dates are fictional. The RSVP is a
               demonstration; no responses are sent or stored.
             </p>
           </div>
@@ -303,7 +319,7 @@ export function InvitationPage({ demo }: { demo: InvitationDemo }) {
               </button>
 
               <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--inv-muted)]">
-                Aaiyeji sample invitation
+                An Aaiyeji demo experience
               </p>
             </div>
           </div>
