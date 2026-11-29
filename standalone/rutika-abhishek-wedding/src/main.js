@@ -1,12 +1,39 @@
 import "./style.css";
-/* ============ CONTENT: events ============ */
-const EVENTS = [
-  {name:"Haldi", date:"Saturday, 26 December 2026", time:"4:00 PM onwards", start:"20261226T103000Z", end:"20261226T123000Z", icon:"haldi"},
-  {name:"Wedding", date:"Sunday, 27 December 2026", time:"6:45 PM onwards", start:"20261227T131500Z", end:"20261227T151500Z", icon:"kalash"},
-  {name:"Pritibhoj", date:"Sunday, 27 December 2026", time:"6:00 PM to 11:00 PM", start:"20261227T123000Z", end:"20261227T173000Z", icon:"thali"}
+/* ============ CONTENT: events (per language; page markup carries the rest) ============ */
+const TIMES = [
+  {start:"20261226T103000Z", end:"20261226T123000Z", icon:"haldi"},
+  {start:"20261227T131500Z", end:"20261227T151500Z", icon:"kalash"},
+  {start:"20261227T123000Z", end:"20261227T173000Z", icon:"thali"}
 ];
+const I18N = {
+  en: {
+    couple: "Rutika & Abhishek",
+    addToCalendar: "Add to calendar",
+    playMusic: "Play music",
+    pauseMusic: "Pause music",
+    events: [
+      {name:"Haldi", date:"Saturday, 26 December 2026", time:"4:00 PM onwards"},
+      {name:"Wedding", date:"Sunday, 27 December 2026", time:"6:45 PM onwards"},
+      {name:"Pritibhoj", date:"Sunday, 27 December 2026", time:"6:00 PM to 11:00 PM"}
+    ]
+  },
+  mr: {
+    couple: "ऋतिका आणि अभिषेक",
+    addToCalendar: "कॅलेंडरमध्ये जोडा",
+    playMusic: "संगीत सुरू करा",
+    pauseMusic: "संगीत थांबवा",
+    events: [
+      {name:"हळद", date:"शनिवार, २६ डिसेंबर २०२६", time:"दुपारी ४:०० वाजता"},
+      {name:"शुभविवाह", date:"रविवार, २७ डिसेंबर २०२६", time:"सायंकाळी ६:४५ वाजता"},
+      {name:"स्नेहभोजन", date:"रविवार, २७ डिसेंबर २०२६", time:"सायं. ६:०० ते रात्री ११:००"}
+    ]
+  }
+};
+const T = I18N[document.documentElement.lang] || I18N.en;
+const EVENTS = T.events.map((e,i)=>({...e, ...TIMES[i]}));
+// Kept in English so Google Calendar / Maps resolve the place.
 const VENUE = "Star Lawns, Bhusawal";
-const COUPLE = "Rutika & Abhishek";
+const COUPLE = T.couple;
 
 (function(){
   document.body.classList.add("locked");
@@ -92,7 +119,7 @@ const COUPLE = "Rutika & Abhishek";
   const lotusSep=`<svg class="sep" viewBox="0 0 20 12" fill="currentColor"><path d="M10 0c-2 3-2 6 0 9 2-3 2-6 0-9zM10 9C7 9 4 7 3 4c3 0 6 2 7 5zm0 0c3 0 6-2 7-5-3 0-6 2-7 5z"/></svg>`;
   $("#events").innerHTML = EVENTS.map((e,i)=>{
     const g = "https://calendar.google.com/calendar/render?"+new URLSearchParams({action:"TEMPLATE",text:`${e.name} · ${COUPLE}`,dates:`${e.start}/${e.end}`,location:VENUE,ctz:"Asia/Kolkata"});
-    return (i?lotusSep:"")+`<div class="event rv"><div class="ic">${ICONS[e.icon]}</div><div><h3>${e.name}</h3><p class="dt">${e.date}</p><p class="tm">${e.time}</p><a href="${g}" target="_blank" rel="noopener">Add to calendar</a></div></div>`;
+    return (i?lotusSep:"")+`<div class="event rv"><div class="ic">${ICONS[e.icon]}</div><div><h3>${e.name}</h3><p class="dt">${e.date}</p><p class="tm">${e.time}</p><a href="${g}" target="_blank" rel="noopener">${T.addToCalendar}</a></div></div>`;
   }).join("");
 
   /* ---------- petals ---------- */
@@ -105,7 +132,7 @@ const COUPLE = "Rutika & Abhishek";
   /* ---------- music ---------- */
   const audio=$("#audio"), mBtn=$("#music");
   let playing=false;
-  function setM(){mBtn.classList.toggle("on",playing);mBtn.setAttribute("aria-pressed",playing);mBtn.setAttribute("aria-label",playing?"Pause music":"Play music")}
+  function setM(){mBtn.classList.toggle("on",playing);mBtn.setAttribute("aria-pressed",playing);mBtn.setAttribute("aria-label",playing?T.pauseMusic:T.playMusic)}
   audio.src = `${BASE}audio/kudmayi.mp3`;
   function play(){audio.volume=.45;audio.play().then(()=>{playing=true;setM()}).catch(()=>{playing=false;setM()})}
   mBtn.addEventListener("click",()=>{ if(playing){audio.pause();playing=false;setM()} else play() });
