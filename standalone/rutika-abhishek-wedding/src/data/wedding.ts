@@ -239,7 +239,7 @@ export const wedding = {
     cornerFlourish: `${import.meta.env.BASE_URL}images/corner-flourish.svg`,
     lotusDivider: `${import.meta.env.BASE_URL}images/lotus-divider.svg`,
     lotusWatermark: `${import.meta.env.BASE_URL}images/lotus-watermark.svg`,
-    ogCover: `${import.meta.env.BASE_URL}images/og-cover.webp`,
+    ogCover: `${import.meta.env.BASE_URL}images/og-cover.jpg`,
   },
 
   /** Leave empty to hide the optional RSVP button. */
