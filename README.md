@@ -55,6 +55,8 @@ real values.** The site behaves honestly when they are unset:
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp CTAs + enquiry form destination | Country code + digits only, e.g. `9198XXXXXXXX` |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Contact link in the footer/enquiry section | Real company email |
 | `NEXT_PUBLIC_INSTAGRAM_URL` | Footer social link (shown only when set) | Full profile URL |
+| `NEXT_PUBLIC_GTM_ID` | Google Tag Manager container (GA4 lives inside GTM) | `GTM-XXXXXXX` |
+| `NEXT_PUBLIC_CLARITY_PROJECT_ID` | Microsoft Clarity session replay + heatmaps | Lowercase letters/numbers |
 
 Enquiry form behaviour:
 
@@ -69,6 +71,7 @@ Enquiry form behaviour:
 ```
 app/                    Routes, layout, global styles, SEO (OG image, sitemap, robots)
 components/
+  analytics/            Optional Google Tag Manager + Microsoft Clarity loaders
   layout/               Header (accessible mobile nav), footer
   home/                 Homepage sections (hero, showcase, pricing, FAQs, enquiry…)
   invitation/           Shared invitation template (gate, hero, timeline, RSVP, countdown, share)
@@ -103,7 +106,8 @@ for usage, sync commands and status.
 - Delivery timing starts after all required details/assets are received and confirmed.
 - Rush delivery is capacity-dependent, never guaranteed.
 - Demo RSVPs are demonstrations — nothing is sent or stored.
-- No analytics/tracking until a real provider and privacy disclosure exist.
+- Analytics/tracking load only when their env vars are set. Add a privacy
+  disclosure covering Google Tag Manager/GA4 and Microsoft Clarity before launch.
 - Music never autoplays; no copyrighted audio is bundled.
 
 ## Before launch
