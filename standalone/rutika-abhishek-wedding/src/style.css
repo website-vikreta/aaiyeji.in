@@ -7,14 +7,14 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
-  font-family:"Cormorant Garamond",serif;color:var(--ink);
+  font-family:"Cormorant Garamond","Tiro Devanagari Marathi",serif;color:var(--ink);
   background:#EFCFA8 radial-gradient(circle at 50% 0%,#FBE3C3,#EBC69C 70%);
   overflow-x:hidden;
 }
 body.locked{overflow:hidden}
 img{display:block;max-width:100%}
-.caps{font-family:"Cinzel",serif;letter-spacing:.22em;text-transform:uppercase}
-.script{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;letter-spacing:.01em}
+.caps{font-family:"Cinzel","Tiro Devanagari Marathi",serif;letter-spacing:.22em;text-transform:uppercase}
+.script{font-family:"Cormorant Garamond","Tiro Devanagari Marathi",serif;font-style:italic;font-weight:500;letter-spacing:.01em}
 .page{position:relative;width:var(--w);margin:0 auto;background:var(--cream);box-shadow:0 0 90px rgba(110,23,38,.18);overflow:hidden}
 
 /* ---------- paper texture + image slots ---------- */
@@ -110,36 +110,38 @@ section{position:relative;overflow:hidden}
 .names .amp{display:block;font-size:.55em;color:var(--maroon-2);margin:2px 0}
 
 /* hero */
-#hero{min-height:max(100vh,calc(var(--w)*.92 + 470px));min-height:max(100svh,calc(var(--w)*.92 + 470px))}
+#hero{padding:calc(var(--w)*.74) 0 40px}
 #hero .fallback{background:
   radial-gradient(ellipse 60% 30% at 30% 20%,rgba(200,60,60,.10),transparent 70%),
   linear-gradient(180deg,#E7C4AA 0%,#F0D8C3 38%,var(--cream) 62%)}
 
 #hero .fade{position:absolute;left:0;right:0;top:36%;height:34%;background:linear-gradient(180deg,rgba(248,238,226,0),var(--cream) 85%);z-index:2}
-#hero .inner{position:absolute;left:0;right:0;bottom:7vh;bottom:7svh}
-.together{font-family:"Cinzel",serif;font-weight:500;font-size:clamp(46px,14vw,64px);letter-spacing:.12em;color:var(--ink);line-height:1}
+
+.together{font-family:"Cinzel","Tiro Devanagari Marathi",serif;font-weight:500;font-size:clamp(46px,14vw,64px);letter-spacing:.12em;color:var(--ink);line-height:1}
 .beginning{font-size:11px;letter-spacing:.34em;margin-top:12px;color:var(--ink-soft)}
 .withlove{font-style:italic;font-size:16px;color:var(--ink-soft);margin:10px 0 6px}
 .dateline{font-size:11px;letter-spacing:.3em;color:var(--ink-soft);margin-top:18px}
 
 /* blessings */
-#blessings{padding:70px 0 calc(var(--w)*.42)}
+#blessings{padding:36px 0 calc(var(--w)*.4)}
 #blessings .inner{padding:0 21% 0 22px}
 #blessings .fallback{background:linear-gradient(180deg,var(--cream),#F5E5D5 50%,var(--cream))}
 .shree{font-size:30px;color:var(--maroon);line-height:1}
 .small{font-size:10.5px;letter-spacing:.3em;color:var(--ink-soft);line-height:1.9}
-.parents{font-family:"Cinzel",serif;font-size:15px;letter-spacing:.08em;color:var(--ink);line-height:1.5}
+.parents{font-family:"Cinzel","Tiro Devanagari Marathi",serif;font-size:15px;letter-spacing:.08em;color:var(--ink);line-height:1.5}
 .hosts{font-style:italic;font-weight:500;font-size:28px;color:var(--maroon);margin-top:6px}
 .person{margin-top:26px}
 .person .script{font-size:46px;line-height:1.05;color:var(--ink)}
 .person p{font-style:italic;font-size:17px;color:var(--ink-soft);margin-top:2px}
-.with{font-family:"Cinzel",serif;font-size:10px;letter-spacing:.4em;color:var(--gold);margin-top:18px}
+.with{font-family:"Cinzel","Tiro Devanagari Marathi",serif;font-size:10px;letter-spacing:.4em;color:var(--gold);margin-top:18px}
 
 /* image bands */
 .band{height:78vh;height:78svh;min-height:480px}
-#kolam{height:min(80vh,calc(var(--w)*1.3));height:min(80svh,calc(var(--w)*1.3))}
-#mandap{height:min(96vh,calc(var(--w)*1.62));height:min(96svh,calc(var(--w)*1.62))}
-.band .fade-t,.band .fade-b{position:absolute;left:0;right:0;height:26%;z-index:2;pointer-events:none}
+#kolam{height:calc(var(--w)*1.05);min-height:0}
+#kolam .bg{background-position:center 28%}
+#mandap{height:calc(var(--w)*1.3);min-height:0}
+#mandap .bg{background-position:center 80%}
+.band .fade-t,.band .fade-b{position:absolute;left:0;right:0;height:18%;z-index:2;pointer-events:none}
 .band .fade-t{top:0;background:linear-gradient(180deg,var(--cream),rgba(248,238,226,0))}
 .band .fade-b{bottom:0;background:linear-gradient(0deg,var(--cream),rgba(248,238,226,0))}
 #kolam .fallback{background:
@@ -151,55 +153,55 @@ section{position:relative;overflow:hidden}
   linear-gradient(180deg,#F2C9A8 0%,#EFA07A 40%,#D9765E 62%,#8A4A3F 100%)}
 
 /* wedding */
-#wedding{padding:40px 0 70px}
+#wedding{padding:4px 0 20px}
 .big{font-size:clamp(60px,16vw,80px);line-height:1;color:var(--ink)}
-.when{font-family:"Cinzel",serif;font-size:15px;letter-spacing:.14em;color:var(--ink);margin-top:14px}
+.when{font-family:"Cinzel","Tiro Devanagari Marathi",serif;font-size:15px;letter-spacing:.14em;color:var(--ink);margin-top:14px}
 .time{font-style:italic;font-size:21px;color:var(--maroon-2);margin-top:4px}
-.place{font-family:"Cinzel",serif;font-size:13px;letter-spacing:.2em;color:var(--ink);margin-top:14px;line-height:1.7}
+.place{font-family:"Cinzel","Tiro Devanagari Marathi",serif;font-size:13px;letter-spacing:.2em;color:var(--ink);margin-top:14px;line-height:1.7}
 .quote{font-style:italic;font-size:20px;line-height:1.45;color:var(--ink-soft);max-width:340px;margin:26px auto 0}
 
 /* celebrations */
-#celebrations{padding:80px 0 calc(var(--w)*.5)}
+#celebrations{padding:44px 0 calc(var(--w)*.46)}
 #celebrations .inner{padding:0 15%}
 #blessings .inner::before,#celebrations .inner::before{content:"";position:absolute;inset:-40px -10px;z-index:-1;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(252,228,196,.85),rgba(252,228,196,0) 75%)}
 #celebrations .fallback{background:linear-gradient(180deg,var(--cream),#F4E0CD 40%,#F1D9C3 85%,var(--cream))}
 .our{font-size:28px;color:var(--maroon);line-height:1}
 .sv{font-size:clamp(48px,13vw,64px);line-height:1.02;color:var(--ink)}
-.celtitle{font-family:"Cinzel",serif;font-size:15px;letter-spacing:.36em;color:var(--ink-soft);margin-top:4px}
+.celtitle{font-family:"Cinzel","Tiro Devanagari Marathi",serif;font-size:15px;letter-spacing:.36em;color:var(--ink-soft);margin-top:4px}
 .event{display:flex;align-items:center;gap:16px;margin:34px auto 0;max-width:360px;text-align:left}
 .event:nth-of-type(even){flex-direction:row-reverse;text-align:right}
 .event .ic{flex:0 0 74px;height:74px;border-radius:50%;display:grid;place-items:center;color:var(--maroon-2);
   background:radial-gradient(circle,#FFF8EE,#F4E3D0);box-shadow:inset 0 0 0 1px rgba(185,139,62,.6),inset 0 0 0 5px #FBF2E6,inset 0 0 0 6px rgba(185,139,62,.3),0 10px 24px -14px rgba(91,58,46,.6)}
 .event .ic svg{width:40px;height:40px}
-.event h3{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:32px;line-height:1.05;color:var(--ink)}
-.event .dt{font-family:"Cinzel",serif;font-size:11.5px;letter-spacing:.12em;color:var(--ink);margin-top:4px}
+.event h3{font-family:"Cormorant Garamond","Tiro Devanagari Marathi",serif;font-style:italic;font-weight:500;font-size:32px;line-height:1.05;color:var(--ink)}
+.event .dt{font-family:"Cinzel","Tiro Devanagari Marathi",serif;font-size:11.5px;letter-spacing:.12em;color:var(--ink);margin-top:4px}
 .event .tm{font-style:italic;font-size:17px;color:var(--maroon-2)}
-.event a{display:inline-block;margin-top:6px;font-family:"Cinzel",serif;font-size:9.5px;letter-spacing:.22em;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(185,139,62,.5);padding-bottom:2px}
+.event a{display:inline-block;margin-top:6px;font-family:"Cinzel","Tiro Devanagari Marathi",serif;font-size:9.5px;letter-spacing:.22em;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(185,139,62,.5);padding-bottom:2px}
 .sep{margin:30px auto 0;width:18px;color:var(--gold)}
 
 /* venue */
-#venue{min-height:calc(var(--w)*.9 + 540px);padding-top:80px}
+#venue{min-height:calc(var(--w)*.9 + 480px);padding-top:44px}
 #venue .fallback{background:
   radial-gradient(circle at 55% 78%,#FFE0A3 0,#F7AE6C 8%,rgba(247,174,108,0) 28%),
   linear-gradient(180deg,var(--cream) 0%,var(--cream) 38%,#F1C7A6 52%,#E9967A 66%,#B9654F 82%,#7E4238 100%)}
 
 #venue .fade-t{position:absolute;left:0;right:0;top:20%;height:24%;z-index:2;background:linear-gradient(180deg,var(--cream),rgba(248,238,226,0))}
-.vlabel{font-family:"Cinzel",serif;font-size:16px;letter-spacing:.46em;color:var(--ink-soft);margin-top:10px}
-.vname{font-family:"Cinzel",serif;font-weight:500;font-size:clamp(32px,9vw,42px);letter-spacing:.06em;line-height:1.15;color:var(--ink);margin-top:14px}
+.vlabel{font-family:"Cinzel","Tiro Devanagari Marathi",serif;font-size:16px;letter-spacing:.46em;color:var(--ink-soft);margin-top:10px}
+.vname{font-family:"Cinzel","Tiro Devanagari Marathi",serif;font-weight:500;font-size:clamp(32px,9vw,42px);letter-spacing:.06em;line-height:1.15;color:var(--ink);margin-top:14px}
 .vaddr{font-style:italic;font-size:18px;color:var(--ink-soft);margin-top:8px}
 .vdesc{font-size:18px;line-height:1.5;color:var(--ink);max-width:330px;margin:16px auto 0}
 .pill{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:13px 26px;border-radius:999px;
   background:linear-gradient(180deg,var(--maroon-2),var(--maroon));color:#F8E6CF;text-decoration:none;
-  font-family:"Cinzel",serif;font-size:11.5px;letter-spacing:.22em;box-shadow:0 14px 26px -12px rgba(110,23,38,.8),inset 0 0 0 1px rgba(217,181,113,.45)}
+  font-family:"Cinzel","Tiro Devanagari Marathi",serif;font-size:11.5px;letter-spacing:.22em;box-shadow:0 14px 26px -12px rgba(110,23,38,.8),inset 0 0 0 1px rgba(217,181,113,.45)}
 .pill svg{width:16px;height:16px}
 
 /* closing */
-#closing{padding:80px 0 60px;background:var(--cream)}
+#closing{padding:44px 0 40px;background:var(--cream)}
 #hero,#blessings,#celebrations,#venue,#wedding{background:var(--cream)}
 .mono{width:118px;height:118px;margin:0 auto}
 .cline{font-style:italic;font-size:28px;line-height:1.3;color:var(--ink);margin-top:20px}
 .cnames{font-size:clamp(40px,11vw,54px);line-height:1.1;color:var(--maroon);margin-top:14px}
-.families{font-family:"Cinzel",serif;font-size:11px;letter-spacing:.26em;color:var(--ink-soft);margin-top:20px;line-height:1.8}
+.families{font-family:"Cinzel","Tiro Devanagari Marathi",serif;font-size:11px;letter-spacing:.26em;color:var(--ink-soft);margin-top:20px;line-height:1.8}
 footer{padding:28px 20px 40px;text-align:center;background:var(--cream);border-top:1px solid rgba(185,139,62,.35)}
 footer p{font-size:15px;color:var(--ink-soft)}
 footer a{color:var(--maroon);font-weight:600;text-decoration:none}
@@ -223,3 +225,47 @@ footer .heart{color:#C8323C}
   .envelope{height:0;padding-bottom:108%}
   .seal{height:clamp(78px,23%,96px)}
 }
+
+/* ---------- Marathi ----------
+   Letter-spacing and uppercase break Devanagari (the headline bar splits),
+   so Marathi labels keep natural spacing and a touch more size. */
+html[lang="mr"] .caps,html[lang="mr"] .together,html[lang="mr"] .celtitle,html[lang="mr"] .vlabel,
+html[lang="mr"] .vname,html[lang="mr"] .when,html[lang="mr"] .place,html[lang="mr"] .parents,
+html[lang="mr"] .with,html[lang="mr"] .families,html[lang="mr"] .event .dt,html[lang="mr"] .event a,
+html[lang="mr"] .pill,html[lang="mr"] .dateline,html[lang="mr"] .beginning,html[lang="mr"] .small{letter-spacing:.02em;text-transform:none}
+html[lang="mr"] .script,html[lang="mr"] .withlove,html[lang="mr"] .quote,html[lang="mr"] .cline,html[lang="mr"] .hosts,
+html[lang="mr"] .vaddr,html[lang="mr"] .person p,html[lang="mr"] .time,html[lang="mr"] .event .tm,html[lang="mr"] .flap .msg{font-style:normal}
+/* Devanagari glyphs run ~20% larger than Latin at the same font-size
+   (bigger x-height + matras above/below), so Marathi sizes are scaled down
+   to match the visual weight of the English page. */
+html[lang="mr"] .together{font-size:clamp(34px,10vw,46px)}
+html[lang="mr"] .names{font-size:clamp(38px,10.5vw,50px)}
+html[lang="mr"] .big{font-size:clamp(46px,12.5vw,60px)}
+html[lang="mr"] .our{font-size:22px}
+html[lang="mr"] .sv{font-size:clamp(38px,10vw,50px)}
+html[lang="mr"] .cnames{font-size:clamp(32px,8.6vw,42px)}
+html[lang="mr"] .vname{font-size:clamp(28px,7.6vw,36px)}
+html[lang="mr"] .hosts{font-size:23px}
+html[lang="mr"] .person .script{font-size:38px}
+html[lang="mr"] .cline{font-size:22px}
+html[lang="mr"] .quote{font-size:17px}
+html[lang="mr"] .event h3{font-size:26px}
+html[lang="mr"] .time{font-size:18px}
+html[lang="mr"] .when{font-size:14px}
+html[lang="mr"] .env-card .n{font-size:clamp(22px,6.2vw,28px)}
+html[lang="mr"] .flap .msg{font-size:clamp(15px,4.2vw,18px)}
+html[lang="mr"] .tap .script{font-size:21px}
+html[lang="mr"] .shree{font-size:20px}
+html[lang="mr"] .vdesc,html[lang="mr"] .vaddr{font-size:16px}
+html[lang="mr"] .withlove{font-size:15px}
+html[lang="mr"] .person p{font-size:15px}
+html[lang="mr"] .event .tm{font-size:15px}
+html[lang="mr"] .small,html[lang="mr"] .beginning,html[lang="mr"] .dateline,html[lang="mr"] .tap .caps{font-size:13px;line-height:1.7}
+html[lang="mr"] .env-card .k,html[lang="mr"] .flap .t,html[lang="mr"] .env-card .d{font-size:12px}
+html[lang="mr"] .event .dt,html[lang="mr"] .event a{font-size:13px}
+html[lang="mr"] .pill{font-size:14px}
+html[lang="mr"] .celtitle,html[lang="mr"] .vlabel{font-size:16px}
+html[lang="mr"] .families,html[lang="mr"] .with{font-size:14px}
+html[lang="mr"] .parents{font-size:15px;line-height:1.6}
+.hon{display:block;font-size:.42em;line-height:1.4;color:var(--ink-soft)}
+.lang-switch{display:inline-block;margin-top:10px;color:var(--maroon);font-weight:600;text-decoration:underline;text-underline-offset:3px}
