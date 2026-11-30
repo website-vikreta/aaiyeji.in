@@ -2,7 +2,7 @@ import "./style.css";
 /* ============ CONTENT: events (per language; page markup carries the rest) ============ */
 const TIMES = [
   {start:"20261226T103000Z", end:"20261226T123000Z", icon:"haldi"},
-  {start:"20261227T131500Z", end:"20261227T151500Z", icon:"kalash"},
+  {start:"20261227T131700Z", end:"20261227T151500Z", icon:"kalash"},
   {start:"20261227T123000Z", end:"20261227T173000Z", icon:"thali"}
 ];
 const I18N = {
@@ -13,7 +13,7 @@ const I18N = {
     pauseMusic: "Pause music",
     events: [
       {name:"Haldi", date:"Saturday, 26 December 2026", time:"4:00 PM onwards"},
-      {name:"Wedding", date:"Sunday, 27 December 2026", time:"6:45 PM onwards"},
+      {name:"Wedding", date:"Sunday, 27 December 2026", time:"6:47 PM onwards"},
       {name:"Pritibhoj", date:"Sunday, 27 December 2026", time:"6:00 PM to 11:00 PM"}
     ]
   },
@@ -24,7 +24,7 @@ const I18N = {
     pauseMusic: "संगीत थांबवा",
     events: [
       {name:"हळद", date:"शनिवार, २६ डिसेंबर २०२६", time:"दुपारी ४:०० वाजता"},
-      {name:"शुभविवाह", date:"रविवार, २७ डिसेंबर २०२६", time:"सायंकाळी ६:४५ वाजता"},
+      {name:"शुभविवाह", date:"रविवार, २७ डिसेंबर २०२६", time:"सायंकाळी ६:४७ वाजता"},
       {name:"स्नेहभोजन", date:"रविवार, २७ डिसेंबर २०२६", time:"सायं. ६:०० ते रात्री ११:००"}
     ]
   }

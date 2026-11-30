@@ -27,7 +27,7 @@ All visible copy, names, dates, links and image paths live in `src/data/wedding.
 | Event | Date | Time |
 | --- | --- | --- |
 | Haldi | Saturday, 26 December 2026 | 4:00 PM |
-| Wedding | Sunday, 27 December 2026 | 6:45 PM |
+| Wedding | Sunday, 27 December 2026 | 6:47 PM |
 | Pritibhoj (Dinner) | 27 December 2026 | 6:00 PM – 11:00 PM |
 
 The invitation is extended by the **Patil & Chaudhari** families. Groom: **Abhishek Chaudhari**. Bride: **Rutika Patil**.
