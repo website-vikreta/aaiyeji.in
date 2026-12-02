@@ -24,6 +24,15 @@ const nextConfig: NextConfig = {
         source: "/to-abhishek-rutika-wedding/en",
         destination: "/to-abhishek-rutika-wedding/en/index.html",
       },
+      // Gujarati-themed wedding, Hindi default, English at /en (source: standalone/gujarati-wedding)
+      {
+        source: "/gujarati-wedding",
+        destination: "/gujarati-wedding/index.html",
+      },
+      {
+        source: "/gujarati-wedding/en",
+        destination: "/gujarati-wedding/en/index.html",
+      },
     ];
   },
 };
