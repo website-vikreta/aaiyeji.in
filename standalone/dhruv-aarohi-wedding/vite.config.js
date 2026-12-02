@@ -2,17 +2,17 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
 // Standalone build, served by the aaiyeji Next app (rewrites in ../../next.config.ts):
-//   /gujarati-wedding     → index.html    (Hindi, default)
-//   /gujarati-wedding/en  → en/index.html (English)
-// Gujarati look, Hindi + English copy. Rename the slug here and in next.config.ts
-// once the couple's names are final, e.g. to-<bride>-<groom>-wedding.
+//   /to-dhruv-aarohi-wedding     → index.html    (Hindi, default)
+//   /to-dhruv-aarohi-wedding/en  → en/index.html (English)
+// Gujarati look, Hindi + English copy. Slug format is to-<groom>-<bride>-wedding:
+// rename it here (base + outDir) and in next.config.ts once the couple's names are final.
 export default defineConfig({
-  base: '/gujarati-wedding/',
+  base: '/to-dhruv-aarohi-wedding/',
   build: {
     // Lowers modern CSS/JS so older iOS/Android browsers render it.
     target: ['es2018', 'safari13', 'chrome80'],
     cssTarget: ['safari13', 'chrome80'],
-    outDir: '../../public/gujarati-wedding',
+    outDir: '../../public/to-dhruv-aarohi-wedding',
     emptyOutDir: true,
     rollupOptions: {
       input: {
