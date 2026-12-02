@@ -13,7 +13,6 @@ const NOTE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="
 const PIN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>`;
 const CHEV = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg>`;
 const dirBtn = `<a class="dir" href="${mapsUrl}" target="_blank" rel="noopener">${PIN}<span>${c.directions}</span>${CHEV}</a>`;
-const mono = `<div class="mono">${couple.mono.replace(" ", "<i>·</i>")}</div>`;
 const leaves = ["tl", "tr", "bl", "br"].map((p) => img("foliage", `fl ${p}`)).join("");
 const pond = `<div class="pond">${img("lotus-pond")}<i class="shine"></i></div>`;
 const flies = `<div class="ff">${Array.from({ length: 10 }, (_, i) => `<i style="left:${(i * 37 + 8) % 96}%;top:${(i * 53 + 12) % 80}%;animation-delay:${-i * 1.3}s,${-i * 0.7}s"></i>`).join("")}</div>`;
@@ -92,7 +91,6 @@ ${sec("join scene night", `
   img("lotus-buds", "buds mid sway") + img("dome", "dome lf") + img("dome", "dome rt") + img("elephant", "ele big mid") + pond + flies)}
 
 ${sec("thanks night", `
-  ${mono}
   <h3 class="script r">${c.thanks}</h3>
   <p class="cap gold r">${c.aavjo}</p>
   ${c.thanksText.map((t) => `<p class="r">${t}</p>`).join("")}
