@@ -89,17 +89,6 @@ export function Invite({ invite, lang, base, other }: Props) {
       <Chev />
     </a>
   );
-  const credit = c.credit.split(/(\{heart\}|\{brand\})/).map((part, i) =>
-    part === "{heart}" ? (
-      <Heart key={i} />
-    ) : part === "{brand}" ? (
-      <a key={i} href="https://aaiyeji.in" target="_blank" rel="noopener">
-        <b>aaiyeji.in</b>
-      </a>
-    ) : (
-      part
-    ),
-  );
 
   return (
     <div id="app" lang={lang} style={{ "--pond-mask": `url(${base}/img/m/lotus-pond.webp)` } as CSSProperties}>
@@ -239,7 +228,12 @@ export function Invite({ invite, lang, base, other }: Props) {
       </Sec>
 
       <footer className="foot night">
-        <p>{credit}</p>
+        <p lang="en">
+          Designed with <Heart /> by{" "}
+          <a href="https://aaiyeji.in" target="_blank" rel="noopener">
+            <b>aaiyeji.in</b>
+          </a>
+        </p>
         {other && (
           <a className="switch" href={other.href}>
             {c.switchLabel}

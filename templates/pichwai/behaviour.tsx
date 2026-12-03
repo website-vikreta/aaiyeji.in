@@ -65,6 +65,16 @@ export function InviteBehaviour() {
       }
     }, on);
 
+    // smooth images: each one stays hidden until fully downloaded + decoded, then fades in (.wait in the CSS).
+    // Only JS hides them, so with no JS every image still shows.
+    for (const i of document.querySelectorAll<HTMLImageElement>("#app img")) {
+      if (i.complete) continue;
+      i.classList.add("wait");
+      const show = () => i.classList.remove("wait");
+      i.addEventListener("load", () => i.decode().catch(() => {}).then(show), { once: true, ...on });
+      i.addEventListener("error", show, { once: true, ...on });
+    }
+
     // loader: the gate stays disabled until the first-screen images + fonts are ready (max 8s).
     // Everything below the fold is lazy and loads while the guest scrolls; music starts downloading after.
     // decode the page's own <img>s so each waits for whichever file <picture> picked (phone or full)
