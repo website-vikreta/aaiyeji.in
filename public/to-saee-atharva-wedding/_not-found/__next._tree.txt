@@ -1,4 +1,0 @@
-:HL["/to-saee-atharva-wedding/_next/static/chunks/0ou-q_0hndb6z.css","style"]
-2:[["children",{"s":"__PAGE__","h":160}]]
-1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"ULvv4ps5iELZQJKO13LM4","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

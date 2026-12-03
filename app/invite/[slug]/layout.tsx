@@ -11,15 +11,23 @@ export const viewport = { viewportFit: "cover" };
 export default async function InviteLayout({ children, params }: { children: ReactNode; params: Promise<{ slug: string }> }) {
   const invite = invites[(await params).slug];
   const t = invite && templates[invite.template];
+  const cssPath = invite && "css" in invite && invite.css ? invite.css : t?.css;
   // The design's CSS (fonts included, self-hosted) is inlined: no extra request before first paint.
-  const css = t ? fs.readFileSync(path.join(process.cwd(), "public", t.css), "utf8") : "";
+  const css = cssPath ? fs.readFileSync(path.join(process.cwd(), "public", cssPath), "utf8") : "";
+  const themeColor = invite && "themeColor" in invite && invite.themeColor ? invite.themeColor : t?.themeColor;
+  const htmlClassName = invite && "htmlClassName" in invite ? invite.htmlClassName : undefined;
+  const bodyClassName = invite && "bodyClassName" in invite ? invite.bodyClassName : undefined;
+  const fontLinks = invite && "fontLinks" in invite ? invite.fontLinks ?? [] : [];
   return (
-    <html lang={invite ? Object.keys(invite.langs)[0] : "en"}>
+    <html lang={invite ? Object.keys(invite.langs)[0] : "en"} className={htmlClassName}>
       <head>
-        {t && <meta name="theme-color" content={t.themeColor} />}
+        {themeColor && <meta name="theme-color" content={themeColor} />}
+        {fontLinks.map((href) => (
+          <link key={href} rel="stylesheet" href={href} />
+        ))}
         <style dangerouslySetInnerHTML={{ __html: css }} />
       </head>
-      <body>{children}</body>
+      <body className={bodyClassName}>{children}</body>
     </html>
   );
 }

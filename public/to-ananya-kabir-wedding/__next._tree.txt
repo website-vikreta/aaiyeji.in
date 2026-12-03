@@ -1,7 +1,0 @@
-:HL["/to-ananya-kabir-wedding/_next/static/chunks/0jao8l7p3wvd8.css","style"]
-:HL["/to-ananya-kabir-wedding/_next/static/media/4bd950c905cec094-s.p.2cu9iw-l3ih8o.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/to-ananya-kabir-wedding/_next/static/media/660acf689794c992-s.p.2_mbdogr7ni8i.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/to-ananya-kabir-wedding/_next/static/media/c3d9c74ef0d9c07b-s.p.23aeddxv5enbo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/to-ananya-kabir-wedding/_next/static/media/f36d61f2f30b50ce-s.p.22x-ws2e_cdqh.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"Stzkf6Bu3cPbx5n1Zkidj","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

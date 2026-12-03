@@ -46,13 +46,14 @@ Try the Royal personalisation: `/demo/royal?to=Sharma%20Family`.
 
 ### Client invitation sites
 
-Real client-style invitations live under `standalone/` and are served from
-`public/to-{bride}-{groom}-{event}/`. The eleven themed prototypes are the
-original Next.js and static apps from `wedding_invite_prototypes` and
-`aaiyeji_mockup_websites`, exported as static sites with their deployment paths
-and RSVP wiring adapted. Rutika & Abhishek keeps its separate Marathi and
-English pages; the single-language prototypes serve the same exact export at
-both the clean address and `/en`.
+Real client-style invitations and the eleven themed prototypes all use the same
+data-driven invite route. Each demo has its data in `invites/demo/{slug}.ts`, its
+page and components in `templates/demo/{slug}/`, its inlined stylesheet in
+`public/templates/demo/{slug}/`, and its images in
+`public/invite/{slug}/`. There are no separate projects or static exports to
+build. Rutika & Abhishek keeps its separate Marathi and English pages; the
+single-language prototypes serve the same page at both `/to-{slug}` and
+`/to-{slug}/en`.
 
 | Link | Theme |
 | ---- | ----- |
@@ -70,22 +71,12 @@ both the clean address and `/en`.
 | `/to-kiara-rohan-jaipur-wedding` | A Postcard From Jaipur |
 | `/to-aarya-siddharth-wedding` | Puneri Royal Scroll |
 
-Build one Next.js client site from its source folder:
-
-```bash
-cd standalone/ananya-vivaan-wedding
-npm ci
-npm run build
-```
-
-The Next.js export is written to `out/`; copy that folder into
-`public/to-ananya-vivaan-wedding/`. The rewrites in `next.config.ts` expose the
-clean `/to-…` address and `/en`, and `lib/demo-library.ts` feeds the cards on
-`/demo`. `aarya-siddharth-wedding` is a plain static site: copy its files into
-`public/to-aarya-siddharth-wedding/` and keep the `<base>` tag pointing at that
-folder. RSVP requests from the original Next.js prototypes are handled by the
-shared `/api/rsvp` route, which keeps each prototype’s original seed data and
-response shape.
+The invite route in `app/invite/[slug]/` reads the registry in `invites/index.ts`
+and renders the design in `templates/`. The demo pages are lazy-loaded from
+`templates/demo/invite.tsx`, so the real client invitations do not ship the demo
+code. `lib/demo-library.ts` feeds the cards on `/demo`. RSVP requests from the
+original prototypes are handled by the shared `/api/rsvp` route, which keeps
+each prototype’s seed data and response shape.
 
 ## Environment variables
 
@@ -124,16 +115,22 @@ lib/                    Single sources of truth: site-config, pricing, occasions
 brand-assets/           ★ Brand source of truth (editable masters + guidelines)
 public/brand-assets/    Runtime copies served by Next.js (keep in sync — see brand-assets/README.md)
 public/images/demos/    Original SVG gallery artwork for the demos
-standalone/             Source projects for every client-style invitation site
-public/to-*/            Built client invitation sites served by Next.js rewrites
+invites/demo/           Data for the eleven demo invitations + /demo card metadata
+templates/demo/         Page, components and config for each demo invitation
+public/invite/{slug}/   Images and other assets for an invitation
+public/templates/demo/  Inlined stylesheets and self-hosted font files for demos
 ```
 
 ### Editing business facts
 
 - **Prices, features, add-ons, delivery times, revisions:** `lib/pricing.ts` only.
 - **Occasions:** `lib/occasions.ts`.
-- **Demo invitations:** `lib/invitation-demos.ts` — add a typed record and its
-  gallery artwork; the route and homepage showcase pick it up automatically.
+- **Signature demos (`/demo/royal`, etc.):** `lib/invitation-demos.ts` — add a
+  typed record and its gallery artwork; the route and homepage showcase pick it
+  up automatically.
+- **The eleven client-style demo invitations:** register the invite in
+  `invites/demo/{slug}.ts`, add the page to `templates/demo/{slug}/`, and update
+  the `/demo` cards in `invites/demo/library.ts`.
 - **Brand colours:** `brand-assets/brand-tokens.css` (+ `design-tokens.json`),
   imported by `app/globals.css`. Never hardcode brand colours in components.
 

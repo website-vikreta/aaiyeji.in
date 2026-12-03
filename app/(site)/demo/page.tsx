@@ -189,7 +189,7 @@ export default function DemoLibraryPage() {
             <SectionHeading
               eyebrow="The prototype collection"
               title="Eleven more celebrations. Eleven personal links."
-              description="Each of these is a complete standalone invitation site, built from a distinct theme and served at its own client-style address. Open one and explore the full experience."
+              description="Each of these is a complete invitation experience, built from a distinct theme and served at its own client-style link. Open one and explore the full experience."
             />
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {clientSites.map((site, index) => (
