@@ -37,7 +37,6 @@ export function inviteMetadata(slug: string, langParam?: string): Metadata {
     metadataBase: new URL(siteConfig.url),
     title: text.title,
     description: text.desc,
-    robots: { index: false, follow: false },
     alternates: { canonical: url(lang), languages: Object.fromEntries(langs.map((l) => [l, url(l)])) },
     icons: { icon: `${base}/${template.icon}` },
     openGraph: { type: "website", locale: `${lang}_IN`, url: url(lang), title: text.title, description: text.desc, images: [{ url: image, alt: text.title }] },

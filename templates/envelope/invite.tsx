@@ -1,11 +1,9 @@
 import { preload } from "react-dom";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { EnvelopeBehaviour } from "./behaviour";
 import type { EnvelopeInvite, EnvelopeText } from "./types";
 
 /** Google Fonts this design uses (loaded by the invite layout). */
-export const fonts =
-  "https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Tiro+Devanagari+Marathi:ital@0;1&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap";
 export const css = "/templates/envelope.css";
 export const icon = "favicon.svg";
 export const themeColor = "#F3DFCC";
@@ -180,14 +178,28 @@ type Props = { invite: EnvelopeInvite; lang: string; base: string; other: { href
 export function Invite({ invite, lang, base, other }: Props) {
   const c = invite.langs[lang];
   // The envelope scene is the first paint: fetch the right size before CSS/JS run.
-  preload(`${base}/images/01-envelope-scene-720.webp`, { as: "image", media: "(max-resolution: 1.99dppx)", fetchPriority: "high" });
-  preload(`${base}/images/01-envelope-scene.webp`, { as: "image", media: "(min-resolution: 2dppx)", fetchPriority: "high" });
+  // first screen (envelope) + hero behind it (the LCP image); same size rule as behaviour.tsx
+  for (const n of ["01-envelope-scene", "02-hero-feet"]) {
+    const fetchPriority = n === "02-hero-feet" ? "high" : "auto"; // hero is the LCP element
+    preload(`${base}/images/${n}-720.webp`, { as: "image", media: "(max-resolution: 1.99dppx)", fetchPriority });
+    preload(`${base}/images/${n}.webp`, { as: "image", media: "(min-resolution: 2dppx)", fetchPriority });
+  }
   // image slots: the script sets the background (720px or full width) and paints SVG decor if one fails
-  const Bg = ({ name, cls = "", speed }: { name: string; cls?: string; speed?: string }) => (
-    <div className={`bg ${cls}`.trim()} data-img={`${base}/images/${name}`} data-speed={speed}>
-      <div className="fallback" />
-    </div>
-  );
+  // `now`: first-screen image, painted straight from the HTML (no wait for JS); the rest load lazily in behaviour.tsx
+  const Bg = ({ name, cls = "", speed, now }: { name: string; cls?: string; speed?: string; now?: boolean }) => {
+    const img = `${base}/images/${name}`;
+    return (
+      <div
+        className={`bg ${cls} ${now ? "now has-img" : ""}`.trim()}
+        data-img={img}
+        data-speed={speed}
+        data-loaded={now ? "1" : undefined}
+        style={now ? ({ "--sm": `url(${img}-720.webp)`, "--lg": `url(${img}.webp)` } as CSSProperties) : undefined}
+      >
+        <div className="fallback" />
+      </div>
+    );
+  };
   const Decor = ({ name }: { name: string }) => <div className="decor" data-decor={name} />;
   const Person = ({ p, style }: { p: EnvelopeText["people"][number]; style?: React.CSSProperties }) => (
     <div className="person rv" style={style}>
@@ -205,7 +217,7 @@ export function Invite({ invite, lang, base, other }: Props) {
       {/* ======================= OPENER ======================= */}
       <div id="opener" aria-label={c.openerLabel}>
         <div className="stage grain">
-          <Bg name="01-envelope-scene" />
+          <Bg name="01-envelope-scene" now />
           <Decor name="opener" />
           <div className="env-wrap">
             <div className="envelope">
@@ -258,7 +270,7 @@ export function Invite({ invite, lang, base, other }: Props) {
       <main className="page" id="top">
         {/* 1. Together */}
         <section id="hero" className="grain">
-          <Bg name="02-hero-feet" cls="fit-t" />
+          <Bg name="02-hero-feet" cls="fit-t" now />
           <Decor name="hero" />
           <div className="inner">
             <Lotus full />

@@ -48,9 +48,9 @@ export function EnvelopeBehaviour({ playMusic, pauseMusic }: { playMusic: string
     body.classList.add("locked");
 
     /* ---------- image slots ----------
-       One webp per slot, in two widths: 720px for 1x/small 2x screens, 1024px otherwise.
+       One webp per slot, in two widths: 720px for 1x screens, 1024px for 2x+.
        Opener + hero load straight away; the rest load ~1.5 screens before they scroll in. */
-    const BIG = Math.min(innerWidth, 480) * (devicePixelRatio || 1) > 760;
+    const BIG = devicePixelRatio >= 2; // must match the preload media in invite.tsx
     function paintDecor() {
       $$("[data-decor]").forEach((el) => {
         const slot = el.parentElement!.querySelector("[data-img]");

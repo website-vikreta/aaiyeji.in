@@ -2,7 +2,7 @@
   "name": "aaiyeji",
   "version": "0.1.0",
   "private": true,
-  "description": "Aaiyeji — a digital invitation studio. Marketing site and live invitation demos.",
+  "description": "Aaiyeji \u2014 a digital invitation studio. Marketing site and live invitation demos.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -25,5 +25,11 @@
     "eslint-config-next": "^15.5.4",
     "tailwindcss": "^4.1.14",
     "typescript": "^5.9.3"
-  }
+  },
+  "browserslist": [
+    "chrome 111",
+    "edge 111",
+    "firefox 111",
+    "safari 16.4"
+  ]
 }

@@ -67,16 +67,13 @@ export function InviteBehaviour() {
 
     // loader: the gate stays disabled until the first-screen images + fonts are ready (max 8s).
     // Everything below the fold is lazy and loads while the guest scrolls; music starts downloading after.
-    const srcs = [...new Set([...document.querySelectorAll<HTMLImageElement>('img[loading="eager"]')].map((i) => i.src))];
+    // decode the page's own <img>s so each waits for whichever file <picture> picked (phone or full)
+    const imgs = [...document.querySelectorAll<HTMLImageElement>('img[loading="eager"]')];
     let done = 0;
-    const bump = () => gate.style.setProperty("--p", String(Math.min(1, ++done / (srcs.length + 1))));
+    const bump = () => gate.style.setProperty("--p", String(Math.min(1, ++done / (imgs.length + 1))));
     Promise.race([
       Promise.all([
-        ...srcs.map((s) => {
-          const i = new Image();
-          i.src = s;
-          return i.decode().catch(() => {}).then(bump);
-        }),
+        ...imgs.map((i) => i.decode().catch(() => {}).then(bump)),
         document.fonts.ready.then(bump),
       ]),
       new Promise((r) => timers.push(window.setTimeout(r, 8000))),
