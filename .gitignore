@@ -7,6 +7,11 @@
 # next.js
 /.next/
 /out/
+/standalone/*/.next/
+/standalone/*/out/
+/standalone/*/node_modules/
+/standalone/*/.turbo/
+/standalone/*/data/
 
 # production
 /build

@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="mr">
+  <head>
+    <base href="/to-aarya-siddharth-wedding/" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2A0F3D" />
+    <title>Aarya &amp; Siddharth — Puneri Wedding Invitation | Aaiyeji</title>
+    <meta
+      name="description"
+      content="सहर्ष निमंत्रण — Aarya & Siddharth's royal Puneri wedding celebration on 14 February 2027 in Pune."
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Aarya & Siddharth — 14 February 2027 | Pune" />
+    <meta
+      property="og:description"
+      content="आपण सहकुटुंब सहपरिवार उपस्थित राहून वधू-वरांना आशीर्वाद द्यावेत ही नम्र विनंती."
+    />
+    <meta property="og:image" content="/to-aarya-siddharth-wedding/assets/hero-couple.webp" />
+
+    <!-- Gold Lotus SVG Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232A0F3D'/%3E%3Cpath d='M32 10 C38 22 40 32 32 44 C24 32 26 22 32 10 Z' fill='%23E8C979'/%3E%3Cpath d='M32 20 C44 24 48 34 38 44 C34 38 32 30 32 20 Z' fill='%23C9A24B'/%3E%3Cpath d='M32 20 C20 24 16 34 26 44 C30 38 32 30 32 20 Z' fill='%23C9A24B'/%3E%3Cpath d='M18 46 Q32 54 46 46' stroke='%23E8C979' stroke-width='2' fill='none'/%3E%3C/svg%3E"
+    />
+
+    <!-- Preload Splash Image & Fonts -->
+    <link rel="preload" as="image" href="assets/door.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Mukta:wght@300;400;500;600;700&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- 1. SPLASH SCREEN -->
+    <div id="splash" class="splash" role="dialog" aria-modal="true" aria-label="Wedding Invitation Entrance">
+      <div class="door-split">
+        <div class="door-half door-half--left"></div>
+        <div class="door-half door-half--right"></div>
+      </div>
+      <div class="splash-overlay"></div>
+
+      <img
+        src="assets/garland.webp"
+        alt=""
+        class="splash-garland"
+        aria-hidden="true"
+      />
+
+      <div class="splash-content">
+        <p class="splash-invocation" data-bind="scrollInvitation.invocation"></p>
+        <p class="splash-names-mr" data-bind="couple.marathiNames"></p>
+        <h1 class="splash-names-en" data-bind="couple.namesCombined"></h1>
+        <p class="splash-date" data-bind="couple.weddingDateDisplay"></p>
+
+        <button id="open-invite-btn" class="gold-btn splash-btn" type="button">
+          निमंत्रण उघडा / Open Invitation
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN EXPERIENCE -->
+    <main id="main-content" class="main-content">
+      <!-- 2. INDIAN SCROLL REVEAL -->
+      <section id="scroll-reveal" class="section-scroll-reveal">
+        <div class="scroll" id="royal-scroll">
+          <div class="scroll-ribbon" id="scroll-ribbon" aria-hidden="true">
+            <span class="ribbon-band"></span>
+            <span class="ribbon-knot"></span>
+          </div>
+
+          <div class="rod rod-top">
+            <span class="rod-cap rod-cap--left"></span>
+            <span class="rod-barrel"></span>
+            <span class="rod-cap rod-cap--right"></span>
+          </div>
+
+          <div class="sheet" id="scroll-sheet">
+            <div class="sheet-content" id="scroll-sheet-content">
+              <div class="sheet-texture" aria-hidden="true"></div>
+              <div class="sheet-curl-shadows" aria-hidden="true"></div>
+              <div class="sheet-shimmer" id="sheet-shimmer" aria-hidden="true"></div>
+
+              <div class="scroll-text">
+                <p class="scroll-line mr-heading" data-bind="scrollInvitation.invocation"></p>
+                <h2 class="scroll-line mr-title" data-bind="scrollInvitation.heading"></h2>
+                <p class="scroll-line mr-body" data-bind="scrollInvitation.body"></p>
+                <div class="scroll-line scroll-divider" aria-hidden="true"></div>
+                <p class="scroll-line scroll-families">
+                  <span data-bind="families.brideParents"></span><br />
+                  &amp;<br />
+                  <span data-bind="families.groomParents"></span>
+                </p>
+                <h3 class="scroll-line scroll-couple" data-bind="couple.namesCombined"></h3>
+                <p class="scroll-line scroll-meta">
+                  <span data-bind="couple.weddingDateDisplay"></span> ·
+                  <span data-bind="couple.weddingTimeDisplay"></span>
+                </p>
+                <p class="scroll-line scroll-venue">
+                  <span data-bind="venue.name"></span>, <span data-bind="couple.city"></span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rod rod-bottom" id="rod-bottom">
+            <span class="rod-cap rod-cap--left"></span>
+            <span class="rod-barrel"></span>
+            <span class="rod-cap rod-cap--right"></span>
+
+            <!-- Silk tassels attached to bottom rod -->
+            <svg class="tassel tassel--left" viewBox="0 0 28 54" fill="none" aria-hidden="true">
+              <circle cx="14" cy="5" r="3.5" fill="#E8C979" stroke="#8C6422" stroke-width="0.8" />
+              <path d="M14 8 L14 14" stroke="#C9A24B" strokeWidth="1.5" />
+              <path d="M9 18 C9 14, 19 14, 19 18 L24 48 C18 52, 10 52, 4 48 Z" fill="#4B1D6E" stroke="#C9A24B" stroke-width="0.9" />
+              <path d="M11 20 L8 47 M14 20 L14 49 M17 20 L20 47" stroke="#E8C979" stroke-opacity="0.55" stroke-width="0.8" />
+              <rect x="8" y="15" width="12" height="4" rx="1.5" fill="#C9A24B" />
+            </svg>
+            <svg class="tassel tassel--right" viewBox="0 0 28 54" fill="none" aria-hidden="true">
+              <circle cx="14" cy="5" r="3.5" fill="#E8C979" stroke="#8C6422" stroke-width="0.8" />
+              <path d="M14 8 L14 14" stroke="#C9A24B" strokeWidth="1.5" />
+              <path d="M9 18 C9 14, 19 14, 19 18 L24 48 C18 52, 10 52, 4 48 Z" fill="#4B1D6E" stroke="#C9A24B" stroke-width="0.9" />
+              <path d="M11 20 L8 47 M14 20 L14 49 M17 20 L20 47" stroke="#E8C979" stroke-opacity="0.55" stroke-width="0.8" />
+              <rect x="8" y="15" width="12" height="4" rx="1.5" fill="#C9A24B" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. HERO -->
+      <section id="hero" class="section-hero">
+        <div class="hero-bg-wrap">
+          <img
+            src="assets/hero-couple.webp"
+            alt="Maharashtrian bride and groom in traditional Puneri attire"
+            class="hero-couple-img"
+            loading="lazy"
+          />
+          <div class="hero-vignette"></div>
+        </div>
+
+        <img
+          src="assets/garland.webp"
+          alt=""
+          class="hero-garland"
+          loading="lazy"
+          aria-hidden="true"
+        />
+
+        <div id="petals-layer" class="petals-layer" aria-hidden="true"></div>
+
+        <div class="hero-overlay-text">
+          <p class="hero-eyebrow" data-bind="couple.marathiNames"></p>
+          <h2 class="hero-couple-title" data-bind="couple.namesCombined"></h2>
+          <p class="hero-subtitle" data-bind="families.welcomeMessage"></p>
+          <p class="hero-date-pill">
+            <span data-bind="couple.weddingDateDisplay"></span> ·
+            <span data-bind="couple.city"></span>
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. OUR STORY (Sticky Storytelling) -->
+      <section id="our-story" class="section-story">
+        <div class="story-sticky" id="story-sticky">
+          <div class="story-media">
+            <img
+              src="assets/antarpat.webp"
+              alt="Sacred Antarpat ceremony"
+              class="story-img is-active"
+              data-story-img="0"
+              loading="lazy"
+            />
+            <img
+              src="assets/saree.webp"
+              alt="Royal purple Paithani silk saree"
+              class="story-img"
+              data-story-img="1"
+              loading="lazy"
+            />
+            <img
+              src="assets/mandap.webp"
+              alt="Puneri Wada wedding mandap"
+              class="story-img"
+              data-story-img="2"
+              loading="lazy"
+            />
+            <div class="story-scrim"></div>
+          </div>
+
+          <div class="story-copy-container" id="story-copy-container"></div>
+        </div>
+      </section>
+
+      <!-- 5. EVENTS -->
+      <section id="events" class="section-events">
+        <div class="section-header">
+          <p class="eyebrow-mr">मंगल सोहळे</p>
+          <h2 class="section-title">Wedding Ceremonies</h2>
+          <div class="lotus-rule" aria-hidden="true"></div>
+        </div>
+        <div id="events-grid" class="events-grid"></div>
+      </section>
+
+      <!-- 6. DETAILS GALLERY (Horizontal Swipeable) -->
+      <section id="gallery" class="section-gallery">
+        <div class="section-header">
+          <p class="eyebrow-mr">समारंभाची झलक</p>
+          <h2 class="section-title">Puneri Traditions</h2>
+          <p class="gallery-hint">Swipe to explore</p>
+        </div>
+
+        <div class="gallery-track" id="gallery-track">
+          <figure class="gallery-card">
+            <img src="assets/kalash.webp" alt="Sacred brass kalash with mango leaves" loading="lazy" />
+            <figcaption>मंगल कलश · Sacred Beginnings</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="assets/invitation.webp" alt="Royal purple and gold wedding invitation card" loading="lazy" />
+            <figcaption>निमंत्रण पत्रिका · Royal Invitation</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="assets/saree.webp" alt="Purple and gold Paithani silk weave" loading="lazy" />
+            <figcaption>पैठणी · Woven Heritage</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="assets/fabric.webp" alt="Mundavalya, green bangles and gold jewellery" loading="lazy" />
+            <figcaption>मुंडावळ्या व साज · Bridal Adornments</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 7. VENUE -->
+      <section id="venue" class="section-venue">
+        <div class="section-header">
+          <p class="eyebrow-mr">विवाह स्थळ</p>
+          <h2 class="section-title" data-bind="venue.name"></h2>
+          <p class="venue-address" data-bind="venue.address"></p>
+        </div>
+
+        <div class="venue-map-frame">
+          <iframe
+            id="venue-map-iframe"
+            title="Wedding Venue Location Map"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="venue-cta-wrap">
+          <a
+            id="venue-directions-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="gold-btn venue-btn"
+          >
+            Get Directions · मार्ग पहा
+          </a>
+        </div>
+      </section>
+
+      <!-- 8. RSVP (WhatsApp) -->
+      <section id="rsvp" class="section-rsvp">
+        <div class="rsvp-card">
+          <div class="section-header">
+            <p class="eyebrow-mr">उपस्थिती कळवा</p>
+            <h2 class="section-title">RSVP via WhatsApp</h2>
+            <p class="rsvp-sub">Let us know you are coming — opens WhatsApp directly.</p>
+          </div>
+
+          <form id="rsvp-form" class="rsvp-form" novalidate>
+            <div class="field">
+              <label for="rsvp-name">Your Name / तुमचे नाव *</label>
+              <input id="rsvp-name" type="text" required placeholder="e.g. Rohan Joshi" />
+            </div>
+
+            <div class="field">
+              <label for="rsvp-guests">Number of Guests / पाहुण्यांची संख्या *</label>
+              <input id="rsvp-guests" type="number" min="1" max="15" value="2" required />
+            </div>
+
+            <div class="field">
+              <label>Attending? / उपस्थित राहणार का? *</label>
+              <div class="radio-row">
+                <label class="radio-pill">
+                  <input type="radio" name="attending" value="Yes, joyfully attending" checked />
+                  <span>होय · Yes</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="attending" value="Regretfully unable to attend" />
+                  <span>नाही · No</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="rsvp-message">Blessings or Message / शुभेच्छा संदेश</label>
+              <textarea
+                id="rsvp-message"
+                rows="3"
+                placeholder="Write your blessings for Aarya & Siddharth..."
+              ></textarea>
+            </div>
+
+            <p id="rsvp-error" class="rsvp-error" role="alert"></p>
+
+            <button type="submit" class="gold-btn rsvp-submit">
+              Confirm on WhatsApp
+            </button>
+          </form>
+
+          <div id="rsvp-thanks" class="rsvp-thanks" hidden>
+            <div class="thanks-lotus" aria-hidden="true">✦</div>
+            <h3>धन्यवाद! Thank You</h3>
+            <p>Your RSVP message has been prepared for WhatsApp.</p>
+            <button id="rsvp-reset-btn" type="button" class="text-link">Send another response</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. FOOTER -->
+      <footer class="site-footer">
+        <svg class="footer-lotus" viewBox="0 0 64 40" fill="none" aria-hidden="true">
+          <path d="M32 4 C37 14 38 22 32 32 C26 22 27 14 32 4 Z" fill="#E8C979" />
+          <path d="M32 13 C42 16 46 25 37 32 C34 27 32 20 32 13 Z" fill="#C9A24B" />
+          <path d="M32 13 C22 16 18 25 27 32 C30 27 32 20 32 13 Z" fill="#C9A24B" />
+        </svg>
+        <p class="footer-blessing">शुभं भवतु</p>
+        <p class="footer-credit">Made with love by Aaiyeji</p>
+      </footer>
+    </main>
+
+    <!-- FLOATING MUSIC TOGGLE -->
+    <button
+      id="music-toggle"
+      class="music-btn"
+      type="button"
+      aria-label="Toggle wedding music"
+      aria-pressed="false"
+    >
+      <span class="music-ring" aria-hidden="true"></span>
+      <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" hidden>
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+      <svg id="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+    </button>
+
+    <script src="config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

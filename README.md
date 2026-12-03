@@ -44,6 +44,49 @@ tap-to-play feature (no audio is bundled — nothing licensed is available yet).
 
 Try the Royal personalisation: `/demo/royal?to=Sharma%20Family`.
 
+### Client invitation sites
+
+Real client-style invitations live under `standalone/` and are served from
+`public/to-{bride}-{groom}-{event}/`. The eleven themed prototypes are the
+original Next.js and static apps from `wedding_invite_prototypes` and
+`aaiyeji_mockup_websites`, exported as static sites with their deployment paths
+and RSVP wiring adapted. Rutika & Abhishek keeps its separate Marathi and
+English pages; the single-language prototypes serve the same exact export at
+both the clean address and `/en`.
+
+| Link | Theme |
+| ---- | ----- |
+| `/to-rutika-abhishek-wedding` | Rutika & Abhishek — the original client wedding |
+| `/to-abhishek-rutika-wedding` | Groom-first variant |
+| `/to-naina-aditya-wedding` | Filmy Express |
+| `/to-meera-kabir-wedding` | Indigo & Terracotta |
+| `/to-meera-karthik-wedding` | Kanjeevaram Kalyanam |
+| `/to-saee-atharva-wedding` | Paithani & Wada |
+| `/to-ananya-kabir-wedding` | Midnight Mosaic |
+| `/to-ananya-vivaan-wedding` | Royal Floral |
+| `/to-swanandi-aarav-wedding` | Shubh Mangal Storybook |
+| `/to-aarohi-arjun-wedding` | Royal Heritage |
+| `/to-kiara-rohan-wedding` | Our Love, On Repeat |
+| `/to-kiara-rohan-jaipur-wedding` | A Postcard From Jaipur |
+| `/to-aarya-siddharth-wedding` | Puneri Royal Scroll |
+
+Build one Next.js client site from its source folder:
+
+```bash
+cd standalone/ananya-vivaan-wedding
+npm ci
+npm run build
+```
+
+The Next.js export is written to `out/`; copy that folder into
+`public/to-ananya-vivaan-wedding/`. The rewrites in `next.config.ts` expose the
+clean `/to-…` address and `/en`, and `lib/demo-library.ts` feeds the cards on
+`/demo`. `aarya-siddharth-wedding` is a plain static site: copy its files into
+`public/to-aarya-siddharth-wedding/` and keep the `<base>` tag pointing at that
+folder. RSVP requests from the original Next.js prototypes are handled by the
+shared `/api/rsvp` route, which keeps each prototype’s original seed data and
+response shape.
+
 ## Environment variables
 
 Copy `.env.example` to `.env.local`. **All variables are optional; never commit
@@ -81,6 +124,8 @@ lib/                    Single sources of truth: site-config, pricing, occasions
 brand-assets/           ★ Brand source of truth (editable masters + guidelines)
 public/brand-assets/    Runtime copies served by Next.js (keep in sync — see brand-assets/README.md)
 public/images/demos/    Original SVG gallery artwork for the demos
+standalone/             Source projects for every client-style invitation site
+public/to-*/            Built client invitation sites served by Next.js rewrites
 ```
 
 ### Editing business facts
