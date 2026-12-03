@@ -67,7 +67,8 @@ export function InviteBehaviour() {
 
     // smooth images: each one stays hidden until fully downloaded + decoded, then fades in (.wait in the CSS).
     // Only JS hides them, so with no JS every image still shows.
-    for (const i of document.querySelectorAll<HTMLImageElement>("#app img")) {
+    // Lazy (below the fold) only: first-screen images sit behind the gate, which already waits for them.
+    for (const i of document.querySelectorAll<HTMLImageElement>('#app img[loading="lazy"]')) {
       if (i.complete) continue;
       i.classList.add("wait");
       const show = () => i.classList.remove("wait");
