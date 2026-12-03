@@ -15,7 +15,7 @@ const hasCouple = existsSync(resolve(root, "public/img/og-couple.webp"));
 
 const card = (lang) => {
   const c = content[lang], hi = lang === "hi";
-  const names = `<span style="text-align:right">${c.bride}</span><i>&amp;</i><span style="text-align:left">${c.groom}</span>`;
+  const names = `<span style="text-align:right">${c.groom}</span><i>&amp;</i><span style="text-align:left">${c.bride}</span>`;
   return `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&family=Noto+Sans+Devanagari:wght@500&family=Great+Vibes&family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&family=Cormorant+Garamond:wght@600&display=swap">
 <style>
 *{margin:0;box-sizing:border-box}

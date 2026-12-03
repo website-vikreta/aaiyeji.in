@@ -24,14 +24,14 @@ const nextConfig: NextConfig = {
         source: "/to-abhishek-rutika-wedding/en",
         destination: "/to-abhishek-rutika-wedding/en/index.html",
       },
-      // Bride-first invitation, Hindi default + English at /en (source: standalone/vaishali-dhaval-wedding)
+      // Groom-first invitation, Hindi default + English at /en (source: standalone/dhaval-vaishali-wedding)
       {
-        source: "/to-vaishali-dhaval-wedding",
-        destination: "/to-vaishali-dhaval-wedding/index.html",
+        source: "/to-dhaval-vaishali-wedding",
+        destination: "/to-dhaval-vaishali-wedding/index.html",
       },
       {
-        source: "/to-vaishali-dhaval-wedding/en",
-        destination: "/to-vaishali-dhaval-wedding/en/index.html",
+        source: "/to-dhaval-vaishali-wedding/en",
+        destination: "/to-dhaval-vaishali-wedding/en/index.html",
       },
     ];
   },

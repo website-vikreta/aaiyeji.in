@@ -27,7 +27,7 @@ document.getElementById("app").innerHTML = `
   <div class="door rt">${img("foliage", "fl tr")}${img("foliage", "fl br")}</div>
   <button class="open" type="button">
     ${img("emblem", "g-emblem")}
-    <span class="script nm"><i>${c.bride}</i><b>&amp;</b><i>${c.groom}</i></span>
+    <span class="script nm"><i>${c.groom}</i><b>&amp;</b><i>${c.bride}</i></span>
     <span class="bar"><b></b></span>
     <span class="cap gold">${c.tap}</span>
   </button>
@@ -38,7 +38,7 @@ document.getElementById("app").innerHTML = `
   <div class="in">
     ${img("emblem", "emblem")}
     <p class="ganesh">${c.ganesh}</p>
-    <h1 class="names nm"><i>${c.bride}</i><b>&amp;</b><i>${c.groom}</i></h1>
+    <h1 class="names nm"><i>${c.groom}</i><b>&amp;</b><i>${c.bride}</i></h1>
     <hr class="rule"><p class="cap">${c.date}</p>
   </div>
   ${img("elephant", "ele lf")}${img("elephant", "ele rt")}${pond}
@@ -70,9 +70,9 @@ ${"" && sec("inv", `
   <p class="r">${c.inviteText}</p>
   <p class="cap small r">${c.honourB}</p>
   <div class="pair">
-    <div class="p r"><h2 class="script">${c.bride}</h2><p class="cap small">${c.brideOf}</p></div>
-    ${img("couple", "couple r")}
     <div class="p r"><h2 class="script">${c.groom}</h2><p class="cap small">${c.groomOf}</p></div>
+    ${img("couple", "couple r")}
+    <div class="p r"><h2 class="script">${c.bride}</h2><p class="cap small">${c.brideOf}</p></div>
   </div>
   <p class="r">${c.joyful}</p>`)}
 
@@ -125,7 +125,7 @@ const esc = (s) => s.replace(/[,;]/g, "\\$&");
 document.querySelectorAll(".ical").forEach((b) => (b.onclick = () => {
   const i = +b.dataset.i, m = eventMeta[i], s = new Date(m.start), e = new Date(+s + m.dur * 36e5);
   const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//wedding-invite//EN", "BEGIN:VEVENT", `UID:${i}-${m.start}@invite`, `DTSTAMP:${z(new Date())}`,
-    `DTSTART:${z(s)}`, `DTEND:${z(e)}`, `SUMMARY:${esc(`${c.events[i].n} · ${c.bride} & ${c.groom}`)}`, `LOCATION:${esc(`${c.venueName}, ${c.venueAddr}`)}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    `DTSTART:${z(s)}`, `DTEND:${z(e)}`, `SUMMARY:${esc(`${c.events[i].n} · ${c.groom} & ${c.bride}`)}`, `LOCATION:${esc(`${c.venueName}, ${c.venueAddr}`)}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([ics], { type: "text/calendar" })), download: `event-${i + 1}.ics` });
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }));

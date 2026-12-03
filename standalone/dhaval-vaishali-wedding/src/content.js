@@ -1,7 +1,7 @@
 // All invitation text lives here. Source: the family's "Wedding Website Details" form (+ Grah Shanti added by the family).
-// This invitation is from the BRIDE's side, so the bride's name always comes first.
+// This invitation is groom-first: Dhaval's name always comes first.
 export const couple = { bride: "Vaishali", groom: "Dhaval", mono: "V D" };
-export const siteUrl = "https://aaiyeji.in/to-vaishali-dhaval-wedding"; // used for share-preview URLs
+export const siteUrl = "https://aaiyeji.in/to-dhaval-vaishali-wedding"; // used for share-preview URLs
 
 // Google Maps pin for the venue (shared by the family; same venue for every function).
 export const mapsUrl = "https://maps.app.goo.gl/1unCWSymmxNgbNrg9";
@@ -19,8 +19,8 @@ export const eventMeta = [
 export const content = {
   hi: {
     lang: "hi",
-    title: "वैशाली & धवल · शुभ विवाह",
-    desc: "वैशाली और धवल के विवाह में आपका हार्दिक स्वागत है। 2 फ़रवरी 2027, अंकलेश्वर।",
+    title: "धवल & वैशाली · शुभ विवाह",
+    desc: "धवल और वैशाली के विवाह में आपका हार्दिक स्वागत है। 2 फ़रवरी 2027, अंकलेश्वर।",
     bride: "वैशाली", groom: "धवल",
     date: "मंगलवार, 2 फ़रवरी 2027",
     ganesh: "॥ श्री गणेशाय नमः ॥",
@@ -41,9 +41,9 @@ export const content = {
       { n: "शुभ विवाह", t: "दोपहर 12:39" },
       { n: "रिसेप्शन", t: "दोपहर 1:00" },
     ],
-    honourB: "वैशाली और धवल के शुभ विवाह में आपकी उपस्थिति की प्रार्थना है",
+    honourB: "धवल और वैशाली के शुभ विवाह में आपकी उपस्थिति की प्रार्थना है",
     dear: "प्रिय परिवार और मित्रगण,",
-    inviteText: "हमें अत्यंत हर्ष है कि वैशाली और धवल का विवाह मंगलवार, 2 फ़रवरी 2027 को संपन्न होने जा रहा है।",
+    inviteText: "हमें अत्यंत हर्ष है कि धवल और वैशाली का विवाह मंगलवार, 2 फ़रवरी 2027 को संपन्न होने जा रहा है।",
     brideOf: "शाह परिवार की सुपुत्री",
     groomOf: "शाह परिवार के सुपुत्र",
     joyful: "आनंदित हृदय से हम आपको और आपके परिवार को नवदंपति को आशीर्वाद देने के लिए आमंत्रित करते हैं।",
@@ -71,8 +71,8 @@ export const content = {
   },
   en: {
     lang: "en",
-    title: "Vaishali & Dhaval · Wedding Invitation",
-    desc: "You are warmly invited to the wedding of Vaishali & Dhaval. 2 February 2027, Ankleshwar.",
+    title: "Dhaval & Vaishali · Wedding Invitation",
+    desc: "You are warmly invited to the wedding of Dhaval & Vaishali. 2 February 2027, Ankleshwar.",
     bride: "Vaishali", groom: "Dhaval",
     date: "Tuesday, 2nd February 2027",
     ganesh: "Shree Ganeshaya Namah",
@@ -95,7 +95,7 @@ export const content = {
     ],
     honourB: "The honour of your presence is requested at the wedding of",
     dear: "Dear Family & Friends,",
-    inviteText: "We joyfully invite you to celebrate the wedding of Vaishali and Dhaval, to be solemnised on Tuesday, the 2nd of February, 2027.",
+    inviteText: "We joyfully invite you to celebrate the wedding of Dhaval and Vaishali, to be solemnised on Tuesday, the 2nd of February, 2027.",
     brideOf: "Daughter of the Shah family",
     groomOf: "Son of the Shah family",
     joyful: "With joyful hearts, we warmly invite you and your family to bless our newlyweds.",
