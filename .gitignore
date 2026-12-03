@@ -33,3 +33,6 @@ next-env.d.ts
 /coverage
 /test-results
 /playwright-report
+
+# Graphify code graph (local, rebuilt by hooks)
+graphify-out/
