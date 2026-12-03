@@ -29,7 +29,6 @@ export type PichwaiText = InviteText & {
   blessTitle: string;
   blessText: string;
   /** "{heart}" and "{brand}" are replaced by the heart icon and the aaiyeji.in link */
-  credit: string;
   tap: string;
   music: string;
 };

@@ -232,8 +232,8 @@ section{position:relative;overflow:hidden}
 .cline{font-style:italic;font-size:28px;line-height:1.3;color:var(--ink);margin-top:20px}
 .cnames{font-size:clamp(40px,11vw,54px);line-height:1.1;color:var(--maroon);margin-top:14px}
 .families{font-family:"Cinzel","Tiro Devanagari Marathi",serif;font-size:11px;letter-spacing:.26em;color:var(--ink-soft);margin-top:20px;line-height:1.8}
-footer{padding:28px 20px 40px;text-align:center;background:var(--cream);border-top:1px solid rgba(185,139,62,.35)}
-footer p{font-size:15px;color:var(--ink-soft)}
+footer{padding:20px 20px 30px;text-align:center;background:var(--cream)}
+footer p{font-size:12px;letter-spacing:.04em;color:var(--ink-soft);opacity:.75}
 footer a{color:var(--maroon);font-weight:600;text-decoration:none}
 footer .heart{color:#C8323C}
 
@@ -298,4 +298,4 @@ footer .heart{color:#C8323C}
 [lang="mr"] .families,[lang="mr"] .with{font-size:14px}
 [lang="mr"] .parents{font-size:15px;line-height:1.6}
 .hon{display:block;font-size:.42em;line-height:1.4;color:var(--ink-soft)}
-.lang-switch{display:inline-block;margin-top:10px;color:var(--maroon);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.lang-switch{display:inline-block;margin-top:4px;color:var(--maroon);font-weight:500;text-decoration:underline;text-underline-offset:3px}
