@@ -4,10 +4,8 @@ import { InviteBehaviour } from "./behaviour";
 import type { PichwaiInvite, PichwaiText } from "./types";
 
 /** Google Fonts this design uses (loaded by the invite layout). */
-export const fonts =
-  "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@500&family=Noto+Sans+Devanagari:wght@500&family=Great+Vibes&family=Yatra+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap";
 export const css = "/templates/pichwai.css";
-export const icon = "img/emblem.webp";
+export const icon = "img/m/emblem.webp";
 export const themeColor = "#F8F1DD";
 
 
@@ -61,8 +59,12 @@ type Props = { invite: PichwaiInvite; lang: string; base: string; other: { href:
 export function Invite({ invite, lang, base, other }: Props) {
   // Images come from the invite's own public folder (public/invite/{slug}/img).
   // Lazy by default; only the gate + hero pass `eager` (the loader waits for exactly those).
-  const Img = ({ n, c, eager }: { n: string; c?: string; eager?: boolean }) => (
-    <img className={c} src={`${base}/img/${n}.webp`} alt="" decoding="async" loading={eager ? "eager" : "lazy"} />
+  // Phones get img/m/ (made by phone-images.sh), bigger screens the full image.
+  const Img = ({ n, c, eager, hi }: { n: string; c?: string; eager?: boolean; hi?: boolean }) => (
+    <picture>
+      <source media="(max-width: 600px)" srcSet={`${base}/img/m/${n}.webp`} />
+      <img className={c} src={`${base}/img/${n}.webp`} alt="" decoding="async" loading={eager ? "eager" : "lazy"} fetchPriority={hi ? "high" : undefined} />
+    </picture>
   );
   const leaves = ["tl", "tr", "bl", "br"].map((p) => <Img key={p} n="foliage" c={`fl ${p}`} />);
   const leavesTop = leaves.slice(0, 2);
@@ -100,7 +102,7 @@ export function Invite({ invite, lang, base, other }: Props) {
   );
 
   return (
-    <div id="app" lang={lang} style={{ "--pond-mask": `url(${base}/img/lotus-pond.webp)` } as CSSProperties}>
+    <div id="app" lang={lang} style={{ "--pond-mask": `url(${base}/img/m/lotus-pond.webp)` } as CSSProperties}>
       <div className="gate">
         <div className="door lf">
           <Img n="foliage" c="fl tl" eager />
@@ -121,7 +123,7 @@ export function Invite({ invite, lang, base, other }: Props) {
       </div>
 
       <section className="sec scene s1">
-        <Img n="arch" c="arch mid" eager />
+        <Img n="arch" c="arch mid" eager hi />
         <Img n="bells" c="bells mid sway" eager />
         <div className="in">
           <Img n="emblem" c="emblem" eager />
