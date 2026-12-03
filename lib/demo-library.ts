@@ -1,7 +1,7 @@
 /**
  * The public demo library — every invitation experience Aaiyeji can show.
  * Template demos come from lib/invitation-demos.ts; the Rutika & Abhishek
- * site is the real client build served from /public/to-rutika-abhishek-wedding.
+ * site is the real client build served at /to-rutika-abhishek-wedding (invites/rutika-abhishek-wedding.ts, assets in /public/invite/rutika-abhishek-wedding).
  */
 
 import { invitationDemos, getMainEvent, type DemoTheme } from "./invitation-demos";
@@ -57,20 +57,20 @@ export const rutikaSite = {
   marathiHref: "/to-rutika-abhishek-wedding",
   pathLabel: "aaiyeji.in/to-rutika-abhishek-wedding/en",
   pathLabelMarathi: "aaiyeji.in/to-rutika-abhishek-wedding",
-  image: "/to-rutika-abhishek-wedding/images/og-cover-en.jpg",
+  image: "/invite/rutika-abhishek-wedding/images/og-cover-en.jpg",
   imageAlt:
     "Rutika and Abhishek walking hand in hand towards a marigold-covered mandap at Star Lawns, Bhusawal",
   gallery: [
     {
-      src: "/to-rutika-abhishek-wedding/images/02-hero-feet-720.webp",
+      src: "/invite/rutika-abhishek-wedding/images/02-hero-feet-720.webp",
       alt: "The couple’s feet and anklets beside a brass bowl of rose petals",
     },
     {
-      src: "/to-rutika-abhishek-wedding/images/05-mandap-sunset-720.webp",
+      src: "/invite/rutika-abhishek-wedding/images/05-mandap-sunset-720.webp",
       alt: "The wedding mandap glowing at sunset",
     },
     {
-      src: "/to-rutika-abhishek-wedding/images/07-venue-lawns-720.webp",
+      src: "/invite/rutika-abhishek-wedding/images/07-venue-lawns-720.webp",
       alt: "The lawns at Star Lawns, Bhusawal",
     },
   ],
