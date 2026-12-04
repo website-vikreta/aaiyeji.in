@@ -20,19 +20,19 @@ import { Reveal } from "@/components/ui/reveal";
 import { ArchMotif } from "@/components/ui/decor";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { DemoLinkBuilder } from "@/components/demo/demo-link-builder";
-import { rutikaSite, templateDemoSites } from "@/lib/demo-library";
+import { clientSites, rutikaSite, templateDemoSites } from "@/lib/demo-library";
 import { hasWhatsApp, whatsappLink } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Demo library — open a real invitation",
   description:
-    "Explore every Aaiyeji invitation experience: the Heritage, Garden and Modern styles plus the real Rutika & Abhishek wedding site. Real pages, real flow, one beautiful link.",
+    "Explore every Aaiyeji invitation experience: the Heritage, Garden and Modern styles, the real Rutika & Abhishek wedding site, and eleven themed client prototypes. Real pages, real flow, one beautiful link.",
   alternates: { canonical: "/demo" },
   openGraph: {
     title: "Aaiyeji demo library — open a real invitation",
     description:
-      "Four live invitation experiences built by Aaiyeji. Open a demo, tap through the pages, and see how your story could feel.",
+      "Fifteen live invitation experiences built by Aaiyeji. Open a demo, tap through the pages, and see how your story could feel.",
     url: "/demo",
   },
 };
@@ -63,9 +63,9 @@ export default function DemoLibraryPage() {
                 Step inside the <em className="italic text-wine">celebration.</em>
               </h1>
               <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-ink/70 sm:text-base">
-                Four live invitation websites — three signature styles and one real client
-                celebration. Open any demo, tap through the pages, and see how your own story
-                could feel.
+                Fifteen live invitation websites — three signature styles, one real client
+                celebration and eleven themed prototypes. Open any demo, tap through the pages,
+                and see how your own story could feel.
               </p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:items-center">
                 <ButtonLink href="#collection" size="lg">
@@ -79,7 +79,7 @@ export default function DemoLibraryPage() {
               <ul className="mx-auto mt-10 flex max-w-2xl flex-wrap justify-center gap-x-6 gap-y-2.5 border-t border-line pt-6 text-[12px] font-medium text-ink/65">
                 <li className="flex items-center gap-1.5">
                   <Sparkles className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-                  4 live experiences
+                  15 live experiences
                 </li>
                 <li className="flex items-center gap-1.5">
                   <Globe2 className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
@@ -180,6 +180,92 @@ export default function DemoLibraryPage() {
                 </div>
               </Reveal>
             </div>
+          </Container>
+        </section>
+
+        {/* Prototype client collection */}
+        <section id="clients" className="bg-ivory-dim/60 py-16 sm:py-24">
+          <Container>
+            <SectionHeading
+              eyebrow="The prototype collection"
+              title="Eleven more celebrations. Eleven personal links."
+              description="Each of these is a complete invitation experience, built from a distinct theme and served at its own client-style link. Open one and explore the full experience."
+            />
+            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {clientSites.map((site, index) => (
+                <Reveal key={site.slug} delay={index * 60} className="h-full min-w-0">
+                  <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-paper transition-all duration-300 hover:-translate-y-1 hover:border-wine/30 hover:shadow-[0_18px_44px_rgba(53,24,36,0.12)]">
+                    <div className="relative aspect-[4/3] overflow-hidden border-b border-line/70">
+                      <Image
+                        src={site.image}
+                        alt={site.imageAlt}
+                        width={1200}
+                        height={900}
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <span className="absolute left-4 top-4 rounded-full bg-deep/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-soft backdrop-blur-sm">
+                        Client invitation
+                      </span>
+                    </div>
+
+                    <div className="flex flex-1 flex-col p-6">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                        <h3 className="font-display text-[1.4rem] font-semibold tracking-[-0.02em] text-deep">
+                          {site.styleName}
+                        </h3>
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-ink/45">
+                          {site.languages}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-sm font-medium text-wine">{site.couple}</p>
+                      <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/70">
+                        {site.description}
+                      </p>
+
+                      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-ink/55">
+                        <span className="inline-flex items-center gap-1.5">
+                          <CalendarDays className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                          {site.dateLabel}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <MapPin className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                          {site.venue}
+                        </span>
+                      </div>
+
+                      <ul className="mt-4 flex flex-wrap gap-1.5">
+                        {site.features.map((feature) => (
+                          <li
+                            key={feature}
+                            className="rounded-full bg-blush/60 px-2.5 py-1 text-[10px] font-medium text-wine/80"
+                          >
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+
+                      <p className="mt-4 break-all font-mono text-[10px] leading-relaxed text-ink/45">
+                        {site.pathLabel}
+                      </p>
+                      <ButtonLink
+                        href={site.href}
+                        variant="outline"
+                        size="sm"
+                        className="mt-5 w-full group-hover:border-wine group-hover:bg-wine group-hover:text-ivory"
+                      >
+                        Open live invitation
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </ButtonLink>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+            <p className="mt-8 text-center text-sm text-ink/55">
+              All prototype names, venues and dates are fictional. Each link is a real, working
+              invitation page.
+            </p>
           </Container>
         </section>
 
