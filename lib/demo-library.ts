@@ -1,11 +1,17 @@
 /**
- * The public demo library — every invitation experience Aaiyeji can show.
+ * The public demo library - every invitation experience Aaiyeji can show.
  * Template demos come from lib/invitation-demos.ts; the Rutika & Abhishek
- * site is the real client build served at /to-rutika-abhishek-wedding (invites/rutika-abhishek-wedding.ts, assets in /public/invite/rutika-abhishek-wedding).
+ * site is the real client build served at /to-rutika-abhishek-wedding.
+ * The eleven demo invitations are registered in invites/demo and rendered by
+ * the normal /to-{slug} invite route.
  */
 
 import { invitationDemos, getMainEvent, type DemoTheme } from "./invitation-demos";
 import { formatLongDate } from "./utils";
+import { clientSites } from "@/invites/demo/library";
+
+export { clientSites };
+export type { ClientSite } from "@/invites/demo/library";
 
 export interface DemoSite {
   slug: string;
@@ -89,4 +95,9 @@ export const allDemoLinks = [
     href: rutikaSite.href,
     note: rutikaSite.couple,
   },
+  ...clientSites.map((demo) => ({
+    label: demo.styleName,
+    href: demo.href,
+    note: demo.couple,
+  })),
 ];

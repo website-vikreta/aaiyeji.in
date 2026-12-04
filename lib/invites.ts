@@ -9,13 +9,20 @@ import { templates } from "@/templates";
 
 /** Every page to build: [{ slug, lang: [] }, { slug, lang: ["en"] }, ...] */
 export const allPages = () =>
-  Object.entries(invites).flatMap(([slug, invite]) => Object.keys(invite.langs).map((l, i) => ({ slug, lang: i ? [l] : [] })));
+  Object.entries(invites).flatMap(([slug, invite]) => {
+    const langs = Object.keys(invite.langs);
+    const pages = langs.map((lang, i) => ({ slug, lang: i ? [lang] : [] }));
+    // The demo prototypes are English-only but keep their original /en link working.
+    if (invite.template === "demo" && langs[0] === "en") pages.push({ slug, lang: ["en"] });
+    return pages;
+  });
 
 export function getPage(slug: string, langParam?: string) {
   const invite = invites[slug];
   const langs = invite ? Object.keys(invite.langs) : [];
   const lang = langParam ?? langs[0];
-  if (!invite || !langs.includes(lang) || langParam === langs[0]) notFound();
+  const isDemoEnAlias = invite?.template === "demo" && langParam === "en" && langs[0] === "en";
+  if (!invite || !langs.includes(lang) || (langParam === langs[0] && !isDemoEnAlias)) notFound();
   const url = (l: string) => (l === langs[0] ? `/to-${slug}` : `/to-${slug}/${l}`);
   const other = langs.find((l) => l !== lang);
   return {
@@ -23,7 +30,7 @@ export function getPage(slug: string, langParam?: string) {
     lang,
     langs,
     url,
-    text: invite.langs[lang],
+    text: (invite.langs as Record<string, { title: string; desc: string; ogImage: string; switchLabel: string }>)[lang],
     template: templates[invite.template],
     base: `/invite/${slug}`,
     other: other ? { href: url(other), lang: other } : null,
@@ -31,14 +38,15 @@ export function getPage(slug: string, langParam?: string) {
 }
 
 export function inviteMetadata(slug: string, langParam?: string): Metadata {
-  const { text, lang, langs, url, base, template } = getPage(slug, langParam);
-  const image = `${base}/${text.ogImage}`;
+  const { text, lang, langs, url, base, template, invite } = getPage(slug, langParam);
+  const image = text.ogImage.startsWith("/") ? text.ogImage : `${base}/${text.ogImage}`;
+  const icon = "icon" in invite && invite.icon ? invite.icon : `${base}/${template.icon}`;
   return {
     metadataBase: new URL(siteConfig.url),
     title: text.title,
     description: text.desc,
     alternates: { canonical: url(lang), languages: Object.fromEntries(langs.map((l) => [l, url(l)])) },
-    icons: { icon: `${base}/${template.icon}` },
+    icons: { icon },
     openGraph: { type: "website", locale: `${lang}_IN`, url: url(lang), title: text.title, description: text.desc, images: [{ url: image, alt: text.title }] },
     twitter: { card: "summary_large_image", title: text.title, description: text.desc, images: [image] },
   };
