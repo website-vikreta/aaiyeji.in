@@ -27,7 +27,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Demo library — open a real invitation",
   description:
-    "Explore every Aaiyeji invitation experience: the Heritage, Garden and Modern styles, the real Rutika & Abhishek wedding site, and eleven themed client prototypes. Real pages, real flow, one beautiful link.",
+    "Explore every Aaiyeji invitation experience: the Heritage, Garden and Modern styles, the real Rutika & Abhishek wedding site, and twelve themed client prototypes. Real pages, real flow, one beautiful link.",
   alternates: { canonical: "/demo" },
   openGraph: {
     title: "Aaiyeji demo library — open a real invitation",
@@ -64,7 +64,7 @@ export default function DemoLibraryPage() {
               </h1>
               <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-ink/70 sm:text-base">
                 Fifteen live invitation websites — three signature styles, one real client
-                celebration and eleven themed prototypes. Open any demo, tap through the pages,
+                celebration and twelve themed prototypes. Open any demo, tap through the pages,
                 and see how your own story could feel.
               </p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:items-center">
