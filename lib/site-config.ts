@@ -30,9 +30,8 @@ export const siteConfig = {
   whatsappNumber: whatsappNumber.length >= 10 && whatsappNumber.length <= 15 ? whatsappNumber : "",
   whatsappDisplay,
   contactEmail: (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "").trim(),
-  instagramUrl: (process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "").trim(),
-  // Shown as plain text until a real Instagram profile exists.
-  instagramHandle: "ex@insta",
+  instagramUrl: (process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "").trim() || "https://www.instagram.com/aaiyeji.in/",
+  instagramHandle: "@aaiyeji.in",
 } as const;
 
 export const hasWhatsApp = siteConfig.whatsappNumber.length > 0;

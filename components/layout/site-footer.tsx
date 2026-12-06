@@ -79,7 +79,7 @@ export function SiteFooter() {
                     className="inline-flex items-center gap-2 text-sm text-ivory/75 transition-colors hover:text-ivory"
                   >
                     <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
-                    WhatsApp · {siteConfig.whatsappDisplay}
+                    {siteConfig.whatsappDisplay}
                   </a>
                 </li>
               ) : null}
@@ -103,7 +103,7 @@ export function SiteFooter() {
                     className="inline-flex items-center gap-2 text-sm text-ivory/75 transition-colors hover:text-ivory"
                   >
                     <Instagram className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    Instagram
+                    {siteConfig.instagramHandle}
                   </a>
                 ) : (
                   <span className="inline-flex items-center gap-2 text-sm text-ivory/75">
