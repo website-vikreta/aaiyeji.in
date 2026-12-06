@@ -57,7 +57,7 @@ export function validateEnquiry(values: EnquiryValues): EnquiryErrors {
   if (!values.whatsapp.trim()) {
     errors.whatsapp = "A WhatsApp number helps us reach you quickly.";
   } else if (!isValidWhatsAppNumber(values.whatsapp)) {
-    errors.whatsapp = "That doesn’t look like a valid number — please use 10–15 digits with country code if outside India.";
+    errors.whatsapp = "That doesn’t look like a valid number. Please use 10–15 digits with country code if outside India.";
   }
   if (!values.occasion) {
     errors.occasion = "Please choose the occasion you’re celebrating.";

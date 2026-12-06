@@ -26,7 +26,7 @@ export function SiteHeader() {
 
   return (
     <>
-      {/* Announcement strip — a restrained brand statement, no fake urgency */}
+      {/* Announcement strip, a restrained brand statement, no fake urgency */}
       <div className="bg-deep px-4 py-2 text-center">
         <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-ivory/80 sm:text-[11px]">
           Thoughtfully crafted digital invitations for life’s most meaningful celebrations.
@@ -40,7 +40,7 @@ export function SiteHeader() {
         )}
       >
         <Container className="flex h-16 items-center justify-between gap-4">
-          <Link href="/" aria-label="Aaiyeji — home" className="shrink-0">
+          <Link href="/" aria-label="Aaiyeji home" className="shrink-0">
             <Logo symbolClassName="h-8 w-8 sm:h-9 sm:w-9" />
           </Link>
 

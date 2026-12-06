@@ -46,6 +46,9 @@ export function inviteMetadata(slug: string, langParam?: string): Metadata {
     title: text.title,
     description: text.desc,
     alternates: { canonical: url(lang), languages: Object.fromEntries(langs.map((l) => [l, url(l)])) },
+    // Real client invitations carry real names, venues and dates: shareable by link,
+    // never listed in search. Demo invitations (fictional) stay indexable.
+    ...(invite.template === "demo" ? {} : { robots: { index: false, follow: false } }),
     icons: { icon },
     openGraph: { type: "website", locale: `${lang}_IN`, url: url(lang), title: text.title, description: text.desc, images: [{ url: image, alt: text.title }] },
     twitter: { card: "summary_large_image", title: text.title, description: text.desc, images: [image] },

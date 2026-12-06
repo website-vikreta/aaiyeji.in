@@ -134,7 +134,7 @@ export function DemoLinkBuilder() {
           {!complete
             ? "Add all three details to build the link."
             : copied
-              ? "Paste it into WhatsApp — it opens as a rich preview card."
+              ? "Paste it into WhatsApp. It opens as a rich preview card."
               : "The link goes live once Aaiyeji sets up your invitation."}
         </p>
       </div>

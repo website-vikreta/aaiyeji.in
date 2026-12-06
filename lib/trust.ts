@@ -1,6 +1,6 @@
 /**
  * Trust & quality content.
- * No testimonials exist yet — the structure below is ready for approved ones
+ * No testimonials exist yet, the structure below is ready for approved ones
  * later. Until then the site shows the "Thoughtfully made" values section.
  */
 
@@ -14,7 +14,7 @@ export const trustValues: TrustValue[] = [
   {
     title: "Designed around your family",
     description:
-      "Your names, your rituals, your language — never a generic forwarded template.",
+      "Your names, your rituals, your language, never a generic forwarded template.",
     icon: "HeartHandshake",
   },
   {
@@ -32,7 +32,7 @@ export const trustValues: TrustValue[] = [
   {
     title: "Mobile-first, always",
     description:
-      "Designed for the WhatsApp moment — fast, light and lovely on small screens.",
+      "Designed for the WhatsApp moment: fast, light and lovely on small screens.",
     icon: "Smartphone",
   },
   {
