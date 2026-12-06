@@ -28,6 +28,8 @@ picture{display:contents}
 /* images fade in only once fully decoded (behaviour.tsx sets .wait while loading) */
 :where(#app img){transition:opacity .8s ease}
 #app img.wait{opacity:0!important}
+/* hero text waits behind the gate until fonts + images are in, so the font swap never shifts visible layout */
+body:has(.gate:not(.ready)) .s1 .in{visibility:hidden}
 :root{
   --fw:clamp(96px,24vw,340px);
   --paper:#F8F1DD;--gold:#A67C2E;--ink:#4B3A2B;--dim:#8C7A62;--maroon:#7B2A33;
@@ -118,7 +120,7 @@ h3.script{font-size:clamp(38px,4.4vw,58px)}h4.script{font-size:clamp(30px,3vw,40
 .s1 .bells{top:1svh;width:calc(min(100cqw,76svh)*.84)}
 .s1 .in{padding:calc(min(100cqw,76svh)*.4) 24px 50cqw;gap:10px}
 @media(min-width:700px){.s1 .in{padding-bottom:calc(17.6cqw + 3svh)}}
-.emblem{width:clamp(110px,32cqw,190px);opacity:0;scale:.8;transition:opacity 1.4s .6s,scale 1.4s .6s}
+.emblem{width:clamp(110px,32cqw,190px);aspect-ratio:600/569;opacity:0;scale:.8;transition:opacity 1.4s .6s,scale 1.4s .6s}
 .s1.in-view .emblem{opacity:1;scale:1}
 .names{font:400 clamp(38px,calc(min(100cqw,76svh)*.092),84px)/1.1 "Great Vibes","Tiro Devanagari Hindi",cursive;color:transparent;
   background:linear-gradient(100deg,var(--maroon) 42%,#D9A441 50%,var(--maroon) 58%) 160% 0/250% 100%;-webkit-background-clip:text;background-clip:text;animation:sweep 7s ease-in-out 2s infinite}
@@ -195,7 +197,7 @@ h3.script{font-size:clamp(38px,4.4vw,58px)}h4.script{font-size:clamp(30px,3vw,40
 .opening .lf{transform:translateX(-100%)}.opening .rt{transform:translateX(100%)}
 .open{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:none;border:0;cursor:pointer;color:var(--ink);transition:opacity .4s}
 .opening .open{opacity:0;pointer-events:none}
-.g-emblem{width:clamp(120px,22vmin,190px)}
+.g-emblem{width:clamp(120px,22vmin,190px);aspect-ratio:600/569}
 .bar{display:block;width:120px;height:2px;background:rgba(166,124,46,.25);border-radius:2px;overflow:hidden;transition:opacity .5s}
 .bar b{display:block;height:100%;background:var(--gold);width:calc(var(--p,0)*100%);transition:width .35s}
 .gate.ready .bar{opacity:0;height:0;margin:-7px 0}

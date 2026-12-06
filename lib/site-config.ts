@@ -26,7 +26,9 @@ export const siteConfig = {
   supportingLine: "Your story. Your celebration. One beautiful link.",
   description:
     "Aaiyeji is a digital invitation studio creating personalised invitation websites for weddings and life’s special celebrations — every detail, every feeling, in one beautiful link.",
-  url: (rawSiteUrl || "http://localhost:3000").replace(/\/$/, ""),
+  // Absolute base for og:image, canonical etc. Production builds default to the live domain
+  // (share previews break if this is localhost); set NEXT_PUBLIC_SITE_URL for stage.
+  url: (rawSiteUrl || (process.env.NODE_ENV === "production" ? "https://aaiyeji.in" : "http://localhost:3000")).replace(/\/$/, ""),
   whatsappNumber: whatsappNumber.length >= 10 && whatsappNumber.length <= 15 ? whatsappNumber : "",
   whatsappDisplay,
   contactEmail: (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "").trim(),
