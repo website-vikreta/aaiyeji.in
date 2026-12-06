@@ -12,12 +12,11 @@ export const DEMO_SLUGS = [
   "kiara-rohan-wedding",
   "kiara-rohan-jaipur-wedding",
   "aarya-siddharth-wedding",
-  "chintan-aishwarya-wedding",
 ] as const;
 
 export type DemoSlug = (typeof DEMO_SLUGS)[number];
 
-/** One of the twelve demo invitations. The design is a full page, not a text template. */
+/** One of the eleven demo invitations. The design is a full page, not a text template. */
 export type DemoInvite = {
   template: "demo";
   demo: DemoSlug;

@@ -1,7 +1,6 @@
 import type { DemoInvite } from "@/templates/demo/types";
 import aarohiArjun from "./aarohi-arjun-wedding";
 import aaryaSiddharth from "./aarya-siddharth-wedding";
-import chintanAishwarya from "./chintan-aishwarya-wedding";
 import ananyaKabir from "./ananya-kabir-wedding";
 import ananyaVivaan from "./ananya-vivaan-wedding";
 import kiaraRohanJaipur from "./kiara-rohan-jaipur-wedding";
@@ -16,7 +15,6 @@ import swanandiAarav from "./swanandi-aarav-wedding";
 export const demoInvites: Record<string, DemoInvite> = {
   "aarohi-arjun-wedding": aarohiArjun,
   "aarya-siddharth-wedding": aaryaSiddharth,
-  "chintan-aishwarya-wedding": chintanAishwarya,
   "ananya-kabir-wedding": ananyaKabir,
   "ananya-vivaan-wedding": ananyaVivaan,
   "kiara-rohan-jaipur-wedding": kiaraRohanJaipur,

@@ -1,4 +1,4 @@
-// Metadata shown on the /demo library for the twelve demo invitations.
+// Metadata shown on the /demo library for the eleven demo invitations.
 // The invitation content itself lives in invites/demo/{slug}.ts.
 
 export interface ClientSite {
@@ -187,21 +187,6 @@ export const clientSites: ClientSite[] = [
     imageAlt: "Aarya and Siddharth in traditional Maharashtrian wedding attire at Shaniwar Wada, Pune",
     features: ["Door reveal", "Scroll invitation", "Marathi + English", "WhatsApp RSVP"],
     languages: "Marathi + English",
-  },
-  {
-    slug: "chintan-aishwarya-wedding",
-    styleName: "Lavender Garden Doors",
-    couple: "Chintan & Aishwarya",
-    dateLabel: "12 – 13 February 2027",
-    venue: "Sanskruti Banquet, Malabar Hill, Mumbai",
-    description:
-      "Carved doors swing open in 3D, silk curtains part onto a rose garden, then a scratch-to-reveal date, pearl-arch event cards, a live countdown, a photo gallery and a WhatsApp RSVP.",
-    href: "/to-chintan-aishwarya-wedding/en",
-    pathLabel: "aaiyeji.in/to-chintan-aishwarya-wedding/en",
-    image: "/invite/chintan-aishwarya-wedding/img/card.webp",
-    imageAlt: "Chintan and Aishwarya's lavender wedding invitation: the couple in a pearl arch beside their names and wedding date",
-    features: ["3D door reveal", "Scratch-to-reveal date", "Hindi + English", "WhatsApp RSVP"],
-    languages: "Hindi + English",
   },
 ];
 
