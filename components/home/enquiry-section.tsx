@@ -31,7 +31,7 @@ const processSteps = [
   "We confirm the quote and timeline before booking.",
 ];
 
-type Status = "idle" | "whatsapp" | "unconfigured";
+type Status = "idle" | "sending" | "sent" | "whatsapp" | "unconfigured";
 
 /** Keep the date field in dd/mm/yyyy while the visitor types digits. */
 function formatDateInput(value: string): string {
@@ -116,8 +116,9 @@ export function EnquirySection() {
     return pkg ? `${pkg.name} — ${pkg.priceLabel}` : "Help me choose";
   })();
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === "sending") return;
     const errs = validateEnquiry(values);
     setErrors(errs);
     const firstError = Object.keys(errs)[0];
@@ -128,7 +129,27 @@ export function EnquirySection() {
     const msg = buildEnquiryMessage(values, packageLabel);
     setMessage(msg);
     setCopied(false);
+    setWaFallback(null);
 
+    // 1. Email the team. On success we're done; WhatsApp stays optional.
+    setStatus("sending");
+    const website = (new FormData(e.currentTarget).get("website") as string) ?? "";
+    try {
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...values, website }),
+      });
+      if (res.ok) {
+        setStatus("sent");
+        setValues(initialValues);
+        return;
+      }
+    } catch {
+      // network error: fall through to WhatsApp
+    }
+
+    // 2. Email unavailable: hand the enquiry to WhatsApp instead.
     if (hasWhatsApp) {
       const url = whatsappLink(msg);
       if (url) {
@@ -297,17 +318,39 @@ export function EnquirySection() {
             </div>
           </div>
 
-          <Button type="submit" size="lg" className="mt-6 w-full">
+          {/* Honeypot: hidden from people and screen readers; bots fill it. */}
+          <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+            <label htmlFor="enquiry-website">Website</label>
+            <input id="enquiry-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+          </div>
+
+          <Button type="submit" size="lg" className="mt-6 w-full" disabled={status === "sending"}>
             <Send className="h-4 w-4" aria-hidden="true" />
-            Send my enquiry
+            {status === "sending" ? "Sending…" : "Send my enquiry"}
           </Button>
 
           <p className="mt-3 text-center text-xs leading-relaxed text-ink/50">
-            This form prepares your enquiry for WhatsApp — you press send there.
-            Nothing is stored on this website.
+            Your enquiry is emailed straight to the Aaiyeji team. We usually reply on WhatsApp.
           </p>
 
           <div aria-live="polite">
+            {status === "sent" ? (
+              <div role="status" className="mt-5 rounded-xl border border-sage/50 bg-sage/10 p-4 text-sm text-deep">
+                <p className="flex items-start gap-2 font-semibold">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
+                  Thank you — your enquiry has reached us.
+                </p>
+                <p className="mt-1 pl-6 text-ink/70">We’ll get back to you on WhatsApp soon.</p>
+                {hasWhatsApp && whatsappLink(message) ? (
+                  <p className="mt-2 pl-6">
+                    <a href={whatsappLink(message)!} target="_blank" rel="noopener noreferrer" className="font-medium text-wine underline-offset-4 hover:underline">
+                      Want a faster reply? Message us on WhatsApp →
+                    </a>
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
+
             {status === "whatsapp" ? (
               <div role="status" className="mt-5 rounded-xl border border-sage/50 bg-sage/10 p-4 text-sm text-deep">
                 <p className="flex items-start gap-2 font-semibold">
