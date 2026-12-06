@@ -46,7 +46,7 @@ Try the Royal personalisation: `/demo/royal?to=Sharma%20Family`.
 
 ### Client invitation sites
 
-Real client-style invitations and the twelve themed prototypes all use the same
+Real client-style invitations and the eleven themed prototypes all use the same
 data-driven invite route. Each demo has its data in `invites/demo/{slug}.ts`, its
 page and components in `templates/demo/{slug}/`, its inlined stylesheet in
 `public/templates/demo/{slug}/`, and its images in
@@ -70,7 +70,6 @@ single-language prototypes serve the same page at both `/to-{slug}` and
 | `/to-kiara-rohan-wedding` | Our Love, On Repeat |
 | `/to-kiara-rohan-jaipur-wedding` | A Postcard From Jaipur |
 | `/to-aarya-siddharth-wedding` | Puneri Royal Scroll |
-| `/to-chintan-aishwarya-wedding` | Lavender Garden Doors (Hindi + English at `/en`) |
 
 The invite route in `app/invite/[slug]/` reads the registry in `invites/index.ts`
 and renders the design in `templates/`. The demo pages are lazy-loaded from
@@ -116,7 +115,7 @@ lib/                    Single sources of truth: site-config, pricing, occasions
 brand-assets/           ★ Brand source of truth (editable masters + guidelines)
 public/brand-assets/    Runtime copies served by Next.js (keep in sync — see brand-assets/README.md)
 public/images/demos/    Original SVG gallery artwork for the demos
-invites/demo/           Data for the twelve demo invitations + /demo card metadata
+invites/demo/           Data for the eleven demo invitations + /demo card metadata
 templates/demo/         Page, components and config for each demo invitation
 public/invite/{slug}/   Images and other assets for an invitation
 public/templates/demo/  Inlined stylesheets and self-hosted font files for demos
@@ -129,7 +128,7 @@ public/templates/demo/  Inlined stylesheets and self-hosted font files for demos
 - **Signature demos (`/demo/royal`, etc.):** `lib/invitation-demos.ts` — add a
   typed record and its gallery artwork; the route and homepage showcase pick it
   up automatically.
-- **The twelve client-style demo invitations:** register the invite in
+- **The eleven client-style demo invitations:** register the invite in
   `invites/demo/{slug}.ts`, add the page to `templates/demo/{slug}/`, and update
   the `/demo` cards in `invites/demo/library.ts`.
 - **Brand colours:** `brand-assets/brand-tokens.css` (+ `design-tokens.json`),

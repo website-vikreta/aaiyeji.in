@@ -2,7 +2,7 @@
  * The public demo library - every invitation experience Aaiyeji can show.
  * Template demos come from lib/invitation-demos.ts; the Rutika & Abhishek
  * site is the real client build served at /to-rutika-abhishek-wedding.
- * The twelve demo invitations are registered in invites/demo and rendered by
+ * The eleven demo invitations are registered in invites/demo and rendered by
  * the normal /to-{slug} invite route.
  */
 
