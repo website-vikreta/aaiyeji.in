@@ -81,8 +81,8 @@ function Field({
 const inputClasses =
   "w-full rounded-lg border border-line bg-ivory/60 px-4 py-3 text-[15px] text-ink placeholder:text-ink/35 transition-colors focus:border-wine focus:bg-paper focus:outline-none";
 
-export function EnquirySection() {
-  const [values, setValues] = useState<EnquiryValues>(initialValues);
+export function EnquirySection({ defaultOccasion = "" }: { defaultOccasion?: string } = {}) {
+  const [values, setValues] = useState<EnquiryValues>({ ...initialValues, occasion: defaultOccasion });
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");

@@ -1,0 +1,64 @@
+import { siteConfig, hasWhatsApp, hasEmail } from "@/lib/site-config";
+import { packages, addOns, taxNote, deliveryNote } from "@/lib/pricing";
+import { faqs } from "@/lib/faqs";
+import { landingPages } from "@/lib/landing-pages";
+import { clientSites } from "@/lib/demo-library";
+
+// /llms.txt (llmstxt.org): a plain-text brief for AI assistants. Built from the
+// same data as the pages, so prices and answers never drift from the site.
+export const dynamic = "force-static";
+
+export function GET() {
+  const url = (path: string) => `${siteConfig.url}${path}`;
+  const contact = [
+    hasWhatsApp ? `- WhatsApp: +${siteConfig.whatsappNumber} (https://wa.me/${siteConfig.whatsappNumber})` : null,
+    hasEmail ? `- Email: ${siteConfig.contactEmail}` : null,
+    siteConfig.instagramUrl ? `- Instagram: ${siteConfig.instagramHandle} (${siteConfig.instagramUrl})` : null,
+    `- Enquiry form: ${url("/#enquire")}`,
+  ].filter(Boolean);
+
+  const body = [
+    `# ${siteConfig.name}`,
+    "",
+    `> ${siteConfig.description}`,
+    "",
+    "Aaiyeji is a digital invitation studio in India. Each invitation is a personalised website that guests open from one link, usually shared on WhatsApp, with no app or login. It can include the welcome, the couple's or family's story, every function's schedule, venue maps, a countdown, RSVP, background music that plays only on tap, and English plus one regional language such as Marathi, Hindi, Gujarati or Punjabi.",
+    "",
+    "## Packages (prices in INR)",
+    "",
+    ...packages.map(
+      (p) =>
+        `- ${p.name}, ${p.priceLabel}: ${p.tagline} Delivered in ${p.deliveryHours} hours with ${p.revisions} revision${p.revisions > 1 ? "s" : ""}. Includes: ${p.features.join("; ")}.`
+    ),
+    "",
+    "### Add-ons",
+    "",
+    ...addOns.map((a) => `- ${a.name}: ${a.priceLabel}. ${a.note}`),
+    "",
+    `${deliveryNote} ${taxNote}`,
+    "",
+    "## Pages",
+    "",
+    `- [Home](${url("/")}): what an Aaiyeji invitation is, live examples, packages and enquiry form.`,
+    ...landingPages.map((p) => `- [${p.name}](${url(`/${p.slug}`)}): ${p.metaDescription}`),
+    `- [Pricing](${url("/pricing")}): every package and add-on.`,
+    `- [FAQs](${url("/faq")}): how invitations work, delivery, revisions, languages and RSVP.`,
+    `- [Demo library](${url("/demo")}): live sample invitations to open and explore.`,
+    "",
+    "## Live demo invitations (fictional names, venues and dates)",
+    "",
+    ...clientSites.map((d) => `- [${d.styleName}](${url(d.href.replace(/\/en$/, ""))}): ${d.description}`),
+    "",
+    "## FAQs",
+    "",
+    ...faqs.flatMap((f) => [`### ${f.q}`, "", f.a, ""]),
+    "## Contact",
+    "",
+    ...contact,
+    "",
+  ].join("\n");
+
+  return new Response(body, {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}

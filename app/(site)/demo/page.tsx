@@ -27,7 +27,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Demo library: open a real invitation",
   description:
-    "Explore every Aaiyeji invitation experience: the Heritage, Garden and Modern styles, the real Rutika & Abhishek wedding site, and eleven themed client prototypes. Real pages, real flow, one beautiful link.",
+    "Open live Aaiyeji invitations: the Heritage, Garden and Modern styles, a real client wedding site and eleven themed demos. Real pages, one beautiful link.",
   alternates: { canonical: "/demo" },
   openGraph: {
     title: "Aaiyeji demo library: open a real invitation",
