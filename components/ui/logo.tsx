@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Aaiyeji logo system (initial concept — see brand-assets/README.md).
+ * Aaiyeji logo system (initial concept, see brand-assets/README.md).
  * The symbol mirrors brand-assets/logo/aaiyeji-symbol.svg; the wordmark is
  * rendered as styled HTML for crispness at every size.
  */

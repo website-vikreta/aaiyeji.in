@@ -1,6 +1,6 @@
 /**
  * Central site configuration.
- * Contact details come ONLY from environment variables — never invent them.
+ * Contact details come ONLY from environment variables, never invent them.
  * See .env.example for the expected formats.
  */
 
@@ -25,7 +25,7 @@ export const siteConfig = {
   tagline: "A beautiful way to say, you’re invited.",
   supportingLine: "Your story. Your celebration. One beautiful link.",
   description:
-    "Aaiyeji is a digital invitation studio creating personalised invitation websites for weddings and life’s special celebrations — every detail, every feeling, in one beautiful link.",
+    "Aaiyeji is a digital invitation studio creating personalised invitation websites for weddings and life’s special celebrations, every detail, every feeling, in one beautiful link.",
   url: (rawSiteUrl || "http://localhost:3000").replace(/\/$/, ""),
   whatsappNumber: whatsappNumber.length >= 10 && whatsappNumber.length <= 15 ? whatsappNumber : "",
   whatsappDisplay,

@@ -3,7 +3,7 @@ import { FloralDivider } from "@/components/ui/decor";
 
 /**
  * Coded mini invitation previews used in the hero, showcase and spotlight.
- * These are decorative snapshots of the real demo pages — aria-hidden,
+ * These are decorative snapshots of the real demo pages, aria-hidden,
  * with the surrounding copy describing them. All content is fictional.
  */
 
@@ -73,7 +73,7 @@ export function MiniInvite({
     );
   }
 
-  // personalised — Royal guest-link illustration
+  // personalised, Royal guest-link illustration
   return (
     <div aria-hidden="true" className={cn("rounded-[1.4rem] border border-gold/40 bg-wine p-3 text-center", className)}>
       <div className="rounded-[1.05rem] border border-gold/30 px-4 py-5">

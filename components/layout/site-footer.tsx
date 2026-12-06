@@ -20,7 +20,7 @@ export function SiteFooter() {
             <Logo tone="dark" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ivory/70">
               A digital invitation studio. Personalised invitation websites for weddings and
-              life’s special celebrations — one beautiful link, made for sharing.
+              life’s special celebrations, one beautiful link, made for sharing.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               {hasWhatsApp && wa ? (
@@ -49,7 +49,7 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <nav aria-label="Footer — explore">
+          <nav aria-label="Footer: explore">
             <h2 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-soft">Explore</h2>
             <ul className="mt-4 space-y-2.5">
               {navLinks.map((link) => (
@@ -67,7 +67,7 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <nav aria-label="Footer — contact">
+          <nav aria-label="Footer: contact">
             <h2 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-soft">Contact</h2>
             <ul className="mt-4 space-y-2.5">
               {hasWhatsApp && wa ? (
@@ -115,7 +115,7 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <nav aria-label="Footer — occasions">
+          <nav aria-label="Footer: occasions">
             <h2 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-soft">Occasions</h2>
             <ul className="mt-4 space-y-2.5">
               {occasions.slice(0, 6).map((o) => (
@@ -128,7 +128,7 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <nav aria-label="Footer — live demos">
+          <nav aria-label="Footer: live demos">
             <h2 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-soft">Live demos</h2>
             <ul className="mt-4 space-y-2.5">
               {allDemoLinks.map((demo) => (

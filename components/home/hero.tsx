@@ -7,7 +7,7 @@ import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { cn } from "@/lib/utils";
 
 /**
- * Hero — the signature first impression.
+ * Hero, the signature first impression.
  * The phone previews are coded product snapshots (fictional demo content),
  * not screenshots, so they stay crisp and weightless.
  */
