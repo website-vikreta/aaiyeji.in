@@ -9,7 +9,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 const faqs = [
   {
     q: "What exactly is a digital invitation website?",
-    a: "A personal webpage for your celebration. Instead of a card or a video file, guests receive one link that opens a beautiful invitation — the welcome, your story, every function’s schedule, venue maps, countdown and RSVP — on any phone, with no app to install.",
+    a: "A personal webpage for your celebration. Instead of a card or a video file, guests receive one link that opens a beautiful invitation: the welcome, your story, every function’s schedule, venue maps, countdown and RSVP, on any phone, with no app to install.",
   },
   {
     q: "Is it a video invitation or a website?",
@@ -17,11 +17,11 @@ const faqs = [
   },
   {
     q: "How do guests open it?",
-    a: "You share the link — usually on WhatsApp. Guests tap it and the invitation opens in their phone’s browser. No login, no download, no app. Older family members simply tap and read.",
+    a: "You share the link, usually on WhatsApp. Guests tap it and the invitation opens in their phone’s browser. No login, no download, no app. Older family members simply tap and read.",
   },
   {
     q: "Can we add multiple wedding functions?",
-    a: "Yes. Signature and Royal include multiple functions — haldi, mehendi, sangeet, wedding and reception — each with its own date, time, description and venue. Essential includes a function schedule for simpler celebrations.",
+    a: "Yes. Signature and Royal include multiple functions (haldi, mehendi, sangeet, wedding and reception), each with its own date, time, description and venue. Essential includes a function schedule for simpler celebrations.",
   },
   {
     q: "Can guests RSVP?",
@@ -33,11 +33,11 @@ const faqs = [
   },
   {
     q: "Can every family receive a personalised link?",
-    a: "Yes — that’s the Royal package. Up to 300 guest-family links are included, each opening with that family’s name on the welcome. Beyond 300, extra links are ₹299 per additional 100.",
+    a: "Yes, that’s the Royal package. Up to 300 guest-family links are included, each opening with that family’s name on the welcome. Beyond 300, extra links are ₹299 per additional 100.",
   },
   {
     q: "How long does delivery take?",
-    a: "Essential is delivered in 24 hours, Signature in 48 hours and Royal in 72 hours. Timing begins after all required details and assets are received and confirmed. Same-day rush delivery (₹499) is available only when our capacity allows — we confirm before you book.",
+    a: "Essential is delivered in 24 hours, Signature in 48 hours and Royal in 72 hours. Timing begins after all required details and assets are received and confirmed. Same-day rush delivery (₹499) is available only when our capacity allows, we confirm before you book.",
   },
   {
     q: "How many revisions are included?",
@@ -45,7 +45,7 @@ const faqs = [
   },
   {
     q: "Can we add music?",
-    a: "Signature and Royal include background music that starts only when the guest taps play — it never autoplays. Share a track you have the rights to use and we’ll set it up gently in the background.",
+    a: "Signature and Royal include background music that starts only when the guest taps play. It never autoplays. Share a track you have the rights to use and we’ll set it up gently in the background.",
   },
   {
     q: "Can the invitation remain live after the wedding?",
@@ -53,7 +53,7 @@ const faqs = [
   },
   {
     q: "Do you also make invitations for non-wedding occasions?",
-    a: "Absolutely — engagement and roka, anniversaries, griha pravesh, godh bharai, naamkaran, milestone birthdays and other meaningful gatherings. Several of these are made to order; tell us about yours and we’ll design around it.",
+    a: "Absolutely: engagement and roka, anniversaries, griha pravesh, godh bharai, naamkaran, milestone birthdays and other meaningful gatherings. Several of these are made to order; tell us about yours and we’ll design around it.",
   },
 ];
 
@@ -66,7 +66,7 @@ export function Faqs() {
         <SectionHeading
           eyebrow="FAQs"
           title="Questions, answered honestly."
-          description="The things families usually ask before booking — no fine print surprises."
+          description="The things families usually ask before booking. No fine print surprises."
         />
         <div className="mt-10 overflow-hidden rounded-xl border border-line bg-paper">
           {faqs.map((faq, i) => {

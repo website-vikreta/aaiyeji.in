@@ -23,7 +23,7 @@ const steps = [
   {
     title: "Share your invitation",
     description:
-      "Receive your live link and send it to family and guests — one tap on WhatsApp.",
+      "Receive your live link and send it to family and guests, one tap on WhatsApp.",
   },
 ];
 
@@ -34,7 +34,7 @@ export function Process() {
         <SectionHeading
           eyebrow="How it works"
           title="From your story to their screen."
-          description="A calm, guided process — you always know what happens next."
+          description="A calm, guided process. You always know what happens next."
         />
         <div className="relative mt-14">
           <div

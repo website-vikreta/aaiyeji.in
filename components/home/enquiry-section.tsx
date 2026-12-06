@@ -113,7 +113,7 @@ export function EnquirySection() {
 
   const packageLabel = (() => {
     const pkg = getPackage(values.pkg);
-    return pkg ? `${pkg.name} — ${pkg.priceLabel}` : "Help me choose";
+    return pkg ? `${pkg.name} · ${pkg.priceLabel}` : "Help me choose";
   })();
 
   const onSubmit = (e: React.FormEvent) => {
@@ -164,7 +164,7 @@ export function EnquirySection() {
           </h2>
           <p className="mt-5 max-w-md text-[15px] leading-relaxed text-ink/70">
             Tell us a little about your celebration. We’ll come back with ideas, a clear timeline
-            and a quote — before you commit to anything.
+            and a quote, before you commit to anything.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -276,7 +276,7 @@ export function EnquirySection() {
                   <option value="">Help me choose</option>
                   {packages.map((p) => (
                     <option key={p.id} value={p.id}>
-                      {p.name} — {p.priceLabel}
+                      {p.name} · {p.priceLabel}
                     </option>
                   ))}
                 </select>
@@ -303,7 +303,7 @@ export function EnquirySection() {
           </Button>
 
           <p className="mt-3 text-center text-xs leading-relaxed text-ink/50">
-            This form prepares your enquiry for WhatsApp — you press send there.
+            This form prepares your enquiry for WhatsApp. You press send there.
             Nothing is stored on this website.
           </p>
 

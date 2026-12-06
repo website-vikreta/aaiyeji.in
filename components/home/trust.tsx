@@ -21,7 +21,7 @@ export function Trust() {
         <SectionHeading
           eyebrow="Our promise"
           title="Thoughtfully made, detail by detail."
-          description="No loud claims — just the care we put into every invitation that carries a family’s name."
+          description="No loud claims, just the care we put into every invitation that carries a family’s name."
         />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {trustValues.map((value, i) => {
@@ -47,14 +47,14 @@ export function Trust() {
             >
               <div>
                 <h3 className="font-display text-[1.05rem] font-semibold tracking-[-0.015em]">See the work for yourself</h3>
-                <p className="mt-1 text-sm text-ivory/75">Open a live demo — that’s our best reference.</p>
+                <p className="mt-1 text-sm text-ivory/75">Open a live demo. That’s our best reference.</p>
               </div>
               <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
             </a>
           </Reveal>
         </div>
 
-        {/* Ready for real, approved testimonials — none are shown until they exist. */}
+        {/* Ready for real, approved testimonials, none are shown until they exist. */}
         {approvedTestimonials.length > 0 ? (
           <div className="mt-12 grid gap-4 md:grid-cols-3">
             {approvedTestimonials.map((t) => (

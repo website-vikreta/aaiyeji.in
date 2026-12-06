@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      // Demo invitations are fictional samples — shareable, but not for search.
+      // Demo invitations are fictional samples, shareable, but not for search.
       disallow: "/demo/",
     },
     sitemap: `${siteConfig.url}/sitemap.xml`,

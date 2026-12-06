@@ -32,7 +32,7 @@ export function Occasions() {
         <SectionHeading
           eyebrow="Occasions"
           title="One thoughtful invitation for every kind of celebration."
-          description="Weddings are where we began — but every meaningful gathering deserves a beautiful welcome."
+          description="Weddings are where we began, but every meaningful gathering deserves a beautiful welcome."
         />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {occasions.map((occasion, i) => {
