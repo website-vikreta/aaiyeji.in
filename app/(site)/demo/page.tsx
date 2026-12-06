@@ -25,14 +25,14 @@ import { hasWhatsApp, whatsappLink } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Demo library — open a real invitation",
+  title: "Demo library: open a real invitation",
   description:
-    "Explore every Aaiyeji invitation experience: the Heritage, Garden and Modern styles, the real Rutika & Abhishek wedding site, and twelve themed client prototypes. Real pages, real flow, one beautiful link.",
+    "Open live Aaiyeji invitations: the Heritage, Garden and Modern styles, a real client wedding site and twelve themed demos. Real pages, one beautiful link.",
   alternates: { canonical: "/demo" },
   openGraph: {
-    title: "Aaiyeji demo library — open a real invitation",
+    title: "Aaiyeji demo library: open a real invitation",
     description:
-      "Fifteen live invitation experiences built by Aaiyeji. Open a demo, tap through the pages, and see how your story could feel.",
+      "Sixteen live invitation experiences built by Aaiyeji. Open a demo, tap through the pages, and see how your story could feel.",
     url: "/demo",
   },
 };
@@ -63,7 +63,7 @@ export default function DemoLibraryPage() {
                 Step inside the <em className="italic text-wine">celebration.</em>
               </h1>
               <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-ink/70 sm:text-base">
-                Fifteen live invitation websites — three signature styles, one real client
+                Sixteen live invitation websites: three signature styles, one real client
                 celebration and twelve themed prototypes. Open any demo, tap through the pages,
                 and see how your own story could feel.
               </p>
@@ -188,7 +188,7 @@ export default function DemoLibraryPage() {
           <Container>
             <SectionHeading
               eyebrow="The prototype collection"
-              title="Eleven more celebrations. Eleven personal links."
+              title="Twelve more celebrations. Twelve personal links."
               description="Each of these is a complete invitation experience, built from a distinct theme and served at its own client-style link. Open one and explore the full experience."
             />
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -275,7 +275,7 @@ export default function DemoLibraryPage() {
             <SectionHeading
               eyebrow="The signature collection"
               title="Three styles. One thoughtful studio."
-              description="Each demo is a complete, working invitation page — not a static screenshot. Open one and explore the family welcome, timeline, venue, RSVP and sharing."
+              description="Each demo is a complete, working invitation page, not a static screenshot. Open one and explore the family welcome, timeline, venue, RSVP and sharing."
             />
             <div className="mt-12 grid gap-6 md:grid-cols-3">
               {templateDemoSites.map((demo, index) => (
@@ -361,7 +361,7 @@ export default function DemoLibraryPage() {
                 align="left"
                 eyebrow="Personal links"
                 title="One link, named just for them."
-                description="Every client invitation lives at its own Aaiyeji address, built from the couple’s names and the occasion. It is the link you share on WhatsApp — and the first thing guests see."
+                description="Every client invitation lives at its own Aaiyeji address, built from the couple’s names and the occasion. It is the link you share on WhatsApp, and the first thing guests see."
               />
               <div className="mt-7 rounded-xl border border-line bg-paper p-5">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/50">
@@ -401,7 +401,7 @@ export default function DemoLibraryPage() {
                   Your names could be the next <em className="italic text-gold-soft">invitation.</em>
                 </h2>
                 <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-ivory/75">
-                  Tell us about your celebration. We’ll suggest a style, a timeline and a quote —
+                  Tell us about your celebration. We’ll suggest a style, a timeline and a quote,
                   before you commit to anything.
                 </p>
                 <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:items-center">

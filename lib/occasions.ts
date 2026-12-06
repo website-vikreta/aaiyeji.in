@@ -16,7 +16,7 @@ export const occasions: Occasion[] = [
     id: "wedding",
     title: "Weddings",
     description:
-      "From haldi to reception — every function, every ritual, in one elegant link the whole family can open.",
+      "From haldi to reception, every function, every ritual, in one elegant link the whole family can open.",
     icon: "Heart",
   },
   {
@@ -45,7 +45,7 @@ export const occasions: Occasion[] = [
     id: "baby-shower",
     title: "Godh bharai / baby shower",
     description:
-      "A gentle, joyful invite for the mom-to-be and her circle — soft colours, sweet details.",
+      "A gentle, joyful invite for the mom-to-be and her circle. Soft colours, sweet details.",
     icon: "Baby",
     madeToOrder: true,
   },
@@ -61,7 +61,7 @@ export const occasions: Occasion[] = [
     id: "birthday",
     title: "Milestone birthdays & gatherings",
     description:
-      "First birthdays to golden jubilees — one thoughtful link for the whole family.",
+      "First birthdays to golden jubilees, one thoughtful link for the whole family.",
     icon: "Cake",
     madeToOrder: true,
   },
@@ -69,7 +69,7 @@ export const occasions: Occasion[] = [
     id: "other",
     title: "Other meaningful celebrations",
     description:
-      "Something else in mind? Tell us about it — we design for moments that matter.",
+      "Something else in mind? Tell us about it. We design for moments that matter.",
     icon: "PartyPopper",
     madeToOrder: true,
   },

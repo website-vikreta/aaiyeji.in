@@ -29,7 +29,7 @@ export const clientSites: ClientSite[] = [
     dateLabel: "18 – 19 December 2027",
     venue: "Suryakoti Palace Gardens, Udaipur",
     description:
-      "A wedding told like a classic train journey — boarding passes, station stops, a vinyl jukebox and a golden finish beside the lake.",
+      "A wedding told like a classic train journey: boarding passes, station stops, a vinyl jukebox and a golden finish beside the lake.",
     href: "/to-naina-aditya-wedding/en",
     pathLabel: "aaiyeji.in/to-naina-aditya-wedding/en",
     image: "/invite/naina-aditya-wedding/images/hero-train-poster.jpg",
@@ -44,7 +44,7 @@ export const clientSites: ClientSite[] = [
     dateLabel: "20 – 21 November 2027",
     venue: "Umaid Heritage Haveli, Jodhpur",
     description:
-      "An editorial Jodhpur celebration in indigo and terracotta — a folio cover, postcard love story, ceremony cards and a keepsake guest pass.",
+      "An editorial Jodhpur celebration in indigo and terracotta: a folio cover, postcard love story, ceremony cards and a keepsake guest pass.",
     href: "/to-meera-kabir-wedding/en",
     pathLabel: "aaiyeji.in/to-meera-kabir-wedding/en",
     image: "/invite/meera-kabir-wedding/images/jodhpur-hero.jpg",
@@ -74,7 +74,7 @@ export const clientSites: ClientSite[] = [
     dateLabel: "11 – 12 December 2027",
     venue: "Sahyadri Heritage Wada, Mulshi, Pune",
     description:
-      "A Maharashtrian celebration of paithani silk, kelvan, halad and saptapadi — told through magazine-style spreads and warm family rituals.",
+      "A Maharashtrian celebration of paithani silk, kelvan, halad and saptapadi, told through magazine-style spreads and warm family rituals.",
     href: "/to-saee-atharva-wedding/en",
     pathLabel: "aaiyeji.in/to-saee-atharva-wedding/en",
     image: "/invite/saee-atharva-wedding/images/wada-hero.jpg",
@@ -134,7 +134,7 @@ export const clientSites: ClientSite[] = [
     dateLabel: "9 – 12 October 2026",
     venue: "The Royal Palace, Jaipur",
     description:
-      "A grand palace wedding in wine, gold and marigold — a golden-particle palace hero, a staircase timeline, jewel-toned ceremony cards and a royal response card.",
+      "A grand palace wedding in wine, gold and marigold: a golden-particle palace hero, a staircase timeline, jewel-toned ceremony cards and a royal response card.",
     href: "/to-aarohi-arjun-wedding/en",
     pathLabel: "aaiyeji.in/to-aarohi-arjun-wedding/en",
     image: "/invite/aarohi-arjun-wedding/images/palace-hero.jpg",
@@ -150,7 +150,7 @@ export const clientSites: ClientSite[] = [
     dateLabel: "19 – 22 February 2027",
     venue: "Heritage Lake Palace Courtyard, Udaipur",
     description:
-      "A vintage album you can open — a record-cover reveal, a spinning vinyl player, five film-poster functions, an editorial gallery and a dance-floor RSVP.",
+      "A vintage album you can open: a record-cover reveal, a spinning vinyl player, five film-poster functions, an editorial gallery and a dance-floor RSVP.",
     href: "/to-kiara-rohan-wedding/en",
     pathLabel: "aaiyeji.in/to-kiara-rohan-wedding/en",
     image: "/invite/kiara-rohan-wedding/images/hero-cover.jpg",
@@ -165,7 +165,7 @@ export const clientSites: ClientSite[] = [
     dateLabel: "19 – 22 February 2027",
     venue: "City Palace Pink Courtyard, Jaipur",
     description:
-      "A hand-painted Jaipur travel journal — a postcard opening, watercolour cityscapes, a five-stop itinerary map, film stills and a passenger-manifest RSVP.",
+      "A hand-painted Jaipur travel journal: a postcard opening, watercolour cityscapes, a five-stop itinerary map, film stills and a passenger-manifest RSVP.",
     href: "/to-kiara-rohan-jaipur-wedding/en",
     pathLabel: "aaiyeji.in/to-kiara-rohan-jaipur-wedding/en",
     image: "/invite/kiara-rohan-jaipur-wedding/images/venue-palace.jpg",
@@ -180,7 +180,7 @@ export const clientSites: ClientSite[] = [
     dateLabel: "13 – 14 February 2027",
     venue: "Shaniwar Wada Heritage Lawns, Pune",
     description:
-      "A Puneri Marathi scroll invitation — a carved-door entrance, a parchment invitation, illustrated family stories and a WhatsApp RSVP in the wada courtyard.",
+      "A Puneri Marathi scroll invitation: a carved-door entrance, a parchment invitation, illustrated family stories and a WhatsApp RSVP in the wada courtyard.",
     href: "/to-aarya-siddharth-wedding/en",
     pathLabel: "aaiyeji.in/to-aarya-siddharth-wedding/en",
     image: "/invite/aarya-siddharth-wedding/assets/hero-couple.webp",
