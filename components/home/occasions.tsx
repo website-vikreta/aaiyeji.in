@@ -9,7 +9,10 @@ import {
   PartyPopper,
   type LucideIcon,
 } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { occasions } from "@/lib/occasions";
+import { getLandingPageForOccasion } from "@/lib/landing-pages";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
@@ -37,6 +40,7 @@ export function Occasions() {
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {occasions.map((occasion, i) => {
             const Icon = iconMap[occasion.icon] ?? Heart;
+            const page = getLandingPageForOccasion(occasion.id);
             return (
               <Reveal key={occasion.id} delay={(i % 4) * 70}>
                 <article className="flex h-full flex-col rounded-lg border border-line bg-paper p-5 transition-colors duration-300 hover:border-wine/30">
@@ -54,6 +58,15 @@ export function Occasions() {
                     {occasion.title}
                   </h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/70">{occasion.description}</p>
+                  {page ? (
+                    <Link
+                      href={`/${page.slug}`}
+                      className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-wine underline-offset-4 hover:underline"
+                    >
+                      {page.name}s
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  ) : null}
                 </article>
               </Reveal>
             );

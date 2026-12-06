@@ -10,10 +10,41 @@ import { Pricing } from "@/components/home/pricing";
 import { Trust } from "@/components/home/trust";
 import { Faqs } from "@/components/home/faqs";
 import { EnquirySection } from "@/components/home/enquiry-section";
+import { JsonLd } from "@/components/seo/json-ld";
+import { siteConfig } from "@/lib/site-config";
+import { faqs } from "@/lib/faqs";
+import { pageMetadata, graph, webPageNode, serviceNode, faqNode } from "@/lib/seo";
+
+const title = `${siteConfig.name} | ${siteConfig.tagline}`;
+const homeDescription =
+  "Personalised digital invitation websites for weddings and family celebrations: one WhatsApp link with every function, venue maps and RSVP. From ₹999.";
+
+export const metadata = pageMetadata({
+  title,
+  description: homeDescription,
+  path: "/",
+  keywords: [
+    "digital invitation",
+    "wedding invitation website",
+    "online wedding invitation India",
+    "WhatsApp wedding invitation",
+    "personalised invitation link",
+    "e-invite",
+    "Aaiyeji",
+  ],
+  absoluteTitle: true,
+});
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd
+        data={graph(
+          webPageNode({ path: "/", name: title, description: homeDescription }),
+          serviceNode({ path: "/", name: "Digital invitation websites", description: siteConfig.description }),
+          faqNode("/", faqs)
+        )}
+      />
       <SiteHeader />
       <main id="main">
         <Hero />

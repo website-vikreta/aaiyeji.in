@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Mail, Instagram } from "lucide-react";
 import { siteConfig, navLinks, hasWhatsApp, hasEmail, hasInstagram, whatsappLink } from "@/lib/site-config";
-import { occasions } from "@/lib/occasions";
+import { landingPages } from "@/lib/landing-pages";
 import { allDemoLinks } from "@/lib/demo-library";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
@@ -59,6 +59,16 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/pricing" className="text-sm text-ivory/75 transition-colors hover:text-ivory">
+                  Pricing
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="text-sm text-ivory/75 transition-colors hover:text-ivory">
+                  All FAQs
+                </Link>
+              </li>
               <li>
                 <Link href="/#enquire" className="text-sm text-ivory/75 transition-colors hover:text-ivory">
                   Create your invite
@@ -118,10 +128,10 @@ export function SiteFooter() {
           <nav aria-label="Footer: occasions">
             <h2 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-soft">Occasions</h2>
             <ul className="mt-4 space-y-2.5">
-              {occasions.slice(0, 6).map((o) => (
-                <li key={o.id}>
-                  <Link href="/#occasions" className="text-sm text-ivory/75 transition-colors hover:text-ivory">
-                    {o.title}
+              {landingPages.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/${p.slug}`} className="text-sm text-ivory/75 transition-colors hover:text-ivory">
+                    {p.name}s
                   </Link>
                 </li>
               ))}
