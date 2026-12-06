@@ -1,4 +1,4 @@
-/** What's inside an Aaiyeji invitation — package-aware feature list. */
+/** What's inside an Aaiyeji invitation, package-aware feature list. */
 
 export type FeatureTier = "All packages" | "Signature & up" | "Royal";
 
@@ -18,7 +18,7 @@ export const invitationFeatures: InvitationFeature[] = [
   },
   {
     title: "Function schedule & countdown",
-    description: "Every ceremony with its date, time and venue — plus a live countdown to the big day.",
+    description: "Every ceremony with its date, time and venue, plus a live countdown to the big day.",
     icon: "CalendarDays",
     tier: "All packages",
   },
@@ -36,7 +36,7 @@ export const invitationFeatures: InvitationFeature[] = [
   },
   {
     title: "Couple story & photo gallery",
-    description: "How it began, told in your words — with a gallery of the moments that matter.",
+    description: "How it began, told in your words, with a gallery of the moments that matter.",
     icon: "Images",
     tier: "Signature & up",
   },
@@ -54,7 +54,7 @@ export const invitationFeatures: InvitationFeature[] = [
   },
   {
     title: "Tap-to-play music",
-    description: "A song that means something to you — it starts only when the guest chooses to play it.",
+    description: "A song that means something to you. It starts only when the guest chooses to play it.",
     icon: "Music",
     tier: "Signature & up",
   },

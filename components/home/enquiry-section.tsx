@@ -81,8 +81,10 @@ function Field({
 const inputClasses =
   "w-full rounded-lg border border-line bg-ivory/60 px-4 py-3 text-[15px] text-ink placeholder:text-ink/35 transition-colors focus:border-wine focus:bg-paper focus:outline-none";
 
-export function EnquirySection() {
-  const [values, setValues] = useState<EnquiryValues>(initialValues);
+export function EnquirySection({ defaultOccasion = "" }: { defaultOccasion?: string } = {}) {
+  // Occasion landing pages preselect their occasion, also after "Submit another request".
+  const freshValues: EnquiryValues = { ...initialValues, occasion: defaultOccasion };
+  const [values, setValues] = useState<EnquiryValues>(freshValues);
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
@@ -96,7 +98,7 @@ export function EnquirySection() {
   }, [status]);
 
   const startOver = () => {
-    setValues(initialValues);
+    setValues(freshValues);
     setErrors({});
     setMessage("");
     setStatus("idle");
@@ -156,7 +158,7 @@ export function EnquirySection() {
       });
       if (res.ok) {
         setStatus("sent");
-        setValues(initialValues);
+        setValues(freshValues);
         return;
       }
     } catch {

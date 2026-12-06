@@ -18,7 +18,7 @@ export function GuestPersonalisation() {
           </h2>
           <p className="mt-5 max-w-lg text-base leading-relaxed text-ivory/75">
             With Royal, each guest family receives their own link. It opens with their name on
-            the welcome — “A warm welcome for the Sharma family” — before the celebration
+            the welcome, “A warm welcome for the Sharma family”, before the celebration
             unfolds. A small detail that feels like a folded-hand greeting at the door.
           </p>
           <ul className="mt-6 space-y-2.5 text-sm text-ivory/75">

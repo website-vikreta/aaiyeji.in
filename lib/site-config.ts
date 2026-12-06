@@ -1,6 +1,6 @@
 /**
  * Central site configuration.
- * Contact details come ONLY from environment variables — never invent them.
+ * Contact details come ONLY from environment variables, never invent them.
  * See .env.example for the expected formats.
  */
 
@@ -25,14 +25,13 @@ export const siteConfig = {
   tagline: "A beautiful way to say, you’re invited.",
   supportingLine: "Your story. Your celebration. One beautiful link.",
   description:
-    "Aaiyeji is a digital invitation studio creating personalised invitation websites for weddings and life’s special celebrations — every detail, every feeling, in one beautiful link.",
+    "Aaiyeji is a digital invitation studio creating personalised invitation websites for weddings and life’s special celebrations, every detail, every feeling, in one beautiful link.",
   url: (rawSiteUrl || "http://localhost:3000").replace(/\/$/, ""),
   whatsappNumber: whatsappNumber.length >= 10 && whatsappNumber.length <= 15 ? whatsappNumber : "",
   whatsappDisplay,
   contactEmail: (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "").trim(),
-  instagramUrl: (process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "").trim(),
-  // Shown as plain text until a real Instagram profile exists.
-  instagramHandle: "ex@insta",
+  instagramUrl: (process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "").trim() || "https://www.instagram.com/aaiyeji.in/",
+  instagramHandle: "@aaiyeji.in",
 } as const;
 
 export const hasWhatsApp = siteConfig.whatsappNumber.length > 0;

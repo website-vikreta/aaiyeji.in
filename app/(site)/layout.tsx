@@ -3,6 +3,8 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { SiteAnalytics } from "@/components/analytics/site-analytics";
 import { siteConfig } from "@/lib/site-config";
+import { JsonLd } from "@/components/seo/json-ld";
+import { graph, organizationNode, websiteNode } from "@/lib/seo";
 
 // Self-hosted (app/fonts) so builds never depend on Google Fonts being reachable.
 const display = localFont({
@@ -38,7 +40,7 @@ const devanagari = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.tagline}`,
+    default: `${siteConfig.name} | ${siteConfig.tagline}`,
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -51,18 +53,16 @@ export const metadata: Metadata = {
     "WhatsApp wedding invitation",
     "Aaiyeji",
   ],
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
-    url: "/",
     locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
   },
   robots: { index: true, follow: true },
@@ -70,9 +70,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${accent.variable} ${devanagari.variable}`}>
+    <html lang="en-IN" className={`${display.variable} ${body.variable} ${accent.variable} ${devanagari.variable}`}>
       <body className="bg-ivory font-body text-ink antialiased">
         <SiteAnalytics />
+        <JsonLd data={graph(organizationNode(), websiteNode())} />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

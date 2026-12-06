@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Mail, Instagram } from "lucide-react";
 import { siteConfig, navLinks, hasWhatsApp, hasEmail, hasInstagram, whatsappLink } from "@/lib/site-config";
-import { occasions } from "@/lib/occasions";
+import { landingPages } from "@/lib/landing-pages";
 import { allDemoLinks } from "@/lib/demo-library";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
@@ -20,7 +20,7 @@ export function SiteFooter() {
             <Logo tone="dark" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ivory/70">
               A digital invitation studio. Personalised invitation websites for weddings and
-              life’s special celebrations — one beautiful link, made for sharing.
+              life’s special celebrations, one beautiful link, made for sharing.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               {hasWhatsApp && wa ? (
@@ -49,7 +49,7 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <nav aria-label="Footer — explore">
+          <nav aria-label="Footer: explore">
             <h2 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-soft">Explore</h2>
             <ul className="mt-4 space-y-2.5">
               {navLinks.map((link) => (
@@ -60,6 +60,16 @@ export function SiteFooter() {
                 </li>
               ))}
               <li>
+                <Link href="/pricing" className="text-sm text-ivory/75 transition-colors hover:text-ivory">
+                  Pricing
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="text-sm text-ivory/75 transition-colors hover:text-ivory">
+                  All FAQs
+                </Link>
+              </li>
+              <li>
                 <Link href="/#enquire" className="text-sm text-ivory/75 transition-colors hover:text-ivory">
                   Create your invite
                 </Link>
@@ -67,7 +77,7 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <nav aria-label="Footer — contact">
+          <nav aria-label="Footer: contact">
             <h2 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-soft">Contact</h2>
             <ul className="mt-4 space-y-2.5">
               {hasWhatsApp && wa ? (
@@ -79,7 +89,7 @@ export function SiteFooter() {
                     className="inline-flex items-center gap-2 text-sm text-ivory/75 transition-colors hover:text-ivory"
                   >
                     <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
-                    WhatsApp · {siteConfig.whatsappDisplay}
+                    {siteConfig.whatsappDisplay}
                   </a>
                 </li>
               ) : null}
@@ -103,7 +113,7 @@ export function SiteFooter() {
                     className="inline-flex items-center gap-2 text-sm text-ivory/75 transition-colors hover:text-ivory"
                   >
                     <Instagram className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    Instagram
+                    {siteConfig.instagramHandle}
                   </a>
                 ) : (
                   <span className="inline-flex items-center gap-2 text-sm text-ivory/75">
@@ -115,20 +125,20 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <nav aria-label="Footer — occasions">
+          <nav aria-label="Footer: occasions">
             <h2 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-soft">Occasions</h2>
             <ul className="mt-4 space-y-2.5">
-              {occasions.slice(0, 6).map((o) => (
-                <li key={o.id}>
-                  <Link href="/#occasions" className="text-sm text-ivory/75 transition-colors hover:text-ivory">
-                    {o.title}
+              {landingPages.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/${p.slug}`} className="text-sm text-ivory/75 transition-colors hover:text-ivory">
+                    {p.name}s
                   </Link>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <nav aria-label="Footer — live demos">
+          <nav aria-label="Footer: live demos">
             <h2 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-soft">Live demos</h2>
             <ul className="mt-4 space-y-2.5">
               {allDemoLinks.map((demo) => (

@@ -70,7 +70,7 @@ export const invitationDemos: InvitationDemo[] = [
     theme: "royal",
     styleName: "The Heritage",
     styleDescription:
-      "Deep wine, antique gold and an architectural frame — a regal welcome for a classic Indian wedding.",
+      "Deep wine, antique gold and an architectural frame: a regal welcome for a classic Indian wedding.",
     seo: {
       title: "Aarohi & Vihaan — The Heritage",
       description:
@@ -195,7 +195,7 @@ export const invitationDemos: InvitationDemo[] = [
     theme: "floral",
     styleName: "The Garden",
     styleDescription:
-      "Ivory paper, blush petals and soft green — a warm morning celebration under the flowers.",
+      "Ivory paper, blush petals and soft green, for a warm morning celebration under the flowers.",
     seo: {
       title: "Meera & Arjun — The Garden",
       description:
@@ -311,7 +311,7 @@ export const invitationDemos: InvitationDemo[] = [
     theme: "minimal",
     styleName: "The Modern",
     styleDescription:
-      "Quiet typography, warm neutrals and generous space — for couples who love the essentials.",
+      "Quiet typography, warm neutrals and generous space, for couples who love the essentials.",
     seo: {
       title: "Sara & Kabir — The Modern",
       description:

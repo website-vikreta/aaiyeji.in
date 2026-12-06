@@ -44,7 +44,7 @@ export async function POST(req: Request) {
   if (Object.keys(validateEnquiry(values)).length) return bad(400, "Please check the form and try again");
 
   const pkg = getPackage(values.pkg);
-  const packageLabel = pkg ? `${pkg.name} — ${pkg.priceLabel}` : "Help me choose";
+  const packageLabel = pkg ? `${pkg.name} · ${pkg.priceLabel}` : "Help me choose";
 
   try {
     const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
@@ -67,7 +67,7 @@ export async function POST(req: Request) {
           event_date: values.eventDate || "Not specified",
           package: packageLabel,
           service: values.occasion,
-          notes: values.notes || "—",
+          notes: values.notes || "None",
           message: buildEnquiryMessage(values, packageLabel),
         },
       }),

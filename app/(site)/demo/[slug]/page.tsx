@@ -19,7 +19,7 @@ export async function generateMetadata({
     title: demo.seo.title,
     description: demo.seo.description,
     alternates: { canonical: `/demo/${demo.slug}` },
-    // Sample content with fictional people — keep it out of search results,
+    // Sample content with fictional people, keep it out of search results,
     // while remaining fully shareable via WhatsApp and direct links.
     robots: { index: false, follow: true },
     openGraph: {

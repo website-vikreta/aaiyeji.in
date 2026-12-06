@@ -58,7 +58,7 @@ export const rutikaSite = {
   dateLabel: "27 December 2026",
   venue: "Star Lawns, Bhusawal",
   description:
-    "A sealed envelope, a bilingual welcome, the family blessings, the wedding day and the venue — all in one link the couple shared with their guests. This is the Aaiyeji experience at its most personal.",
+    "A sealed envelope, a bilingual welcome, the family blessings, the wedding day and the venue, all in one link the couple shared with their guests. This is the Aaiyeji experience at its most personal.",
   href: "/to-rutika-abhishek-wedding/en",
   marathiHref: "/to-rutika-abhishek-wedding",
   pathLabel: "aaiyeji.in/to-rutika-abhishek-wedding/en",

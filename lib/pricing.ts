@@ -1,5 +1,5 @@
 /**
- * Aaiyeji packages — the single source of truth for pricing.
+ * Aaiyeji packages, the single source of truth for pricing.
  * Facts come from the team's 60-day business plan. Edit here, not in components.
  * Do not invent discounts, guarantees or tax claims.
  */
@@ -48,7 +48,7 @@ export const packages: AaiyejiPackage[] = [
     features: [
       "Everything in Essential",
       "Custom design based on your chosen theme",
-      "Multiple functions — haldi, mehendi, sangeet, wedding & reception",
+      "Multiple functions: haldi, mehendi, sangeet, wedding & reception",
       "RSVP with guest count",
       "Couple story and photo gallery",
       "Background music, played only when the guest taps play",
@@ -66,7 +66,7 @@ export const packages: AaiyejiPackage[] = [
     revisions: 3,
     features: [
       "Everything in Signature",
-      "Personalised link per guest family — up to 300 family links",
+      "Personalised link per guest family, up to 300 family links",
       "AI-assisted couple illustration",
       "RSVP dashboard and export",
       "Custom-domain option (domain cost additional)",
@@ -85,7 +85,7 @@ export const addOns: AddOn[] = [
   {
     name: "Same-day rush delivery",
     priceLabel: "₹499",
-    note: "Only when capacity allows — we confirm before you book.",
+    note: "Only when capacity allows, we confirm before you book.",
   },
   {
     name: "Extra revision round",

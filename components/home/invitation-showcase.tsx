@@ -49,7 +49,7 @@ export function InvitationShowcase() {
         </div>
         <div className="mt-8 flex flex-col items-center gap-4">
           <p className="text-center text-sm text-ink/55">
-            Every demo is a real, working invitation page — all names, venues and dates are fictional.
+            Every demo is a real, working invitation page. All names, venues and dates are fictional.
           </p>
           <ButtonLink href="/demo" variant="outline">
             Explore the full demo library
