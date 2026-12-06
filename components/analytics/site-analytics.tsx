@@ -3,13 +3,9 @@
  * Both providers are enabled only when their env var is set, so they can be
  * switched off honestly without touching code. The IDs are public client-side
  * values, never secrets.
- *
- * Tags load ONLY on Vercel production deployments (the main branch), so
- * localhost, preview and release-branch deploys never pollute the GA4/Clarity data.
  */
-const isProduction = process.env.VERCEL_ENV === "production";
-const gtmId = isProduction ? (process.env.NEXT_PUBLIC_GTM_ID ?? "").trim() : "";
-const clarityId = isProduction ? (process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID ?? "").trim() : "";
+const gtmId = (process.env.NEXT_PUBLIC_GTM_ID ?? "").trim();
+const clarityId = (process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID ?? "").trim();
 
 const validGtmId = /^GTM-[A-Z0-9]+$/i.test(gtmId) ? gtmId : "";
 const validClarityId = /^[A-Z0-9]+$/i.test(clarityId) ? clarityId : "";
