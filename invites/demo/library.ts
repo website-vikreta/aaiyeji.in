@@ -1,4 +1,4 @@
-// Metadata shown on the /demo library for the twelve demo invitations.
+// Metadata shown on the /demo library for the thirteen demo invitations.
 // The invitation content itself lives in invites/demo/{slug}.ts.
 
 export interface ClientSite {
@@ -22,6 +22,21 @@ export interface ClientSite {
  * invites/demo/{slug}.ts and its assets in public/invite/{slug}/.
  */
 export const clientSites: ClientSite[] = [
+  {
+    slug: "ragi-saurabh-wedding",
+    styleName: "Bollywood Premiere",
+    couple: "Ragi & Saurabh",
+    dateLabel: "15 – 17 January 2027",
+    venue: "Rajkot, Gujarat",
+    description:
+      "A wedding told like a Bollywood premiere — a sealed golden envelope, a marquee hero, four film-poster celebrations and a guest pass that unlocks the full invitation.",
+    href: "/preview/to-ragi-saurabh-wedding",
+    pathLabel: "aaiyeji.in/preview/to-ragi-saurabh-wedding",
+    image: "/invite/ragi-saurabh-wedding/images/2.webp",
+    imageAlt: "Ragi and Saurabh beneath a glowing floral arch",
+    features: ["Envelope reveal", "Bollywood acts", "Guest pass", "Calendar export"],
+    languages: "English",
+  },
   {
     slug: "naina-aditya-wedding",
     styleName: "Filmy Express",

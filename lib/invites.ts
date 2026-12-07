@@ -41,16 +41,19 @@ export function inviteMetadata(slug: string, langParam?: string): Metadata {
   const { text, lang, langs, url, base, template, invite } = getPage(slug, langParam);
   const image = text.ogImage.startsWith("/") ? text.ogImage : `${base}/${text.ogImage}`;
   const icon = "icon" in invite && invite.icon ? invite.icon : `${base}/${template.icon}`;
+  const canonicalBase = "canonical" in invite ? invite.canonical : undefined;
+  const pageUrl = (l: string) =>
+    canonicalBase ? (l === langs[0] ? canonicalBase : `${canonicalBase}/${l}`) : url(l);
   return {
     metadataBase: new URL(siteConfig.url),
     title: text.title,
     description: text.desc,
-    alternates: { canonical: url(lang), languages: Object.fromEntries(langs.map((l) => [l, url(l)])) },
+    alternates: { canonical: pageUrl(lang), languages: Object.fromEntries(langs.map((l) => [l, pageUrl(l)])) },
     // Real client invitations carry real names, venues and dates: shareable by link,
     // never listed in search. Demo invitations (fictional) stay indexable.
     ...(invite.template === "demo" ? {} : { robots: { index: false, follow: false } }),
     icons: { icon },
-    openGraph: { type: "website", locale: `${lang}_IN`, url: url(lang), title: text.title, description: text.desc, images: [{ url: image, alt: text.title }] },
+    openGraph: { type: "website", locale: `${lang}_IN`, url: pageUrl(lang), title: text.title, description: text.desc, images: [{ url: image, alt: text.title }] },
     twitter: { card: "summary_large_image", title: text.title, description: text.desc, images: [image] },
   };
 }
