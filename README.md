@@ -46,14 +46,11 @@ Try the Royal personalisation: `/demo/royal?to=Sharma%20Family`.
 
 ### Client invitation sites
 
-Real client-style invitations and the thirteen themed prototypes all use the same
-data-driven invite route. Each demo has its data in `invites/demo/{slug}.ts`, its
-page and components in `templates/demo/{slug}/`, its inlined stylesheet in
-`public/templates/demo/{slug}/`, and its images in
-`public/invite/{slug}/`. There are no separate projects or static exports to
-build. Rutika & Abhishek keeps its separate Marathi and English pages; the
-single-language prototypes serve the same page at both `/to-{slug}` and
-`/to-{slug}/en`.
+Every invitation is its own standalone app in `standalone/{slug}/`, independent
+of this Next app. Its build output is committed in `public/to-{slug}/` and served
+by the rewrites in `next.config.ts`. Two-language invites (Rutika & Abhishek,
+Abhishek & Rutika, Dhaval & Vaishali) have separate `/to-{slug}` and
+`/to-{slug}/en` pages; the single-page ones serve the same page at both.
 
 | Link | Theme |
 | ---- | ----- |
@@ -73,10 +70,15 @@ single-language prototypes serve the same page at both `/to-{slug}` and
 | `/to-chintan-aishwarya-wedding` | Lavender Garden Doors (Hindi + English at `/en`) |
 | `/preview/to-ragi-saurabh-wedding` | Bollywood Premiere — Ragi & Saurabh |
 
-The invite route in `app/invite/[slug]/` reads the registry in `invites/index.ts`
-and renders the design in `templates/`. The demo pages are lazy-loaded from
-`templates/demo/invite.tsx`, so the real client invitations do not ship the demo
-code. `lib/demo-library.ts` feeds the cards on `/demo`. RSVP requests from the
+| App type | Invites | Edit | Build |
+| -------- | ------- | ---- | ----- |
+| Vite + plain JS | rutika-abhishek, abhishek-rutika, dhaval-vaishali, chintan-aishwarya | `index.html` (+ `en/index.html`), `src/main.js`, `src/style.css`, `public/` | `npm install && npm run build` |
+| Next static export | the 10 other prototypes, ragi-saurabh | `src/` | `npm install && npm run build`, then copy `out/` to `public/to-{slug}/` (ragi-saurabh copies itself to `public/preview/`) |
+| Plain static | aarya-siddharth | `index.html`, `script.js`, `style.css` | copy into `public/to-aarya-siddharth-wedding/` |
+
+Run builds inside `standalone/{slug}/`. New invite: copy the closest app, change
+`base`/`basePath` and `outDir` to the new slug, build, and add its rewrites in
+`next.config.ts`. `lib/client-sites.ts` + `lib/demo-library.ts` feed the cards on `/demo`. RSVP requests from the
 original prototypes are handled by the shared `/api/rsvp` route, which keeps
 each prototype’s seed data and response shape.
 
@@ -117,10 +119,9 @@ lib/                    Single sources of truth: site-config, pricing, occasions
 brand-assets/           ★ Brand source of truth (editable masters + guidelines)
 public/brand-assets/    Runtime copies served by Next.js (keep in sync — see brand-assets/README.md)
 public/images/demos/    Original SVG gallery artwork for the demos
-invites/demo/           Data for the thirteen demo invitations + /demo card metadata
-templates/demo/         Page, components and config for each demo invitation
-public/invite/{slug}/   Images and other assets for an invitation
-public/templates/demo/  Inlined stylesheets and self-hosted font files for demos
+standalone/{slug}/      Source of each invitation (own app, own package.json)
+public/to-{slug}/       Built invitation, served at /to-{slug} (rewrites in next.config.ts)
+lib/client-sites.ts     /demo card metadata for the demo invitations
 ```
 
 ### Editing business facts
@@ -130,9 +131,8 @@ public/templates/demo/  Inlined stylesheets and self-hosted font files for demos
 - **Signature demos (`/demo/royal`, etc.):** `lib/invitation-demos.ts` — add a
   typed record and its gallery artwork; the route and homepage showcase pick it
   up automatically.
-- **The thirteen client-style demo invitations:** register the invite in
-  `invites/demo/{slug}.ts`, add the page to `templates/demo/{slug}/`, and update
-  the `/demo` cards in `invites/demo/library.ts`.
+- **Invitations:** edit `standalone/{slug}/`, rebuild it into `public/to-{slug}/`;
+  update the `/demo` cards in `lib/client-sites.ts`.
 - **Brand colours:** `brand-assets/brand-tokens.css` (+ `design-tokens.json`),
   imported by `app/globals.css`. Never hardcode brand colours in components.
 

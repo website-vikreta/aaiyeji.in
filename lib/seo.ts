@@ -1,5 +1,5 @@
 /**
- * SEO for the Aaiyeji site (not the invitations, see lib/invites.ts):
+ * SEO for the Aaiyeji site (not the invitations, see standalone/):
  * page metadata and schema.org JSON-LD, built from the same data the pages
  * render (pricing, FAQs, site config) so search engines and AI assistants
  * always read the facts visitors see.

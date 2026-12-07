@@ -1,0 +1,178 @@
+<!DOCTYPE html><!--F5oMa5fzcpRMn0dcHc3jY--><html lang="en" class=""><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/><meta name="theme-color" content="#b4aabf"/><title>Chintan &amp; Aishwarya · Lavender Garden Doors — Aaiyeji demo</title><meta name="description" content="Carved doors that swing open in 3D, silk curtains that part onto a rose garden, a scratch-to-reveal date, event cards, a live countdown and a WhatsApp RSVP, in Hindi and English."/><link rel="canonical" href="https://aaiyeji.in/to-chintan-aishwarya-wedding"/><link rel="alternate" hrefLang="en" href="https://aaiyeji.in/to-chintan-aishwarya-wedding"/><meta property="og:title" content="Chintan &amp; Aishwarya · Lavender Garden Doors — Aaiyeji demo"/><meta property="og:description" content="Carved doors that swing open in 3D, silk curtains that part onto a rose garden, a scratch-to-reveal date, event cards, a live countdown and a WhatsApp RSVP, in Hindi and English."/><meta property="og:url" content="https://aaiyeji.in/to-chintan-aishwarya-wedding"/><meta property="og:locale" content="en_IN"/><meta property="og:image" content="https://aaiyeji.in/to-chintan-aishwarya-wedding/img/og-en.jpg"/><meta property="og:image:alt" content="Chintan &amp; Aishwarya · Lavender Garden Doors — Aaiyeji demo"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Chintan &amp; Aishwarya · Lavender Garden Doors — Aaiyeji demo"/><meta name="twitter:description" content="Carved doors that swing open in 3D, silk curtains that part onto a rose garden, a scratch-to-reveal date, event cards, a live countdown and a WhatsApp RSVP, in Hindi and English."/><meta name="twitter:image" content="https://aaiyeji.in/to-chintan-aishwarya-wedding/img/og-en.jpg"/><link rel="icon" href="/favicon.svg"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Great+Vibes&amp;family=Tiro+Devanagari+Hindi&amp;display=swap"/><link rel="stylesheet" href="/src/style.css"></head><body class="locked"><div hidden=""></div><div><main class="stage">
+    <!-- hero: the garden the curtain opens onto; names write themselves here -->
+    <section class="hero" id="hero">
+      <div class="garden" id="garden"></div>
+      <div class="petals" id="petals" aria-hidden="true"></div>
+      <div class="hero-t">
+        <p class="together" data-k="together"></p>
+        <h1 class="names"><span class="w" data-k="n1"></span><span class="amp w">&amp;</span><span class="w"
+            data-k="n2"></span></h1>
+        <p class="married" data-k="married"></p>
+      </div>
+      <a class="scroll-pill" href="#ganesh" aria-label="Scroll"><i></i></a>
+    </section>
+
+    <!-- after the hero, the illustrated frames ARE the page: each section lives inside an arch -->
+    <div class="paper">
+      <img class="spray l" src="/img/spray.webp" alt="" aria-hidden="true"><img class="spray r" src="/img/spray.webp"
+        alt="" aria-hidden="true">
+      <div class="jhoomars" aria-hidden="true"><img src="/img/jhoomar.webp" alt="" style="--x:3%;--y:-20px;--d:3.8s"><img
+          src="/img/jhoomar.webp" alt="" style="--x:81%;--y:-35px;--d:4.6s"></div>
+      <!-- 1. Ganesh invitation -->
+      <section class="frame g" id="ganesh">
+        <img class="ganesh rv" src="/img/ganesh.webp" alt="">
+        <p class="shri rv" data-k="shri"></p>
+        <p class="shlok rv" data-k="shlok"></p>
+        <p class="lead rv" data-k="blessing"></p>
+        <div class="orn" aria-hidden="true"></div>
+        <h2 class="script nm rv" data-k="n1"></h2>
+        <p class="par rv" data-k="p1"></p>
+        <p class="script amp2 rv">&amp;</p>
+        <h2 class="script nm rv" data-k="n2"></h2>
+        <p class="par rv" data-k="p2"></p>
+        <div class="orn" aria-hidden="true"></div>
+        <p class="date rv" data-k="date"></p>
+        <p class="eyebrow rv" data-k="shubh"></p>
+        <p class="small rv" data-k="venue"></p>
+      </section>
+
+      <!-- 2. scratch to reveal -->
+      <section class="reveal" id="reveal">
+        <p class="eyebrow rv" data-k="std"></p>
+        <h2 class="script h rv" data-k="scratchH"></h2>
+        <div class="orn rv" aria-hidden="true"></div>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <clipPath id="heartClip" clipPathUnits="objectBoundingBox">
+            <path transform="scale(0.0037037 0.0040323)"
+              d="M135 246C62 192 0 142 0 80C0 32 38 0 80 0c26 0 45 13 55 33C145 13 164 0 190 0c42 0 80 32 80 80c0 62-62 112-135 166Z" />
+          </clipPath>
+        </svg>
+        <div class="heart rv" id="heart">
+          <div class="heart-in"><span data-k="rDay"></span><b data-k="rNum"></b><em class="script"
+              data-k="rMonth"></em><span data-k="rYear"></span></div>
+          <canvas id="scratch" aria-label="Scratch to reveal the date"></canvas>
+          <svg class="heart-line" viewBox="-3 -3 276 254" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M135 246C62 192 0 142 0 80C0 32 38 0 80 0c26 0 45 13 55 33C145 13 164 0 190 0c42 0 80 32 80 80c0 62-62 112-135 166Z" />
+          </svg>
+        </div>
+        <p class="small rv" data-k="scratchHint"></p>
+        <button class="btn sage" id="saveDate" type="button" data-k="saveBtn" hidden></button>
+      </section>
+
+      <!-- 3. the celebrations: one frame per function (heading sits in the first) -->
+      <div id="events"></div>
+
+      <!-- 4. countdown: gold arch tiles in a pearl panel -->
+      <section class="forever" id="forever">
+        <header class="sec-head">
+          <p class="eyebrow rv" data-k="foreverE"></p>
+          <h2 class="script h rv" data-k="foreverH"></h2>
+        </header>
+        <div class="cd-panel rv">
+          <div class="tiles" id="cd">
+            <div><svg class="arch-t" viewBox="0 0 100 132" aria-hidden="true">
+                <path class="o"
+                  d="M6 126V50Q6 40 16 38Q18 26 30 24Q36 10 50 4Q64 10 70 24Q82 26 84 38Q94 40 94 50V126Z" />
+                <path class="i"
+                  d="M13 120V53Q13 45 21 44Q23 33 34 31Q39 19 50 13Q61 19 66 31Q77 33 79 44Q87 45 87 53V120Z" />
+              </svg><b>00</b><span data-k="d"></span></div>
+            <div><svg class="arch-t" viewBox="0 0 100 132" aria-hidden="true">
+                <path class="o"
+                  d="M6 126V50Q6 40 16 38Q18 26 30 24Q36 10 50 4Q64 10 70 24Q82 26 84 38Q94 40 94 50V126Z" />
+                <path class="i"
+                  d="M13 120V53Q13 45 21 44Q23 33 34 31Q39 19 50 13Q61 19 66 31Q77 33 79 44Q87 45 87 53V120Z" />
+              </svg><b>00</b><span data-k="h"></span></div>
+            <div><svg class="arch-t" viewBox="0 0 100 132" aria-hidden="true">
+                <path class="o"
+                  d="M6 126V50Q6 40 16 38Q18 26 30 24Q36 10 50 4Q64 10 70 24Q82 26 84 38Q94 40 94 50V126Z" />
+                <path class="i"
+                  d="M13 120V53Q13 45 21 44Q23 33 34 31Q39 19 50 13Q61 19 66 31Q77 33 79 44Q87 45 87 53V120Z" />
+              </svg><b>00</b><span data-k="m"></span></div>
+            <div><svg class="arch-t" viewBox="0 0 100 132" aria-hidden="true">
+                <path class="o"
+                  d="M6 126V50Q6 40 16 38Q18 26 30 24Q36 10 50 4Q64 10 70 24Q82 26 84 38Q94 40 94 50V126Z" />
+                <path class="i"
+                  d="M13 120V53Q13 45 21 44Q23 33 34 31Q39 19 50 13Q61 19 66 31Q77 33 79 44Q87 45 87 53V120Z" />
+              </svg><b>00</b><span data-k="s"></span></div>
+          </div>
+        </div>
+        <p class="until rv" data-k="until"></p>
+      </section>
+
+      <!-- 5. moments (hidden until photos exist) -->
+      <section class="moments" id="moments" hidden>
+        <header class="sec-head">
+          <p class="eyebrow rv" data-k="momentsE"></p>
+          <h2 class="script h rv" data-k="momentsH"></h2>
+        </header>
+        <div class="gallery rv">
+          <div class="slides" id="slides"></div>
+          <img class="pframe" src="/img/photo-frame.webp" alt="" aria-hidden="true">
+          <button class="nav prev" type="button" aria-label="Previous photo">‹</button>
+          <button class="nav next" type="button" aria-label="Next photo">›</button>
+        </div>
+        <p class="caption script" id="caption"></p>
+        <div class="dots" id="dots"></div>
+      </section>
+
+      <!-- 6. RSVP -->
+      <form class="frame c form" id="form">
+        <p class="eyebrow rv" data-k="rsvpE"></p>
+        <h2 class="script h rv" data-k="rsvpH"></h2>
+        <p class="lead rv" data-k="rsvpP"></p>
+        <label class="rv"><span data-k="fName"></span><input name="n" required autocomplete="name"></label>
+        <label class="rv"><span data-k="fPhone"></span><input name="p" type="tel" inputmode="tel"
+            autocomplete="tel"></label>
+        <fieldset class="rv">
+          <legend data-k="fAtt"></legend>
+          <div class="toggle"><label><input type="radio" name="a" value="yes" checked><span
+                data-k="fYes"></span></label><label><input type="radio" name="a" value="no"><span
+                data-k="fNo"></span></label></div>
+        </fieldset>
+        <label class="rv"><span data-k="fGuests"></span>
+          <div class="stepper"><button type="button" data-step="-1" aria-label="Fewer">−</button><input name="g"
+              type="number" min="1" max="20" value="1" inputmode="numeric"><button type="button" data-step="1"
+              aria-label="More">+</button></div>
+        </label>
+        <label class="rv"><span data-k="fMsg"></span><textarea name="m" rows="3" data-ph="fMsgPh"></textarea></label>
+        <button class="btn sage rv" type="submit" data-k="fSend"></button>
+      </form>
+
+      <!-- 7. thank you: text on the paper, the garden path closes the page -->
+      <section class="thanks" id="thanks">
+        <header class="sec-head">
+          <p class="eyebrow rv" data-k="thanksE"></p>
+          <h2 class="script h rv" data-k="thanksH"></h2>
+          <div class="orn rv" aria-hidden="true"></div>
+        </header>
+        <p class="lead rv" data-k="thanksP"></p>
+        <p class="small rv" data-k="withLove"></p>
+        <p class="script couple rv"><span data-k="n1"></span> &amp; <span data-k="n2"></span></p>
+        <p class="small rv" data-k="fam"></p>
+        <div class="thanks-scene">
+          <footer class="credit"><span>Designed with <i aria-label="love">♥</i> by <a href="https://aaiyeji.in" target="_blank" rel="noopener">aaiyeji.in</a></span></footer>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="flutter" aria-hidden="true"></div>
+  <button class="music off" id="music" data-pause="Pause music" type="button" aria-label="Play wedding music" aria-pressed="false" hidden><i
+      aria-hidden="true">♫</i></button>
+  <audio id="audio" src="/audio/music.mp3" loop preload="none"></audio>
+
+  <!-- intro: doors -> curtain -> garden. Everything is code; art comes from img/ -->
+  <div id="intro">
+    <div class="curtain" id="curtain">
+      <canvas id="drape" aria-hidden="true"></canvas>
+      <div class="valance"></div>
+    </div>
+    <div class="doors" id="doors">
+      <i class="gaplight"></i>
+      <div class="leaf l"><i class="shade"></i><i class="edge"></i><i class="back"></i></div>
+      <div class="leaf r"><i class="shade"></i><i class="edge"></i><i class="back"></i></div>
+      <i class="seamlight"></i>
+      <div class="medal"><span data-k="tap"></span></div>
+    </div>
+  </div></div><script type="module" src="/src/main.js"></script></body></html>

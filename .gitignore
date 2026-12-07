@@ -36,3 +36,10 @@ next-env.d.ts
 
 # Graphify code graph (local, rebuilt by hooks)
 graphify-out/
+
+# standalone invite apps (built output is committed in public/)
+/standalone/*/.next/
+/standalone/*/out/
+/standalone/*/node_modules/
+/standalone/*/.turbo/
+/standalone/*/data/

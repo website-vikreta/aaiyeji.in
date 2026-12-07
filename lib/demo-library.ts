@@ -2,16 +2,16 @@
  * The public demo library - every invitation experience Aaiyeji can show.
  * Template demos come from lib/invitation-demos.ts; the Rutika & Abhishek
  * site is the real client build served at /to-rutika-abhishek-wedding.
- * The thirteen demo invitations are registered in invites/demo and rendered by
- * the normal /to-{slug} invite route.
+ * The thirteen demo invitations are standalone apps (standalone/{slug}), built
+ * into public/to-{slug} and served by the rewrites in next.config.ts.
  */
 
 import { invitationDemos, getMainEvent, type DemoTheme } from "./invitation-demos";
 import { formatLongDate } from "./utils";
-import { clientSites } from "@/invites/demo/library";
+import { clientSites } from "@/lib/client-sites";
 
 export { clientSites };
-export type { ClientSite } from "@/invites/demo/library";
+export type { ClientSite } from "@/lib/client-sites";
 
 export interface DemoSite {
   slug: string;
@@ -63,20 +63,20 @@ export const rutikaSite = {
   marathiHref: "/to-rutika-abhishek-wedding",
   pathLabel: "aaiyeji.in/to-rutika-abhishek-wedding/en",
   pathLabelMarathi: "aaiyeji.in/to-rutika-abhishek-wedding",
-  image: "/invite/rutika-abhishek-wedding/images/og-cover-en.jpg",
+  image: "/to-rutika-abhishek-wedding/images/og-cover-en.jpg",
   imageAlt:
     "Rutika and Abhishek walking hand in hand towards a marigold-covered mandap at Star Lawns, Bhusawal",
   gallery: [
     {
-      src: "/invite/rutika-abhishek-wedding/images/02-hero-feet-720.webp",
+      src: "/to-rutika-abhishek-wedding/images/02-hero-feet-720.webp",
       alt: "The couple’s feet and anklets beside a brass bowl of rose petals",
     },
     {
-      src: "/invite/rutika-abhishek-wedding/images/05-mandap-sunset-720.webp",
+      src: "/to-rutika-abhishek-wedding/images/05-mandap-sunset-720.webp",
       alt: "The wedding mandap glowing at sunset",
     },
     {
-      src: "/invite/rutika-abhishek-wedding/images/07-venue-lawns-720.webp",
+      src: "/to-rutika-abhishek-wedding/images/07-venue-lawns-720.webp",
       alt: "The lawns at Star Lawns, Bhusawal",
     },
   ],
