@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-jakarta: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --burgundy: #401313;
+  --maroon: #291010;
+  --gold: #C9A45C;
+  --champagne: #E5C994;
+  --warm-brown: #70503A;
+  --cream: #F5EAD5;
+  --beige: #D8C5A2;
+}
+
+html,
+body {
+  background-color: #291010;
+  color: #F5EAD5;
+  overflow-x: hidden;
+}
+
+/* Heritage architectural wall & warm candlelight ambiance */
+.palace-backdrop {
+  background-color: #291010;
+  background-image:
+    radial-gradient(ellipse 75% 40% at 50% 0%, rgba(201, 164, 92, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 15% 35%, rgba(64, 19, 19, 0.85) 0%, transparent 75%),
+    radial-gradient(ellipse 60% 50% at 85% 65%, rgba(112, 80, 58, 0.22) 0%, transparent 75%);
+}
+
+/* Ornamental gold hairline frame */
+.heritage-frame {
+  background: linear-gradient(180deg, rgba(64, 19, 19, 0.92) 0%, rgba(41, 16, 16, 0.96) 100%);
+  box-shadow:
+    0 24px 70px -16px rgba(10, 3, 3, 0.78),
+    inset 0 0 0 1px rgba(201, 164, 92, 0.35);
+}
+
+/* Subtle gold scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #291010;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 164, 92, 0.4);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 164, 92, 0.75);
+}

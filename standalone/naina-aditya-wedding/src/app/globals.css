@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --cinema-cream: #fbf4e6;
+  --ticket-buff: #f6e6cb;
+  --midnight-reel: #421223;
+  --midnight-soft: #591c31;
+  --marquee-gold: #e6a825;
+  --poster-red: #c42f33;
+  --poster-red-deep: #961e22;
+  --rail-mint: #1d635d;
+  --reel-ink: #2b1518;
+  --reel-muted: #684945;
+}
+
+@theme inline {
+  --color-cinema-cream: var(--cinema-cream);
+  --color-ticket-buff: var(--ticket-buff);
+  --color-midnight-reel: var(--midnight-reel);
+  --color-midnight-soft: var(--midnight-soft);
+  --color-marquee-gold: var(--marquee-gold);
+  --color-poster-red: var(--poster-red);
+  --color-poster-red-deep: var(--poster-red-deep);
+  --color-rail-mint: var(--rail-mint);
+  --color-reel-ink: var(--reel-ink);
+  --color-reel-muted: var(--reel-muted);
+  --font-poster: var(--font-abril);
+  --font-script: var(--font-great-vibes);
+  --font-display: var(--font-lora);
+  --font-ticket: var(--font-space-mono);
+  --font-sans: var(--font-lora);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #fbf4e6;
+  color: var(--reel-ink);
+  font-family: var(--font-lora), Georgia, serif;
+  overflow-x: hidden;
+}
+
+/* One Unified Continuous Surface From Top to Bottom */
+.continuous-express-backdrop {
+  background-color: #fbf4e6;
+  background-image:
+    radial-gradient(ellipse 80% 35% at 50% 0%, rgba(230, 168, 37, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 65% 45% at 14% 32%, rgba(29, 99, 93, 0.07) 0%, transparent 72%),
+    radial-gradient(ellipse 70% 45% at 86% 62%, rgba(196, 47, 51, 0.08) 0%, transparent 72%),
+    radial-gradient(ellipse 75% 40% at 50% 96%, rgba(230, 168, 37, 0.15) 0%, transparent 70%);
+}
+
+@keyframes vinylSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl-slow {
+  animation: vinylSpin 16s linear infinite;
+}
+
+@keyframes chugTrack {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.animate-chug {
+  animation: chugTrack 0.75s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fbf4e6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #e6a825, #c42f33);
+  border-radius: 999px;
+}
