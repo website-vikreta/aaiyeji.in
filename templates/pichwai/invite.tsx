@@ -21,6 +21,11 @@ const Chev = () => (
     <path d="m8.25 4.5 7.5 7.5-7.5 7.5" />
   </svg>
 );
+const Phone = () => (
+  <svg {...svg} strokeWidth={1.6}>
+    <path d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+  </svg>
+);
 const Cue = () => (
   <svg {...svg} strokeWidth={1.6}>
     <path d="m6 9 6 6 6-6" />
@@ -82,8 +87,8 @@ export function Invite({ invite, lang, base, other }: Props) {
   );
   const c = invite.langs[lang];
   const eventMeta = invite.events;
-  const dir = (
-    <a className="dir" href={invite.mapsUrl} target="_blank" rel="noopener">
+  const Dir = ({ href }: { href: string }) => (
+    <a className="dir" href={href} target="_blank" rel="noopener">
       <Pin />
       <span>{c.directions}</span>
       <Chev />
@@ -145,7 +150,7 @@ export function Invite({ invite, lang, base, other }: Props) {
         {c.days.map((d, di) => (
           <div className="day" key={d}>
             <p className="cap gold r">{d}</p>
-            <div className="grid">
+            <div className="grid" style={{ "--n": eventMeta.filter((m) => m.day === di).length } as CSSProperties}>
               {c.events.map((e, i) =>
                 eventMeta[i].day === di ? (
                   <div key={e.n} className={`ev r${eventMeta[i].key ? " key" : ""}`}>
@@ -164,8 +169,24 @@ export function Invite({ invite, lang, base, other }: Props) {
           <p className="cap gold">{c.venue}</p>
           <h4 className="script sm">{c.venueName}</h4>
           <p className="cap small">{c.venueAddr}</p>
-          {dir}
+          <Dir href={invite.mapsUrl} />
         </div>
+        {invite.home && c.home && (
+          <div className="vbox r">
+            <p className="cap gold">{c.home.title}</p>
+            <h4 className="script sm">{c.home.name}</h4>
+            <p className="cap small">{c.home.addr}</p>
+            <p className="tel">
+              {invite.home.phones.map((p) => (
+                <a key={p} href={`tel:${p.replace(/\s/g, "")}`}>
+                  <Phone />
+                  {p}
+                </a>
+              ))}
+            </p>
+            <Dir href={invite.home.mapsUrl} />
+          </div>
+        )}
       </Sec>
 
       <Sec cls="note" deco={[...leaves, <Img key="c" n="cows-a" c="cows" />]}>
@@ -196,20 +217,36 @@ export function Invite({ invite, lang, base, other }: Props) {
           <Flies key="f" />,
         ]}
       >
-        <p className="cap gold r">{c.joinUs}</p>
-        {c.welcomers.length > 0 && (
+        {c.manuhar ? (
           <>
-            <h3 className="script r">{c.welcome}</h3>
-            <p className="cap small dim r">
-              <Lines items={c.welcomers} />
+            <h3 className="script r">{c.manuhar.title}</h3>
+            <p className="r">
+              <Lines items={c.manuhar.lines} />
             </p>
-            <hr className="rule" />
-            <p className="cap gold r">{c.venue}</p>
+            <p className="cap gold r">{c.manuhar.ask}</p>
+            <div className="blank r" aria-hidden="true" />
+            <p className="cap small r">{c.manuhar.names.join(" · ")}</p>
+          </>
+        ) : (
+          <>
+            <p className="cap gold r">{c.joinUs}</p>
+            {c.welcomers.length > 0 && (
+              <>
+                <h3 className="script r">{c.welcome}</h3>
+                <p className="cap small dim r">
+                  <Lines items={c.welcomers} />
+                </p>
+                <hr className="rule" />
+                <p className="cap gold r">{c.venue}</p>
+              </>
+            )}
+            <h4 className="script sm r">{c.venueName}</h4>
+            <p className="cap small r">{c.venueAddr}</p>
+            <div className="r">
+              <Dir href={invite.mapsUrl} />
+            </div>
           </>
         )}
-        <h4 className="script sm r">{c.venueName}</h4>
-        <p className="cap small r">{c.venueAddr}</p>
-        <div className="r">{dir}</div>
       </Sec>
 
       <Sec cls="thanks night" deco={[...leavesTop, <Flies key="f" />, <Img key="r" n="raas-arc" c="raasb" />]}>

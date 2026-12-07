@@ -7,14 +7,16 @@ const invite: PichwaiInvite = {
   template: "pichwai",
   // Google Maps pin for the venue (shared by the family; same venue for every function)
   mapsUrl: "https://maps.app.goo.gl/WcC7x8ozoKYXy7Q57",
+  // family home (Vijaykumar Natvarlal Shah), shown under the venue
+  home: { mapsUrl: "https://maps.app.goo.gl/a8tizjSMcUpWeEoU9", phones: ["+91 70160 83143", "+91 92650 36665"] },
   // one entry per event, same order as `events` in each language: day index, key = the wedding itself (highlighted)
   events: [
     { day: 0 }, // Ganesh Sthapna
+    { day: 0 }, // Haldi
     { day: 0 }, // Grah Shanti
     { day: 0 }, // Sangeet
-    { day: 1 }, // Haldi
     { day: 1, key: true }, // Wedding
-    { day: 1 }, // Reception
+    { day: 1 }, // Swaruchi Bhojan
   ],
   // first language is the default page, the second one lives at /en
   langs: {
@@ -29,11 +31,11 @@ const invite: PichwaiInvite = {
       days: ["सोमवार, 1 फ़रवरी 2027", "मंगलवार, 2 फ़रवरी 2027"],
       events: [
         { n: "गणेश स्थापना", t: "सुबह 9:30" },
+        { n: "हल्दी", t: "सुबह 10:30" },
         { n: "ग्रह शांति", t: "सुबह 11:30" },
         { n: "संगीत", t: "रात 8:00" },
-        { n: "हल्दी", t: "सुबह 10:30" },
         { n: "शुभ विवाह", t: "दोपहर 12:39" },
-        { n: "स्वागत समारोह", t: "दोपहर 1:00" },
+        { n: "स्वरुचि भोजन", t: "दोपहर 1:00" },
       ],
       gratitude: "आभार सहित",
       noteTitle: "एक छोटा संदेश",
@@ -47,6 +49,13 @@ const invite: PichwaiInvite = {
       venueName: "कच्छ कड़वा समाज की वाडी",
       venueAddr: "उमा पार्क भवन, महावीर टर्निंग पॉइंट के पास, भरूच–अंकलेश्वर गोल्डन ब्रिज रोड, अंकलेश्वर, गुजरात",
       directions: "View Location",
+      home: { title: "निवास स्थान", name: "विजयकुमार नटवरलाल शाह", addr: "S2/102, अक्षर आइकन, गोल्डन ब्रिज रोड, अंकलेश्वर, भरूच, गुजरात – 393010" },
+      manuhar: {
+        title: "मीठी मनुहार",
+        lines: ["तारीख लिखी है तन से, महीना लिखा है मन से,", "साल लिखा है स्नेह से, प्रसंगों में पधारना प्रेम से।"],
+        ask: "हमारे भाई, काका और मामा की शादी में पधारना ज़रूर, हाँ ना!",
+        names: ["श्रेयांश", "जिया", "कविश", "नैन्सी", "विवान", "मुरली", "महिमा", "अंजली", "अंशा", "देवांश", "सुमित", "अमित"],
+      },
       thanks: "हार्दिक आभार",
       aavjo: "पधारिए, आपका हार्दिक स्वागत है",
       thanksText: ["आपकी उपस्थिति और आशीर्वाद हमारे लिए अनमोल है।"],
@@ -70,11 +79,11 @@ const invite: PichwaiInvite = {
       days: ["Monday, 1 February 2027", "Tuesday, 2 February 2027"],
       events: [
         { n: "Ganesh Sthapna", t: "9:30 AM" },
+        { n: "Haldi", t: "10:30 AM" },
         { n: "Grah Shanti", t: "11:30 AM" },
         { n: "Sangeet", t: "8:00 PM" },
-        { n: "Haldi", t: "10:30 AM" },
         { n: "Wedding", t: "12:39 PM" },
-        { n: "Reception", t: "1:00 PM" },
+        { n: "Swaruchi Bhojan", t: "1:00 PM" },
       ],
       gratitude: "With gratitude",
       noteTitle: "A Little Note",
@@ -88,6 +97,13 @@ const invite: PichwaiInvite = {
       venueName: "Kutch Kadva Samaj's Wadi",
       venueAddr: "Uma Park Bhavan, Near Mahavir Turning Point, Bharuch–Ankleshwar Golden Bridge Road, Ankleshwar, Gujarat",
       directions: "Click for location",
+      home: { title: "Residence", name: "Vijaykumar Natvarlal Shah", addr: "S2/102, Akshar Icon, Golden Bridge Road, Ankleshwar, Bharuch, Gujarat – 393010" },
+      manuhar: {
+        title: "Sweet Request",
+        lines: ["The date is written with the body, the month with the mind,", "the year with affection. Please come to the occasions with love."],
+        ask: "Please do come to the wedding of our brother, Kaka and Mama!",
+        names: ["Shreyansh", "Jiya", "Kavish", "Nancy", "Vivan", "Murli", "Mahima", "Anjali", "Ansha", "Devansh", "Sumit", "Amit"],
+      },
       thanks: "With Heartfelt Gratitude",
       aavjo: "Aavjo! We can't wait to celebrate with you",
       thanksText: ["Your presence and blessings will mean the world to us."],

@@ -21,6 +21,10 @@ export type PichwaiText = InviteText & {
   venueName: string;
   venueAddr: string;
   directions: string;
+  /** optional second address under the venue (e.g. the family home); needs `home` on the invite */
+  home?: { title: string; name: string; addr: string };
+  /** optional "manuhar" (sweet request from the little ones) that replaces the venue in the night "join us" scene */
+  manuhar?: { title: string; lines: string[]; ask: string; names: string[] };
   thanks: string;
   aavjo: string;
   thanksText: string[];
@@ -36,6 +40,8 @@ export type PichwaiText = InviteText & {
 export type PichwaiInvite = {
   template: "pichwai";
   mapsUrl: string;
+  /** family home: Google Maps pin + phone numbers ("+91 98765 43210"), shown with each language's `home` text */
+  home?: { mapsUrl: string; phones: string[] };
   /** one per event, same order as `events` in each language: day index, key = the wedding itself */
   events: { day: number; key?: boolean }[];
   /** first key is the default page (/to-{slug}), any other is /to-{slug}/{lang} */

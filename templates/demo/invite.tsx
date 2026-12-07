@@ -14,6 +14,7 @@ const loaders = {
   "kiara-rohan-jaipur-wedding": () => import("./kiara-rohan-jaipur-wedding/page"),
   "aarya-siddharth-wedding": () => import("./aarya-siddharth-wedding/page"),
   "chintan-aishwarya-wedding": () => import("./chintan-aishwarya-wedding/page"),
+  "ragi-saurabh-wedding": () => import("./ragi-saurabh-wedding/page"),
 } satisfies Record<DemoInvite["demo"], () => Promise<{ default: ComponentType }>>;
 
 /** The selected demo's own CSS is inlined by the invite layout. */
