@@ -13,11 +13,12 @@ export const DEMO_SLUGS = [
   "kiara-rohan-jaipur-wedding",
   "aarya-siddharth-wedding",
   "chintan-aishwarya-wedding",
+  "ragi-saurabh-wedding",
 ] as const;
 
 export type DemoSlug = (typeof DEMO_SLUGS)[number];
 
-/** One of the twelve demo invitations. The design is a full page, not a text template. */
+/** One of the thirteen demo invitations. The design is a full page, not a text template. */
 export type DemoInvite = {
   template: "demo";
   demo: DemoSlug;
@@ -29,6 +30,8 @@ export type DemoInvite = {
   /** Any remote font stylesheet the original page used. */
   fontLinks?: string[];
   themeColor: string;
+  /** Canonical page path for previews served under /preview (defaults to /to-{slug}). */
+  canonical?: string;
   icon: string;
   langs: { en: InviteText };
 };

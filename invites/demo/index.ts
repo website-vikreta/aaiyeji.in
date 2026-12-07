@@ -11,6 +11,7 @@ import meeraKarthik from "./meera-karthik-wedding";
 import nainaAditya from "./naina-aditya-wedding";
 import saeeAtharva from "./saee-atharva-wedding";
 import swanandiAarav from "./swanandi-aarav-wedding";
+import ragiSaurabh from "./ragi-saurabh-wedding";
 
 /** Every demo invitation, by slug. The design lives in templates/demo/{slug}. */
 export const demoInvites: Record<string, DemoInvite> = {
@@ -26,4 +27,5 @@ export const demoInvites: Record<string, DemoInvite> = {
   "naina-aditya-wedding": nainaAditya,
   "saee-atharva-wedding": saeeAtharva,
   "swanandi-aarav-wedding": swanandiAarav,
+  "ragi-saurabh-wedding": ragiSaurabh,
 };
