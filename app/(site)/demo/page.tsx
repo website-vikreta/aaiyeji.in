@@ -27,12 +27,12 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Demo library: open a real invitation",
   description:
-    "Open live Aaiyeji invitations: the Heritage, Garden and Modern styles, a real client wedding site and eleven themed demos. Real pages, one beautiful link.",
+    "Open live Aaiyeji invitations: the Heritage, Garden and Modern styles, a real client wedding site and twelve themed demos. Real pages, one beautiful link.",
   alternates: { canonical: "/demo" },
   openGraph: {
     title: "Aaiyeji demo library: open a real invitation",
     description:
-      "Fifteen live invitation experiences built by Aaiyeji. Open a demo, tap through the pages, and see how your story could feel.",
+      "Sixteen live invitation experiences built by Aaiyeji. Open a demo, tap through the pages, and see how your story could feel.",
     url: "/demo",
   },
 };
@@ -63,8 +63,8 @@ export default function DemoLibraryPage() {
                 Step inside the <em className="italic text-wine">celebration.</em>
               </h1>
               <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-ink/70 sm:text-base">
-                Fifteen live invitation websites: three signature styles, one real client
-                celebration and eleven themed prototypes. Open any demo, tap through the pages,
+                Sixteen live invitation websites: three signature styles, one real client
+                celebration and twelve themed prototypes. Open any demo, tap through the pages,
                 and see how your own story could feel.
               </p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:items-center">
@@ -188,7 +188,7 @@ export default function DemoLibraryPage() {
           <Container>
             <SectionHeading
               eyebrow="The prototype collection"
-              title="Eleven more celebrations. Eleven personal links."
+              title="Twelve more celebrations. Twelve personal links."
               description="Each of these is a complete invitation experience, built from a distinct theme and served at its own client-style link. Open one and explore the full experience."
             />
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
