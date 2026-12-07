@@ -10,7 +10,7 @@ const rawWhatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "";
 /** Country code + digits only (10–15 digits). Empty when not configured. */
 const whatsappNumber = rawWhatsapp.replace(/\D/g, "");
 
-/** Readable form of the configured number, e.g. +91 99704 45198. */
+/** Readable form of the configured number, e.g. +91 84858 85141. */
 const whatsappDisplay = (() => {
   if (!whatsappNumber) return "";
   if (whatsappNumber.startsWith("91") && whatsappNumber.length === 12) {
