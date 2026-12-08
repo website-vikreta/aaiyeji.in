@@ -24,6 +24,33 @@
   --font-devanagari: var(--font-notodev), "Noto Serif Devanagari", "Noto Sans Devanagari", Mangal, serif;
 }
 
+/* New site design (components/site): its own colour names and invitation-card fonts. */
+@theme {
+  --color-cream: #faf5ef;
+  --color-ink-soft: #77606a;
+  --color-plum: #4a1529;
+  --color-coral: #70233f;
+  --color-marigold: #c99b50;
+  --color-lilac: #f4e4e1;
+  --color-leaf: #a5566d;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-deva: var(--font-tiro), serif;
+}
+
+/* Marketing pages wrap in .studio: the design's ink and hairline shades, cream page.
+   Invitation pages keep the brand tokens untouched. */
+.studio {
+  --aaiyeji-ink: #3b1a28;
+  --aaiyeji-line: #eadfd3;
+  --font-brand: var(--font-bricolage);
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+.studio ::selection {
+  background: var(--color-coral);
+  color: #fff;
+}
+
 /* ---------- Base ---------- */
 
 html {
@@ -47,13 +74,12 @@ body {
   letter-spacing: -0.01em;
 }
 
-h1,
-h2,
-h3 {
+/* Invitation demos only: the marketing site follows the studio design's natural line breaks. */
+:is(.theme-royal, .theme-floral, .theme-minimal) :is(h1, h2, h3) {
   text-wrap: balance;
 }
 
-p {
+:is(.theme-royal, .theme-floral, .theme-minimal) p {
   text-wrap: pretty;
 }
 
@@ -194,3 +220,75 @@ div[id="enquire"] {
     transform: none;
   }
 }
+
+/* ---------- Studio UI (ported from aaiyeji-studio) ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes prefilled {
+  0% { box-shadow: 0 0 0 0 rgb(112 35 63 / 0.45); background-color: #f8ecef; }
+  100% { box-shadow: 0 0 0 10px rgb(112 35 63 / 0); background-color: #fff; }
+}
+
+/* Enquiry dialog: rise + fade in, backdrop fades (allow-discrete keeps the exit animated too). */
+.enquiry-dialog {
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), overlay 0.35s allow-discrete, display 0.35s allow-discrete;
+}
+.enquiry-dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .enquiry-dialog[open] {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+}
+.enquiry-dialog::backdrop {
+  transition: opacity 0.35s ease, overlay 0.35s allow-discrete, display 0.35s allow-discrete;
+  opacity: 0;
+}
+.enquiry-dialog[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .enquiry-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .enquiry-dialog,
+  .enquiry-dialog::backdrop {
+    transition: none;
+  }
+}
+
+/* Hero mandalas: very slow turn, opposite directions. */
+.hero-mandala {
+  animation: spin 140s linear infinite;
+}
+.hero-mandala--rev {
+  animation-direction: reverse;
+}
+@keyframes spin {
+  to { rotate: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-mandala { animation: none; }
+}
+
+/* Tailwind 4 resets buttons to the default cursor; every clickable control gets the hand. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select,
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+}
+
+
