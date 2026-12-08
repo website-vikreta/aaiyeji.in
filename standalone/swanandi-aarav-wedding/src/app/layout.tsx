@@ -51,6 +51,8 @@ export default function RootLayout({
       className={`${playfair.variable} ${cormorant.variable} ${jakarta.variable} ${devanagari.variable}`}
     >
       <body className="antialiased selection:bg-[#EA580C]/25 selection:text-[#3E190E]">
+        {/* Not metadata.alternates: trailingSlash would append "/" to the canonical */}
+        <link rel="canonical" href="https://aaiyeji.in/to-swanandi-aarav-wedding" />
         {children}
       </body>
     </html>

@@ -49,6 +49,8 @@ export default function RootLayout({
       className={`${bodoni.variable} ${greatVibes.variable} ${rozha.variable} ${jost.variable} antialiased`}
     >
       <body className="min-h-screen bg-honey-ivory text-espresso-ink selection:bg-rani-magenta selection:text-honey-ivory">
+        {/* Not metadata.alternates: trailingSlash would append "/" to the canonical */}
+        <link rel="canonical" href="https://aaiyeji.in/to-saee-atharva-wedding" />
         {children}
       </body>
     </html>
