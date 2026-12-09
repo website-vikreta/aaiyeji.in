@@ -6,7 +6,12 @@ import type { NextConfig } from "next";
 // (see README). These rewrites serve its static pages at the public URLs.
 
 // Hindi/Marathi default page + English at /en (Vite builds: index.html and en/index.html)
-const twoLanguageInvites = ["rutika-abhishek-wedding", "abhishek-rutika-wedding", "dhaval-vaishali-wedding"];
+const twoLanguageInvites = [
+  "rutika-abhishek-wedding",
+  "abhishek-rutika-wedding",
+  "dhaval-vaishali-wedding",
+  "leena-vijay-wedding",
+];
 
 // One page that serves both /to-{slug} and the /en link (Next static exports and Vite builds)
 const singlePageInvites = [
