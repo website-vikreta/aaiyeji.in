@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, MessageCircle } from "lucide-react";
+import { Menu } from "lucide-react";
 import { navLinks, hasWhatsApp, whatsappLink } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/ui/container";
 import { ButtonLink } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { MobileNav } from "@/components/layout/mobile-nav";
 
 export function SiteHeader() {
@@ -25,7 +26,7 @@ export function SiteHeader() {
 
   return (
     <>
-      {/* Announcement strip — a restrained brand statement, no fake urgency */}
+      {/* Announcement strip, a restrained brand statement, no fake urgency */}
       <div className="bg-deep px-4 py-2 text-center">
         <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-ivory/80 sm:text-[11px]">
           Thoughtfully crafted digital invitations for life’s most meaningful celebrations.
@@ -39,7 +40,7 @@ export function SiteHeader() {
         )}
       >
         <Container className="flex h-16 items-center justify-between gap-4">
-          <Link href="/" aria-label="Aaiyeji — home" className="shrink-0">
+          <Link href="/" aria-label="Aaiyeji home" className="shrink-0">
             <Logo symbolClassName="h-8 w-8 sm:h-9 sm:w-9" />
           </Link>
 
@@ -65,9 +66,9 @@ export function SiteHeader() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat on WhatsApp"
-                className="hidden rounded-full border border-sage/50 p-2.5 text-sage transition-colors hover:bg-sage/10 lg:inline-flex"
+                className="hidden rounded-full border border-[#128C7E]/30 p-2.5 text-[#128C7E] transition-colors hover:bg-[#128C7E]/10 lg:inline-flex"
               >
-                <MessageCircle className="h-4.5 w-4.5" aria-hidden="true" />
+                <WhatsAppIcon className="h-4.5 w-4.5" />
               </a>
             ) : null}
             <span className="hidden sm:inline-flex">

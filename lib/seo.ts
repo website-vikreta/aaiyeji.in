@@ -1,0 +1,200 @@
+/**
+ * SEO for the Aaiyeji site (not the invitations, see standalone/):
+ * page metadata and schema.org JSON-LD, built from the same data the pages
+ * render (pricing, FAQs, site config) so search engines and AI assistants
+ * always read the facts visitors see.
+ */
+
+import type { Metadata } from "next";
+import { siteConfig, hasEmail, hasWhatsApp } from "@/lib/site-config";
+import { packages } from "@/lib/pricing";
+import type { Faq } from "@/lib/faqs";
+
+const SITE = siteConfig.url;
+const abs = (path: string) => `${SITE}${path}`;
+
+export const ORG_ID = `${SITE}/#organization`;
+export const WEBSITE_ID = `${SITE}/#website`;
+/** Stable raster logo for Google (needs >= 112px, not an SVG). */
+export const LOGO_PATH = "/brand-assets/aaiyeji-logo-512.png";
+
+const robots: Metadata["robots"] = {
+  index: true,
+  follow: true,
+  googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+};
+
+/**
+ * Metadata for one site page. `title` goes through the layout template
+ * ("{title} · Aaiyeji") unless `absoluteTitle` is set.
+ */
+export function pageMetadata({
+  title,
+  description,
+  path,
+  keywords,
+  absoluteTitle = false,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  keywords?: string[];
+  absoluteTitle?: boolean;
+}): Metadata {
+  const fullTitle = absoluteTitle ? title : `${title} · ${siteConfig.name}`;
+  return {
+    title: absoluteTitle ? { absolute: title } : title,
+    description,
+    keywords,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      siteName: siteConfig.name,
+      locale: "en_IN",
+      url: path,
+      title: fullTitle,
+      description,
+    },
+    twitter: { card: "summary_large_image", title: fullTitle, description },
+    robots,
+  };
+}
+
+// ── JSON-LD nodes ────────────────────────────────────────────────────────────
+
+type Node = Record<string, unknown>;
+
+const india = { "@type": "Country", name: "India" };
+
+export function organizationNode(): Node {
+  const sameAs = [siteConfig.instagramUrl].filter(Boolean);
+  return {
+    "@type": "Organization",
+    "@id": ORG_ID,
+    name: siteConfig.name,
+    alternateName: "Aaiyeji.in",
+    url: SITE,
+    logo: { "@type": "ImageObject", url: abs(LOGO_PATH), width: 512, height: 512 },
+    description: siteConfig.description,
+    slogan: siteConfig.tagline,
+    areaServed: india,
+    knowsLanguage: ["en", "hi", "mr", "gu", "pa"],
+    ...(hasEmail ? { email: siteConfig.contactEmail } : {}),
+    ...(hasWhatsApp ? { telephone: `+${siteConfig.whatsappNumber}` } : {}),
+    ...(hasWhatsApp || hasEmail
+      ? {
+          contactPoint: {
+            "@type": "ContactPoint",
+            contactType: "customer service",
+            areaServed: "IN",
+            availableLanguage: ["English", "Hindi", "Marathi"],
+            ...(hasWhatsApp ? { telephone: `+${siteConfig.whatsappNumber}` } : {}),
+            ...(hasEmail ? { email: siteConfig.contactEmail } : {}),
+          },
+        }
+      : {}),
+    ...(sameAs.length ? { sameAs } : {}),
+  };
+}
+
+export function websiteNode(): Node {
+  return {
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    url: SITE,
+    name: siteConfig.name,
+    description: siteConfig.description,
+    inLanguage: "en-IN",
+    publisher: { "@id": ORG_ID },
+  };
+}
+
+export function webPageNode({
+  path,
+  name,
+  description,
+  type = "WebPage",
+  breadcrumb = false,
+}: {
+  path: string;
+  name: string;
+  description: string;
+  type?: "WebPage" | "CollectionPage";
+  breadcrumb?: boolean;
+}): Node {
+  const url = abs(path);
+  return {
+    "@type": type,
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    description,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
+    ...(breadcrumb ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
+  };
+}
+
+/** The invitation-website service, with every package as a priced INR offer. */
+export function serviceNode({
+  path,
+  name,
+  description,
+  serviceType = "Digital invitation website",
+}: {
+  path: string;
+  name: string;
+  description: string;
+  serviceType?: string;
+}): Node {
+  const url = abs(path);
+  return {
+    "@type": "Service",
+    "@id": `${url}#service`,
+    url,
+    name,
+    serviceType,
+    description,
+    provider: { "@id": ORG_ID },
+    areaServed: india,
+    offers: packages.map((p) => ({
+      "@type": "Offer",
+      name: `${p.name} package`,
+      description: `${p.tagline} Delivered in ${p.deliveryHours} hours with ${p.revisions} revision${p.revisions > 1 ? "s" : ""}.`,
+      price: p.price,
+      priceCurrency: "INR",
+      url: `${SITE}/pricing`,
+    })),
+  };
+}
+
+export function faqNode(path: string, items: Faq[]): Node {
+  return {
+    "@type": "FAQPage",
+    "@id": `${abs(path)}#faq`,
+    mainEntity: items.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}
+
+/** crumbs: [name, path][] starting at Home. */
+export function breadcrumbNode(path: string, crumbs: [string, string][]): Node {
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${abs(path)}#breadcrumb`,
+    itemListElement: crumbs.map(([name, p], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      item: abs(p),
+    })),
+  };
+}
+
+export function graph(...nodes: Node[]) {
+  return { "@context": "https://schema.org", "@graph": nodes };
+}

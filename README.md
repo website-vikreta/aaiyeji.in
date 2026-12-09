@@ -44,6 +44,44 @@ tap-to-play feature (no audio is bundled — nothing licensed is available yet).
 
 Try the Royal personalisation: `/demo/royal?to=Sharma%20Family`.
 
+### Client invitation sites
+
+Every invitation is its own standalone app in `standalone/{slug}/`, independent
+of this Next app. Its build output is committed in `public/to-{slug}/` and served
+by the rewrites in `next.config.ts`. Two-language invites (Rutika & Abhishek,
+Abhishek & Rutika, Dhaval & Vaishali) have separate `/to-{slug}` and
+`/to-{slug}/en` pages; the single-page ones serve the same page at both.
+
+| Link | Theme |
+| ---- | ----- |
+| `/to-rutika-abhishek-wedding` | Rutika & Abhishek — the original client wedding |
+| `/to-abhishek-rutika-wedding` | Groom-first variant |
+| `/to-naina-aditya-wedding` | Filmy Express |
+| `/to-meera-kabir-wedding` | Indigo & Terracotta |
+| `/to-meera-karthik-wedding` | Kanjeevaram Kalyanam |
+| `/to-saee-atharva-wedding` | Paithani & Wada |
+| `/to-ananya-kabir-wedding` | Midnight Mosaic |
+| `/to-ananya-vivaan-wedding` | Royal Floral |
+| `/to-swanandi-aarav-wedding` | Shubh Mangal Storybook |
+| `/to-aarohi-arjun-wedding` | Royal Heritage |
+| `/to-kiara-rohan-wedding` | Our Love, On Repeat |
+| `/to-kiara-rohan-jaipur-wedding` | A Postcard From Jaipur |
+| `/to-aarya-siddharth-wedding` | Puneri Royal Scroll |
+| `/to-chintan-aishwarya-wedding` | Lavender Garden Doors (Hindi + English at `/en`) |
+| `/preview/to-ragi-saurabh-wedding` | Bollywood Premiere — Ragi & Saurabh |
+
+| App type | Invites | Edit | Build |
+| -------- | ------- | ---- | ----- |
+| Vite + plain JS | rutika-abhishek, abhishek-rutika, dhaval-vaishali, chintan-aishwarya | `index.html` (+ `en/index.html`), `src/main.js`, `src/style.css`, `public/` | `npm install && npm run build` |
+| Next static export | the 10 other prototypes, ragi-saurabh | `src/` | `npm install && npm run build`, then copy `out/` to `public/to-{slug}/` (ragi-saurabh copies itself to `public/preview/`) |
+| Plain static | aarya-siddharth | `index.html`, `script.js`, `style.css` | copy into `public/to-aarya-siddharth-wedding/` |
+
+Run builds inside `standalone/{slug}/`. New invite: copy the closest app, change
+`base`/`basePath` and `outDir` to the new slug, build, and add its rewrites in
+`next.config.ts`. `lib/client-sites.ts` + `lib/demo-library.ts` feed the cards on `/demo`. RSVP requests from the
+original prototypes are handled by the shared `/api/rsvp` route, which keeps
+each prototype’s seed data and response shape.
+
 ## Environment variables
 
 Copy `.env.example` to `.env.local`. **All variables are optional; never commit
@@ -55,6 +93,8 @@ real values.** The site behaves honestly when they are unset:
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp CTAs + enquiry form destination | Country code + digits only, e.g. `9198XXXXXXXX` |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Contact link in the footer/enquiry section | Real company email |
 | `NEXT_PUBLIC_INSTAGRAM_URL` | Footer social link (shown only when set) | Full profile URL |
+| `NEXT_PUBLIC_GTM_ID` | Google Tag Manager container (GA4 lives inside GTM) | `GTM-XXXXXXX` |
+| `NEXT_PUBLIC_CLARITY_PROJECT_ID` | Microsoft Clarity session replay + heatmaps | Lowercase letters/numbers |
 
 Enquiry form behaviour:
 
@@ -69,6 +109,7 @@ Enquiry form behaviour:
 ```
 app/                    Routes, layout, global styles, SEO (OG image, sitemap, robots)
 components/
+  analytics/            Optional Google Tag Manager + Microsoft Clarity loaders
   layout/               Header (accessible mobile nav), footer
   home/                 Homepage sections (hero, showcase, pricing, FAQs, enquiry…)
   invitation/           Shared invitation template (gate, hero, timeline, RSVP, countdown, share)
@@ -78,14 +119,20 @@ lib/                    Single sources of truth: site-config, pricing, occasions
 brand-assets/           ★ Brand source of truth (editable masters + guidelines)
 public/brand-assets/    Runtime copies served by Next.js (keep in sync — see brand-assets/README.md)
 public/images/demos/    Original SVG gallery artwork for the demos
+standalone/{slug}/      Source of each invitation (own app, own package.json)
+public/to-{slug}/       Built invitation, served at /to-{slug} (rewrites in next.config.ts)
+lib/client-sites.ts     /demo card metadata for the demo invitations
 ```
 
 ### Editing business facts
 
 - **Prices, features, add-ons, delivery times, revisions:** `lib/pricing.ts` only.
 - **Occasions:** `lib/occasions.ts`.
-- **Demo invitations:** `lib/invitation-demos.ts` — add a typed record and its
-  gallery artwork; the route and homepage showcase pick it up automatically.
+- **Signature demos (`/demo/royal`, etc.):** `lib/invitation-demos.ts` — add a
+  typed record and its gallery artwork; the route and homepage showcase pick it
+  up automatically.
+- **Invitations:** edit `standalone/{slug}/`, rebuild it into `public/to-{slug}/`;
+  update the `/demo` cards in `lib/client-sites.ts`.
 - **Brand colours:** `brand-assets/brand-tokens.css` (+ `design-tokens.json`),
   imported by `app/globals.css`. Never hardcode brand colours in components.
 
@@ -103,7 +150,8 @@ for usage, sync commands and status.
 - Delivery timing starts after all required details/assets are received and confirmed.
 - Rush delivery is capacity-dependent, never guaranteed.
 - Demo RSVPs are demonstrations — nothing is sent or stored.
-- No analytics/tracking until a real provider and privacy disclosure exist.
+- Analytics/tracking load only when their env vars are set. Add a privacy
+  disclosure covering Google Tag Manager/GA4 and Microsoft Clarity before launch.
 - Music never autoplays; no copyrighted audio is bundled.
 
 ## Before launch

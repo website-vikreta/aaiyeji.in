@@ -37,7 +37,7 @@ const tierStyles: Record<FeatureTier, string> = {
   Royal: "border-gold/60 bg-gold/10 text-deep",
 };
 
-/** A coded fragment of the guest experience — illustrative, not live data. */
+/** A coded fragment of the guest experience, illustrative, not live data. */
 function InvitationFragment() {
   return (
     <div aria-hidden="true" className="rounded-[1.6rem] border border-gold/40 bg-night p-3 shadow-[0_24px_60px_rgba(53,24,36,0.25)]">
@@ -96,7 +96,7 @@ export function Features() {
             align="left"
             eyebrow="What’s inside"
             title="Everything a guest needs. Nothing they don’t."
-            description="One link carries the whole celebration — from the first welcome to the last dance."
+            description="One link carries the whole celebration, from the first welcome to the last dance."
           />
           <ul className="mt-9 space-y-5">
             {invitationFeatures.map((feature) => {
@@ -125,7 +125,7 @@ export function Features() {
             })}
           </ul>
           <p className="mt-7 text-sm text-ink/55">
-            Features vary by package —{" "}
+            Features vary by package:{" "}
             <a href="#packages" className="font-medium text-wine underline-offset-4 hover:underline">
               see what’s included
             </a>

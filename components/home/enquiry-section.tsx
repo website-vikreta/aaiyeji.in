@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Send, MessageCircle, Mail, Instagram, Copy, Check, AlertCircle } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Send, Mail, Instagram, Copy, Check, AlertCircle } from "lucide-react";
 import { siteConfig, hasWhatsApp, hasEmail, hasInstagram, whatsappLink } from "@/lib/site-config";
 import { packages, getPackage } from "@/lib/pricing";
 import { occasionOptions } from "@/lib/occasions";
@@ -14,6 +14,7 @@ import {
 import { copyText } from "@/lib/utils";
 import { Container } from "@/components/ui/container";
 import { Button, ButtonLink } from "@/components/ui/button";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
 const initialValues: EnquiryValues = {
   name: "",
@@ -30,7 +31,7 @@ const processSteps = [
   "We confirm the quote and timeline before booking.",
 ];
 
-type Status = "idle" | "whatsapp" | "unconfigured";
+type Status = "idle" | "sending" | "sent" | "whatsapp" | "unconfigured";
 
 /** Keep the date field in dd/mm/yyyy while the visitor types digits. */
 function formatDateInput(value: string): string {
@@ -80,13 +81,29 @@ function Field({
 const inputClasses =
   "w-full rounded-lg border border-line bg-ivory/60 px-4 py-3 text-[15px] text-ink placeholder:text-ink/35 transition-colors focus:border-wine focus:bg-paper focus:outline-none";
 
-export function EnquirySection() {
-  const [values, setValues] = useState<EnquiryValues>(initialValues);
+export function EnquirySection({ defaultOccasion = "" }: { defaultOccasion?: string } = {}) {
+  // Occasion landing pages preselect their occasion, also after "Submit another request".
+  const freshValues: EnquiryValues = { ...initialValues, occasion: defaultOccasion };
+  const [values, setValues] = useState<EnquiryValues>(freshValues);
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState(false);
   const [waFallback, setWaFallback] = useState<string | null>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  // After sending, the form is swapped for a thank-you card; keep it in view.
+  useEffect(() => {
+    if (status === "sent") cardRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [status]);
+
+  const startOver = () => {
+    setValues(freshValues);
+    setErrors({});
+    setMessage("");
+    setStatus("idle");
+    window.setTimeout(() => document.getElementById("enquiry-name")?.focus(), 0);
+  };
 
   // Preselect a package from ?package=… or from a pricing-card click.
   useEffect(() => {
@@ -112,11 +129,12 @@ export function EnquirySection() {
 
   const packageLabel = (() => {
     const pkg = getPackage(values.pkg);
-    return pkg ? `${pkg.name} — ${pkg.priceLabel}` : "Help me choose";
+    return pkg ? `${pkg.name} · ${pkg.priceLabel}` : "Help me choose";
   })();
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === "sending") return;
     const errs = validateEnquiry(values);
     setErrors(errs);
     const firstError = Object.keys(errs)[0];
@@ -127,7 +145,27 @@ export function EnquirySection() {
     const msg = buildEnquiryMessage(values, packageLabel);
     setMessage(msg);
     setCopied(false);
+    setWaFallback(null);
 
+    // 1. Email the team. On success we're done; WhatsApp stays optional.
+    setStatus("sending");
+    const website = (new FormData(e.currentTarget).get("website") as string) ?? "";
+    try {
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...values, website }),
+      });
+      if (res.ok) {
+        setStatus("sent");
+        setValues(freshValues);
+        return;
+      }
+    } catch {
+      // network error: fall through to WhatsApp
+    }
+
+    // 2. Email unavailable: hand the enquiry to WhatsApp instead.
     if (hasWhatsApp) {
       const url = whatsappLink(msg);
       if (url) {
@@ -163,13 +201,13 @@ export function EnquirySection() {
           </h2>
           <p className="mt-5 max-w-md text-[15px] leading-relaxed text-ink/70">
             Tell us a little about your celebration. We’ll come back with ideas, a clear timeline
-            and a quote — before you commit to anything.
+            and a quote, before you commit to anything.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             {hasWhatsApp && wa ? (
               <ButtonLink href={wa} variant="outline">
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <WhatsAppIcon className="h-4 w-4 text-[#128C7E]" />
                 Chat on WhatsApp
               </ButtonLink>
             ) : null}
@@ -188,6 +226,44 @@ export function EnquirySection() {
           </div>
         </div>
 
+        <div ref={cardRef}>
+        {status === "sent" ? (
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex min-h-[22rem] flex-col justify-center rounded-xl border border-line bg-paper p-8 shadow-[0_1px_2px_rgba(53,24,36,0.04),0_10px_30px_rgba(53,24,36,0.05)] sm:p-12"
+          >
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-sage/15">
+              <Check className="h-5 w-5 text-sage" aria-hidden="true" />
+            </span>
+            <h3 className="mt-6 font-display text-[1.9rem] font-semibold leading-[1.08] tracking-[-0.03em] text-deep sm:text-[2.5rem]">
+              Thank you for reaching out. We’ll get back to you on WhatsApp soon.
+            </h3>
+            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-ink/70">
+              Your enquiry has reached the Aaiyeji team. We’ll read your brief and come back with ideas,
+              a timeline and a quote.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <button
+                type="button"
+                onClick={startOver}
+                className="border-b-2 border-gold pb-0.5 text-[15px] font-semibold text-deep transition-colors hover:text-wine"
+              >
+                Submit another request
+              </button>
+              {hasWhatsApp && whatsappLink(message) ? (
+                <a
+                  href={whatsappLink(message)!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-medium text-wine underline-offset-4 hover:underline"
+                >
+                  Want a faster reply? Message us on WhatsApp →
+                </a>
+              ) : null}
+            </div>
+          </div>
+        ) : (
         <form
           onSubmit={onSubmit}
           noValidate
@@ -275,7 +351,7 @@ export function EnquirySection() {
                   <option value="">Help me choose</option>
                   {packages.map((p) => (
                     <option key={p.id} value={p.id}>
-                      {p.name} — {p.priceLabel}
+                      {p.name} · {p.priceLabel}
                     </option>
                   ))}
                 </select>
@@ -296,14 +372,19 @@ export function EnquirySection() {
             </div>
           </div>
 
-          <Button type="submit" size="lg" className="mt-6 w-full">
+          {/* Honeypot: hidden from people and screen readers; bots fill it. */}
+          <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+            <label htmlFor="enquiry-website">Website</label>
+            <input id="enquiry-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+          </div>
+
+          <Button type="submit" size="lg" className="mt-6 w-full" disabled={status === "sending"}>
             <Send className="h-4 w-4" aria-hidden="true" />
-            Send my enquiry
+            {status === "sending" ? "Sending…" : "Send my enquiry"}
           </Button>
 
           <p className="mt-3 text-center text-xs leading-relaxed text-ink/50">
-            This form prepares your enquiry for WhatsApp — you press send there.
-            Nothing is stored on this website.
+            Your enquiry is emailed straight to the Aaiyeji team. We usually reply on WhatsApp.
           </p>
 
           <div aria-live="polite">
@@ -345,6 +426,8 @@ export function EnquirySection() {
             ) : null}
           </div>
         </form>
+        )}
+        </div>
       </Container>
     </section>
   );

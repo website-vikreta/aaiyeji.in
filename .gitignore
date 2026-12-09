@@ -33,3 +33,17 @@ next-env.d.ts
 /coverage
 /test-results
 /playwright-report
+
+# Graphify code graph (local, rebuilt by hooks)
+graphify-out/
+
+# generated /en aliases for single-page invites (see next.config.ts)
+/public/to-*/en/index.html
+/public/preview/to-*/en/index.html
+
+# standalone invite apps (built output is committed in public/)
+/standalone/*/.next/
+/standalone/*/out/
+/standalone/*/node_modules/
+/standalone/*/.turbo/
+/standalone/*/data/
