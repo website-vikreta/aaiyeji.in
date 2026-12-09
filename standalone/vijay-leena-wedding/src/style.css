@@ -57,6 +57,10 @@ html:lang(mr) .gate .k{letter-spacing:.08em;font:600 19px/1.4 var(--deva)}
 .open svg circle,.open svg text{fill:currentColor}
 .gate.ready .open{opacity:1;animation:pulse 2.6s ease-in-out infinite}
 .open:active{scale:.95}
+/* the whole brass medallion is the tap target, not just the swastik (an invisible ellipse the size of the medallion) */
+.open{position:relative}
+.open::before{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:50%;
+  width:calc(var(--col)*.5);height:calc(max(100vh,var(--col)*1.453)*.37)}
 @keyframes pulse{50%{scale:1.04}}
 .bar{width:110px;height:2px;border-radius:2px;background:rgba(201,162,94,.25);overflow:hidden}
 .bar i{display:block;height:100%;width:calc(var(--p,0)*100%);background:#C9A25E;transition:width .3s}
@@ -333,15 +337,14 @@ body{background:none}
 /* wide screens: the blurred sides darken into night as the column scrolls to the footer (--night set in main.js) */
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--night,0);
   background:radial-gradient(ellipse at 50% 120%,#E4AFA9,#C98F92 70%)}
-/* chevron hints: two up-chevrons under the swastik on the gate ("tap here"),  */
-.hint{position:absolute;left:50%;translate:-50% 0;display:grid;justify-items:center;pointer-events:none}
-.hint i{width:17px;height:17px;border:solid currentColor;animation:chev 1.6s ease-in-out infinite}
-.hint{top:calc(100% + 12px);color:#7A2A1E;opacity:0;transition:opacity .6s}
-.gate.ready .hint{opacity:1}
-.hint i{border-width:3px 0 0 3px;rotate:45deg;margin-top:-5px;--d:-7px}
-.hint i+i{animation-delay:-.8s}
-@keyframes chev{0%,100%{opacity:.4;translate:0 0}50%{opacity:1;translate:0 var(--d)}}
-@media(prefers-reduced-motion:reduce){.hint i{animation:none}}
+/* "tap here" badge under the swastik seal on the gate, softly pulsing */
+.hint{position:absolute;left:50%;top:calc(100% + 10px);translate:-50% 0;pointer-events:none;white-space:nowrap;
+  font:600 13px/1 var(--deva);letter-spacing:.03em;color:#FBEFD9;background:rgba(122,42,30,.88);padding:7px 14px;border-radius:99px;
+  box-shadow:0 2px 10px rgba(60,20,10,.35);opacity:0;transition:opacity .6s}
+html:lang(en) .hint{font-family:"Cormorant Garamond",serif;font-size:15px}
+.gate.ready .hint{opacity:1;animation:tap 1.6s ease-in-out infinite}
+@keyframes tap{0%,100%{scale:1}50%{scale:1.08}}
+@media(prefers-reduced-motion:reduce){.gate.ready .hint{animation:none}}
 /* शुभविवाह in hand-drawn calligraphy (shubhvivah.webp is a white alpha mask, so the ink takes the palette's gold-brown) */
 .pichwai h2.sv,html:lang(en) .pichwai h2.sv{width:min(72%,340px);aspect-ratio:674/326;margin:4px auto 14px;font-size:0;color:transparent;
   background:linear-gradient(#B8862F,#8E5F28 55%,#6E4318);-webkit-mask:url(/img/shubhvivah.webp) center/contain no-repeat;mask:url(/img/shubhvivah.webp) center/contain no-repeat}
@@ -369,8 +372,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
   .gate .seal{translate:0 calc(max(100vh,56.25vw)*.066)} /* medallion centre sits 6.6% below the door art's middle */
   .gate .open{width:min(17vw,30vh);height:min(17vw,30vh)}
   .gate .open svg{width:80%;height:80%}
-  .gate .hint{top:calc(100% + 18px)}
-  .gate .hint i{width:min(2.2vw,26px);height:min(2.2vw,26px);border-width:4px 0 0 4px;margin-top:-8px}
+  .gate .open::before{width:calc(max(100vh,56.25vw)*.44);height:calc(max(100vh,56.25vw)*.6)}
+  .gate .hint{top:calc(100% + 16px);font-size:17px;padding:9px 20px}
+  html:lang(en) .gate .hint{font-size:20px}
 
   /* hero: one wide painting (three carved arches, toran, curtains, the couple); the text sits in the middle arch's sky */
   .hero{--H:max(100svh,58.3vw);min-height:var(--H);padding:calc(var(--H)*.185) 20px 0;place-items:start center;background:#E9B8A4}
