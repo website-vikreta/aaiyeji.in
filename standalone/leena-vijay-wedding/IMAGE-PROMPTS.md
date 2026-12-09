@@ -39,3 +39,81 @@ A seamless repeating background texture tile: warm peach handmade paper (#F3D7C3
 
 ## Event frame v3 — cloud arch, no rectangle → art-src/event-frame-v3.png → public/img/event-frame.webp
 A single ornate cloud-shaped frame for a Marathi wedding invitation, portrait: the outline is a symmetrical scalloped "cloud" arch — three soft rounded lobes rising to a small pointed crest at the top centre, straight sides, and the same three lobes mirrored at the bottom. The border is a band about 4% of the width, drawn in antique gold (#B8862F) double lines with a thin blush (#E2B9A6) inner line, decorated with tiny hand-painted orange and yellow marigolds, small green mango leaves and fine gold creeper vines running along it, a small gold kalash with mango leaves sitting on the top crest and a small gold marigold-and-paisley drop hanging at the bottom centre. The inside of the frame is plain smooth warm ivory (#FFFBF3), completely empty, no text, no texture. No rectangle, no outer border, no corners, no shadow. Hand-painted watercolour with gold-ink linework, Indian wedding invitation style. Everything outside the frame shape: solid flat pure magenta #FF00FF, no gradient. 9:16 image, the frame filling about 90% of the height.
+
+
+## Desktop door v2 (high quality, landscape) → art-src/door-wide-v2.png → door-wide-l.webp / door-wide-r.webp
+A grand closed double door of a traditional Maharashtrian wada, seen straight-on and perfectly flat, filling the whole frame edge to edge, landscape 16:9, highest detail, crisp and sharp. Rich teak wood with visible grain in warm brown (#7A4A24 to #A0673A), carved brass panels and brass studs in antique gold (#B8862F). Each leaf has: a tall carved panel with a brass peacock at the top, a brass lion-head door knocker ring at the middle near the centre seam, small marigold and lotus carvings, rows of round brass studs along the frame. A large carved brass oval medallion is split exactly in half by the centre seam. The two leaves are perfect mirror images; the vertical centre seam is a thin dark line exactly in the middle of the image. Leave the very centre of the medallion plain brass (no symbol, no text). Hand-painted Indian wedding invitation illustration style with fine detail, soft warm light from the front, no people, no shadows outside the door, no border, no watermark, no text.
+
+
+## Tutari player (wedding card sides, desktop) → art-src/tutari.png → public/img/tutari-l.webp / tutari-r.webp (mirrored)
+A traditional Maharashtrian tutari player walking and blowing a long curved brass tutari horn raised high above his head, seen from the side, facing right. He wears a pink-and-gold Puneri pheta (turban), a white angarkha with a flared pleated skirt that has fine paisley and peacock-feather borders, a maroon sash (#7A2E3A) at the waist, white dhoti-style trousers and black kolhapuri chappals; a thick moustache and gold earring. The tutari is shiny antique gold brass (#B8862F) with maroon and gold tassels hanging from it. Hand-painted watercolour with fine gold-ink linework, warm soft light, same style as an Indian wedding invitation; colours limited to ivory, peach, maroon, antique gold, a little marigold orange. Full body, nothing cropped. Background: solid flat pure magenta #FF00FF, no shadow, no ground, no gradient. 9:16 image, the figure filling about 85% of the height.
+
+
+## Aakashkandil (closing night sky) → art-src/kandil.png → public/img/kandil.webp
+A single traditional Maharashtrian Diwali aakashkandil (paper sky lantern), star-shaped with eight points, made of translucent maroon (#7A2E3A) and saffron-orange paper with gold (#B8862F) paper trims and cut-out patterns, glowing warm from a light inside, with long gold-and-maroon paper tassels hanging below, hanging from a thin gold string that runs straight up to the top edge of the image. Soft warm glow around it. Hand-painted watercolour with fine gold-ink linework, Indian wedding invitation style. Background: solid flat pure magenta #FF00FF, no other objects, no gradient. 9:16 image, the string touching the top edge, the lantern in the upper-middle.
+
+## Marigold garland for the closing arch → art-src/arch-garland.png → public/img/arch-garland.webp
+A curved festive garland shaped like a semicircle arch (an upside-down U, the top of a rounded doorway), made of dense orange and yellow marigold flowers with small green mango leaves, little white jasmine buds and tiny gold beads; at the very top centre a small bunch of mango leaves with one pink lotus; at both lower ends a hanging marigold strand with a small brass bell. The arch is perfectly symmetrical left to right, about as wide as it is tall, with nothing inside the arch. Hand-painted watercolour with fine gold-ink linework, warm light, Indian wedding invitation style. Background: solid flat pure magenta #FF00FF, no shadow, no gradient. 1:1 image, the garland filling the width.
+
+
+## Grass tuft under banana + samai (invite, desktop) → art-src/grass.png → public/img/grass.webp
+A low wide tuft of fresh green grass growing from a small patch of soft earth, with a few tiny white and yellow wildflowers, two small orange marigold flowers, a couple of fallen marigold petals and a small flat stone, seen from the front at eye level. Wider than tall, gently mounded in the middle and thinning out to nothing at both ends, flat at the bottom. Hand-painted watercolour with fine ink linework, soft warm light, the same style and greens as an Indian wedding invitation illustration of banana plants and brass samai lamps. Background: solid flat pure magenta #FF00FF, no shadow, no gradient. 16:9 image, the tuft filling about 80% of the width in the lower half.
+
+## Desktop door v3 — same design as the mobile door, landscape → art-src/door-wide-v3.png → door-wide-l.webp / door-wide-r.webp
+A closed grand double door of a traditional Maharashtrian wada, seen perfectly straight-on and flat, filling the entire image edge to edge, landscape 16:9, very high detail, crisp. Warm teak wood (#8A5530 to #A86C3E) with deep carved antique-gold (#C9A25E) ornament. Across the top a carved gold scroll frieze and below it a marigold-and-mango-leaf toran running the full width. Each door leaf has: a carved square panel with a gold rosette at the top, tall side panels with gold scrolling vines and a small gold peacock, a gold ring knocker near the centre seam, rows of round brass studs on the rails, a carved scroll band near the bottom and a rosette panel at the very bottom. In the centre, spanning both leaves, a large almond-shaped (vesica) gold medallion with a carved lotus-petal border and a plain smooth gold centre (no symbol, no text), split exactly in half by the vertical centre seam. The two leaves are exact mirror images; the centre seam is a thin dark line exactly in the middle of the image. Hand-painted illustration with fine detail, soft even front light, no people, no shadows outside the door, no border, no watermark, no text.
+
+## Desktop hero v2 — real Peshwai mahal balcony, 16:9 → art-src/hero-wide-v2.png → public/img/hero-wide.webp
+A wide cinematic illustration for the opening screen of a traditional Maharashtrian (Marathi) Hindu wedding invitation, landscape 16:9, extremely high detail, crisp, 4K.
+
+SCENE
+We stand inside the upper-floor balcony gallery (sajja) of a real 18th-century Peshwa-era Maratha mahal / wada, like the carved teak halls of Shaniwar Wada or Vishrambaug Wada in Pune, looking out through its arched openings at a soft dawn-pink evening sky over the Sahyadri hills.
+A bride and groom stand at the balcony railing in the centre foreground, seen from behind, looking out at the view together.
+
+ARCHITECTURE (must be structurally correct and believable, like a real building)
+- The camera looks perfectly straight at the gallery, one-point perspective, eye level at the couple's shoulders, vertical lines perfectly vertical, perfectly left-right symmetrical.
+- The gallery front has exactly THREE arched openings side by side: a wide central arch and two narrower side arches, cut off by the left and right image edges.
+- The arches are Peshwai cusped (multifoil) arches in carved teak wood: a smooth pointed top with 7 to 9 small rounded lobes along the inner edge, every lobe the same size, both halves exact mirror images.
+- Exactly FOUR identical carved teak pillars carry the arches: one on each side of the central arch and one at each outer image edge (partly cut off).
+- Each pillar is built the real wada way, bottom to top:
+  1. a square stone plinth (kumbhi base) sitting on the balcony floor,
+  2. a lotus-pot (kalash / kumbha) shaped block,
+  3. a tall slim octagonal shaft with fine vertical fluting,
+  4. a banana-flower / lotus-bud capital,
+  5. carved cyma bracket arms (hasta / kansa brackets) that spread left and right, and the arches spring exactly from these brackets.
+- The pillars are straight, equally thick from top to bottom, standing on the floor and clearly carrying the beam; no pillar floats, bends, thins out, or stops in mid-air.
+- Above the arches, a continuous carved teak beam (tula) runs across the full width, with a frieze of carved lotus and creeper panels, and small carved brackets under it.
+- The spandrels between the arches carry shallow carved lotus rosettes and creepers, in warm teak (#7A4A2A to #A86C3E) with a light antique-gold (#C9A25E) touch on the edges.
+- At the bottom, a low carved wooden balustrade (railing) runs across the full width at the couple's waist height: a flat top rail, a row of evenly spaced turned wooden balusters, and a bottom rail, perfectly straight and continuous, passing in front of the pillar bases.
+- On the top rail stand four small lit clay diyas, evenly spaced and symmetrical, two on each side of the couple.
+
+DECORATION
+- Along the top beam hangs a thick marigold toran across the whole width: alternating orange and yellow marigold strands with mango leaves hanging below, swagging gently between the pillars.
+- Two green parakeets sit on the toran, one above each inner pillar, facing each other.
+- At the far left and far right, inside the side arches, heavy deep-maroon (#7A2E3A) velvet curtains with gold zari borders and gold tassels are drawn open and tied back with gold rope, framing the scene.
+- Young banana plants with fresh broad leaves stand in front of the outer pillars at the bottom corners.
+
+THE VIEW THROUGH THE CENTRAL ARCH (keep it clean: text will be placed here)
+- The upper two-thirds of the central arch shows only a calm, smooth, softly graded sky: dusty rose pink (#E8B4A8) at the top, warming to peach (#F3C9A8) and pale gold near the horizon, with a few very faint thin streaks of cloud.
+- NO birds, NO sun disc, NO hanging objects, NO bright clouds and NO details in this upper central sky area.
+- Far away on the horizon: soft hazy blue-mauve Sahyadri hills, a light morning haze, and small trees.
+- Through the right side arch, in the middle distance, a small carved stone Hemadpanti-style temple with a shikhara and a saffron flag. Through the left side arch, only hills and trees.
+
+THE COUPLE (centre foreground, seen from behind, from the waist up, the railing at their waist)
+- Groom on the left: an ivory-white silk sherwani with fine gold work, a pink-and-gold Maharashtrian pheta (turban) with a small fan crest, and a pink dupatta with a gold border over his right shoulder. His head is turned slightly toward the bride, showing a little of his profile and short beard.
+- Bride on the right: a traditional orange-and-gold Paithani nauvari saree with a peacock pallu over her left shoulder, a maroon blouse, her hair in a neat bun with a white gajra (mogra flowers), a nath and gold jewellery. Her head is turned slightly toward the groom, showing a little of her profile.
+- They stand close and hold hands, at the same scale as real people in this room: their heads reach about the height of the pillar capitals' lower third.
+- Both are centred in the image, with the gap between them exactly on the vertical centre line.
+
+STYLE AND LIGHT
+- Hand-painted illustration in the style of a premium Indian wedding invitation: soft watercolour and gouache, fine ink linework, rich but gentle colours.
+- Warm, soft late-evening backlight from the sky; the wood glows warm, with gentle shadows inside the carving; the couple has a soft rim light.
+- Palette: teak browns, antique gold, maroon, marigold orange, leaf green, and the dusty-rose-to-peach sky. No neon, no harsh contrast.
+- Clean edges, very sharp detail in the carving; not blurry, not painterly mush.
+
+DO NOT
+- No text, letters, numbers, logos, signatures or watermarks anywhere.
+- No extra or missing pillars, no pillars that taper, float, bend, merge into arches, or have different heights.
+- No arches of different shapes, and no lopsided or broken lobes.
+- No warped or curved perspective, and no fisheye.
+- No extra people, no faces turned to the camera, no extra hands or fingers.
+- No objects in front of the upper central sky.
