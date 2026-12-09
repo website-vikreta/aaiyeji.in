@@ -1,0 +1,473 @@
+@import "./fonts.css";
+
+/* Leena & Vijay: Marathi + South Indian wedding invitation.
+   Palette: temple cream + brass gold, marigold, mango-leaf green, paithani maroon. */
+:root{--col:min(100vw,430px);
+  --cream:#FBF4E4;--tile:#FAF5EA;--paper:#F6E7C8;--gold:#B8862F;--gold-l:#E2B85C;--maroon:#7A1F2B;--maroon-d:#4E1119;
+  --turmeric:#E9A426;--marigold:#F08A1C;--leaf:#3F7A36;--ink:#5A3E22;--dim:#8C6A3F;--brown:#8E5F28;
+  --deva:"Tiro Devanagari Marathi","Cormorant Garamond",serif;
+  --title:"Rozha One","Tiro Devanagari Marathi",serif;
+  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .38 0 0 0 0 .2 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:19px/1.7 "Cormorant Garamond","Tiro Devanagari Marathi",serif;color:var(--ink);text-align:center;background:var(--cream) var(--noise);-webkit-font-smoothing:antialiased;overflow:hidden}
+body.opened{overflow:auto}
+:lang(mr) body,html:lang(mr) body{font-family:var(--deva);font-size:18px;line-height:1.85}
+a{color:inherit}
+svg{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{width:min(100%,560px);margin:0 auto}
+
+/* ---------- gate: carved temple doors ---------- */
+/* until this file has loaded, an inline style in <head> hides the page (no flash of the unstyled hero) */
+body>*{visibility:visible}
+.gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;perspective:1200px;overflow:hidden}
+/* dark backdrop behind the doors: fades with opacity only (no repaint while the doors move) */
+.gate::before{content:"";position:absolute;inset:0;background:#2A140C;transition:opacity 1s .3s}
+.gate.opening::before{opacity:0}
+/* first view: everything on the gate fades in once the door art has decoded */
+.gate>.door,.gate>.seal{opacity:0}
+.gate>.seal{transition:opacity .7s ease} /* the doors list opacity in their own transition */
+.gate.shown>.door,.gate.shown>.seal{opacity:1}
+/* carved wooden Maharashtrian temple doors */
+/* carved wooden doors with real thickness: each door is a 3D slab (front face + both edges)
+   hinged at the screen edges, swinging inward (away from the guest) */
+.door{--T:clamp(18px,calc(var(--col)*5/100),30px);position:absolute;top:0;bottom:0;width:50%;z-index:1;transform-style:preserve-3d;rotate:y 0deg;
+  will-change:transform,rotate;backface-visibility:hidden;transition:rotate 2.1s cubic-bezier(.55,.02,.2,1),opacity .7s ease;background:#3A1E10 url(/img/door-l.webp) right center/cover;box-shadow:inset 0 0 50px rgba(0,0,0,.35)}
+.door::before,.door::after{content:"";position:absolute;top:0;bottom:0;width:var(--T);
+  background:linear-gradient(90deg,#2E170B,#5C341C 35%,#6E4124 60%,#3B1F0F),repeating-linear-gradient(0deg,transparent 0 9px,rgba(0,0,0,.08) 9px 10px);background-blend-mode:multiply}
+.door.dl{left:0;transform-origin:left center}
+.door.dl::before{right:0;transform-origin:right center;transform:rotateY(90deg)}
+.door.dl::after{left:0;transform-origin:left center;transform:rotateY(-90deg)}
+.door.dr{right:0;transform-origin:right center;background-image:url(/img/door-r.webp);background-position:left center}
+.door.dr::before{left:0;transform-origin:left center;transform:rotateY(-90deg)}
+.door.dr::after{right:0;transform-origin:right center;transform:rotateY(90deg)}
+.gate.opening .door.dl{rotate:y -100deg}
+.gate.opening .door.dr{rotate:y 100deg}
+.gate .seal{position:relative;z-index:2;display:grid;justify-items:center;gap:0;
+  translate:0 calc(max(100vh,calc(var(--col)*145.3/100))*.038)} /* the brass plate sits 3.8% below the middle of the door art */
+.gate.shown.opening>.seal{opacity:0;transition-duration:.35s}
+.gate .k{color:#5A1E12;text-shadow:0 0 8px #F7E2A6,0 0 2px #F7E2A6;font:600 11px/1.4 Montserrat,var(--deva);letter-spacing:.24em;text-transform:uppercase}
+html:lang(mr) .gate .k{letter-spacing:.08em;font:600 19px/1.4 var(--deva)}
+/* the swastik itself is the button */
+.open{display:grid;place-items:center;width:96px;height:96px;padding:0;border:0;border-radius:50%;background:none;color:#7A2A1E;cursor:pointer;opacity:.5;transition:opacity .4s,scale .2s}
+.open svg{width:74px;height:74px;overflow:visible;fill:currentColor;
+  filter:drop-shadow(0 -1px 0 rgba(60,20,5,.55)) drop-shadow(0 1px 0 rgba(255,244,210,.95))} /* engraved into the brass */
+.open svg circle,.open svg text{fill:currentColor}
+.gate.ready .open{opacity:1;animation:pulse 2.6s ease-in-out infinite}
+.open:active{scale:.95}
+@keyframes pulse{50%{scale:1.04}}
+.bar{width:110px;height:2px;border-radius:2px;background:rgba(201,162,94,.25);overflow:hidden}
+.bar i{display:block;height:100%;width:calc(var(--p,0)*100%);background:#C9A25E;transition:width .3s}
+.gate.ready .bar{opacity:0}
+.gate.gone{opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+
+/* ---------- language switch + music ---------- */
+/* music button, bottom right: maroon disc with a gold rim; the note sways and a ring ripples out while it plays, a slash when off */
+.mute{position:fixed;z-index:30;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:52px;height:52px;padding:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  color:#F8E9C7;background:radial-gradient(circle at 34% 28%,#A03F4A,#6B2230 70%);border:2px solid #C9A063;box-shadow:0 6px 16px rgba(60,20,28,.4),inset 0 1px 0 rgba(255,255,255,.18);
+  animation:fab-in .6s cubic-bezier(.2,.7,.2,1) both}
+.mute svg{width:24px;height:24px;transition:opacity .3s}
+.mute::before,.mute::after{content:"";position:absolute;pointer-events:none;border-radius:50%}
+.mute::before{inset:-2px;border:1.5px solid rgba(201,160,99,.65);opacity:0}
+.mute.on::before{animation:ring 2.2s ease-out infinite}
+.mute.on svg{animation:note 1.8s ease-in-out infinite}
+.mute:not(.on) svg{opacity:.7}
+.mute:not(.on)::after{width:30px;height:2px;left:50%;top:50%;margin:-1px 0 0 -15px;background:#F8E9C7;border-radius:2px;rotate:-42deg;box-shadow:0 0 0 1.5px #6B2230}
+.mute:active{scale:.94}
+@keyframes ring{from{scale:1;opacity:.75}to{scale:1.75;opacity:0}}
+@keyframes note{0%,100%{translate:0 0;rotate:-5deg}50%{translate:0 -2px;rotate:5deg}}
+@keyframes fab-in{from{opacity:0;scale:.6}}
+
+/* ---------- hero: sunset seen through a carved jharokha (3 painted layers) ---------- */
+/* --HW: width of the 9:16 artwork column; full width on phones, a centred window on wide screens */
+.hero{--HW:min(calc(var(--col)*100/100),max(56.25svh,480px));position:relative;min-height:100svh;overflow:hidden;color:#FFF7E6;display:grid;place-items:center;
+  padding:calc(var(--HW)*.27) 22px calc(var(--HW)*.78 + 16px);background:#B8697A}
+.hero .sky{position:absolute;inset:-12% 0 0;background:url(/img/hero-bg.webp) center 30%/cover;will-change:translate}
+.hero .frame,.hero .pair{position:absolute;left:50%;width:var(--HW);height:auto;translate:-50% 0;pointer-events:none}
+.hero .frame{top:0;z-index:2}
+.hero .pair{bottom:0;z-index:3;will-change:translate}
+.hero .txt{position:relative;z-index:4;display:grid;gap:10px;max-width:calc(var(--HW)*.72);text-shadow:0 2px 14px rgba(90,20,30,.55)}
+.shloka{font:17px/1.5 var(--deva);letter-spacing:.06em;color:#FFF0CC}
+.lede{font-style:italic;font-size:1.05em;max-width:24em;margin:0 auto}
+.names{font:clamp(54px,calc(var(--col)*15/100),104px)/1.02 var(--title);color:#FFF8E8;margin:6px 0}
+html:lang(en) .names{font-family:"Great Vibes",cursive;font-size:clamp(64px,calc(var(--col)*18/100),122px)}
+.names i{display:block;font:italic 400 .34em/1.4 "Cormorant Garamond",var(--deva);color:#FFE3A8}
+.save{font:600 13px/1.5 Montserrat,var(--deva);letter-spacing:.34em;text-transform:uppercase;color:#FFF3D6;text-shadow:0 1px 8px rgba(90,20,30,.7)}
+html:lang(mr) .save{font:20px/1.5 var(--deva);letter-spacing:.04em}
+.when{font:600 clamp(22px,calc(var(--col)*6/100),30px)/1.3 "Cormorant Garamond",var(--deva)}
+
+/* ---------- shared section look ---------- */
+/* the lattice is drawn once behind the whole page so it runs on unbroken across sections */
+#app{background:var(--tile)}
+.sec{position:relative;padding:96px 24px}
+.eyebrow{font:600 12px/1.6 Montserrat,var(--deva);letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+html:lang(mr) .eyebrow{font:17px/1.6 var(--deva);letter-spacing:.05em}
+h2{font:clamp(34px,calc(var(--col)*9/100),48px)/1.15 var(--title);color:var(--brown);margin:6px 0 14px}
+html:lang(en) h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(36px,calc(var(--col)*9/100),52px)}
+.sprig{display:block;width:min(230px,62%);height:auto;margin:16px auto}
+.lamp{width:44px;margin:0 auto 8px}
+.fl{transform-origin:50% 100%;animation:flick 1.6s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(.86,1.08) skewX(3deg)}}
+
+/* invitation text */
+.invite p{margin:0 auto 12px;max-width:30em}
+.invite .who{font:clamp(26px,calc(var(--col)*7/100),34px)/1.3 var(--title);color:var(--maroon);margin:4px 0}
+html:lang(en) .invite .who{font:600 clamp(28px,calc(var(--col)*7.5/100),38px)/1.25 "Cormorant Garamond",serif}
+.invite .of{font-size:.88em;color:var(--dim)}
+.invite .amp{font:italic 1.3em/1 "Cormorant Garamond",serif;color:var(--gold);margin:6px 0}
+
+/* countdown */
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px;margin:10px auto 0}
+.count div{border:1px solid rgba(184,134,47,.55);border-radius:14px 14px 6px 6px;padding:14px 4px 10px;background:rgba(255,250,238,.7)}
+.count b{display:block;font:600 clamp(28px,calc(var(--col)*8/100),38px)/1 "Cormorant Garamond",var(--deva);color:var(--maroon)}
+.count span{font:12px/1.6 Montserrat,var(--deva);letter-spacing:.1em;color:var(--dim)}
+html:lang(mr) .count span{font-size:15px;letter-spacing:0}
+
+/* every section after the hero (events, thank-you) is the same "lotus arch" page (Scene 20):
+   gold-line mandala lattice behind, a soft ivory arch with a thin gold line (lotus-arch.webp; border-image keeps its
+   round top, the straight sides stretch with the text and run open to the bottom), brass lanterns hanging from the top
+   (lotus-lanterns-l/-r) and a thin gold line closing the arch at the bottom. */
+.sec:has(>.plaque){padding:28px 0 0;overflow:hidden}
+.plaque{--W:min(calc(var(--col)*100/100),620px);position:relative;width:var(--W);margin:0 auto;min-height:calc(var(--W)*1.1);
+  padding:0 calc(var(--W)*.15) calc(var(--W)*.16);
+  border:solid transparent;border-width:calc(var(--W)*.56) 0 0;border-image:url(/img/lotus-arch.webp) 560 0 0 fill stretch}
+.plaque>*{position:relative;z-index:2}
+.plaque>:first-child{margin-top:calc(var(--W)*-.3)}
+.plaque::before,.plaque::after{content:"";position:absolute;left:0;right:0;pointer-events:none;z-index:1}
+/* lanterns: the pseudo box is placed against the padding box, so reach up past the border (.56W) and the section padding */
+.plaque::before{top:calc(var(--W)*-.56 - 28px);height:calc(var(--W)*.75);
+  /* lanterns hang from a brass rod across the top */
+  background:radial-gradient(circle,#FBE7A8 0 2.5px,#C9A25E 3.5px,#8E6A2C 6px,transparent 7px) left 4px top -4px/16px 16px no-repeat,radial-gradient(circle,#FBE7A8 0 2.5px,#C9A25E 3.5px,#8E6A2C 6px,transparent 7px) right 4px top -4px/16px 16px no-repeat,linear-gradient(#F6DE9C,#C9A25E 50%,#8E6A2C) left 0 top 1px/100% 5px no-repeat,url(/img/lotus-lanterns-l.webp) left 2% top 0/calc(var(--W)*.25) auto no-repeat,url(/img/lotus-lanterns-r.webp) right 2% top 0/calc(var(--W)*.25) auto no-repeat}
+.plaque::after{bottom:0;height:2px;background:linear-gradient(#C9A25E,#C9A25E) center/80% 100% no-repeat}
+.om{font:clamp(34px,calc(var(--col)*9/100),44px)/1 var(--deva);color:var(--gold);margin-bottom:10px}
+/* the arch is closed at the bottom with the same thin gold line (its sides sit at 10% and 90% of the art's width) */
+.sec:has(>.plaque){padding-bottom:28px}
+/* marigold toran across the top of the first section, right under the hero */
+.ev h3{font:clamp(30px,calc(var(--col)*8/100),40px)/1.2 var(--title);color:var(--brown)}
+html:lang(en) .ev h3,html:lang(en) .plaque h2{font:400 clamp(44px,calc(var(--col)*12/100),60px)/1.15 "Great Vibes",cursive;color:var(--brown)}
+.ev .line{font-style:italic;color:var(--dim);max-width:24em;margin:6px auto 14px}
+html:lang(mr) .ev .line{font-style:normal}
+.date{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;max-width:330px;margin:0 auto;border-block:1px solid rgba(184,134,47,.45);padding:8px 0}
+.date span{font:600 13px/1.4 Montserrat,var(--deva);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+html:lang(mr) .date span{font:17px/1.4 var(--deva);letter-spacing:0}
+.date b{font:600 52px/1 "Cormorant Garamond",var(--deva);color:var(--brown);padding:0 18px;border-inline:1px solid rgba(184,134,47,.45)}
+.time{font-weight:600;margin-top:12px;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:12px 24px;border-radius:99px;background:var(--maroon);color:#FFF1D6;text-decoration:none;font:600 14px/1 Montserrat,var(--deva);letter-spacing:.1em;border:0;cursor:pointer;box-shadow:0 6px 16px rgba(122,31,43,.25)}
+html:lang(mr) .btn{font:17px/1 var(--deva);letter-spacing:.02em}
+.btn svg{width:16px;height:16px}
+.btn:active{translate:0 1px}
+
+.btn:focus-visible,.open:focus-visible,.mute:focus-visible{outline:2px solid var(--maroon);outline-offset:2px}
+
+/* closing */
+.close .fam{display:grid;gap:4px;margin-top:20px;font:clamp(24px,calc(var(--col)*6.5/100),30px)/1.35 var(--title);color:var(--brown)}
+html:lang(en) .close .fam{font:600 clamp(26px,calc(var(--col)*7/100),32px)/1.3 "Cormorant Garamond",serif}
+
+
+/* ---------- motion: light, transform/opacity only ---------- */
+/* hero arrives once the doors open */
+body:not(.opened) .hero .txt>*,body:not(.opened) .hero .frame,body:not(.opened) .hero .pair{opacity:0}
+.opened .hero .txt>*{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+.opened .hero .txt>:nth-child(1){animation-delay:.55s}.opened .hero .txt>:nth-child(2){animation-delay:.7s}
+.opened .hero .txt>:nth-child(3){animation-delay:.85s}.opened .hero .txt>:nth-child(4){animation-delay:1.05s}
+.opened .hero .txt>:nth-child(5){animation-delay:1.15s}
+.opened .hero .frame{animation:drop 1.2s cubic-bezier(.2,.7,.2,1) .25s both}
+.opened .hero .pair{animation:rise-far 1.4s cubic-bezier(.2,.7,.2,1) .45s both}
+.opened .hero .sky{animation:settle 3.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes rise-far{from{opacity:0;transform:translateY(60px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-28px)}}
+@keyframes settle{from{transform:scale(1.08)}}
+/* marigold and rose petals and akshata (coloured rice) drifting over the whole page */
+.petals{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}
+.petals i{position:absolute;top:-24px;left:var(--x);width:10px;height:14px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#FFC24B,#F08A1C);opacity:0;animation:fall var(--d) linear var(--w) infinite}
+.petals i:nth-child(1){--x:6%;--d:13s;--w:.4s}.petals i:nth-child(2){--x:17%;--d:16s;--w:4s}
+.petals i:nth-child(3){--x:29%;--d:14s;--w:7s}.petals i:nth-child(4){--x:41%;--d:17s;--w:2.4s}
+.petals i:nth-child(5){--x:53%;--d:13.5s;--w:5.5s}.petals i:nth-child(6){--x:65%;--d:15s;--w:1.2s}
+.petals i:nth-child(7){--x:77%;--d:18s;--w:8.5s}.petals i:nth-child(8){--x:89%;--d:14.5s;--w:10s}
+.petals i:nth-child(9){--x:12%;--d:15.5s;--w:9s}.petals i:nth-child(10){--x:35%;--d:12.5s;--w:11.5s}
+.petals i:nth-child(11){--x:58%;--d:16.5s;--w:3.2s}.petals i:nth-child(12){--x:82%;--d:13s;--w:6.4s}
+.petals i:nth-child(13){--x:23%;--d:11s;--w:1.8s}.petals i:nth-child(14){--x:47%;--d:12s;--w:8s}
+.petals i:nth-child(15){--x:71%;--d:11.5s;--w:4.6s}.petals i:nth-child(16){--x:94%;--d:12.5s;--w:12s}
+.petals i:nth-child(17){--x:3%;--d:11s;--w:6.8s}.petals i:nth-child(18){--x:62%;--d:10.5s;--w:9.6s}
+/* every third piece is a pink rose petal */
+.petals i:nth-child(3n){width:11px;height:12px;border-radius:60% 60% 50% 50%/70% 70% 40% 40%;background:linear-gradient(160deg,#F7C6CF,#E38FA0)}
+/* the last six are grains of akshata: small rice in kumkum red and haldi yellow */
+.petals i:nth-child(n+13){width:3px;height:8px;border-radius:50%;background:#C8202F}
+.petals i:nth-child(n+13):nth-child(even){background:#F2B705}
+body:not(.opened) .petals{display:none}
+@keyframes fall{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:.85}50%{transform:translate(28px,55vh) rotate(200deg)}90%{opacity:.75}100%{opacity:0;transform:translate(-12px,110vh) rotate(380deg)}}
+/* reveal variants: arches settle down, couples rise, side decor slides in */
+.js .r.drop{translate:0 -24px}.js .r.rise{translate:0 48px;scale:.97}
+.js .r.sprig{scale:.8;transition:opacity .9s ease,scale 1.1s cubic-bezier(.3,1.4,.5,1)}.js .r.in-view.sprig{scale:1}
+.js .r.from-l{translate:-40px 0}.js .r.from-r{translate:40px 0}
+.js .r.in-view.drop,.js .r.in-view.rise,.js .r.in-view.from-l,.js .r.in-view.from-r{translate:0 0;scale:1}
+.js .r.rise{transition:opacity 1.1s ease,translate 1.2s cubic-bezier(.2,.7,.2,1),scale 1.2s cubic-bezier(.2,.7,.2,1)}
+.btn{transition:translate .2s,box-shadow .2s}
+@media(hover:hover){.btn:hover{translate:0 -2px;box-shadow:0 10px 22px rgba(122,31,43,.3)}}
+
+/* scroll reveal (JS adds .js to <html>; without JS everything simply shows) */
+.js .r{opacity:0;translate:0 26px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1)}
+.js .r.in-view{opacity:1;translate:0 0}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .js .r{opacity:1;translate:none;scale:none}
+  .petals{display:none}
+}
+.mute[hidden]{display:none}
+
+
+/* invitation: Radha-Krishna portrait with the couple and their parents */
+.invite .shri{font:500 clamp(14px,calc(var(--col)*3.8/100),17px)/1.4 var(--deva);color:var(--dim);letter-spacing:.04em}
+.invite h2{margin:6px 0 14px}
+.invite .rk{display:block;width:78%;height:auto;margin:0 auto 18px}
+.invite .who{display:grid;gap:2px;color:var(--ink)}
+.invite .tag{font-size:14px;color:var(--dim)}
+.invite .nm{font:600 clamp(30px,calc(var(--col)*8/100),40px)/1.15 var(--deva);color:var(--brown)}
+html:lang(en) .invite .nm{font:400 clamp(44px,calc(var(--col)*12/100),58px)/1.1 "Great Vibes",cursive}
+.invite .kin{font-size:clamp(14px,calc(var(--col)*3.8/100),16px);color:var(--dim)}
+.invite .amp{color:var(--gold);font-size:22px;margin:8px 0}
+html:lang(en) .invite .shri{font:italic 500 clamp(16px,calc(var(--col)*4.4/100),19px)/1.4 "Cormorant Garamond",serif}
+/* lanterns and their rod only on the first section, where they hang from the toran */
+.sec:not(.hero+.sec)>.plaque::before{display:none}
+/* invitation: a pichwai arch (invite-arch.webp: cusped top with lotus strings, then one repeat of the side band that
+   border-image tiles down as far as the text needs), banana plants on both sides, samais and Kamdhenu at the foot */
+.sec:has(>.pichwai){padding:clamp(40px,calc(var(--col)*11/100),70px) 0 0;overflow:hidden}
+.pichwai{--W:min(calc(var(--col)*100/100),620px);position:relative;width:var(--W);margin:0 auto;padding:0 calc(var(--W)*.17) calc(var(--W)*.52);
+  border:solid transparent;border-width:calc(var(--W)*.738) 0 0;border-image:url(/img/invite-arch.webp) 738 0 0 fill/calc(var(--W)*.738) 0 0/0 stretch round}
+.pichwai>*{position:relative;z-index:2}
+.pichwai>:first-child{margin-top:calc(var(--W)*-.39)}
+/* the arch frame itself is not drawn: the text, Radha-Krishna and the plants at the foot stand on the section's own colour */
+.pichwai{border:0;border-image:none;padding-top:calc(var(--W)*.1)}
+.pichwai>:first-child{margin-top:0}
+.pichwai::before,.pichwai::after{content:"";position:absolute;inset:auto 0 0;pointer-events:none;z-index:1}
+.pichwai::before{left:calc(var(--W)*-.24);right:calc(var(--W)*-.24);height:calc(var(--W)*.6);
+  background:url(/img/invite-banana.webp) left bottom/auto 100% no-repeat,url(/img/invite-banana-r.webp) right bottom/auto 100% no-repeat}
+.pichwai::after{height:calc(var(--W)*.4);
+  background:url(/img/invite-samai.webp) left calc(var(--W)*-.04) bottom 0/auto 88% no-repeat,url(/img/invite-samai.webp) right calc(var(--W)*-.04) bottom 0/auto 88% no-repeat,
+    url(/img/invite-cow.webp) right calc(var(--W)*.12) bottom 0/auto 84% no-repeat}
+.pichwai .rk{width:calc(var(--W)*.4)}
+html:lang(en) .pichwai h2{font:400 clamp(32px,calc(var(--col)*8.6/100),46px)/1.15 "Great Vibes",cursive;color:var(--brown)}
+/* events read as one long card: faint mandalas behind each event, a bunch of banana and palm leaves at both
+   edges where one section meets the next, and a gold flourish closing the last event */
+.sec.event{--W:min(calc(var(--col)*100/100),620px);padding:calc(var(--W)*.34) 28px;
+  background:url(/img/mandala-faint.webp) left calc(var(--W)*-.45) top 20%/calc(var(--W)*.9) auto no-repeat,
+    url(/img/mandala-faint.webp) right calc(var(--W)*-.45) bottom 10%/calc(var(--W)*.9) auto no-repeat,linear-gradient(var(--a,#FAF5EA),var(--b,#FAF5EA))}
+/* the last event closes with a gold flourish */
+.sec.swagat::after{content:"";position:absolute;left:50%;bottom:calc(var(--W)*.05);width:min(88%,500px);aspect-ratio:600/64;translate:-50% 0;
+  background:url(/img/flourish.svg) center/contain no-repeat;pointer-events:none}
+.sec.event>.wrap{position:relative;z-index:2}
+.event+.event::before{content:"";position:absolute;z-index:3;top:0;left:0;right:0;height:calc(var(--W)*.62);translate:0 -50%;pointer-events:none;
+  background:url(/img/leaf-l.webp) left center/auto 100% no-repeat,url(/img/leaf-r.webp) right center/auto 100% no-repeat}
+.btn:focus-visible,.open:focus-visible,.mute:focus-visible{outline:2px solid #C9A25E;outline-offset:2px}
+/* venues: two ivory cards with the thin gold and blush lines */
+.sec.venues{padding:90px 20px 40px}
+.vcards{display:grid;gap:22px;margin-top:22px}
+.vcard{position:relative;padding:30px 22px 28px;background:#FFFBF3;border:1.5px solid #CDAA68;border-radius:18px;box-shadow:0 18px 40px -20px rgba(142,95,40,.3)}
+.vcard::before{content:"";position:absolute;inset:6px;border:1px solid #E7C9BB;border-radius:13px;pointer-events:none}
+.vfor{font:600 11px/1.6 Montserrat,var(--deva);letter-spacing:.2em;text-transform:uppercase;color:#B9785C}
+html:lang(mr) .vfor{font:15px/1.6 var(--deva);letter-spacing:0}
+.vcard h3{font:clamp(28px,calc(var(--col)*7.5/100),36px)/1.2 var(--title);color:var(--brown);margin:6px 0 8px}
+html:lang(en) .vcard h3{font:400 clamp(38px,calc(var(--col)*10/100),46px)/1.15 "Great Vibes",cursive}
+.addr{color:var(--ink);line-height:1.6}
+.vcard .btn{background:linear-gradient(#A97C42,#8E5F28);color:#FFF7E8;box-shadow:0 10px 22px -8px rgba(142,95,40,.55);margin-top:16px}
+.vcard .btn svg{width:17px;height:17px}
+/* Mehendi: two brass bells hang from the invitation above and sway a little */
+.bells{position:absolute;z-index:3;inset:0 0 auto;height:calc(var(--W)*.5);pointer-events:none}
+.bells i{position:absolute;top:0;left:4%;height:100%;aspect-ratio:200/1002;background:url(/img/bell.webp) top/100% 100% no-repeat;transform-origin:50% 0;animation:sway 4.6s ease-in-out infinite alternate}
+.bells i+i{left:auto;right:4%;animation-delay:-2.3s}
+@keyframes sway{from{rotate:-2.5deg}to{rotate:2.5deg}}
+/* credit line and language switch under the closing card */
+.credit{display:grid;gap:6px;justify-items:center;margin-top:46px;padding-top:22px;border-top:1px solid rgba(184,134,47,.3);font:16px/1.5 "Cormorant Garamond",var(--deva);color:var(--dim)}
+.credit a{color:var(--ink);text-decoration:none}
+.credit b{font-weight:600;color:var(--gold)}
+.heart{display:inline-block;width:.95em;height:.95em;color:#D9788A;vertical-align:-.12em;margin:0 .1em;animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{50%{scale:1.18}}
+.credit .switch{font:600 17px/1.4 "Cormorant Garamond",var(--deva);color:var(--brown);text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--gold);padding:6px 10px}
+@media(prefers-reduced-motion:reduce){.bells i,.heart,.gate.ready .open,.mute.on::before,.mute.on svg{animation:none}}
+/* Marathi varat walking along the bottom of the page, just above the credit line */
+.varat{display:block;width:min(100%,720px);height:auto;margin:56px auto 0}
+.varat+.credit{margin-top:14px}
+/* no blue tap flash on mobile; keyboard users still get the gold focus ring (:focus-visible) */
+html{-webkit-tap-highlight-color:transparent}
+.open:focus:not(:focus-visible){outline:none}
+/* the music button pops in only after the doors have swung open */
+body:not(.opened) .mute{display:none}
+.opened .mute{animation-delay:1.7s}
+/* small swastik between the two family names */
+.close .fam .sw{justify-self:center;width:50px;height:50px;margin:0;color:#7A2A1E;--sw-dot:var(--gold)}
+/* ---------- wide screens: the phone layout in a centred column, the hero sky blurred on both sides ---------- */
+/* sides: a tiny pre-blurred copy of the hero sky, stretched (no CSS filter, so it costs nothing to draw) */
+html{background:linear-gradient(rgba(250,238,226,.45),rgba(250,238,226,.45)),url(/img/side-blur.webp) center/cover fixed #EBC9B9}
+body{background:none}
+#app{position:relative;max-width:var(--col);margin-inline:auto;overflow-x:clip;box-shadow:0 0 70px rgba(70,25,15,.22)}
+.gate{right:auto;left:calc(50% - var(--col)/2);width:var(--col)}
+.petals{right:auto;left:calc(50% - var(--col)/2);width:var(--col)}
+.mute{right:calc(50% - var(--col)/2 + 16px)}
+/* ---------- सांजवेळ ते रात्र: the hero's sunset carries down the page and turns to night at the footer ----------
+   each section ends on the colour the next one starts with, so the page reads as one sky */
+.invite{background:linear-gradient(#F3D7C3,#FAF5EA 38%)}
+.haldi{--b:#FAEFE1}
+.sangeet{--a:#FAEFE1;--b:#F8E5D5}
+.vivah{--a:#F8E5D5;--b:#F5D9C9}
+.swagat{--a:#F5D9C9;--b:#F0CABD}
+.sec.venues{padding-bottom:140px;background:linear-gradient(#F0CABD,#E3A9A0 40%,#B86E73 72%,#7A2E3A 90%,#5A1C26)}
+.venues .eyebrow{color:#9A4F3E}
+.vcard{box-shadow:0 22px 46px -20px rgba(120,40,40,.45)}
+/* night: deep maroon sky, two layers of stars that twinkle out of step, and a warm diya glow under the varat */
+.sec.close{background:radial-gradient(70% 20% at 50% 84%,rgba(255,170,90,.34),transparent 72%),linear-gradient(#5A1C26,#3B1219 40%,#1E0A0C)}
+.close::before,.close::after{content:"";position:absolute;inset:0 0 30%;pointer-events:none;
+  background:radial-gradient(1.4px 1.4px at 24px 40px,#FFE6C0 50%,transparent),radial-gradient(1px 1px at 120px 18px,#fff 50%,transparent),
+    radial-gradient(1.6px 1.6px at 170px 130px,#FFD89A 50%,transparent),radial-gradient(1px 1px at 70px 160px,#fff 50%,transparent),
+    radial-gradient(1.2px 1.2px at 200px 80px,#FFEBD0 50%,transparent);background-size:230px 190px;
+  -webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent);animation:twinkle 3.2s ease-in-out infinite alternate}
+.close::after{background-size:170px 240px;background-position:60px 90px;animation-delay:-1.6s;animation-duration:4.1s}
+@keyframes twinkle{from{opacity:.25}to{opacity:1}}
+.close .varat{position:relative;filter:drop-shadow(0 0 18px rgba(255,180,110,.25))}
+.close .credit{position:relative;color:rgba(255,232,205,.7);border-top-color:rgba(226,184,92,.28)}
+.close .credit a{color:#FFE7C2}
+.close .credit b{color:var(--gold-l)}
+.close .credit .switch{color:#F6D7A4}
+@media(prefers-reduced-motion:reduce){.close::before,.close::after{animation:none}}
+/* wide screens: the blurred sides darken into night as the column scrolls to the footer (--night set in main.js) */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--night,0);
+  background:radial-gradient(ellipse at 50% 120%,#5A1C26,#1E0A0C 70%)}
+/* chevron hints: two up-chevrons under the swastik on the gate ("tap here"),  */
+.hint{position:absolute;left:50%;translate:-50% 0;display:grid;justify-items:center;pointer-events:none}
+.hint i{width:17px;height:17px;border:solid currentColor;animation:chev 1.6s ease-in-out infinite}
+.hint{top:calc(100% + 12px);color:#7A2A1E;opacity:0;transition:opacity .6s}
+.gate.ready .hint{opacity:1}
+.hint i{border-width:3px 0 0 3px;rotate:45deg;margin-top:-5px;--d:-7px}
+.hint i+i{animation-delay:-.8s}
+@keyframes chev{0%,100%{opacity:.4;translate:0 0}50%{opacity:1;translate:0 var(--d)}}
+@media(prefers-reduced-motion:reduce){.hint i{animation:none}}
+/* शुभविवाह in hand-drawn calligraphy (shubhvivah.webp is a white alpha mask, so the ink takes the palette's gold-brown) */
+.pichwai h2.sv,html:lang(en) .pichwai h2.sv{width:min(72%,340px);aspect-ratio:674/326;margin:4px auto 14px;font-size:0;color:transparent;
+  background:linear-gradient(#B8862F,#8E5F28 55%,#6E4318);-webkit-mask:url(/img/shubhvivah.webp) center/contain no-repeat;mask:url(/img/shubhvivah.webp) center/contain no-repeat}
+/* ==========================================================================================
+   DESKTOP (≥1000px): the full width is used, like the Dhaval–Vaishali invite. Phones and tablets keep the column.
+   ========================================================================================== */
+@media(min-width:1000px){
+  :root{--col:100vw;--D:clamp(240px,32vh,340px)}
+  body{font-size:20px}html:lang(mr) body{font-size:19px}
+  #app{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:none;box-shadow:none}
+  #app>*{grid-column:1/-1}
+  .petals{left:0;width:100%}
+  .mute{right:22px;bottom:22px}
+
+  /* gate: the doors stand in the middle at full height, the blurred dusk sky fills the sides */
+  .gate{left:0;width:100%}
+  .gate::before{background:linear-gradient(rgba(250,238,226,.35),rgba(250,238,226,.35)),url(/img/side-blur.webp) center/cover #EBC9B9}
+  /* doors: the wide door art (door-wide-l/-r, the two leaves of one painting) spread across the whole screen;
+     the band around the brass medallion is what shows, and the medallion sits at the image's middle */
+  .door{--T:30px;background-size:100% auto;background-position:center;background-color:#5A3018}
+  .door.dl{background-image:url(/img/door-wide-l.webp)}
+  .door.dr{background-image:url(/img/door-wide-r.webp)}
+  .gate .seal{translate:0 calc(100vw*2576/1449*.0008)}
+  .gate .open{width:min(17vw,30vh);height:min(17vw,30vh)}
+  .gate .open svg{width:80%;height:80%}
+  .gate .hint{top:calc(100% + 18px)}
+  .gate .hint i{width:min(2.2vw,26px);height:min(2.2vw,26px);border-width:4px 0 0 4px;margin-top:-8px}
+
+  /* hero: one wide painting (three carved arches, toran, curtains, the couple); the text sits in the middle arch's sky */
+  .hero{--H:max(100svh,58.3vw);min-height:var(--H);padding:calc(var(--H)*.185) 20px 0;place-items:start center;background:#E9B8A4}
+  .hero .sky{inset:0;background:url(/img/hero-wide.webp) center top/cover;translate:none!important}
+  .hero .frame,.hero .pair{display:none}
+  .hero .txt{max-width:calc(var(--H)*.56);gap:calc(var(--H)*.006);text-shadow:0 2px 16px rgba(110,30,40,.6)}
+  .hero .shloka{font-size:calc(var(--H)*.019)}
+  .hero .lede{font-size:calc(var(--H)*.024);max-width:none}
+  .names{font-size:calc(var(--H)*.08);margin:0;white-space:nowrap}
+  html:lang(en) .names{font-size:calc(var(--H)*.095)}
+  .names i{display:inline;font-size:.38em;margin:0 .25em;vertical-align:.35em}
+  .save{font-size:calc(var(--H)*.016)}
+  html:lang(mr) .save{font-size:calc(var(--H)*.021)}
+  .when{font-size:calc(var(--H)*.03)}
+
+  /* invitation, two columns: Radha-Krishna and शुभविवाह on the left, the couple and their parents on the right.
+     Banana plants stand at the screen edges, a samai in front of each, the cow in the middle (all sized by --D) */
+  .pichwai{position:static;width:min(1080px,90vw);display:grid;grid-template-columns:1fr 1fr;column-gap:64px;align-items:center;
+    padding:10px 0 calc(var(--D) + 30px)}
+  .pichwai>.shri{grid-column:1/-1;margin-bottom:18px}
+  .pichwai>.rk{grid-column:1;grid-row:2;width:300px;margin:0 auto}
+  .pichwai>.sv{grid-column:1;grid-row:3}
+  .pichwai>.who{grid-column:2;grid-row:2/4}
+  .invite .shri{font-size:20px}
+  .invite .tag{font-size:18px}
+  .invite .nm{font-size:58px}
+  html:lang(en) .invite .nm{font-size:76px}
+  .invite .kin{font-size:19px}
+  .invite .amp{font-size:28px;margin:18px 0}
+  .pichwai::before{left:0;right:0;height:var(--D)}
+  .pichwai::after{left:0;right:0;height:var(--D);
+    background:url(/img/invite-samai.webp) left calc(var(--D)*.3) bottom 0/auto 88% no-repeat,url(/img/invite-samai.webp) right calc(var(--D)*.3) bottom 0/auto 88% no-repeat,
+      url(/img/invite-cow.webp) center bottom/auto 80% no-repeat}
+
+  /* events: small ivory cards in a 3 + 2 grid. The two bells hang once, from the samai poles, across the whole row */
+  .sec.event{--W:420px;display:flex;flex-direction:column;background:linear-gradient(var(--a),var(--b));padding:240px 28px 50px}
+  .sec.event.vivah,.sec.event.swagat{padding:20px 28px 110px}
+  #app>.sec.event{grid-column:span 2}
+  #app>.sec.event.vivah{grid-column:1/4}
+  #app>.sec.event.swagat{grid-column:4/7}
+  .sec.event.mehendi,.sec.event.haldi,.sec.event.sangeet{--a:#FAF5EA;--b:#F8E9DB}
+  .sec.event.vivah,.sec.event.swagat{--a:#F8E9DB;--b:#F0CABD}
+  .sec.event>.wrap{flex:1;width:min(100%,420px);padding:30px 26px 32px;background:#FFFBF3;border:1.5px solid #CDAA68;border-radius:18px;
+    box-shadow:0 18px 40px -20px rgba(142,95,40,.3)}
+  .sec.event>.wrap::before{content:"";position:absolute;inset:6px;border:1px solid #E7C9BB;border-radius:13px;pointer-events:none}
+  .event+.event::before,.sec.swagat::after{display:none}
+  .mehendi .bells{right:-200%;height:210px}
+  .mehendi .bells i{left:calc(var(--D)*.504 - 21px)}
+  .mehendi .bells i+i{left:auto;right:calc(var(--D)*.504 - 21px)}
+  .sec.event .om{font-size:34px;margin-bottom:4px}
+  .ev h3{font-size:34px}
+  html:lang(en) .ev h3{font-size:50px}
+  .ev .line{font-size:.92em;margin:4px auto 12px}
+  .sec.event .date b{font-size:42px}
+
+  /* venues side by side */
+  .sec.venues{padding:120px 40px 180px}
+  .venues>.wrap{width:min(100%,920px)}
+  .vcards{grid-template-columns:1fr 1fr;gap:30px}
+
+  /* the closing card a touch larger; the varat walks across a wider stage */
+  .close .plaque{--W:680px}
+  .close>.varat{width:min(100%,1100px)}
+}
+/* hero → invitation: the bottom of the painting melts into the invitation's peach instead of ending on a hard line */
+.hero::after{content:"";position:absolute;z-index:4;left:0;right:0;bottom:0;height:12%;pointer-events:none;
+  background:linear-gradient(rgba(243,215,195,0),rgba(243,215,195,.35) 50%,#F3D7C3)}
+@media(min-width:1000px){.hero::after{height:9%}.sec.invite{padding-top:30px}}
+/* hero → invitation join: greenery rising at both sides,
+   all sitting across the fade so the painting and the invitation read as one scene (--J caps the size on wide screens) */
+.sec.invite{overflow:visible;overflow-x:clip}
+.invite{--J:min(var(--col),600px)}
+.sec.invite{padding-top:calc(var(--J)*.16)}
+.invite::after{content:"";position:absolute;z-index:5;left:0;right:0;top:calc(var(--J)*-.33);height:calc(var(--J)*.8);pointer-events:none;
+  background:url(/img/green-l.webp) left top/auto calc(var(--J)*.45) no-repeat,url(/img/green-r.webp) right top/auto calc(var(--J)*.45) no-repeat}
+@media(min-width:1000px){.invite::after{height:calc(var(--J)*.33 + 480px);background-size:auto 400px,auto 400px}}
+/* the wedding swastik between the bride's and the groom's lines (same mark as the closing card) */
+.invite .amp.sw{display:block;width:46px;height:46px;margin:14px auto;color:#7A2A1E;--sw-dot:var(--gold)}
+@media(min-width:1000px){.invite .amp.sw{width:60px;height:60px;margin:22px auto}}
+/* mobile events: each event sits in the gold marigold-vine arch frame on a paisley paper tile; the tile
+   fades out top → bottom across the five events (--f0 → --f1 = how much of the plain colour covers it) */
+@media(max-width:999px){
+  .sec.event{--f0:0%;--f1:20%;padding:calc(var(--W)*.2) 0;
+    background:linear-gradient(color-mix(in srgb,var(--a,#FAF5EA) var(--f0),transparent),color-mix(in srgb,var(--b,#FAF5EA) var(--f1),transparent)),url(/img/paper-tile.webp) 0 0/153px auto}
+  .sec.haldi{--f0:20%;--f1:40%}.sec.sangeet{--f0:40%;--f1:60%}.sec.vivah{--f0:60%;--f1:80%}.sec.swagat{--f0:80%;--f1:100%}
+  /* 9-slice: the lobed top (with kalash) and bottom (with paisley) stay as drawn, only the straight vine sides stretch with the content */
+  .sec.event>.wrap{--fw:min(calc(var(--col)*.92),400px);width:var(--fw);margin:0 auto;padding:calc(var(--fw)*.4) calc(var(--fw)*.12) calc(var(--fw)*.38);
+    border:0 solid transparent;border-image:url(/img/event-frame.webp) 400 60 400 60 fill/calc(var(--fw)*.525) calc(var(--fw)*.08) stretch round;
+    filter:drop-shadow(0 12px 20px rgba(142,95,40,.2))}
+  .sec.event .ev .line{font-size:.9em;margin:4px auto 12px}
+  .sec.event .date b{font-size:40px;padding:0 12px}
+}
+@media(max-width:999px){
+  /* the tile eases in under the invitation instead of starting at a hard edge */
+  .sec.mehendi{background:linear-gradient(#FAF5EA,color-mix(in srgb,#FAF5EA 0%,transparent) 40%,color-mix(in srgb,var(--b,#FAF5EA) 20%,transparent)),url(/img/paper-tile.webp) 0 0/153px auto}
+}
+@media(max-width:999px){
+  /* every event frame is the same height; the content sits in the middle */
+  .sec.event>.wrap{min-height:max(calc(var(--fw)*1.6),540px);display:flex;flex-direction:column;justify-content:center}
+}
