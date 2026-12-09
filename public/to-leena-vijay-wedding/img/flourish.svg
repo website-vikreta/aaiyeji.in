@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9C77A"/><stop offset=".5" stop-color="#C9A04E"/><stop offset="1" stop-color="#9A7230"/>
+    </linearGradient>
+    <linearGradient id="fadeL" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="262" y2="0"><stop offset="0" stop-color="#B8862F" stop-opacity=".25"/><stop offset="1" stop-color="#B8862F"/></linearGradient>
+    <linearGradient id="fadeR" gradientUnits="userSpaceOnUse" x1="560" y1="0" x2="338" y2="0"><stop offset="0" stop-color="#B8862F" stop-opacity=".25"/><stop offset="1" stop-color="#B8862F"/></linearGradient>
+  </defs>
+  <!-- long hairlines that fade towards the ends -->
+  <path d="M40 40 H262" stroke="url(#fadeL)" stroke-width="2"/>
+  <path d="M338 40 H560" stroke="url(#fadeR)" stroke-width="2"/>
+  <!-- end dots -->
+  <g fill="#B8862F" stroke="none"><circle cx="24" cy="40" r="2.6"/><circle cx="33" cy="40" r="1.8"/><circle cx="576" cy="40" r="2.6"/><circle cx="567" cy="40" r="1.8"/></g>
+  <!-- small loops on the line -->
+  <g stroke="#B8862F" stroke-width="1.8">
+    <path d="M118 40 C128 40 134 30 142 30 C150 30 151 39 144 40 C138 41 137 34 143 33"/>
+    <path d="M482 40 C472 40 466 30 458 30 C450 30 449 39 456 40 C462 41 463 34 457 33"/>
+  </g>
+  <!-- swoops that leave the centre and settle onto the line -->
+  <g stroke="url(#gold)" stroke-width="2.1">
+    <path d="M300 44 C286 52 262 50 244 40"/>
+    <path d="M300 44 C314 52 338 50 356 40"/>
+    <path d="M296 38 C282 24 262 26 258 34 C255 40 262 44 268 40"/>
+    <path d="M304 38 C318 24 338 26 342 34 C345 40 338 44 332 40"/>
+  </g>
+  <!-- the centre: a lotus bud flame with an inner drop -->
+  <path d="M300 4 C291 16 283 26 290 35 C294 40 300 42 300 42 C300 42 306 40 310 35 C317 26 309 16 300 4 Z" fill="url(#gold)" fill-opacity=".18" stroke="url(#gold)" stroke-width="2.1"/>
+  <path d="M300 16 C296 22 294 28 300 34 C306 28 304 22 300 16 Z" fill="url(#gold)" stroke="none"/>
+  <circle cx="300" cy="48" r="2.2" fill="#B8862F"/>
+</svg>
