@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { NextConfig } from "next";
 
 // Every invitation is a standalone app in standalone/{slug}, built into public/to-{slug}
@@ -21,6 +23,23 @@ const singlePageInvites = [
   "aarya-siddharth-wedding",
   "chintan-aishwarya-wedding",
 ];
+
+// Netlify serves /public straight from its CDN and can skip Next rewrites that
+// point at static files. Mirror the single-page invites' index.html into
+// their /en folder so those URLs resolve as real static pages everywhere.
+// Two-language invites already ship an en/index.html, so they are skipped.
+for (const dirName of [
+  ...singlePageInvites.map((slug) => `to-${slug}`),
+  "preview/to-ragi-saurabh-wedding",
+]) {
+  const dir = path.join(process.cwd(), "public", dirName);
+  const source = path.join(dir, "index.html");
+  const target = path.join(dir, "en", "index.html");
+  if (fs.existsSync(source)) {
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.copyFileSync(source, target);
+  }
+}
 
 const page = (source: string, destination: string) => [
   { source, destination },
