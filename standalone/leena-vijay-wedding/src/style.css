@@ -233,15 +233,13 @@ html:lang(en) .invite .nm{font:400 clamp(44px,calc(var(--col)*12/100),58px)/1.1 
 html:lang(en) .invite .shri{font:italic 500 clamp(16px,calc(var(--col)*4.4/100),19px)/1.4 "Cormorant Garamond",serif}
 /* lanterns and their rod only on the first section, where they hang from the toran */
 .sec:not(.hero+.sec)>.plaque::before{display:none}
-/* invitation: a pichwai arch (invite-arch.webp: cusped top with lotus strings, then one repeat of the side band that
-   border-image tiles down as far as the text needs), banana plants on both sides, samais and Kamdhenu at the foot */
+/* invitation: banana plants on both sides, samais and Kamdhenu at the foot */
 .sec:has(>.pichwai){padding:clamp(40px,calc(var(--col)*11/100),70px) 0 0;overflow:hidden}
-.pichwai{--W:min(calc(var(--col)*100/100),620px);position:relative;width:var(--W);margin:0 auto;padding:0 calc(var(--W)*.17) calc(var(--W)*.52);
-  border:solid transparent;border-width:calc(var(--W)*.738) 0 0;border-image:url(/img/invite-arch.webp) 738 0 0 fill/calc(var(--W)*.738) 0 0/0 stretch round}
+.pichwai{--W:min(calc(var(--col)*100/100),620px);position:relative;width:var(--W);margin:0 auto;padding:0 calc(var(--W)*.17) calc(var(--W)*.52)}
 .pichwai>*{position:relative;z-index:2}
 .pichwai>:first-child{margin-top:calc(var(--W)*-.39)}
 /* the arch frame itself is not drawn: the text, Radha-Krishna and the plants at the foot stand on the section's own colour */
-.pichwai{border:0;border-image:none;padding-top:calc(var(--W)*.1)}
+.pichwai{padding-top:calc(var(--W)*.1)}
 .pichwai>:first-child{margin-top:0}
 .pichwai::before,.pichwai::after{content:"";position:absolute;inset:auto 0 0;pointer-events:none;z-index:1}
 .pichwai::before{left:calc(var(--W)*-.24);right:calc(var(--W)*-.24);height:calc(var(--W)*.6);
@@ -251,11 +249,10 @@ html:lang(en) .invite .shri{font:italic 500 clamp(16px,calc(var(--col)*4.4/100),
     url(/img/invite-cow.webp) right calc(var(--W)*.12) bottom 0/auto 84% no-repeat}
 .pichwai .rk{width:calc(var(--W)*.4)}
 html:lang(en) .pichwai h2{font:400 clamp(32px,calc(var(--col)*8.6/100),46px)/1.15 "Great Vibes",cursive;color:var(--brown)}
-/* events read as one long card: faint mandalas behind each event, a bunch of banana and palm leaves at both
+/* events read as one long card: a bunch of banana and palm leaves at both
    edges where one section meets the next, and a gold flourish closing the last event */
 .sec.event{--W:min(calc(var(--col)*100/100),620px);padding:calc(var(--W)*.34) 28px;
-  background:url(/img/mandala-faint.webp) left calc(var(--W)*-.45) top 20%/calc(var(--W)*.9) auto no-repeat,
-    url(/img/mandala-faint.webp) right calc(var(--W)*-.45) bottom 10%/calc(var(--W)*.9) auto no-repeat,linear-gradient(var(--a,#FAF5EA),var(--b,#FAF5EA))}
+  background:linear-gradient(var(--a,#FAF5EA),var(--b,#FAF5EA))}
 /* the last event closes with a gold flourish */
 .sec.swagat::after{content:"";position:absolute;left:50%;bottom:calc(var(--W)*.05);width:min(88%,500px);aspect-ratio:600/64;translate:-50% 0;
   background:url(/img/flourish.svg) center/contain no-repeat;pointer-events:none}
