@@ -10,7 +10,7 @@ const twoLanguageInvites = [
   "rutika-abhishek-wedding",
   "abhishek-rutika-wedding",
   "dhaval-vaishali-wedding",
-  "leena-vijay-wedding",
+  "vijay-leena-wedding",
 ];
 
 // One page that serves both /to-{slug} and the /en link (Next static exports and Vite builds)
@@ -54,6 +54,13 @@ const page = (source: string, destination: string) => [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  async redirects() {
+    // the Leena & Vijay invite moved from its first slug; keep old shared links working
+    return [
+      { source: "/to-leena-vijay-wedding", destination: "/to-vijay-leena-wedding", permanent: true },
+      { source: "/to-leena-vijay-wedding/:path*", destination: "/to-vijay-leena-wedding/:path*", permanent: true },
+    ];
+  },
   async rewrites() {
     return [
       ...twoLanguageInvites.flatMap((slug) => [
