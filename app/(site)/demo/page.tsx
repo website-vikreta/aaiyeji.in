@@ -27,12 +27,12 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Demo library: open a real invitation",
   description:
-    "Open live Aaiyeji invitations: the Heritage, Garden and Modern styles, a real client wedding site and thirteen themed demos. Real pages, one beautiful link.",
+    "Open live Aaiyeji invitations: the Heritage, Garden and Modern styles, a real client wedding site and forty-three themed demos. Real pages, one beautiful link.",
   alternates: { canonical: "/demo" },
   openGraph: {
     title: "Aaiyeji demo library: open a real invitation",
     description:
-      "Seventeen live invitation experiences built by Aaiyeji. Open a demo, tap through the pages, and see how your story could feel.",
+      "Forty-seven live invitation experiences built by Aaiyeji. Open a demo, tap through the pages, and see how your story could feel.",
     url: "/demo",
   },
 };
@@ -63,8 +63,8 @@ export default function DemoLibraryPage() {
                 Step inside the <em className="italic text-wine">celebration.</em>
               </h1>
               <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-ink/70 sm:text-base">
-                Seventeen live invitation websites: three signature styles, one real client
-                celebration and thirteen themed prototypes. Open any demo, tap through the pages,
+                Forty-seven live invitation websites: three signature styles, one real client
+                celebration and forty-three themed prototypes. Open any demo, tap through the pages,
                 and see how your own story could feel.
               </p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:items-center">
@@ -79,7 +79,7 @@ export default function DemoLibraryPage() {
               <ul className="mx-auto mt-10 flex max-w-2xl flex-wrap justify-center gap-x-6 gap-y-2.5 border-t border-line pt-6 text-[12px] font-medium text-ink/65">
                 <li className="flex items-center gap-1.5">
                   <Sparkles className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-                  17 live experiences
+                  47 live experiences
                 </li>
                 <li className="flex items-center gap-1.5">
                   <Globe2 className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
@@ -188,7 +188,7 @@ export default function DemoLibraryPage() {
           <Container>
             <SectionHeading
               eyebrow="The prototype collection"
-              title="Thirteen more celebrations. Thirteen personal links."
+              title="Forty-three more celebrations. Forty-three personal links."
               description="Each of these is a complete invitation experience, built from a distinct theme and served at its own client-style link. Open one and explore the full experience."
             />
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
