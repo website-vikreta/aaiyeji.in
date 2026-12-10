@@ -87,8 +87,9 @@ export function Features() {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.from(".f-head > *", { y: 30, autoAlpha: 0, duration: 1.1, stagger: 0.1, ease: "expo.out", scrollTrigger: { trigger: ".f-head", start: "top 85%", once: true } });
         gsap.utils.toArray<HTMLElement>(".f-block").forEach((block) => {
-          const st = { trigger: block, start: "top 85%", end: "top 25%", scrub: 1 };
-          gsap.from(block, { scale: 0.92, borderRadius: "4rem", ease: "none", scrollTrigger: st });
+          const st = { trigger: block, start: "top 85%", end: "top 25%", scrub: 0.5 };
+          // scale only: animating border-radius repainted the whole block every scroll frame
+          gsap.from(block, { scale: 0.92, ease: "none", scrollTrigger: st });
           gsap.from(block.querySelectorAll(".f-swoosh path"), { drawSVG: "0%", ease: "none", scrollTrigger: { ...st, end: "center 40%" } });
           const phone = block.querySelector(".f-phone");
           if (phone) gsap.from(phone, { yPercent: 30, ease: "none", scrollTrigger: st });
@@ -102,7 +103,7 @@ export function Features() {
   );
 
   return (
-    <section ref={root} id="features" aria-labelledby="features-title" className="mx-auto max-w-6xl px-4 pb-24 sm:px-5 sm:pb-32">
+    <section ref={root} id="features" aria-labelledby="features-title" className="mx-auto max-w-6xl px-4 py-24 sm:px-5 sm:py-32">
       <div className="f-head mb-10 text-center sm:mb-12">
         <h2 id="features-title" className="font-display text-4xl font-medium tracking-[-0.03em] sm:text-6xl">
           Everything in one link
@@ -178,7 +179,7 @@ export function Features() {
             <div key={pv.couple} className="f-float ml-auto mt-2.5 w-[88%] animate-[fadeUp_0.6s_cubic-bezier(0.22,1,0.36,1)] rounded-xl rounded-tr-sm bg-[#d9fdd3] p-1.5 shadow-sm motion-reduce:animate-none">
               <div className="overflow-hidden rounded-lg bg-[#f6fbf4]">
                 {/* eslint-disable-next-line @next/next/no-img-element -- the invite's real Open Graph cover */}
-                <img src={pv.cover} alt={`${pv.couple}'s WhatsApp link preview`} width={1200} height={630} className="aspect-[1200/630] w-full object-cover" />
+                <img src={pv.cover} alt={`${pv.couple}'s WhatsApp link preview`} width={1200} height={630} loading="lazy" className="aspect-[1200/630] w-full object-cover" />
                 <div className="px-3 py-2">
                   <p className="text-[13px] font-semibold leading-snug">{pv.title}</p>
                   <p className="mt-0.5 line-clamp-2 text-xs text-ink-soft">{pv.description}</p>

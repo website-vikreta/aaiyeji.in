@@ -8,6 +8,7 @@ import { useGSAP } from "@gsap/react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { demos, demoHref, designLabel, type Demo } from "@/lib/demos";
 import { openEnquiry } from "@/lib/site";
+import { Phone } from "@/components/site/ui";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -16,14 +17,22 @@ const filters = ["All", ...(demos.some((d) => d.kind === "client") ? [REAL] : []
 const matches = (d: Demo, f: string) => f === "All" || (f === REAL ? d.kind === "client" : d.lang === f);
 
 /* eslint-disable @next/next/no-img-element -- static, pre-sized screenshots */
-/** Laptop showing the desktop view, with the phone view resting in front of it. */
+/** Mobile: just the phone view, big and centred. sm and up: laptop with the phone resting in front of it. */
 function Devices({ d }: { d: Demo }) {
   return (
-    <div className="relative px-[7%] pb-[4%] pt-[7%]">
+    <>
+      <div className="px-[18%] pb-8 pt-14 sm:hidden">
+        <div className="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5">
+          <Phone bg={d.bg} light={d.light}>
+            <img src={`/site/demos/${d.slug}.webp`} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+          </Phone>
+        </div>
+      </div>
+      <div className="relative hidden px-[7%] pb-[4%] pt-[7%] sm:block">
       <div className="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5">
         <div className="mx-auto w-[88%] rounded-t-[0.9rem] bg-[#1d1417] p-[2.2%] pb-[3%] shadow-[0_30px_50px_-30px_rgb(59_26_40/0.7)]">
           <div className="aspect-[16/10] overflow-hidden rounded-[0.3rem] bg-black">
-            <img src={`/site/demos/${d.slug}-desktop.jpg`} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+            <img src={`/site/demos/${d.slug}-desktop.webp`} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
           </div>
         </div>
         <div className="relative h-[0.65rem] rounded-b-[0.8rem] bg-gradient-to-b from-[#e2dcd8] to-[#a79e9b] shadow-[0_14px_20px_-12px_rgb(59_26_40/0.6)]">
@@ -31,14 +40,12 @@ function Devices({ d }: { d: Demo }) {
         </div>
       </div>
       <div className="absolute bottom-[3%] right-[5%] w-[21%] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-3 group-hover:-rotate-3">
-        <div className="rounded-[18%/8.5%] bg-[linear-gradient(145deg,#8a8a8e,#2c2c2e_40%,#636366)] p-[2.5px] shadow-[0_24px_40px_-18px_rgb(59_26_40/0.75)]">
-          <div className="relative aspect-[9/19.4] overflow-hidden rounded-[16%/7.5%] border-[3px] border-black bg-black">
-            <img src={`/site/demos/${d.slug}.jpg`} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
-            <span className="absolute left-1/2 top-[2.5%] h-[3.2%] w-[32%] -translate-x-1/2 rounded-full bg-black" />
-          </div>
-        </div>
+        <Phone bg={d.bg} light={d.light}>
+          <img src={`/site/demos/${d.slug}.webp`} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+        </Phone>
       </div>
     </div>
+    </>
   );
 }
 /* eslint-enable @next/next/no-img-element */
@@ -94,17 +101,17 @@ export function DesignGrid({ limit }: { limit?: number }) {
             </a>
             <div className="mt-5 flex items-start justify-between gap-3">
               <h3 className="font-display text-xl font-medium tracking-[-0.01em]">{d.kind === "client" ? d.couple : d.name}</h3>
-              <span className="shrink-0 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-white">{d.lang}</span>
+              <span className="hidden shrink-0 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-white sm:inline">{d.lang}</span>
             </div>
-            <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-soft">{d.description}</p>
-            <ul className="mt-3 flex flex-wrap gap-1.5">
+            <p className="mt-2 line-clamp-2 text-sm max-sm:hidden leading-relaxed text-ink-soft">{d.description}</p>
+            <ul className="mt-3 hidden flex-wrap gap-1.5 sm:flex">
               {d.features.slice(0, 3).map((f) => (
                 <li key={f} className="rounded-full border border-line px-2.5 py-0.5 text-xs text-ink-soft">
                   {f}
                 </li>
               ))}
             </ul>
-            <div className="mt-auto flex items-center gap-4 pt-5">
+            <div className="mt-auto flex items-center justify-between gap-4 pt-4 sm:justify-start sm:pt-5">
               <button type="button" onClick={() => openEnquiry({ design: designLabel(d) })} className="inline-flex h-10 items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-semibold text-white transition-colors duration-300 hover:bg-coral">
                 Choose this <ArrowRight className="size-4" aria-hidden="true" />
               </button>

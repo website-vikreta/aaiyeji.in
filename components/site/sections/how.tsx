@@ -12,7 +12,7 @@ import { stepSlide } from "@/lib/step-slide";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const DEMO = "/site/demos/swanandi-aarav.jpg";
+const DEMO = "/site/demos/swanandi-aarav.webp";
 
 /** Big phone rising from the bottom of the card, cropped by it. */
 function CardPhone({ children, bg, light = false }: { children: React.ReactNode; bg: string; light?: boolean }) {
@@ -34,7 +34,7 @@ function TemplatesVisual() {
           <div key={i} className="w-[13rem] shrink-0 [zoom:0.66]">
             <Phone bg={d.bg} light={d.light}>
               {/* eslint-disable-next-line @next/next/no-img-element -- static screenshot */}
-              <img src={`/site/demos/${d.slug}.jpg`} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+              <img src={`/site/demos/${d.slug}.webp`} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
             </Phone>
           </div>
         ))}

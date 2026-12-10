@@ -19,13 +19,13 @@ export function Instagram() {
       <Reveal>
         <div
           data-reveal="scale"
-          className="relative grid items-center gap-10 overflow-hidden rounded-[2rem] bg-plum px-8 py-10 text-white sm:px-14 sm:py-10 grid-cols-1 md:grid-cols-[1.1fr_1fr]"
+          className="group/ig relative isolate grid cursor-pointer items-center gap-10 overflow-hidden rounded-[2rem] bg-plum px-8 py-10 text-white sm:px-14 sm:py-10 grid-cols-1 md:grid-cols-[1.1fr_1fr]"
         >
           <div
             aria-hidden="true"
-            className="absolute -right-24 -top-24 size-80 rounded-full bg-coral/60 blur-3xl"
+            className="absolute -right-24 -top-24 -z-10 size-80 rounded-full bg-coral/60 blur-3xl transition-transform duration-1000 ease-out group-hover/ig:scale-125"
           />
-          <div className="relative">
+          <div>
             {/* eslint-disable-next-line @next/next/no-img-element -- static logo */}
             <img src="/site/instagram.svg" alt="" className="size-12" />
             <h2
@@ -35,38 +35,41 @@ export function Instagram() {
               Follow us on Instagram
             </h2>
             <p className="mt-4 max-w-sm text-white/80">
-              New designs, invite reveals and behind-the-scenes, first on
-              @aaiyeji.in.
+              New designs, invite reveals and behind-the-scenes, first on{" "}
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener"
+                className="relative z-20"
+              >
+                @aaiyeji.in
+              </a>
+              .
             </p>
             <a
               href={instagramUrl}
               target="_blank"
               rel="noopener"
-              className="group mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-cream px-6 text-sm font-semibold text-ink transition-colors duration-300 hover:bg-marigold"
+              className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-cream px-6 text-sm font-semibold text-ink transition-colors duration-300 after:absolute after:inset-0 after:z-10 after:rounded-[2rem] group-hover/ig:bg-marigold"
             >
               Follow @aaiyeji.in
               <ArrowUpRight
-                className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                className="size-4 transition-transform duration-300 group-hover/ig:-translate-y-0.5 group-hover/ig:translate-x-0.5"
                 aria-hidden="true"
               />
             </a>
           </div>
-          <a
-            href={instagramUrl}
-            target="_blank"
-            rel="noopener"
-            aria-label="Open @aaiyeji.in on Instagram"
-            className="relative flex h-60 min-w-0 items-center justify-center"
-          >
-            {shots.map((s) => (
+          <div aria-hidden="true" className="pointer-events-none flex h-60 min-w-0 items-center justify-center">
+            {shots.map((s, i) => (
               <div
                 key={s.slug}
-                className={`-mx-3 w-[13rem] transition-transform duration-500 [zoom:0.5] hover:-translate-y-3 sm:[zoom:0.58] ${s.rot}`}
+                className={`-mx-3 w-[13rem] transition-[translate] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] [zoom:0.5] group-hover/ig:-translate-y-4 sm:[zoom:0.58] ${s.rot}`}
+                style={{ transitionDelay: `${i * 60}ms` }}
               >
                 <Phone bg={s.demo.bg} light={s.demo.light}>
                   {/* eslint-disable-next-line @next/next/no-img-element -- static screenshot */}
                   <img
-                    src={`/site/demos/${s.slug}.jpg`}
+                    src={`/site/demos/${s.slug}.webp`}
                     alt=""
                     loading="lazy"
                     className="h-full w-full object-cover object-top"
@@ -74,7 +77,7 @@ export function Instagram() {
                 </Phone>
               </div>
             ))}
-          </a>
+          </div>
         </div>
       </Reveal>
     </section>

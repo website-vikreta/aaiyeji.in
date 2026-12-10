@@ -2,20 +2,20 @@ import { ArrowRight, Wifi } from "lucide-react";
 import type { Invite } from "@/lib/invites";
 import { Motif } from "./motif";
 
-/** iOS status bar: time, signal, wifi, battery. */
+/** iOS status bar: time, signal, wifi, battery. Sized in em, so it scales with the phone's font size. */
 export function StatusBar({ light = false, className = "" }: { light?: boolean; className?: string }) {
   return (
-    <div aria-hidden="true" className={`flex items-center justify-between px-[9%] pt-2.5 text-[11px] font-semibold ${light ? "text-white" : "text-ink"} ${className}`}>
+    <div aria-hidden="true" className={`flex items-center justify-between px-[9%] pt-[0.9em] font-semibold ${light ? "text-white" : "text-ink"} ${className}`}>
       <span>9:41</span>
-      <span className="flex items-center gap-1">
-        <span className="flex items-end gap-[1.5px]">
+      <span className="flex items-center gap-[0.36em]">
+        <span className="flex items-end gap-[0.14em]">
           {[3, 5, 7, 9].map((h) => (
-            <span key={h} className="w-[2.5px] rounded-[1px] bg-current" style={{ height: h }} />
+            <span key={h} className="w-[0.23em] rounded-[0.1em] bg-current" style={{ height: `${h / 11}em` }} />
           ))}
         </span>
-        <Wifi className="size-3" strokeWidth={2.6} />
-        <span className="ml-0.5 h-[10px] w-[20px] rounded-[3px] border border-current/40 p-[1.5px]">
-          <span className="block h-full w-3/4 rounded-[1px] bg-current" />
+        <Wifi className="size-[1.1em]" strokeWidth={2.6} />
+        <span className="ml-[0.18em] h-[0.91em] w-[1.82em] rounded-[0.27em] border border-current/40 p-[0.14em]">
+          <span className="block h-full w-3/4 rounded-[0.1em] bg-current" />
         </span>
       </span>
     </div>
@@ -23,28 +23,32 @@ export function StatusBar({ light = false, className = "" }: { light?: boolean; 
 }
 
 /**
- * iPhone: titanium rim, side buttons, black bezel, Dynamic Island, home indicator.
+ * The one iPhone used across the site: titanium rim, side buttons, black bezel, Dynamic Island,
+ * status bar and home indicator. Everything is sized from its own width (container units), so the
+ * same phone works from a 70px thumbnail to a full-width card; only the screen content changes.
  * Children fill the screen below the status bar; pass `bare` to draw the whole screen yourself.
  */
 export function Phone({ children, bg = "#fff", light = false, bare = false, className = "" }: { children: React.ReactNode; bg?: string; light?: boolean; bare?: boolean; className?: string }) {
   return (
-    <div className={`relative rounded-[3rem] bg-[linear-gradient(145deg,#8a8a8e,#3a3a3c_30%,#636366_55%,#2c2c2e_80%,#8a8a8e)] p-[3px] shadow-[0_40px_80px_-30px_rgb(27_20_36/0.6)] ${className}`}>
-      <span aria-hidden="true" className="absolute -left-[3px] top-[18%] h-[4%] w-[3px] rounded-l-sm bg-[#4a4a4c]" />
-      <span aria-hidden="true" className="absolute -left-[3px] top-[25%] h-[7%] w-[3px] rounded-l-sm bg-[#4a4a4c]" />
-      <span aria-hidden="true" className="absolute -left-[3px] top-[34%] h-[7%] w-[3px] rounded-l-sm bg-[#4a4a4c]" />
-      <span aria-hidden="true" className="absolute -right-[3px] top-[28%] h-[10%] w-[3px] rounded-r-sm bg-[#4a4a4c]" />
-      <div className="rounded-[2.8rem] bg-black p-[6px]">
-        <div className="relative aspect-[9/19.3] overflow-hidden rounded-[2.4rem]" style={{ background: bg }}>
-          <span aria-hidden="true" className="absolute left-1/2 top-[9px] z-30 h-[1.15rem] w-[29%] -translate-x-1/2 rounded-full bg-black" />
-          {bare ? (
-            children
-          ) : (
-            <>
-              <StatusBar light={light} className="absolute inset-x-0 top-0 z-20" />
-              <div className="h-full pt-10">{children}</div>
-            </>
-          )}
-          <span aria-hidden="true" className={`pointer-events-none absolute bottom-[6px] left-1/2 z-30 h-1 w-[34%] -translate-x-1/2 rounded-full ${light ? "bg-white/70" : "bg-black/80"}`} />
+    <div className={`@container ${className}`}>
+      <div className="relative rounded-[20cqw] bg-[linear-gradient(145deg,#8a8a8e,#3a3a3c_30%,#636366_55%,#2c2c2e_80%,#8a8a8e)] p-[1.25cqw] text-[4.6cqw] leading-none shadow-[0_40px_80px_-30px_rgb(27_20_36/0.6)]">
+        <span aria-hidden="true" className="absolute -left-[1.25cqw] top-[18%] h-[4%] w-[1.25cqw] rounded-l-sm bg-[#4a4a4c]" />
+        <span aria-hidden="true" className="absolute -left-[1.25cqw] top-[25%] h-[7%] w-[1.25cqw] rounded-l-sm bg-[#4a4a4c]" />
+        <span aria-hidden="true" className="absolute -left-[1.25cqw] top-[34%] h-[7%] w-[1.25cqw] rounded-l-sm bg-[#4a4a4c]" />
+        <span aria-hidden="true" className="absolute -right-[1.25cqw] top-[28%] h-[10%] w-[1.25cqw] rounded-r-sm bg-[#4a4a4c]" />
+        <div className="rounded-[18.7cqw] bg-black p-[2.5cqw]">
+          <div className="relative aspect-[9/19.3] overflow-hidden rounded-[16cqw]" style={{ background: bg }}>
+            <span aria-hidden="true" className="absolute left-1/2 top-[3.75cqw] z-30 h-[7.7cqw] w-[29%] -translate-x-1/2 rounded-full bg-black" />
+            {bare ? (
+              children
+            ) : (
+              <>
+                <StatusBar light={light} className="absolute inset-x-0 top-0 z-20" />
+                <div className="h-full pt-[16.7cqw]">{children}</div>
+              </>
+            )}
+            <span aria-hidden="true" className={`pointer-events-none absolute bottom-[2.5cqw] left-1/2 z-30 h-[1.7cqw] w-[34%] -translate-x-1/2 rounded-full ${light ? "bg-white/70" : "bg-black/80"}`} />
+          </div>
         </div>
       </div>
     </div>
@@ -85,24 +89,13 @@ export function ButtonLink({ href, children, variant = "dark", className = "", o
   );
 }
 
-/** The aaiyeji.in logo: arch-and-lotus symbol + AAIYEJI wordmark (mirrors aaiyeji/components/ui/logo.tsx). */
+/** The aaiyeji.in logo: heart-infinity mark from the arch logo (public/brand-assets/aaiyeji-mark.png) + AAIYEJI wordmark. */
 export function Logo({ className = "" }: { className?: string }) {
-  const wine = "#70233f";
-  const gold = "#c99b50";
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <svg viewBox="0 0 64 64" className="size-8 sm:size-9" aria-hidden="true" focusable="false">
-        <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 57 V30 C12 17 21 8.5 32 6 C43 8.5 52 17 52 30 V57" stroke={wine} strokeWidth="2.6" />
-          <path d="M19 57 V31 C19 21 25.5 14.5 32 12.5 C38.5 14.5 45 21 45 31 V57" stroke={gold} strokeWidth="1.6" />
-          <path d="M8 57 H56" stroke={wine} strokeWidth="2.6" />
-          <path d="M32 47 C29.4 43.6 29.4 39.4 32 35.5 C34.6 39.4 34.6 43.6 32 47 Z" stroke={gold} strokeWidth="1.6" />
-          <path d="M32 47 C27.8 46.4 24.9 43.6 24.2 39.6 C28.4 40.2 31.2 43 32 47 Z" stroke={gold} strokeWidth="1.4" />
-          <path d="M32 47 C36.2 46.4 39.1 43.6 39.8 39.6 C35.6 40.2 32.8 43 32 47 Z" stroke={gold} strokeWidth="1.4" />
-          <circle cx="32" cy="22.5" r="1.7" fill={gold} />
-        </g>
-      </svg>
-      <span className="font-[family-name:var(--font-brand)] text-[1.25rem] font-bold leading-none tracking-[0.16em] text-[#70233f]">AAIYEJI</span>
+      {/* eslint-disable-next-line @next/next/no-img-element -- tiny static brand mark */}
+      <img src="/brand-assets/aaiyeji-mark.png" alt="" width={36} height={36} className="size-8 rounded-lg sm:size-9" />
+      <span className="font-[family-name:var(--font-brand)] text-[1.25rem] font-bold leading-none tracking-[0.16em] text-wine">AAIYEJI</span>
     </span>
   );
 }
