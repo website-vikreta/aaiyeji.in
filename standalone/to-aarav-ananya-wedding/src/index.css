@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --swarg-ivory: #FDFBF7;
+    --swarg-pearl: #FAF6F0;
+    --swarg-blush: #F6E2E0;
+    --swarg-peach: #F7DEC8;
+    --swarg-sage: #DCE5DC;
+    --swarg-emerald: #214E3D;
+    --swarg-gold: #C69C4D;
+    --swarg-gold-soft: #E7D2A2;
+    --swarg-lavender: #EAE4F2;
+    --swarg-sky: #E4F0F7;
+    --swarg-ink: #3B2F2F;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #FDF3F5;
+    color: #3B2F2F;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FDF3F5;
+  }
+}
+
+.font-royal {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-devanagari {
+  font-family: 'Noto Serif Devanagari', serif;
+}
+
+/* Soft Marble & Brighter Lily-Blush Veil Texture */
+.bg-marble-veil {
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(249, 182, 198, 0.52) 0%, transparent 58%),
+    radial-gradient(circle at 82% 30%, rgba(250, 198, 212, 0.45) 0%, transparent 55%),
+    radial-gradient(circle at 50% 85%, rgba(248, 174, 192, 0.42) 0%, transparent 62%);
+}
+
+.bg-jaali-subtle {
+  background-image: radial-gradient(rgba(198, 156, 77, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.text-gold-delicate {
+  background: linear-gradient(120deg, #9C7832 0%, #D9B86C 45%, #8F6B29 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.perspective-palace {
+  perspective: 2200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF6F0;
+}
+::-webkit-scrollbar-thumb {
+  background: #D8C4A0;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C69C4D;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
