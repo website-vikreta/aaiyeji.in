@@ -11,6 +11,7 @@ const twoLanguageInvites = [
   "abhishek-rutika-wedding",
   "dhaval-vaishali-wedding",
   "leena-vijay-wedding",
+  "vishal-bhakti-wedding",
 ];
 
 // One page that serves both /to-{slug} and the /en link (Next static exports and Vite builds)
