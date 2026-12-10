@@ -1,8 +1,8 @@
 import ganeshUrl from './ganesh-emblem.webp';
-import lotusDiyaUrl from './lotus-diya.webp';
+import kalashUrl from './kalash.webp';
 
 // Small raster props; the venue layers are imported directly by VenueScene.
 export const ASSET_MANIFEST = {
   'ganesh-emblem': { src: ganeshUrl },
-  'lotus-diya-prop': { src: lotusDiyaUrl },
+  kalash: { src: kalashUrl },
 } as const;

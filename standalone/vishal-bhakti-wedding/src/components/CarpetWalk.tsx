@@ -7,7 +7,7 @@ import { gsap, prefersReducedMotion } from '../motion/gsapSetup';
 import { DiyaFlame } from './DiyaFlame';
 import { ParticleCanvas } from './gate/ParticleCanvas';
 import { DREAMY_FILTER, VenueScene } from './VenueScene';
-import { FarmanSheet, InvitationFace } from './farman/Farman';
+import { FarmanSheet, InvitationFace, OPEN_H } from './farman/Farman';
 import { ArchFrame, HaldiIcon, KalashIcon, MandapIcon, RingsIcon } from './illustrations/CeremonyIcons';
 
 interface CarpetWalkProps {
@@ -77,6 +77,35 @@ function easedWindow(
     return { opacity: t, enterT: 1, local, y: -(1 - t) * 22, visible: t > 0.005 };
   }
   return { opacity: 1, enterT: 1, local, y: 0, visible: true };
+}
+
+const STOPS: [number, number][] = [
+  [0.0, 0.1], // invite
+  [0.09, 0.19], // blessing
+  [0.18, 0.28], // photo 1
+  [0.27, 0.37], // families
+  [0.36, 0.46], // engagement
+  [0.45, 0.55], // photo 2
+  [0.54, 0.64], // haldi
+  [0.63, 0.74], // wedding
+  [0.73, 0.83], // photo 3
+  [0.82, 0.91], // venue
+  [0.9, 1.0], // closing
+];
+
+const smoothstep = (a: number, b: number, v: number) => {
+  const t = Math.min(1, Math.max(0, (v - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+/** How far the farman is unrolled for one stop: opens early in its window, rolls up late in it. */
+function rollEnvelope(p: number, start: number, end: number, holdStart: boolean, keepAtEnd: boolean) {
+  const local = (p - start) / Math.max(0.001, end - start);
+  if (local < 0 && !holdStart) return 0;
+  if (local > 1 && !keepAtEnd) return 0;
+  const open = holdStart ? 1 : smoothstep(0.02, 0.3, local);
+  const close = keepAtEnd ? 1 : 1 - smoothstep(0.7, 0.98, local);
+  return Math.min(open, close);
 }
 
 const BTN_PRIMARY =
@@ -167,18 +196,15 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
     return () => mm.revert();
   }, [reduced]);
 
-  // 11 smooth, eased p-windows (overlapping gently so there are zero dead zones)
-  const wInvite = easedWindow(progress, 0.0, 0.1, { holdStart: true });
-  const wBlessing = easedWindow(progress, 0.09, 0.19);
-  const wPhoto1 = easedWindow(progress, 0.18, 0.28);
-  const wFamilies = easedWindow(progress, 0.27, 0.37);
-  const wEvent1 = easedWindow(progress, 0.36, 0.46);
-  const wPhoto2 = easedWindow(progress, 0.45, 0.55);
-  const wEvent2 = easedWindow(progress, 0.54, 0.64);
-  const wEvent3 = easedWindow(progress, 0.63, 0.74);
-  const wPhoto3 = easedWindow(progress, 0.73, 0.83);
-  const wVenue = easedWindow(progress, 0.82, 0.91);
-  const wClosing = easedWindow(progress, 0.9, 1.0, { keepAtEnd: true });
+  // 11 stops along the aisle; windows overlap gently so there are zero dead zones
+  const ws = STOPS.map(([s0, e0], i) =>
+    easedWindow(progress, s0, e0, { holdStart: i === 0, keepAtEnd: i === STOPS.length - 1 })
+  );
+  const [wInvite, wBlessing, wPhoto1, wFamilies, wEvent1, wPhoto2, wEvent2, wEvent3, wPhoto3, wVenue, wClosing] = ws;
+  // The farman rolls up as you leave a stop and unrolls at the next, so the aisle shows while you walk
+  const roll = Math.max(
+    ...STOPS.map(([s0, e0], i) => rollEnvelope(progress, s0, e0, i === 0, i === STOPS.length - 1))
+  );
 
   const photoTraditional = CLIENT_PHOTOS[0];
   const photoEngagement = CLIENT_PHOTOS[1];
@@ -253,6 +279,8 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
             >
               <img
                 src={p.src800}
+                fetchPriority="low"
+                decoding="async"
                 alt={p.alt}
                 width={p.width}
                 height={p.height}
@@ -353,7 +381,7 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
 
         {/* THE FARMAN — the same scroll from the opening; only its text changes as you walk */}
         <div className="relative z-30 flex h-full w-full items-center justify-center px-4 pointer-events-none">
-          <FarmanSheet>
+          <FarmanSheet height={`max(14px, calc(${OPEN_H} * ${roll.toFixed(3)}))`}>
             {face(
               wInvite,
               <InvitationFace
@@ -390,6 +418,8 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
                     <source media="(min-width: 1024px)" srcSet={photoTraditional.src1600} />
                     <img
                       src={photoTraditional.src800}
+                      fetchPriority="low"
+                      decoding="async"
                       alt={photoTraditional.alt}
                       width={photoTraditional.width}
                       height={photoTraditional.height}
@@ -435,6 +465,8 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
                     <source media="(min-width: 1024px)" srcSet={photoEngagement.src1600} />
                     <img
                       src={photoEngagement.src800}
+                      fetchPriority="low"
+                      decoding="async"
                       alt={photoEngagement.alt}
                       width={photoEngagement.width}
                       height={photoEngagement.height}
@@ -469,6 +501,8 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
                         <source media="(min-width: 1024px)" srcSet={photo.src1600} />
                         <img
                           src={photo.src800}
+                          fetchPriority="low"
+                          decoding="async"
                           alt={photo.alt}
                           width={photo.width}
                           height={photo.height}
@@ -512,9 +546,11 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
                 <div className="mb-3 flex items-center justify-center gap-5">
                   <DiyaFlame lit size="sm" />
                   <img
-                    src={ASSET_MANIFEST['lotus-diya-prop'].src ?? ''}
-                    alt={WEDDING_CONTENT.ui.lotusDiyaAlt}
-                    className="h-14 w-14 object-contain"
+                    src={ASSET_MANIFEST['kalash'].src}
+                    alt={WEDDING_CONTENT.ui.kalashAlt}
+                    width={134}
+                    height={220}
+                    className="h-20 w-auto object-contain"
                   />
                   <DiyaFlame lit size="sm" />
                 </div>
