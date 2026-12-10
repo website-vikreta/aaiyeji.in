@@ -237,7 +237,7 @@ const CornerElephants: React.FC = () => (
         alt=""
         aria-hidden="true"
         decoding="async"
-        className={`pointer-events-none absolute bottom-6 ${pos} w-[22%] max-w-[7.5rem] [@media(max-height:779px)]:w-[15%] [@media(max-height:779px)_and_(max-width:639px)]:w-[15%]`}
+        className={`pointer-events-none absolute bottom-6 ${pos} w-[20%] max-w-[6.5rem] [@media(max-height:779px)]:w-[15%] [@media(max-height:779px)_and_(max-width:639px)]:w-[15%]`}
       />
     ))}
   </>
@@ -302,6 +302,6 @@ export const InvitationFace: React.FC<{
       {WEDDING_CONTENT.ui.scrollHint}
     </p>
     {/* lifts the centred block so the hint clears the corner elephant */}
-    <div aria-hidden="true" className="h-14 shrink-0 [@media(max-height:779px)]:h-9 [@media(max-height:779px)_and_(min-width:640px)]:hidden" />
+    <div aria-hidden="true" className="h-20 shrink-0 [@media(max-height:779px)]:h-9 [@media(max-height:779px)_and_(min-width:640px)]:hidden" />
   </>
 );

@@ -83,7 +83,7 @@ export const FarmanOpening: React.FC<FarmanOpeningProps> = ({ onUnlock, onAudioS
         if (touchY.current !== null && touchY.current - e.changedTouches[0].clientY > 48) gesture();
         touchY.current = null;
       }}
-      className="relative h-[100svh] w-full overflow-hidden bg-[#32190F]"
+      className="relative h-[100lvh] w-full overflow-hidden bg-[#32190F]"
     >
       {/* Venue behind, blurred — same framing as the walk's first frame so the dissolve is seamless */}
       <div
@@ -107,7 +107,7 @@ export const FarmanOpening: React.FC<FarmanOpeningProps> = ({ onUnlock, onAudioS
         style={{ background: 'radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(35,20,12,0.55) 100%)' }}
       />
 
-      <div className="relative z-40 flex h-full flex-col items-center justify-center px-4">
+      <div className="relative z-40 flex h-full flex-col items-center justify-center px-4 pb-[calc(100lvh-100svh)]">
         {/* the whole rolled scroll (rods included) opens on tap; open() ignores taps after idle */}
         <div onClick={open} className={stage === 'idle' ? 'cursor-pointer' : ''}>
         <FarmanSheet
