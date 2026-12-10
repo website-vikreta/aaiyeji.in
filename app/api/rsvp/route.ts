@@ -33,6 +33,16 @@ const seeds: Record<string, SiteState> = {
   "swanandi-aarav-wedding": { entries: shubhSeed as unknown as Entry[] },
 };
 
+// New demo apps that share this route but do not keep their own seed data.
+const prototypeSites = new Set([
+  "ira-kabir-wedding",
+  "meher-zorawar-wedding",
+  "meera-siddharth-pune-wedding",
+  "tara-kabir-rangmahal-wedding",
+  "ananya-aarav-wedding",
+  "aditya-sanika-wedding",
+]);
+
 const states = new Map<string, SiteState>();
 
 function stateFor(site: string): SiteState {
@@ -49,15 +59,19 @@ function stateFor(site: string): SiteState {
   return state;
 }
 
+function knownSite(site: string): boolean {
+  return Boolean(seeds[site]) || prototypeSites.has(site);
+}
+
 function siteFromRequest(request: Request): string | null {
   const requested = new URL(request.url).searchParams.get("site");
-  if (requested && seeds[requested]) return requested;
+  if (requested && knownSite(requested)) return requested;
 
   const referer = request.headers.get("referer");
   if (referer) {
     try {
       const match = new URL(referer).pathname.match(/^\/to-([^/]+)/);
-      if (match && seeds[match[1]]) return match[1];
+      if (match && knownSite(match[1])) return match[1];
     } catch {
       // Ignore malformed referers and fall through to the generic response.
     }
@@ -103,6 +117,12 @@ export async function GET(request: Request) {
       wishes: state.wishes ?? [],
       diyasLit: state.diyasLit ?? 108,
     });
+  }
+
+  // Let the newer invitations keep their built-in guestbook entries until a
+  // guest actually posts something through this shared route.
+  if (prototypeSites.has(site) && state.entries.length === 0) {
+    return NextResponse.json({});
   }
 
   return NextResponse.json({ entries: state.entries });
@@ -168,7 +188,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const name = text(body.name);
+  const name = text(body.name) || text(body.guestName);
   if (!name) return badRequest("Name is required.");
 
   if (site === "naina-aditya-wedding") {
@@ -306,24 +326,48 @@ export async function POST(request: Request) {
     );
   }
 
-  const relation = text(body.relation, "Invited Guest") || "Invited Guest";
+  if (site === "swanandi-aarav-wedding") {
+    const relation = text(body.relation, "Invited Guest") || "Invited Guest";
+    const attending = body.attending === "no" ? "no" : "yes";
+    const guests = guestCount(body.guests, 10);
+    const blessing = text(body.blessing);
+    const entry: Entry = {
+      id: `sb-${Date.now()}`,
+      name,
+      relation,
+      attending,
+      guests: attending === "yes" ? guests : 0,
+      blessing:
+        blessing ||
+        (attending === "yes"
+          ? "Joining both families at Sahyadri Heritage Lawns in Pune!"
+          : "Sending warmest Ashirwad and prayers from afar."),
+      createdAt: today(),
+    };
+
+    state.entries = [entry, ...state.entries].slice(0, 36);
+    return NextResponse.json({ entry, entries: state.entries }, { status: 201 });
+  }
+
+  // The newer demos each post a different guestbook shape. Keep every field
+  // they send so their own walls and wish lists can render the entry.
+  const fields = { ...body };
+  delete fields.website;
+  delete fields.action;
   const attending = body.attending === "no" ? "no" : "yes";
-  const guests = guestCount(body.guests, 10);
-  const blessing = text(body.blessing);
   const entry: Entry = {
-    id: `sb-${Date.now()}`,
+    ...fields,
+    id: `guest-${Date.now()}`,
     name,
-    relation,
+    guestName: text(body.guestName) || name,
     attending,
-    guests: attending === "yes" ? guests : 0,
-    blessing:
-      blessing ||
-      (attending === "yes"
-        ? "Joining both families at Sahyadri Heritage Lawns in Pune!"
-        : "Sending warmest Ashirwad and prayers from afar."),
+    guests:
+      attending === "yes"
+        ? guestCount(body.guests ?? body.guestCount, 10)
+        : 0,
     createdAt: today(),
   };
 
-  state.entries = [entry, ...state.entries].slice(0, 36);
+  state.entries = [entry, ...state.entries].slice(0, 40);
   return NextResponse.json({ entry, entries: state.entries }, { status: 201 });
 }
