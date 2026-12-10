@@ -1,13 +1,22 @@
-import React, { useEffect, useRef, useState } from 'react';
-import archUrl from '../assets/walk/walk-arch-fg-left.webp';
-import colonnadeUrl from '../assets/walk/walk-colonnade-left.webp';
-import garlandUrl from '../assets/walk/walk-garland-canopy.webp';
-import mandapUrl from '../assets/walk/walk-mandap.webp';
-import capitalUrl from '../assets/walk/walk-capital-bouquet.webp';
-import keystoneUrl from '../assets/walk/walk-keystone-bouquet.webp';
-import mandapSideUrl from '../assets/walk/walk-mandap-side-left.webp';
-import pondUrl from '../assets/walk/footer-lotus-pond.webp';
-import pondWideUrl from '../assets/walk/footer-pond-wide.webp';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import archWebp from '../assets/walk/walk-arch-fg-left.webp';
+import archAvif from '../assets/walk/walk-arch-fg-left.avif';
+import colonnadeWebp from '../assets/walk/walk-colonnade-left.webp';
+import colonnadeAvif from '../assets/walk/walk-colonnade-left.avif';
+import garlandWebp from '../assets/walk/walk-garland-canopy.webp';
+import garlandAvif from '../assets/walk/walk-garland-canopy.avif';
+import mandapWebp from '../assets/walk/walk-mandap.webp';
+import mandapAvif from '../assets/walk/walk-mandap.avif';
+import capitalWebp from '../assets/walk/walk-capital-bouquet.webp';
+import capitalAvif from '../assets/walk/walk-capital-bouquet.avif';
+import keystoneWebp from '../assets/walk/walk-keystone-bouquet.webp';
+import keystoneAvif from '../assets/walk/walk-keystone-bouquet.avif';
+import mandapSideWebp from '../assets/walk/walk-mandap-side-left.webp';
+import mandapSideAvif from '../assets/walk/walk-mandap-side-left.avif';
+import pondWebp from '../assets/walk/footer-lotus-pond.webp';
+import pondAvif from '../assets/walk/footer-lotus-pond.avif';
+import pondWideWebp from '../assets/walk/footer-pond-wide.webp';
+import pondWideAvif from '../assets/walk/footer-pond-wide.avif';
 import skyDesktopUrl from '../assets/walk/walk-sky-desktop.webp';
 import skyMobileUrl from '../assets/walk/walk-sky-mobile.webp';
 
@@ -18,6 +27,25 @@ import skyMobileUrl from '../assets/walk/walk-sky-mobile.webp';
  * Mobile-first: aisle narrows on tall screens so pillars stay in frame; arches that
  * would cross the centre line are clipped by half-screen wrappers.
  */
+
+// AVIF when the browser decodes it (checked in index.html before the app starts), WebP otherwise.
+const LAYERS = {
+  archUrl: [archAvif, archWebp],
+  colonnadeUrl: [colonnadeAvif, colonnadeWebp],
+  garlandUrl: [garlandAvif, garlandWebp],
+  mandapUrl: [mandapAvif, mandapWebp],
+  capitalUrl: [capitalAvif, capitalWebp],
+  keystoneUrl: [keystoneAvif, keystoneWebp],
+  mandapSideUrl: [mandapSideAvif, mandapSideWebp],
+  pondUrl: [pondAvif, pondWebp],
+  pondWideUrl: [pondWideAvif, pondWideWebp],
+};
+const avifOk = () => (window as unknown as { __avifOk?: boolean }).__avifOk === true;
+const pickLayers = () =>
+  Object.fromEntries(Object.entries(LAYERS).map(([k, [avif, webp]]) => [k, avifOk() ? avif : webp])) as Record<
+    keyof typeof LAYERS,
+    string
+  >;
 
 const HORIZON = 0.58; // fraction of height — matches sky art & GPT prompts
 const FOCAL = 0.9; // focal length as fraction of height
@@ -74,6 +102,8 @@ const Half: React.FC<{ side: 'l' | 'r'; z: number; children: React.ReactNode }> 
 );
 
 export const VenueScene: React.FC<{ progress: number }> = ({ progress }) => {
+  const { archUrl, colonnadeUrl, garlandUrl, mandapUrl, capitalUrl, keystoneUrl, mandapSideUrl, pondUrl, pondWideUrl } =
+    useMemo(pickLayers, []);
   const rootRef = useRef<HTMLDivElement>(null);
   const { w: W, h: H } = useSize(rootRef);
   const p = clamp(progress, 0, 1);
@@ -286,8 +316,8 @@ export const VenueScene: React.FC<{ progress: number }> = ({ progress }) => {
         style={{ left: cx - mw / 2, top: floorY(mz) - mh * 0.985, width: mw, height: mh, zIndex: depthZ(MANDAP.z) }}
       />
 
-      <img src={mandapSideUrl} alt="" draggable={false} className="absolute max-w-none" style={sideStyle(true)} />
-      <img src={mandapSideUrl} alt="" draggable={false} className="absolute max-w-none" style={sideStyle(false)} />
+      <img src={mandapSideUrl} alt="" draggable={false} fetchPriority="low" className="absolute max-w-none" style={sideStyle(true)} />
+      <img src={mandapSideUrl} alt="" draggable={false} fetchPriority="low" className="absolute max-w-none" style={sideStyle(false)} />
 
       {pillars}
       {garlands}
@@ -325,6 +355,7 @@ export const VenueScene: React.FC<{ progress: number }> = ({ progress }) => {
             src={pondUrl}
             alt=""
             draggable={false}
+            fetchPriority="low"
             className="absolute bottom-0 left-0 h-[min(30%,60vw)] w-full object-cover object-bottom [mask-image:linear-gradient(to_bottom,transparent,black_40%)]"
             style={{
               zIndex: 2001,
