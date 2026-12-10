@@ -1,10 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronsDown } from 'lucide-react';
 import { WEDDING_CONTENT } from '../../content/wedding';
 import { prefersReducedMotion } from '../../motion/gsapSetup';
 import { ParticleCanvas } from '../gate/ParticleCanvas';
 import { DREAMY_FILTER, VenueScene } from '../VenueScene';
-import { FarmanSheet, InvitationFace, MauliKnot, OPEN_H } from './Farman';
+import { FarmanSheet, InvitationFace, OPEN_H, SealTie } from './Farman';
 
 interface FarmanOpeningProps {
   onUnlock: () => void;
@@ -15,15 +14,17 @@ type Stage = 'idle' | 'untie' | 'unroll' | 'read';
 
 const UNTIE_MS = 800;
 const UNROLL_MS = 1700;
+// time for the staggered text reveal before handing over to the (identical) first frame of the walk
+const REVEAL_MS = 1300;
 
 /**
  * Opening: a rolled farman tied with mauli thread over the blurred venue.
- * Tap → knot unties → scroll unrolls → invitation text → "Begin the walk" unlocks the aisle.
+ * Tap → seal bursts → scroll unrolls → invitation text → hands over to the walk, whose first
+ * frame is the same farman with the same text, so the switch is invisible.
  */
 export const FarmanOpening: React.FC<FarmanOpeningProps> = ({ onUnlock, onAudioStart }) => {
   const [stage, setStage] = useState<Stage>('idle');
   const timers = useRef<number[]>([]);
-  const readAt = useRef(0);
   const touchY = useRef<number | null>(null);
 
   // Page scroll stays locked until the guest enters the walk
@@ -38,27 +39,17 @@ export const FarmanOpening: React.FC<FarmanOpeningProps> = ({ onUnlock, onAudioS
   const open = () => {
     if (stage !== 'idle') return;
     onAudioStart?.();
-    const toRead = () => {
-      readAt.current = performance.now();
-      setStage('read');
-    };
-    if (prefersReducedMotion()) return toRead();
+    if (prefersReducedMotion()) return onUnlock();
     setStage('untie');
     timers.current.push(
       window.setTimeout(() => setStage('unroll'), UNTIE_MS),
-      window.setTimeout(toRead, UNTIE_MS + UNROLL_MS)
+      window.setTimeout(() => setStage('read'), UNTIE_MS + UNROLL_MS),
+      window.setTimeout(onUnlock, UNTIE_MS + UNROLL_MS + REVEAL_MS)
     );
   };
 
-  const enter = () => {
-    onUnlock();
-  };
-
-  // Scroll-down / swipe-up gesture: opens when idle, enters once read (after inertia settles)
-  const gesture = () => {
-    if (stage === 'idle') open();
-    else if (stage === 'read' && performance.now() - readAt.current > 700) enter();
-  };
+  // Scroll-down / swipe-up gesture opens it too
+  const gesture = () => open();
 
   // Fade the venue in once its first-frame images are decoded (capped, so slow networks still see it)
   const backdropRef = useRef<HTMLDivElement>(null);
@@ -101,14 +92,14 @@ export const FarmanOpening: React.FC<FarmanOpeningProps> = ({ onUnlock, onAudioS
         className="absolute inset-0"
         style={{
           transform: 'translate3d(0,-2%,0) scale(1.18)',
-          filter: reading ? DREAMY_FILTER : 'blur(7px) saturate(0.72) brightness(0.55) contrast(0.88)',
+          filter: unrolled ? DREAMY_FILTER : 'blur(7px) saturate(0.72) brightness(0.55) contrast(0.88)',
           opacity: sceneReady ? 1 : 0,
           transition: 'filter 1600ms ease-out, opacity 900ms ease-out',
         }}
       >
         <VenueScene progress={0} />
       </div>
-      {reading && <div aria-hidden="true" className="venue-fog pointer-events-none absolute inset-0 z-20"><i /><i /><i /><i /></div>}
+      {unrolled && <div aria-hidden="true" className="venue-fog pointer-events-none absolute inset-0 z-20"><i /><i /><i /><i /></div>}
       <ParticleCanvas active speedMultiplier={0.6} />
       <div
         aria-hidden="true"
@@ -117,12 +108,19 @@ export const FarmanOpening: React.FC<FarmanOpeningProps> = ({ onUnlock, onAudioS
       />
 
       <div className="relative z-40 flex h-full flex-col items-center justify-center px-4">
+        {/* the whole rolled scroll (rods included) opens on tap; open() ignores taps after idle */}
+        <div onClick={open} className={stage === 'idle' ? 'cursor-pointer' : ''}>
         <FarmanSheet
           height={unrolled ? OPEN_H : 14}
+          elephants
           transition={`height ${UNROLL_MS}ms cubic-bezier(.7,0,.25,1)`}
           overlay={
             <>
-              <MauliKnot untied={stage !== 'idle'} className="absolute -top-1.5 left-1/2 z-20 w-36 -translate-x-1/2" />
+              <SealTie
+                state={stage === 'idle' ? 'idle' : stage === 'untie' ? 'untie' : 'open'}
+                onOpen={open}
+                label={WEDDING_CONTENT.ui.tapToOpenAria}
+              />
 
               {/* Idle heading above the rolled scroll */}
               <div
@@ -159,23 +157,10 @@ export const FarmanOpening: React.FC<FarmanOpeningProps> = ({ onUnlock, onAudioS
           }
         >
           <div className="absolute inset-0 flex flex-col items-center justify-center px-7 text-center">
-            <InvitationFace
-              reveal={reveal}
-              footer={
-                <button
-                  type="button"
-                  onClick={enter}
-                  disabled={!reading}
-                  tabIndex={reading ? 0 : -1}
-                  className="font-label inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#8B1A1E] px-6 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#FBF3E4] shadow-md transition-colors hover:bg-[#6E1215] focus:outline-none focus:ring-2 focus:ring-[#E8892B]"
-                >
-                  <ChevronsDown className="h-4 w-4" />
-                  <span>{WEDDING_CONTENT.ui.beginWalk}</span>
-                </button>
-              }
-            />
+            <InvitationFace reveal={reveal} />
           </div>
         </FarmanSheet>
+        </div>
       </div>
     </section>
   );

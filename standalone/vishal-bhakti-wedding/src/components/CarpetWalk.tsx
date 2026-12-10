@@ -1,14 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { CalendarPlus, ExternalLink, MapPin, RotateCcw, Heart } from 'lucide-react';
-import { ASSET_MANIFEST } from '../assets/manifest';
+import { CalendarPlus, ExternalLink, MapPin, RotateCcw, Heart, Share2 } from 'lucide-react';
 import { CLIENT_PHOTOS } from '../content/photos';
 import { WEDDING_CONTENT } from '../content/wedding';
 import { gsap, prefersReducedMotion } from '../motion/gsapSetup';
-import { DiyaFlame } from './DiyaFlame';
 import { ParticleCanvas } from './gate/ParticleCanvas';
 import { DREAMY_FILTER, VenueScene } from './VenueScene';
 import { FarmanSheet, InvitationFace, OPEN_H } from './farman/Farman';
-import { ArchFrame, HaldiIcon, KalashIcon, MandapIcon, RingsIcon } from './illustrations/CeremonyIcons';
+import { ElephantPairIcon, GaneshIcon, HaldiIcon, KalashIcon, MandapIcon, RingsIcon } from './illustrations/CeremonyIcons';
 
 interface CarpetWalkProps {
   onReplay: () => void;
@@ -40,6 +38,23 @@ function downloadIcs(title: string, startIso: string, endIso: string, location: 
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
+
+/** Native share sheet on phones; WhatsApp link where the Web Share API is missing. */
+function shareInvite() {
+  const url = `${location.origin}${location.pathname}`;
+  const { shareText, invitationAria } = WEDDING_CONTENT.ui;
+  if (navigator.share) {
+    navigator.share({ title: invitationAria, text: shareText, url }).catch(() => undefined); // dismissed
+  } else {
+    window.open(`https://wa.me/?text=${encodeURIComponent(`${shareText} ${url}`)}`, '_blank', 'noopener');
+  }
+}
+
+// Akshata (rice) + petals for the finale: [left %, delay s, duration s, drift px, kind]
+const AKSHATA = Array.from({ length: 64 }, (_, i) => {
+  const r = (n: number) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
+  return [r(1) * 100, r(2) * 2.4, 2.6 + r(3) * 2.2, (r(4) - 0.5) * 120, i % 7 === 0 ? 'm' : i % 9 === 0 ? 'p' : i % 3 === 0 ? 'k' : 'r'] as const;
+});
 
 const easeInOutCubic = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -80,17 +95,15 @@ function easedWindow(
 }
 
 const STOPS: [number, number][] = [
-  [0.0, 0.1], // invite
-  [0.09, 0.19], // blessing
-  [0.18, 0.28], // photo 1
-  [0.27, 0.37], // families
-  [0.36, 0.46], // engagement
-  [0.45, 0.55], // photo 2
-  [0.54, 0.64], // haldi
-  [0.63, 0.74], // wedding
-  [0.73, 0.83], // photo 3
-  [0.82, 0.91], // venue
-  [0.9, 1.0], // closing
+  [0.0, 0.11], // invite
+  [0.1, 0.21], // blessing
+  [0.2, 0.31], // families
+  [0.3, 0.41], // engagement
+  [0.4, 0.51], // photo
+  [0.5, 0.61], // haldi
+  [0.6, 0.71], // wedding
+  [0.7, 0.82], // venue
+  [0.81, 0.95], // closing — then the farman rolls away for the finale
 ];
 
 const smoothstep = (a: number, b: number, v: number) => {
@@ -109,20 +122,19 @@ function rollEnvelope(p: number, start: number, end: number, holdStart: boolean,
 }
 
 const BTN_PRIMARY =
-  'font-label inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#8B1A1E] px-6 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#FBF3E4] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#6E1215] active:scale-95';
+  'font-label inline-flex min-h-[44px] max-w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#8B1A1E] px-6 py-2.5 text-center text-xs font-semibold tracking-[0.08em] sm:tracking-[0.14em] text-[#FBF3E4] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#6E1215] active:scale-95';
 
 const MILESTONES = [
   { p: 0.0, label: 'Invitation' },
-  { p: 0.11, label: 'Blessing' },
-  { p: 0.2, label: 'Portrait' },
-  { p: 0.29, label: 'Families' },
-  { p: 0.38, label: 'Engagement' },
-  { p: 0.47, label: 'Moments' },
-  { p: 0.56, label: 'Haldi' },
-  { p: 0.65, label: 'Wedding' },
-  { p: 0.75, label: 'Gallery' },
-  { p: 0.84, label: 'Venue' },
-  { p: 0.92, label: 'Mandap' },
+  { p: 0.12, label: 'Blessing' },
+  { p: 0.22, label: 'Families' },
+  { p: 0.32, label: 'Engagement' },
+  { p: 0.42, label: 'Moments' },
+  { p: 0.52, label: 'Haldi' },
+  { p: 0.62, label: 'Wedding' },
+  { p: 0.72, label: 'Venue' },
+  { p: 0.83, label: 'Blessing' },
+  { p: 0.95, label: 'Mandap' },
 ]
 
 export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
@@ -196,17 +208,20 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
     return () => mm.revert();
   }, [reduced]);
 
-  // 11 stops along the aisle; windows overlap gently so there are zero dead zones
+  // 10 stops along the aisle; windows overlap gently so there are zero dead zones
   const ws = STOPS.map(([s0, e0], i) =>
-    easedWindow(progress, s0, e0, { holdStart: i === 0, keepAtEnd: i === STOPS.length - 1 })
+    easedWindow(progress, s0, e0, { holdStart: i === 0 })
   );
-  const [wInvite, wBlessing, wPhoto1, wFamilies, wEvent1, wPhoto2, wEvent2, wEvent3, wPhoto3, wVenue, wClosing] = ws;
+  const [wInvite, wBlessing, wFamilies, wEvent1, wPhoto2, wEvent2, wEvent3, wVenue, wClosing] = ws;
+  // elephants belong to the first face only; they toggle while the farman is rolled up
+  const active = ws.reduce((best, w, i) => (w.opacity > ws[best].opacity ? i : best), 0);
+  // Finale at the mandap: farman gone, akshata falls, शुभमंगल सावधान
+  const wFinale = easedWindow(progress, 0.93, 1.0, { keepAtEnd: true });
   // The farman rolls up as you leave a stop and unrolls at the next, so the aisle shows while you walk
   const roll = Math.max(
-    ...STOPS.map(([s0, e0], i) => rollEnvelope(progress, s0, e0, i === 0, i === STOPS.length - 1))
+    ...STOPS.map(([s0, e0], i) => rollEnvelope(progress, s0, e0, i === 0, false))
   );
 
-  const photoTraditional = CLIENT_PHOTOS[0];
   const photoEngagement = CLIENT_PHOTOS[1];
   const venueAddress = WEDDING_CONTENT.venue.addressEn;
 
@@ -225,13 +240,13 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
       </div>
     );
 
-  const eventFace = (i: 0 | 1 | 2, Icon: typeof RingsIcon) => {
+  const eventFace = (i: 0 | 1 | 2, art: React.ReactNode) => {
     const ev = WEDDING_CONTENT.events[i];
     return (
       <>
-        <Icon className="h-20 w-20" title={ev.titleEn} />
+        {art}
         <h2 className="mt-3 font-serif-royal text-4xl font-semibold text-[#8B1A1E]">{ev.titleEn}</h2>
-        <p className="font-label mt-3 text-xs font-semibold tracking-[0.16em] text-[#23140C]">
+        <p className="font-label mt-3 text-xs font-semibold tracking-[0.08em] sm:tracking-[0.16em] text-[#23140C]">
           {ev.dayEn}, {ev.dateEn}
         </p>
         <p className="mt-1 font-serif-royal text-3xl font-semibold text-[#7A2E14]">{ev.timeEn}</p>
@@ -253,13 +268,7 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
     return (
       <div className="relative z-10 w-full px-4 py-12 space-y-10 text-center text-[#23140C]">
         <div className="mx-auto max-w-2xl rounded-3xl border border-[#B8893A]/60 bg-[#FBF3E4]/95 p-8">
-          <img
-            src={ASSET_MANIFEST['ganesh-emblem'].src ?? ''}
-            alt={WEDDING_CONTENT.ui.ganeshaAlt}
-            width={1024}
-            height={1024}
-            className="mx-auto w-24 h-24 object-contain"
-          />
+          <GaneshIcon className="mx-auto h-24 w-24" title={WEDDING_CONTENT.ui.ganeshaAlt} />
           <p className="mt-2 font-serif-royal font-bold text-xl text-[#8B1A1E]">
             {WEDDING_CONTENT.invocation.english}
           </p>
@@ -332,12 +341,25 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
             <span>{WEDDING_CONTENT.venue.ctaEn}</span>
           </a>
         </div>
+
+        <div className="mx-auto max-w-2xl rounded-3xl border border-[#B8893A]/60 bg-[#FBF3E4]/95 p-8">
+          <h2 className="font-serif-royal font-bold text-3xl text-[#8B1A1E]">{WEDDING_CONTENT.closing.finaleEn}</h2>
+          <p className="mt-2 font-sans-clean text-lg">{WEDDING_CONTENT.closing.blessingEn}</p>
+          <button
+            type="button"
+            onClick={shareInvite}
+            className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#8B1A1E] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FBF3E4]"
+          >
+            <Share2 className="h-4 w-4" />
+            <span>{WEDDING_CONTENT.ui.share}</span>
+          </button>
+        </div>
       </div>
     );
   }
 
   return (
-    <div ref={trackRef} className="relative w-full h-[750vh] md:h-[1000vh]">
+    <div ref={trackRef} className="relative w-full h-[690vh] md:h-[910vh]">
       {/* Pinned 100svh 1-Point Perspective Venue Walk Stage */}
       <div
         ref={stageRef}
@@ -380,28 +402,21 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
         <div aria-hidden="true" className="venue-fog pointer-events-none absolute inset-0 z-20"><i /><i /><i /><i /></div>
 
         {/* THE FARMAN — the same scroll from the opening; only its text changes as you walk */}
-        <div className="relative z-30 flex h-full w-full items-center justify-center px-4 pointer-events-none">
-          <FarmanSheet height={`max(14px, calc(${OPEN_H} * ${roll.toFixed(3)}))`}>
+        <div
+          className="relative z-30 flex h-full w-full items-center justify-center px-4 pointer-events-none"
+          style={{ opacity: 1 - wFinale.opacity, visibility: wFinale.opacity > 0.99 ? 'hidden' : undefined }}
+        >
+          <FarmanSheet height={`max(14px, calc(${OPEN_H} * ${roll.toFixed(3)}))`} elephants={active === 0}>
             {face(
               wInvite,
-              <InvitationFace
-                footer={
-                  <p className="font-label flex min-h-[44px] animate-pulse items-center text-[11px] font-semibold tracking-[0.24em] text-[#8B1A1E]">
-                    {WEDDING_CONTENT.ui.scrollHint}
-                  </p>
-                }
-              />
+              <InvitationFace />
             )}
 
             {face(
               wBlessing,
               <>
-                <img
-                  src={ASSET_MANIFEST['ganesh-emblem'].src ?? ''}
-                  alt={WEDDING_CONTENT.ui.ganeshaAlt}
-                  className="h-20 w-20 object-contain"
-                />
-                <p className="mt-3 font-serif-royal text-2xl font-semibold text-[#8B1A1E]">
+                <GaneshIcon className="h-24 w-24" title={WEDDING_CONTENT.ui.ganeshaAlt} />
+                <p className="mt-3 whitespace-nowrap font-serif-royal text-xl font-semibold text-[#8B1A1E] sm:text-2xl">
                   {WEDDING_CONTENT.invocation.english}
                 </p>
                 <p className="mt-4 font-serif-royal text-xl font-medium leading-relaxed text-[#3D2416]">
@@ -411,56 +426,31 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
             )}
 
             {face(
-              wPhoto1,
-              <>
-                <div className="relative aspect-[3/4] w-[62%] overflow-hidden rounded-t-[999px] rounded-b-xl bg-[#F6E9D3]">
-                  <picture>
-                    <source media="(min-width: 1024px)" srcSet={photoTraditional.src1600} />
-                    <img
-                      src={photoTraditional.src800}
-                      fetchPriority="low"
-                      decoding="async"
-                      alt={photoTraditional.alt}
-                      width={photoTraditional.width}
-                      height={photoTraditional.height}
-                      style={{
-                        objectPosition: photoTraditional.objectPosition,
-                        transform: `scale(${(1 + wPhoto1.local * 0.08).toFixed(4)})`,
-                      }}
-                      className="h-full w-full object-cover"
-                    />
-                  </picture>
-                  <ArchFrame className="pointer-events-none absolute inset-0 h-full w-full" />
-                </div>
-                <p className="mt-4 font-serif-royal text-xl font-semibold text-[#8B1A1E]">{photoTraditional.caption}</p>
-              </>
-            )}
-
-            {face(
               wFamilies,
               <>
                 <p className="font-label text-[11px] font-semibold tracking-[0.22em] text-[#7A2E14]">
                   {WEDDING_CONTENT.families.headingEn}
                 </p>
-                <p className="mt-4 font-serif-royal text-3xl font-semibold text-[#8B1A1E]">
+                <p className="mt-3 font-serif-royal text-[1.7rem] leading-tight font-semibold text-[#8B1A1E] sm:text-3xl">
                   {WEDDING_CONTENT.families.groomFamilyEn}
                 </p>
-                <p className="mt-1 font-serif-royal text-lg text-[#3D2416]">{WEDDING_CONTENT.families.groomParentsTodo}</p>
-                <KalashIcon className="my-3 h-14 w-14" />
-                <p className="font-serif-royal text-3xl font-semibold text-[#8B1A1E]">
+                <p className="mt-1 font-serif-royal text-base leading-snug text-[#3D2416] sm:text-lg">{WEDDING_CONTENT.families.groomParentsTodo}</p>
+                <KalashIcon className="my-2 h-14 w-14" title={WEDDING_CONTENT.ui.kalashAlt} />
+                <p className="font-serif-royal text-[1.7rem] leading-tight font-semibold text-[#8B1A1E] sm:text-3xl">
                   {WEDDING_CONTENT.families.brideFamilyEn}
                 </p>
-                <p className="mt-1 font-serif-royal text-lg text-[#3D2416]">{WEDDING_CONTENT.families.brideParentsTodo}</p>
-                <p className="mt-4 font-serif-royal text-xl italic text-[#23140C]">{WEDDING_CONTENT.families.requestEn}</p>
+                <p className="mt-1 font-serif-royal text-base leading-snug text-[#3D2416] sm:text-lg">{WEDDING_CONTENT.families.brideParentsTodo}</p>
+                <p className="mx-auto mt-3 max-w-[58%] font-serif-royal text-lg leading-snug italic text-[#23140C] sm:text-xl">{WEDDING_CONTENT.families.requestEn}</p>
               </>
             )}
 
-            {face(wEvent1, eventFace(0, RingsIcon))}
+            {face(wEvent1, eventFace(0, <RingsIcon className="h-28 w-60 max-w-full" title="" />))}
 
             {face(
               wPhoto2,
               <>
-                <div className="aspect-[3/4] w-[62%] overflow-hidden rounded-xl border-2 border-[#B8893A]/70 bg-[#F6E9D3]">
+                <div className="w-[80%] rounded-lg bg-[linear-gradient(135deg,#FBE7A6,#C8933A_45%,#7E5214)] p-[5px] shadow-[0_10px_24px_rgba(60,30,10,0.28)]">
+                <div className="aspect-[3/4] overflow-hidden rounded-[5px] border-2 border-[#FBF3E4] bg-[#F6E9D3]">
                   <picture>
                     <source media="(min-width: 1024px)" srcSet={photoEngagement.src1600} />
                     <img
@@ -478,44 +468,13 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
                     />
                   </picture>
                 </div>
+                </div>
                 <p className="mt-4 font-serif-royal text-xl font-semibold text-[#8B1A1E]">{photoEngagement.caption}</p>
               </>
             )}
 
-            {face(wEvent2, eventFace(1, HaldiIcon))}
-            {face(wEvent3, eventFace(2, MandapIcon))}
-
-            {face(
-              wPhoto3,
-              <>
-                <div className="grid w-full grid-cols-2 gap-3">
-                  {CLIENT_PHOTOS.map((photo, idx) => (
-                    <div
-                      key={photo.id}
-                      style={{
-                        transform: `translate3d(${((idx === 0 ? -1 : 1) * (1 - wPhoto3.enterT) * 24).toFixed(1)}px, 0, 0)`,
-                      }}
-                      className="aspect-[3/4] overflow-hidden rounded-xl border-2 border-[#B8893A]/70"
-                    >
-                      <picture>
-                        <source media="(min-width: 1024px)" srcSet={photo.src1600} />
-                        <img
-                          src={photo.src800}
-                          fetchPriority="low"
-                          decoding="async"
-                          alt={photo.alt}
-                          width={photo.width}
-                          height={photo.height}
-                          style={{ objectPosition: photo.objectPosition }}
-                          className="h-full w-full object-cover"
-                        />
-                      </picture>
-                    </div>
-                  ))}
-                </div>
-                <p className="font-script mt-4 text-4xl text-[#8B1A1E]">{WEDDING_CONTENT.couple.combinedEn}</p>
-              </>
-            )}
+            {face(wEvent2, eventFace(1, <HaldiIcon className="h-24 w-44" title="" />))}
+            {face(wEvent3, eventFace(2, <MandapIcon className="h-28 w-28" title="" />))}
 
             {face(
               wVenue,
@@ -543,28 +502,52 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
             {face(
               wClosing,
               <>
-                <div className="mb-3 flex items-center justify-center gap-5">
-                  <DiyaFlame lit size="sm" />
-                  <img
-                    src={ASSET_MANIFEST['kalash'].src}
-                    alt={WEDDING_CONTENT.ui.kalashAlt}
-                    width={134}
-                    height={220}
-                    className="h-20 w-auto object-contain"
-                  />
-                  <DiyaFlame lit size="sm" />
-                </div>
-                <p className="font-serif-royal text-3xl font-semibold leading-snug text-[#8B1A1E]">
+                <ElephantPairIcon className="mb-3 w-[88%] max-w-[17rem]" title="" />
+                <p className="font-serif-royal text-[1.7rem] sm:text-3xl font-semibold leading-snug text-[#8B1A1E]">
                   {WEDDING_CONTENT.closing.blessingEn}
                 </p>
                 <p className="font-label mt-3 text-[11px] font-semibold tracking-[0.2em] text-[#7A2E14]">
                   {WEDDING_CONTENT.closing.hostsEn}
                 </p>
+                <button type="button" onClick={shareInvite} className={`mt-6 ${BTN_PRIMARY}`}>
+                  <Share2 className="h-4 w-4" />
+                  <span>{WEDDING_CONTENT.ui.share}</span>
+                </button>
+              </>
+            )}
+          </FarmanSheet>
+        </div>
+
+        {/* FINALE — akshata shower over the mandap */}
+        {wFinale.visible && (
+          <div className="absolute inset-0 z-30" style={{ opacity: wFinale.opacity }}>
+            <div aria-hidden="true" className="akshata pointer-events-none absolute inset-0 overflow-hidden">
+              {AKSHATA.map(([left, delay, dur, dx, kind], i) => (
+                <i
+                  key={i}
+                  className={`akshata-${kind}`}
+                  style={{ left: `${left}%`, animationDelay: `${delay}s`, animationDuration: `${dur}s`, ['--dx' as string]: `${dx}px` }}
+                />
+              ))}
+            </div>
+            <div
+              className="flex h-full flex-col items-center justify-center px-6 text-center"
+              style={{ transform: `translate3d(0, ${wFinale.y.toFixed(1)}px, 0)` }}
+            >
+              <div className="max-w-full rounded-[2rem] bg-[radial-gradient(ellipse_at_center,rgba(251,243,228,0.92)_0%,rgba(251,243,228,0.75)_55%,rgba(251,243,228,0)_75%)] px-4 py-12 sm:px-10">
+                <GaneshIcon className="mx-auto h-16 w-16" title={WEDDING_CONTENT.ui.ganeshaAlt} />
+                <h2 className="mt-3 font-serif-royal text-[2.4rem] font-semibold leading-tight text-[#8B1A1E] [text-wrap:balance] sm:text-5xl">
+                  {WEDDING_CONTENT.closing.finaleEn}
+                </h2>
+                <p className="font-script mt-2 text-4xl text-[#7A2E14]">{WEDDING_CONTENT.couple.combinedEn}</p>
+                <p className="font-label mt-3 text-xs font-semibold tracking-[0.22em] text-[#23140C]">
+                  {WEDDING_CONTENT.couple.datesSummaryEn}
+                </p>
                 <button type="button" onClick={onReplay} className={`mt-6 ${BTN_PRIMARY}`}>
                   <RotateCcw className="h-4 w-4" />
                   <span>{WEDDING_CONTENT.closing.replayEn}</span>
                 </button>
-                <footer lang="en" className="mt-7 font-serif-royal text-[15px] text-[#3D2416]">
+                <footer lang="en" className="mt-6 font-serif-royal text-[15px] text-[#3D2416]">
                   <p>
                     Designed with{' '}
                     <Heart aria-label="love" className="inline h-3.5 w-3.5 -translate-y-px fill-[#8B1A1E] text-[#8B1A1E]" /> by{' '}
@@ -583,15 +566,15 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
                     </a>
                   </p>
                 </footer>
-              </>
-            )}
-          </FarmanSheet>
-        </div>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Bottom Journey Progress Marker (gold line with diyas that light per placard) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 sm:gap-2 rounded-full border border-[#B8893A]/65 bg-[#FBF3E4]/92 px-3.5 py-1.5 shadow-md"
+          className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 rounded-full border border-[#B8893A]/65 bg-[#FBF3E4]/92 px-3.5 py-1.5 shadow-md"
         >
           {MILESTONES.map((m, idx) => {
             const lit = progress >= m.p - 0.03;
@@ -606,7 +589,7 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
                   }`}
                 />
                 {idx < MILESTONES.length - 1 && (
-                  <span className="h-[1px] w-2 sm:w-3.5 bg-[#B8893A]/40" />
+                  <span className="hidden sm:block h-[1px] w-3.5 bg-[#B8893A]/40" />
                 )}
               </React.Fragment>
             );

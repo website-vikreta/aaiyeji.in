@@ -15,7 +15,6 @@ const FIRST_FRAME: { name: string; ext: 'avif' | 'webp'; media?: string }[] = [
   { name: 'walk-mandap', ext: 'avif' },
   { name: 'walk-keystone-bouquet', ext: 'avif' },
   { name: 'walk-capital-bouquet', ext: 'avif' },
-  { name: 'ganesh-emblem', ext: 'webp' },
 ];
 
 const preloadFirstFrame = (): Plugin => ({
