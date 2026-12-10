@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <radialGradient id="ub" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#e5c17b" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#b91c48" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#12060b"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#ub)"/>
+  <circle cx="300" cy="340" r="190" fill="none" stroke="#e5c17b" stroke-opacity="0.5" stroke-width="1.5"/>
+  <circle cx="300" cy="340" r="145" fill="none" stroke="#d45079" stroke-opacity="0.38" stroke-dasharray="4 10"/>
+  <circle cx="300" cy="340" r="105" fill="rgba(185,28,72,0.14)" stroke="#e5c17b" stroke-opacity="0.55"/>
+  <circle cx="300" cy="270" r="46" fill="rgba(229,193,123,0.16)" stroke="#e5c17b" stroke-opacity="0.7"/>
+  <path d="M205 470 Q300 340 395 470" fill="rgba(185,28,72,0.24)" stroke="#e5c17b" stroke-opacity="0.6"/>
+  <text x="300" y="655" text-anchor="middle" fill="#fdf6eb" font-family="Cinzel, serif" font-size="34" letter-spacing="10">CHANDRA</text>
+  <text x="300" y="690" text-anchor="middle" fill="#e5c17b" font-family="Space Grotesk, sans-serif" font-size="13" letter-spacing="5">UNIVERSE OMEGA // K</text>
+</svg>

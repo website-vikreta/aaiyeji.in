@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <radialGradient id="ua" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#e88424" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#8b1538" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#12060b"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#ua)"/>
+  <circle cx="300" cy="340" r="190" fill="none" stroke="#e5c17b" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="300" cy="340" r="145" fill="none" stroke="#e88424" stroke-opacity="0.35" stroke-dasharray="6 8"/>
+  <polygon points="300,175 410,340 300,505 190,340" fill="rgba(229,193,123,0.08)" stroke="#e5c17b" stroke-opacity="0.65"/>
+  <circle cx="300" cy="270" r="46" fill="rgba(229,193,123,0.16)" stroke="#e5c17b" stroke-opacity="0.7"/>
+  <path d="M210 470 Q300 345 390 470" fill="rgba(232,132,36,0.22)" stroke="#e5c17b" stroke-opacity="0.55"/>
+  <text x="300" y="655" text-anchor="middle" fill="#fdf6eb" font-family="Cinzel, serif" font-size="34" letter-spacing="10">SURYA</text>
+  <text x="300" y="690" text-anchor="middle" fill="#e5c17b" font-family="Space Grotesk, sans-serif" font-size="13" letter-spacing="5">UNIVERSE ALPHA // A</text>
+</svg>

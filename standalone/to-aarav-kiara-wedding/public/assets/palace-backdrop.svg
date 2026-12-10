@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#12060b"/>
+      <stop offset="55%" stop-color="#2d0b18"/>
+      <stop offset="100%" stop-color="#18070e"/>
+    </linearGradient>
+    <linearGradient id="spire" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e5c17b" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#b91c48" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#1d0710" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <path d="M520 580 L610 280 L640 580 Z" fill="url(#spire)" stroke="#e5c17b" stroke-opacity="0.4"/>
+  <path d="M960 580 L990 280 L1080 580 Z" fill="url(#spire)" stroke="#e5c17b" stroke-opacity="0.4"/>
+  <path d="M700 580 L800 170 L900 580 Z" fill="url(#spire)" stroke="#e5c17b" stroke-opacity="0.65"/>
+  <ellipse cx="800" cy="580" rx="460" ry="44" fill="none" stroke="#e5c17b" stroke-width="2" stroke-opacity="0.7"/>
+  <ellipse cx="800" cy="596" rx="580" ry="56" fill="none" stroke="#e88424" stroke-width="1.5" stroke-opacity="0.45"/>
+</svg>

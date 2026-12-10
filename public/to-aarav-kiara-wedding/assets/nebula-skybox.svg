@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0%" stop-color="#3b0c1c"/>
+      <stop offset="50%" stop-color="#1d0710"/>
+      <stop offset="100%" stop-color="#12060b"/>
+    </radialGradient>
+    <radialGradient id="saffron" cx="32%" cy="42%" r="42%">
+      <stop offset="0%" stop-color="#e88424" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#b91c48" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#12060b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gold" cx="68%" cy="52%" r="45%">
+      <stop offset="0%" stop-color="#e5c17b" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#8b1538" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#12060b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <ellipse cx="520" cy="390" rx="520" ry="300" fill="url(#saffron)" filter="url(#blur)"/>
+  <ellipse cx="1090" cy="470" rx="560" ry="320" fill="url(#gold)" filter="url(#blur)"/>
+  <g stroke="#e5c17b" stroke-opacity="0.22" fill="none">
+    <ellipse cx="800" cy="450" rx="540" ry="140" transform="rotate(-14 800 450)"/>
+    <ellipse cx="800" cy="450" rx="420" ry="95" transform="rotate(-14 800 450)" stroke="#e88424" stroke-opacity="0.28"/>
+  </g>
+</svg>
