@@ -60,6 +60,21 @@ export const FarmanOpening: React.FC<FarmanOpeningProps> = ({ onUnlock, onAudioS
     else if (stage === 'read' && performance.now() - readAt.current > 700) enter();
   };
 
+  // Fade the venue in once its first-frame images are decoded (capped, so slow networks still see it)
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const [sceneReady, setSceneReady] = useState(false);
+  useEffect(() => {
+    // low-priority layers (far scene) don't hold the reveal back
+    const imgs = Array.from(backdropRef.current?.querySelectorAll<HTMLImageElement>('img:not([fetchpriority="low"])') ?? []);
+    const decoded = Promise.all(imgs.map((img) => img.decode().catch(() => undefined)));
+    const cap = new Promise((r) => setTimeout(r, 5000));
+    let live = true;
+    Promise.race([decoded, cap]).then(() => live && setSceneReady(true));
+    return () => {
+      live = false;
+    };
+  }, []);
+
   const unrolled = stage === 'unroll' || stage === 'read';
   const reading = stage === 'read';
   const reveal = (i: number): React.CSSProperties => ({
@@ -81,12 +96,14 @@ export const FarmanOpening: React.FC<FarmanOpeningProps> = ({ onUnlock, onAudioS
     >
       {/* Venue behind, blurred — same framing as the walk's first frame so the dissolve is seamless */}
       <div
+        ref={backdropRef}
         aria-hidden="true"
         className="absolute inset-0"
         style={{
           transform: 'translate3d(0,-2%,0) scale(1.18)',
           filter: reading ? DREAMY_FILTER : 'blur(7px) saturate(0.72) brightness(0.55) contrast(0.88)',
-          transition: 'filter 1600ms ease-out',
+          opacity: sceneReady ? 1 : 0,
+          transition: 'filter 1600ms ease-out, opacity 900ms ease-out',
         }}
       >
         <VenueScene progress={0} />
