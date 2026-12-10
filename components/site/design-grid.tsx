@@ -13,8 +13,8 @@ import { Phone } from "@/components/site/ui";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const REAL = "Real weddings";
-const filters = ["All", ...(demos.some((d) => d.kind === "client") ? [REAL] : []), ...Array.from(new Set(demos.map((d) => d.lang)))];
-const matches = (d: Demo, f: string) => f === "All" || (f === REAL ? d.kind === "client" : d.lang === f);
+const filters = ["All", ...(demos.some((d) => d.kind === "client") ? [REAL] : []), ...Array.from(new Set(demos.map((d) => d.culture)))];
+const matches = (d: Demo, f: string) => f === "All" || (f === REAL ? d.kind === "client" : d.culture === f);
 
 /* eslint-disable @next/next/no-img-element -- static, pre-sized screenshots */
 /** Mobile: just the phone view, big and centred. sm and up: laptop with the phone resting in front of it. */
@@ -97,20 +97,13 @@ export function DesignGrid({ limit }: { limit?: number }) {
           <li key={`${filter}-${d.slug}`} className="d-card group flex flex-col">
             <a href={demoHref(d)} target="_blank" rel="noopener" aria-label={`Open ${d.kind === "client" ? `${d.couple}'s invitation` : `the ${d.name} live demo`}`} className={`relative block overflow-hidden rounded-[1.75rem] ${i % 2 ? "bg-cream" : "bg-lilac"}`}>
               <span className={`absolute left-4 top-4 z-10 rounded-full px-3 py-1 text-[11px] font-semibold ${d.kind === "client" ? "bg-plum text-marigold" : "bg-white/85 text-ink-soft"}`}>{d.kind === "client" ? "Real wedding" : "Demo"}</span>
+              <span className="absolute right-4 top-4 z-10 rounded-full bg-ink px-3 py-1 text-[11px] font-semibold text-white">{d.culture} wedding</span>
               <Devices d={d} />
             </a>
-            <div className="mt-5 flex items-start justify-between gap-3">
-              <h3 className="font-display text-xl font-medium tracking-[-0.01em]">{d.kind === "client" ? d.couple : d.name}</h3>
-              <span className="hidden shrink-0 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-white sm:inline">{d.lang}</span>
+            <div className="mt-5">
+              <h3 className="truncate font-display text-xl font-medium tracking-[-0.01em]">{d.kind === "client" ? d.couple : d.name}</h3>
             </div>
-            <p className="mt-2 line-clamp-2 text-sm max-sm:hidden leading-relaxed text-ink-soft">{d.description}</p>
-            <ul className="mt-3 hidden flex-wrap gap-1.5 sm:flex">
-              {d.features.slice(0, 3).map((f) => (
-                <li key={f} className="rounded-full border border-line px-2.5 py-0.5 text-xs text-ink-soft">
-                  {f}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-2 line-clamp-2 min-h-[2.85rem] text-sm max-sm:hidden leading-relaxed text-ink-soft">{d.description}</p>
             <div className="mt-auto flex items-center justify-between gap-4 pt-4 sm:justify-start sm:pt-5">
               <button type="button" onClick={() => openEnquiry({ design: designLabel(d) })} className="inline-flex h-10 items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-semibold text-white transition-colors duration-300 hover:bg-coral">
                 Choose this <ArrowRight className="size-4" aria-hidden="true" />

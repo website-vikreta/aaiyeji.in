@@ -92,16 +92,6 @@ export default function DesignsPage() {
                 <p className="mt-5 max-w-md leading-relaxed text-white/80">
                   {c.description}
                 </p>
-                <ul className="mt-6 flex flex-wrap gap-2">
-                  {c.features.map((f) => (
-                    <li
-                      key={f}
-                      className="rounded-full border border-marigold/40 px-3 py-1 text-xs text-marigold"
-                    >
-                      {f}
-                    </li>
-                  ))}
-                </ul>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <a
                     href={c.en}
