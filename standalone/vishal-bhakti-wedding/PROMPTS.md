@@ -288,15 +288,15 @@ TEXT — Marathi Devanagari only, perfectly spelled, exactly as given, centred, 
 6. "चि.सौ.कां. भक्ती" (large, decorative)
    "कदम परिवार" (small, below the name)
 7. "यांचा शुभविवाह सोहळा योजिला आहे. या मंगल प्रसंगी आपण सहकुटुंब सहपरिवार उपस्थित राहावे, ही आग्रहाची विनंती." (small paragraph, 2–3 lines)
-8. A thin gold ornamental rule, then the ceremony schedule as three neat lines, each with a tiny gold motif (rings, turmeric bowl, mandap):
+8. A thin gold ornamental rule, then the ceremony schedule as four neat lines, same style, each with a tiny gold motif:
    "साखरपुडा — शनिवार, २६ डिसेंबर २०२६ — सायं. ४:०० वा."
    "हळद — शनिवार, २६ डिसेंबर २०२६ — सायं. ६:०० वा."
-   "शुभविवाह — रविवार, २७ डिसेंबर २०२६ — दु. १:२५ वा." (slightly bolder, highlighted as the main event)
+   "शुभविवाह — रविवार, २७ डिसेंबर २०२६ — दु. १:२५ वा."
+   "सत्यनारायण महापूजा — बुधवार, ३० डिसेंबर २०२६ — दु. २:४५ वा."
+     "(निवासस्थानी: मु. पो. जांबुत (शरदवाडी), ता. शिरूर, जि. पुणे)" (tiny, directly under the last line)
 9. "विवाहस्थळ" (small heading, gold)
-   "ओम साई बँक्वेट हॉल" (medium)
-   "माळेगाव बुद्रुक, पाहुणेवाडी, फलटण–बारामती रस्ता, महाराष्ट्र" (small)
+   "ओम साई बँक्वेट हॉल, माळेगाव बुद्रुक, फलटण–बारामती रस्ता" (small)
 10. A thin gold ornamental rule, then:
-   "आपली उपस्थिती, हाच आमच्यासाठी सर्वात मोठा आशीर्वाद." (small italic)
    "स्नेहांकित — जोरी व कदम परिवार" (small, maroon)
 
 COMPOSITION RULES:
