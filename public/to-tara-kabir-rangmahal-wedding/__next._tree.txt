@@ -1,0 +1,8 @@
+:HL["/to-tara-kabir-rangmahal-wedding/_next/static/chunks/2eb_z0pdztwyf.css","style"]
+:HL["/to-tara-kabir-rangmahal-wedding/_next/static/media/07a755e77bda0400-s.p.27u35dp__llqx.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/to-tara-kabir-rangmahal-wedding/_next/static/media/9d036f80216c14ee-s.p.3u4lli0-axodc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/to-tara-kabir-rangmahal-wedding/_next/static/media/a346945796e13181-s.p.0y0w7afv-0ok6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/to-tara-kabir-rangmahal-wedding/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/to-tara-kabir-rangmahal-wedding/_next/static/media/f462257512209772-s.p.39pl-v7c3qrze.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"aAGj2ywz27HUq9akaodYf","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
