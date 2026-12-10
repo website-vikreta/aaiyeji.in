@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  background-color: #f8f5ef;
+  color: #625b59;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f8f5ef;
+  color: #625b59;
+  overflow-x: clip;
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+.botanical-paper {
+  background-color: #f8f5ef;
+  background-image: linear-gradient(
+      rgba(248, 245, 239, 0.85),
+      rgba(248, 245, 239, 0.9)
+    ),
+    url("/assets/garden-written-in-love/paper-texture.webp");
+  background-size: auto, 420px auto;
+  background-repeat: repeat, repeat;
+}
+
+.vertical-rail-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
