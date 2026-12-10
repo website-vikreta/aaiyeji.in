@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+:root {
+  --ivory: #E9DFC9;
+  --gold: #B49A70;
+  --walnut: #704C3B;
+  --forest: #26372F;
+  --cream: #F5F0E6;
+  --charcoal: #24221F;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--charcoal);
+    color: var(--charcoal);
+  }
+
+  body {
+    background-color: var(--cream);
+    color: var(--charcoal);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(180, 154, 112, 0.35);
+    color: var(--charcoal);
+  }
+}
+
+.font-display {
+  font-family: var(--font-cinzel), Georgia, serif;
+}
+
+.font-editorial {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-body {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Subtle museum film grain texture */
+.museum-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Textured archival parchment surface */
+.parchment-surface {
+  background-color: #F5F0E6;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(233, 223, 201, 0.55) 0%, transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(180, 154, 112, 0.14) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(255, 252, 245, 0.45) 0%, rgba(233, 223, 201, 0.35) 100%);
+}
+
+/* Antique ivory gallery wall */
+.ivory-gallery-surface {
+  background-color: #E9DFC9;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(245, 240, 230, 0.6) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(233, 223, 201, 1) 0%, rgba(224, 212, 187, 1) 100%);
+}
+
+/* Deep forest museum wing */
+.forest-wing-surface {
+  background-color: #26372F;
+  background-image:
+    radial-gradient(circle at 50% 15%, rgba(180, 154, 112, 0.14) 0%, transparent 55%),
+    linear-gradient(180deg, #26372F 0%, #1E2C25 100%);
+}
+
+/* Gilded antique museum picture frame */
+.gilded-frame {
+  padding: 14px;
+  background: linear-gradient(
+    135deg,
+    #8f744c 0%,
+    #cfb88f 22%,
+    #9f8257 48%,
+    #dfc99f 72%,
+    #785e3c 100%
+  );
+  box-shadow:
+    0 28px 64px -18px rgba(36, 34, 31, 0.45),
+    0 10px 24px -10px rgba(36, 34, 31, 0.32),
+    inset 0 2px 3px rgba(255, 248, 232, 0.5),
+    inset 0 -3px 6px rgba(36, 34, 31, 0.55);
+}
+
+.gilded-frame-inner {
+  padding: 10px;
+  background-color: #24221F;
+  box-shadow:
+    inset 0 0 0 1px rgba(180, 154, 112, 0.45),
+    inset 0 4px 12px rgba(0, 0, 0, 0.7);
+}
+
+.gilded-mat {
+  padding: 14px;
+  background-color: #F5F0E6;
+  box-shadow:
+    inset 0 0 0 1px rgba(112, 76, 59, 0.25),
+    inset 0 3px 10px rgba(36, 34, 31, 0.12);
+}
+
+@media (min-width: 768px) {
+  .gilded-frame {
+    padding: 18px;
+  }
+  .gilded-mat {
+    padding: 20px;
+  }
+}
+
+/* Ornate walnut & brass museum frame variant */
+.walnut-frame {
+  padding: 14px;
+  background: linear-gradient(145deg, #5d3d2f 0%, #704C3B 35%, #4a3024 70%, #7d5745 100%);
+  box-shadow:
+    0 24px 54px -16px rgba(36, 34, 31, 0.42),
+    inset 0 1px 2px rgba(233, 223, 201, 0.25),
+    inset 0 -2px 5px rgba(20, 14, 11, 0.6);
+}
+
+/* Brass exhibition plaque */
+.brass-plaque {
+  background: linear-gradient(180deg, #cfb68a 0%, #B49A70 55%, #967d54 100%);
+  color: #24221F;
+  box-shadow:
+    0 4px 14px rgba(36, 34, 31, 0.22),
+    inset 0 1px 0 rgba(255, 249, 235, 0.65),
+    inset 0 -1px 0 rgba(70, 52, 32, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
