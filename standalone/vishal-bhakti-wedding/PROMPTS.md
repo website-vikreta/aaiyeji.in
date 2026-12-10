@@ -264,7 +264,7 @@ Background: a softly blurred wedding aisle with marigold-wrapped white pillars, 
 Keep the scroll and text within the central 60% (safe area for cropping). Muted, warm, elegant palette; background low-contrast so the scroll stands out. No people, no watermark, no extra text.
 ```
 
-## 14. Full Marathi invite card — 3:4 portrait (e.g. 1536×2048)
+## 14. Full Marathi invite card — 3:4 portrait (e.g. 1536×2048) — 4 events incl. Satyanarayan Mahapuja
 
 Parents' names still missing: add under each name
 `"श्री. ____ व सौ. ____ जोरी यांचे सुपुत्र"` / `"श्री. ____ व सौ. ____ कदम यांची सुकन्या"`.
@@ -295,10 +295,19 @@ TEXT — Marathi Devanagari only, perfectly spelled, exactly as given, centred, 
 9. "विवाहस्थळ" (small heading, gold)
    "ओम साई बँक्वेट हॉल" (medium)
    "माळेगाव बुद्रुक, पाहुणेवाडी, फलटण–बारामती रस्ता, महाराष्ट्र" (small)
-10. A thin gold ornamental rule, then:
+10. A thin gold ornamental rule, then a separate small boxed panel (thin gold border, a tiny gold kalash motif at its top) for the fourth event, which is at a different place:
+   "॥ सत्यनारायण महापूजा ॥" (small heading, gold)
+   "बुधवार, दि. ३०/१२/२०२६" (small)
+   "दुपारी ०२ वा. ४५ मि. (निवासस्थानी)" (small)
+   "मु. पो. जांबुत (शरदवाडी), जोरीलवन, ता. शिरूर, जि. पुणे" (small)
+11. A thin gold ornamental rule, then:
    "आपली उपस्थिती, हाच आमच्यासाठी सर्वात मोठा आशीर्वाद." (small italic)
    "स्नेहांकित — जोरी व कदम परिवार" (small, maroon)
 
+SPELLING CHECK — render these words letter-for-letter, no added or dropped matras:
+   जोरी = ज + ो + र + ी  ·  कदम = क + द + म  ·  परिवार = प + र + ि + व + ा + र  ·  स्नेहांकित
+   सत्यनारायण  ·  महापूजा  ·  जांबुत  ·  शरदवाडी  ·  जोरीलवन  ·  शिरूर  ·  पुणे
+
 COMPOSITION RULES:
-All text inside the parchment, never touching the borders, with clear margins; nothing cropped. Balanced vertical rhythm, the names as the visual focus, the schedule clean and easy to read on a phone. Background muted so the scroll dominates. No English text, no Latin letters, no people, no photos, no watermark, no signature, no extra or invented words.
+All text inside the parchment, never touching the borders, with clear margins; nothing cropped. Balanced vertical rhythm, the names as the visual focus, the schedule clean and easy to read on a phone; text is dense, so use slightly smaller type rather than crowding the borders. Background muted so the scroll dominates. No English text, no Latin letters, no people, no photos, no watermark, no signature, no extra or invented words.
 ```
