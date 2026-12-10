@@ -314,9 +314,8 @@ body{background:none}
 .invite{background:linear-gradient(#F3D7C3,#FAF5EA 38%)}
 .haldi{--b:#FAEFE1}
 .sangeet{--a:#FAEFE1;--b:#F8E5D5}
-.vivah{--a:#F8E5D5;--b:#F5D9C9}
-.swagat{--a:#F5D9C9;--b:#F0CABD}
-.sec.venues{padding-bottom:140px;background:linear-gradient(#F0CABD,#EAB9B0 60%,#E4AFA9)}
+.vivah{--a:#FAEFE1;--b:#F8E4C2}
+.sec.venues{padding-bottom:140px;background:linear-gradient(rgba(248,228,194,.93),rgba(246,217,184,.84) 26%,rgba(239,199,178,.8) 55%,rgba(228,175,169,.88) 82%,#E4AFA9),url(/img/paper-tile.webp) 0 0/153px auto,#F3DDC8}
 .venues .eyebrow{color:#9A4F3E}
 .vcard{box-shadow:0 22px 46px -20px rgba(120,40,40,.45)}
 /* night: deep maroon sky, two layers of stars that twinkle out of step, and a warm diya glow under the varat */
@@ -412,12 +411,11 @@ html:lang(en) .hint{font-family:"Cormorant Garamond",serif;font-size:15px}
 
   /* events: small ivory cards in a 3 + 2 grid. The two bells hang once, from the samai poles, across the whole row */
   .sec.event{--W:420px;display:flex;flex-direction:column;background:linear-gradient(var(--a),var(--b));padding:170px 28px 50px}
-  .sec.event.vivah,.sec.event.swagat{padding:30px 28px 70px}
-  #app>.sec.event{grid-column:span 4}
-  #app>.sec.event.vivah{grid-column:1/7}
-  #app>.sec.event.swagat{grid-column:7/13}
+  .sec.event.haldi,.sec.event.vivah{padding:30px 28px 70px}
+  .events>.sec.event.haldi{grid-column:1/7}
+  .events>.sec.event.vivah{grid-column:7/13}
   .sec.event.mehendi,.sec.event.haldi,.sec.event.sangeet{--a:#FAF5EA;--b:#F8E9DB}
-  .sec.event.vivah,.sec.event.swagat{--a:#F8E9DB;--b:#F0CABD}
+  .sec.event.vivah,.sec.event.swagat{--a:#F8E9DB;--b:#F8E4C2}
   .sec.event>.wrap{flex:1;width:min(100%,420px);padding:30px 26px 32px;background:#FFFBF3;border:1.5px solid #CDAA68;border-radius:18px;
     box-shadow:0 18px 40px -20px rgba(142,95,40,.3)}
   .sec.event>.wrap::before{content:"";position:absolute;inset:6px;border:1px solid #E7C9BB;border-radius:13px;pointer-events:none}
@@ -458,19 +456,15 @@ html:lang(en) .hint{font-family:"Cormorant Garamond",serif;font-size:15px}
 /* mobile events: each event sits in the gold marigold-vine arch frame on a paisley paper tile; the tile
    fades out top → bottom across the five events (--f0 → --f1 = how much of the plain colour covers it) */
 @media(max-width:999px){
-  .sec.event{--f0:0%;--f1:20%;padding:calc(var(--W)*.2) 0;
-    background:linear-gradient(color-mix(in srgb,var(--a,#FAF5EA) var(--f0),transparent),color-mix(in srgb,var(--b,#FAF5EA) var(--f1),transparent)),url(/img/paper-tile.webp) 0 0/153px auto}
-  .sec.haldi{--f0:20%;--f1:40%}.sec.sangeet{--f0:40%;--f1:60%}.sec.vivah{--f0:60%;--f1:80%}.sec.swagat{--f0:80%;--f1:100%}
+  .sec.event{padding:calc(var(--W)*.2) 0}
+  .events{background:linear-gradient(#FAF5EA,rgba(250,245,234,0) 14%,rgba(248,228,194,0) 72%,#F8E4C2),url(/img/paper-tile.webp) 0 0/153px auto}
+  .events .sec.event{background:none}
   /* 9-slice: the lobed top (with kalash) and bottom (with paisley) stay as drawn, only the straight vine sides stretch with the content */
   .sec.event>.wrap{--fw:min(calc(var(--col)*.92),400px);width:var(--fw);margin:0 auto;padding:calc(var(--fw)*.4) calc(var(--fw)*.12) calc(var(--fw)*.38);
     border:0 solid transparent;border-image:url(/img/event-frame.webp) 400 60 400 60 fill/calc(var(--fw)*.525) calc(var(--fw)*.08) stretch round;
     filter:drop-shadow(0 12px 20px rgba(142,95,40,.2))}
   .sec.event .ev .line{font-size:.9em;margin:4px auto 12px}
   .sec.event .date b{font-size:40px;padding:0 12px}
-}
-@media(max-width:999px){
-  /* the tile eases in under the invitation instead of starting at a hard edge */
-  .sec.mehendi{background:linear-gradient(#FAF5EA,color-mix(in srgb,#FAF5EA 0%,transparent) 40%,color-mix(in srgb,var(--b,#FAF5EA) 20%,transparent)),url(/img/paper-tile.webp) 0 0/153px auto}
 }
 @media(max-width:999px){
   /* every event frame is the same height; the content sits in the middle */
@@ -488,12 +482,10 @@ html:lang(en) .hint{font-family:"Cormorant Garamond",serif;font-size:15px}
 }
 @media(min-width:1000px){
   /* row 2 cards match row 1: same card width, and the same gap between them, centred as a pair */
-  .sec.event.vivah,.sec.event.swagat{--g:max(28px,calc((100vw/3 - 420px)/2))}
-  .sec.event.vivah{padding-right:var(--g)}
-  .sec.event.swagat{padding-left:var(--g)}
-  .sec.event.vivah>.wrap,.sec.event.swagat>.wrap{width:min(calc(100vw/3 - 56px),420px)}
-  .sec.event.vivah>.wrap{margin:0 0 0 auto}
-  .sec.event.swagat>.wrap{margin:0 auto 0 0}
+  .events>.sec.event>.wrap{width:min(calc(100vw/3 - 56px),420px);margin:0 auto}
+  /* the two cards sit close together at the centre; one tutari player stands at each outer edge */
+  .events>.sec.event.haldi>.wrap{margin:0 0 0 auto}
+  .events>.sec.event.vivah>.wrap{margin:0 auto 0 0}
 }
 /* closing night: the arch
    ends on a gold plinth line instead of stopping in empty space, and the varat walks without the brown haze */
@@ -510,9 +502,43 @@ html:lang(en) .hint{font-family:"Cormorant Garamond",serif;font-size:15px}
 .close .plaque::after{left:7%;right:7%;height:6px;bottom:-3px;background:linear-gradient(#F6DE9C,#C9A25E 50%,#8E6A2C) center/100% 100% no-repeat;border-radius:3px;
   box-shadow:0 10px 24px -6px rgba(0,0,0,.55)}
 @media(min-width:1000px){
-  /* tutari players flank the wedding pair, blowing towards the cards */
-  .sec.event.vivah::before,.sec.event.swagat::before{display:block;content:"";position:absolute;z-index:3;top:auto;bottom:95px;height:min(340px,32vw);width:auto;aspect-ratio:520/1336;translate:none;
-    background:url(/img/tutari-l.webp) center/contain no-repeat;pointer-events:none}
-  .sec.event.vivah::before{left:auto;right:calc(var(--g) + min(calc(100vw/3 - 56px),420px)*1.05 + max(14px,min(70px,(100vw - 1180px)/4)))}
-  .sec.event.swagat::before{right:auto;left:calc(var(--g) + min(calc(100vw/3 - 56px),420px) + max(14px,min(70px,(100vw - 1180px)/4)));background-image:url(/img/tutari-r.webp)}
+  /* one soft sky behind both cards (no per-card colour blocks), cream under the invitation to pink above the venues */
+  .events{background:linear-gradient(#FAF5EA,#F9EBD2 35%,#F8E4C2)}
+  .events>.sec.event,.events>.scene.feet{background:none}
+  /* tutari players stand either side of each card, blowing towards it */
+  .events>.sec.event::before,.events>.sec.event::after{display:block;content:"";position:absolute;z-index:3;top:auto;bottom:95px;height:min(300px,27vw);width:auto;aspect-ratio:520/1336;translate:none;
+    background:center/contain no-repeat;pointer-events:none}
+  .events>.sec.event::before{background-image:url(/img/tutari-l.webp);right:auto;left:calc(100% - 28px - min(calc(100vw/3 - 56px),420px) - min(300px,27vw)*.389 - 16px)}
+  .events>.sec.event.vivah::before,.events>.sec.event.haldi::after{display:none}
+  .events>.sec.event::after{background-image:url(/img/tutari-r.webp);left:auto;right:calc(100% - 28px - min(calc(100vw/3 - 56px),420px) - min(300px,27vw)*.389 - 16px)}
 }
+
+/* ---------- photo scenes: a portrait photo whose empty sky / floor carries the heading ---------- */
+.scene{position:relative;overflow:hidden;display:grid;text-align:center;background:#F8E4C2}
+.scene>img{grid-area:1/1;width:100%;height:100%;min-height:min(150vw,820px);max-height:900px;object-fit:cover;display:block}
+.scene::before,.scene::after{content:"";grid-area:1/1;pointer-events:none;z-index:1}
+.scene .cap{grid-area:1/1;z-index:2;padding:0 28px;width:min(100%,560px);margin:0 auto}
+.scene h2{margin:6px 0 10px}
+/* mandap: heading sits in the sunset sky; the photo fades from the pink above and into the pink venues below */
+.scene.mandap::after{background:linear-gradient(#F8E4C2,rgba(248,228,194,0) 14%,rgba(248,228,194,0) 80%,#F8E4C2)}
+.scene.mandap .cap{align-self:start;padding-top:clamp(56px,16vw,110px)}
+.scene.mandap .eyebrow{color:#9A4F3E}
+.scene.mandap h2{color:#6B2A1E;text-shadow:0 1px 14px rgba(255,236,200,.7)}
+.sec.venues{padding-top:20px}
+/* footsteps: a short photo divider between haldi and the wedding card, no text; the photo melts into the card paper above and below */
+.scene.feet{background:none;margin:-28px 0 -64px;position:relative;z-index:0}
+.scene.feet>img{height:min(78vw,520px);min-height:0;max-height:none;object-position:center 0%;
+  -webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.08) 8%,rgba(0,0,0,.3) 18%,rgba(0,0,0,.65) 30%,#000 42%,#000 56%,rgba(0,0,0,.6) 72%,rgba(0,0,0,.25) 86%,rgba(0,0,0,.06) 94%,transparent);mask-image:linear-gradient(transparent,rgba(0,0,0,.08) 8%,rgba(0,0,0,.3) 18%,rgba(0,0,0,.65) 30%,#000 42%,#000 56%,rgba(0,0,0,.6) 72%,rgba(0,0,0,.25) 86%,rgba(0,0,0,.06) 94%,transparent)}
+.scene.feet::before,.scene.feet::after{display:none}
+.scene.mandap>img{min-height:0;height:min(128vw,720px);object-position:center 40%}
+/* desktop: keep the portrait photo whole (no crop) and melt its sides into the page colour */
+@media(min-width:1000px){
+  .scene.mandap>img{width:min(100%,760px);height:auto;max-height:none;justify-self:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+  .scene.feet{margin:-20px 0 0}
+  .scene.feet>img{width:min(100%,760px);height:min(44vw,620px);justify-self:center;object-position:center 0%;-webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.08) 8%,rgba(0,0,0,.3) 18%,rgba(0,0,0,.65) 30%,#000 42%,#000 56%,rgba(0,0,0,.6) 72%,rgba(0,0,0,.25) 86%,rgba(0,0,0,.06) 94%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect;mask-image:linear-gradient(transparent,rgba(0,0,0,.08) 8%,rgba(0,0,0,.3) 18%,rgba(0,0,0,.65) 30%,#000 42%,#000 56%,rgba(0,0,0,.6) 72%,rgba(0,0,0,.25) 86%,rgba(0,0,0,.06) 94%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .events{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+  .events>.sec.event.haldi,.events>.sec.event.vivah{grid-row:1}
+  .events>.scene.feet{grid-column:1/-1;grid-row:2}
+}
+@media(min-width:1000px){.scene.mandap{background:linear-gradient(#F8E4C2,#F8DAB4 22%,#F6D3A6 62%,#F8E4C2)}}
+.scene.feet{pointer-events:none}
