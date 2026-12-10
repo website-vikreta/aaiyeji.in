@@ -68,10 +68,12 @@ Abhishek & Rutika, Dhaval & Vaishali) have separate `/to-{slug}` and
 | `/to-kiara-rohan-jaipur-wedding` | A Postcard From Jaipur |
 | `/to-aarya-siddharth-wedding` | Puneri Royal Scroll |
 | `/to-chintan-aishwarya-wedding` | Lavender Garden Doors (Hindi + English at `/en`) |
+| `/to-vishal-bhakti-wedding` | Farman Aisle Walk — Vishal & Bhakti (Marathi + English at `/en`) |
 | `/preview/to-ragi-saurabh-wedding` | Bollywood Premiere — Ragi & Saurabh |
 
 | App type | Invites | Edit | Build |
 | -------- | ------- | ---- | ----- |
+| Vite + React | vishal-bhakti | `index.html` + `en/index.html`, `src/` (copy in `src/content/wedding.ts`), `public/` | `npm install && npm run build` |
 | Vite + plain JS | rutika-abhishek, abhishek-rutika, dhaval-vaishali, chintan-aishwarya | `index.html` (+ `en/index.html`), `src/main.js`, `src/style.css`, `public/` | `npm install && npm run build` |
 | Next static export | the 10 other prototypes, ragi-saurabh | `src/` | `npm install && npm run build`, then copy `out/` to `public/to-{slug}/` (ragi-saurabh copies itself to `public/preview/`) |
 | Plain static | aarya-siddharth | `index.html`, `script.js`, `style.css` | copy into `public/to-aarya-siddharth-wedding/` |
