@@ -1,7 +1,7 @@
 # Leena & Vijay: Marathi + South Indian wedding invitation
 
 Standalone site (not part of Aaiyeji). Vite + plain JS/CSS, no backend.
-`/` is Marathi (default), `/en` is English. Also served at `/to-vijay-leena-wedding` and `/to-vijay-leena-wedding/en` through the `vercel.json` rewrites.
+`/` is Marathi (default), `/en` is English. Also served at `/to-leena-vijay-wedding` and `/to-leena-vijay-wedding/en` through the `vercel.json` rewrites.
 
 ```bash
 npm install
