@@ -1,0 +1,179 @@
+:root {
+  --bg-obsidian: #070B0E;
+  --bg-abyss: #071217;
+  --bg-slate-teal: #0B1B21;
+  --bg-surface: #0C1418;
+  --gold: #C8A96A;
+  --gold-soft: #DFC793;
+  --gold-muted: #8C754A;
+  --ivory: #F4EFE6;
+  --ivory-soft: #DCD4C6;
+  --ivory-muted: #9A958C;
+
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--ivory);
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(200, 169, 106, 0.25);
+  color: var(--ivory);
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-obsidian);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 169, 106, 0.35);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.gold-gradient-text {
+  color: var(--ivory);
+}
+
+.royal-border {
+  border: 1px solid rgba(200, 169, 106, 0.22);
+}
+
+.royal-border-strong {
+  border: 1px solid rgba(200, 169, 106, 0.42);
+}
+
+.arch-mask {
+  border-top-left-radius: 999px;
+  border-top-right-radius: 999px;
+}
+
+.luxury-panel {
+  background: rgba(11, 18, 22, 0.9);
+  border: 1px solid rgba(200, 169, 106, 0.2);
+}
+
+/* Understated editorial buttons — tactile, no gaudy shine */
+.btn-royal {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.95rem 2.1rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  background: rgba(7, 11, 14, 0.72);
+  border: 1px solid rgba(200, 169, 106, 0.48);
+  cursor: pointer;
+  transition:
+    background-color 0.35s var(--ease-royal),
+    border-color 0.35s var(--ease-royal),
+    color 0.35s var(--ease-royal);
+}
+
+.btn-royal:hover {
+  background: rgba(200, 169, 106, 0.14);
+  border-color: var(--gold-soft);
+}
+
+.btn-royal:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.btn-gold {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.95rem 2.1rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #070B0E;
+  background: var(--gold);
+  border: 1px solid var(--gold);
+  cursor: pointer;
+  transition:
+    background-color 0.3s var(--ease-royal),
+    border-color 0.3s var(--ease-royal);
+}
+
+.btn-gold:hover {
+  background: var(--gold-soft);
+  border-color: var(--gold-soft);
+}
+
+.royal-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 4vw, 3.5rem);
+  padding-right: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
