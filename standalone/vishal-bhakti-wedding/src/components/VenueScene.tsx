@@ -13,10 +13,6 @@ import keystoneWebp from '../assets/walk/walk-keystone-bouquet.webp';
 import keystoneAvif from '../assets/walk/walk-keystone-bouquet.avif';
 import mandapSideWebp from '../assets/walk/walk-mandap-side-left.webp';
 import mandapSideAvif from '../assets/walk/walk-mandap-side-left.avif';
-import pondWebp from '../assets/walk/footer-lotus-pond.webp';
-import pondAvif from '../assets/walk/footer-lotus-pond.avif';
-import pondWideWebp from '../assets/walk/footer-pond-wide.webp';
-import pondWideAvif from '../assets/walk/footer-pond-wide.avif';
 import skyDesktopUrl from '../assets/walk/walk-sky-desktop.webp';
 import skyMobileUrl from '../assets/walk/walk-sky-mobile.webp';
 
@@ -37,8 +33,6 @@ const LAYERS = {
   capitalUrl: [capitalAvif, capitalWebp],
   keystoneUrl: [keystoneAvif, keystoneWebp],
   mandapSideUrl: [mandapSideAvif, mandapSideWebp],
-  pondUrl: [pondAvif, pondWebp],
-  pondWideUrl: [pondWideAvif, pondWideWebp],
 };
 const avifOk = () => (window as unknown as { __avifOk?: boolean }).__avifOk === true;
 const pickLayers = () =>
@@ -102,7 +96,7 @@ const Half: React.FC<{ side: 'l' | 'r'; z: number; children: React.ReactNode }> 
 );
 
 export const VenueScene: React.FC<{ progress: number }> = ({ progress }) => {
-  const { archUrl, colonnadeUrl, garlandUrl, mandapUrl, capitalUrl, keystoneUrl, mandapSideUrl, pondUrl, pondWideUrl } =
+  const { archUrl, colonnadeUrl, garlandUrl, mandapUrl, capitalUrl, keystoneUrl, mandapSideUrl } =
     useMemo(pickLayers, []);
   const rootRef = useRef<HTMLDivElement>(null);
   const { w: W, h: H } = useSize(rootRef);
@@ -277,9 +271,6 @@ export const VenueScene: React.FC<{ progress: number }> = ({ progress }) => {
   const archScale = 1 / (1 - archT * 0.8);
   const archOpacity = 1 - smooth(0.06, 0.12, p);
 
-  // ---- Lotus pond rises at the closing ----
-  const pondT = smooth(0.9, 1, p);
-
   return (
     <div ref={rootRef} className="pointer-events-none absolute inset-0 overflow-hidden select-none">
       {/* Sky — barely moves (infinitely far) */}
@@ -347,24 +338,6 @@ export const VenueScene: React.FC<{ progress: number }> = ({ progress }) => {
         </div>
       )}
 
-      {/* Closing lotus pond */}
-      {pondT > 0 && (
-        <picture>
-          <source media="(min-aspect-ratio: 1/1)" srcSet={pondWideUrl} />
-          <img
-            src={pondUrl}
-            alt=""
-            draggable={false}
-            fetchPriority="low"
-            className="absolute bottom-0 left-0 h-[min(30%,60vw)] w-full object-cover object-bottom [mask-image:linear-gradient(to_bottom,transparent,black_40%)]"
-            style={{
-              zIndex: 2001,
-              opacity: pondT,
-              transform: `translateY(${((1 - pondT) * 40).toFixed(1)}%)`,
-            }}
-          />
-        </picture>
-      )}
     </div>
   );
 };

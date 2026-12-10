@@ -62,10 +62,12 @@ export function App() {
       {/* Persistent Warm Parchment Base Layer */}
       <div aria-hidden="true" className="parchment-fixed-bg" />
 
-      {/* Top Audio Control (English-only — language toggle removed) */}
-      <header className="safe-top fixed top-2 right-3 sm:right-6 z-50 flex items-center justify-end pointer-events-none">
-        {hasUnlocked && <AudioToggle musicOn={musicOn} onToggle={handleToggleMusic} />}
-      </header>
+      {/* Music control, bottom-right (clear of the centred progress pill) */}
+      {hasUnlocked && (
+        <div className="fixed bottom-3 right-3 z-50 pb-[env(safe-area-inset-bottom)] sm:bottom-5 sm:right-5">
+          <AudioToggle musicOn={musicOn} onToggle={handleToggleMusic} />
+        </div>
+      )}
 
       {/* FARMAN OPENING — cross-dissolves over 850ms into CarpetWalk (same blurred first frame underneath) */}
       {gateMounted && (
@@ -77,14 +79,6 @@ export function App() {
           <FarmanOpening onUnlock={handleUnlock} onAudioStart={handleAudioStart} />
         </div>
       )}
-
-      {/* Warm golden settling bloom during the 850ms gate -> venue cross-dissolve */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none fixed inset-0 z-45 bg-[#FFF4D2] transition-opacity duration-[850ms] ease-out ${
-          dissolving ? 'opacity-30' : 'opacity-0'
-        }`}
-      />
 
       {/* THE CARPET WALK — always mounted underneath so p=0 matches gate's final frame with zero pop */}
       <main>

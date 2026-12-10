@@ -26,8 +26,8 @@ const EN = {
   invocation: { english: '|| Shree Ganeshay Namah ||' },
   arrival: { eyebrowEn: 'Wedding Invitation' },
   couple: {
-    groomEn: 'Vishal Jori',
-    brideEn: 'Bhakti Kadam',
+    groomEn: 'Vishal',
+    brideEn: 'Bhakti',
     combinedEn: 'Vishal & Bhakti',
     datesSummaryEn: '26 – 27 December 2026',
     supportingEn:
@@ -84,12 +84,12 @@ const EN = {
     blessingEn: 'Your gracious presence is our most cherished blessing.',
     hostsEn: 'With warmth & gratitude, Jori & Kadam Families',
     replayEn: 'Replay the Journey',
+    finaleEn: '|| Shubh Vivah ||',
   },
   ui: {
     invitationAria: 'Wedding invitation',
     tapToOpen: 'Tap to open',
     tapToOpenAria: 'Tap to open the invitation',
-    beginWalk: 'Begin the walk',
     scrollHint: 'Scroll to walk the aisle ↓',
     addToCalendar: 'Add to Calendar',
     music: 'Music',
@@ -102,6 +102,8 @@ const EN = {
     switchHref: SLUG_PATH,
     switchLang: 'mr',
     readItIn: 'Read it in',
+    share: 'Share the Invitation',
+    shareText: 'Vishal & Bhakti are getting married! 26–27 December 2026, Om Sai Banquet Hall. Here is our invitation:',
   },
 };
 
@@ -111,8 +113,8 @@ const MR: WeddingContent = {
   invocation: { english: '॥ श्री गणेशाय नमः ॥' },
   arrival: { eyebrowEn: 'शुभविवाह निमंत्रण' },
   couple: {
-    groomEn: 'विशाल जोरी',
-    brideEn: 'भक्ती कदम',
+    groomEn: 'विशाल',
+    brideEn: 'भक्ती',
     combinedEn: 'विशाल & भक्ती',
     datesSummaryEn: '२६ – २७ डिसेंबर २०२६',
     supportingEn:
@@ -142,12 +144,12 @@ const MR: WeddingContent = {
     blessingEn: 'आपली उपस्थिती, हाच आमच्यासाठी सर्वात मोठा आशीर्वाद.',
     hostsEn: 'स्नेहांकित — जोरी व कदम परिवार',
     replayEn: 'प्रवास पुन्हा अनुभवा',
+    finaleEn: '॥ शुभविवाह ॥',
   },
   ui: {
     invitationAria: 'शुभविवाह निमंत्रण',
     tapToOpen: 'उघडण्यासाठी स्पर्श करा',
     tapToOpenAria: 'निमंत्रण उघडण्यासाठी स्पर्श करा',
-    beginWalk: 'मंडपाकडे चला',
     scrollHint: 'मंडपाकडे जाण्यासाठी स्क्रोल करा ↓',
     addToCalendar: 'कॅलेंडरमध्ये जोडा',
     music: 'संगीत',
@@ -160,6 +162,8 @@ const MR: WeddingContent = {
     switchHref: `${SLUG_PATH}/en`,
     switchLang: 'en',
     readItIn: 'Read it in',
+    share: 'निमंत्रण पाठवा',
+    shareText: 'विशाल & भक्ती यांच्या शुभविवाहाचे सस्नेह निमंत्रण. २६–२७ डिसेंबर २०२६, ओम साई बँक्वेट हॉल.',
   },
 };
 
