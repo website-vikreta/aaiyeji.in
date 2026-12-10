@@ -1,0 +1,268 @@
+:root {
+  --bg-ivory: #ffffff;
+  --bg-cream: #f4f4f4;
+  --bg-card: #ffffff;
+  --bg-blush: #ededed;
+  --bg-sage-tint: #f2f2f2;
+
+  --ink-primary: #0a0a0a;
+  --ink-secondary: #404040;
+  --ink-muted: #737373;
+
+  --gold: #111111;
+  --gold-light: #525252;
+  --gold-tint: rgba(10, 10, 10, 0.06);
+  --gold-border: rgba(10, 10, 10, 0.22);
+
+  --sage: #171717;
+  --sage-border: rgba(10, 10, 10, 0.24);
+
+  --burgundy: #0a0a0a;
+  --burgundy-tint: rgba(10, 10, 10, 0.08);
+  --burgundy-border: rgba(10, 10, 10, 0.24);
+
+  --border-hairline: rgba(10, 10, 10, 0.14);
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-ceremony: 'Cinzel', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.1);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.06);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-ivory);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--bg-ivory);
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  filter: grayscale(100%) contrast(1.08);
+}
+
+img.color-portrait {
+  filter: saturate(1.08) contrast(1.04);
+}
+
+iframe {
+  filter: grayscale(100%) contrast(1.05);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Scene Layout */
+.wedding-section {
+  position: relative;
+  padding: clamp(4.5rem, 8vw, 7rem) clamp(1.1rem, 4vw, 2.5rem);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.wedding-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.wedding-header {
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.wedding-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-ceremony);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  background: var(--gold-tint);
+  border: 1px solid var(--gold-border);
+  padding: 0.36rem 1.05rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.wedding-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2.25rem, 5vw, 3.8rem);
+  letter-spacing: 0.02em;
+  line-height: 1.08;
+  color: var(--ink-primary);
+}
+
+.wedding-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  color: var(--ink-secondary);
+  margin-top: 0.65rem;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Strict Monochrome Editorial Buttons */
+.btn-wedding {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background-color: #0a0a0a;
+  color: #ffffff;
+  font-family: var(--font-ceremony);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 1rem 2.1rem;
+  border: 1px solid #0a0a0a;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+  transition:
+    transform 0.22s ease,
+    background-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.btn-wedding:hover {
+  transform: translateY(-2px);
+  background-color: #262626;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+}
+
+.btn-wedding-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #ffffff;
+  color: #0a0a0a;
+  font-family: var(--font-ceremony);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.65rem 1.25rem;
+  border: 1px solid rgba(10, 10, 10, 0.28);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.btn-wedding-outline:hover {
+  border-color: #0a0a0a;
+  background-color: #f4f4f4;
+  color: #0a0a0a;
+}
+
+/* Floating Editorial Card */
+.wedding-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease,
+    box-shadow 0.32s ease;
+}
+
+.wedding-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(10, 10, 10, 0.35);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Responsive Navigation Helpers */
+.nav-links-desktop {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-toggle-mobile {
+  display: none;
+}
+
+/* Ceremony 2x2 Grid */
+.ceremony-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.ceremony-grid--single {
+  grid-template-columns: 1fr;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .ceremony-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav-links-desktop {
+    display: none;
+  }
+  .nav-toggle-mobile {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
