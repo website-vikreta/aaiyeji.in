@@ -1,0 +1,166 @@
+/**
+ * Invitation copy in Marathi (primary, /to-vishal-bhakti-wedding) and English (/en).
+ * The page language comes from <html lang>, set per built page (index.html / en/index.html).
+ * Field names keep their historical `En` suffix; the value is in the page language.
+ */
+export type Language = 'mr' | 'en';
+
+export const LANG: Language =
+  typeof document !== 'undefined' && document.documentElement.lang === 'en' ? 'en' : 'mr';
+
+export interface WeddingEventContent {
+  id: 'engagement' | 'haldi' | 'wedding';
+  titleEn: string;
+  dateEn: string;
+  dayEn: string;
+  timeEn: string;
+  venueEn: string;
+  startIso: string;
+  endIso: string;
+}
+
+const SLUG_PATH = '/to-vishal-bhakti-wedding';
+const MAPS_URL = 'https://maps.app.goo.gl/a432Xkv7tBS47bES7?g_st=ic';
+
+const EN = {
+  invocation: { english: '|| Shree Ganeshay Namah ||' },
+  arrival: { eyebrowEn: 'Wedding Invitation' },
+  couple: {
+    groomEn: 'Vishal Jori',
+    brideEn: 'Bhakti Kadam',
+    combinedEn: 'Vishal & Bhakti',
+    datesSummaryEn: '26 – 27 December 2026',
+    supportingEn:
+      'With the blessings of Lord Ganesha, we warmly invite you and your family to celebrate the wedding of Vishal & Bhakti.',
+  },
+  families: {
+    headingEn: 'With the Blessings of Our Families',
+    groomFamilyEn: 'Jori Family',
+    groomParentsTodo: 'TODO: Add Groom’s Parents’ Names',
+    brideFamilyEn: 'Kadam Family',
+    brideParentsTodo: 'TODO: Add Bride’s Parents’ Names',
+    requestEn: 'cordially request the honour of your presence',
+  },
+  events: [
+    {
+      id: 'engagement',
+      titleEn: 'Engagement Ceremony',
+      dateEn: '26 December 2026',
+      dayEn: 'Saturday',
+      timeEn: '4:00 PM IST',
+      venueEn: 'Om Sai Banquet Hall',
+      startIso: '2026-12-26T16:00:00+05:30',
+      endIso: '2026-12-26T17:30:00+05:30',
+    },
+    {
+      id: 'haldi',
+      titleEn: 'Haldi Ceremony',
+      dateEn: '26 December 2026',
+      dayEn: 'Saturday',
+      timeEn: '6:00 PM IST',
+      venueEn: 'Om Sai Banquet Hall',
+      startIso: '2026-12-26T18:00:00+05:30',
+      endIso: '2026-12-26T20:00:00+05:30',
+    },
+    {
+      id: 'wedding',
+      titleEn: 'Wedding Ceremony',
+      dateEn: '27 December 2026',
+      dayEn: 'Sunday',
+      timeEn: '1:25 PM IST',
+      venueEn: 'Om Sai Banquet Hall',
+      startIso: '2026-12-27T13:25:00+05:30',
+      endIso: '2026-12-27T16:00:00+05:30',
+    },
+  ] as WeddingEventContent[],
+  venue: {
+    headingEn: 'The Wedding Pavilion',
+    nameEn: 'Om Sai Banquet Hall',
+    addressEn: 'Malegaon Budruk, Pahunevadi, Phaltan–Baramati Road, Maharashtra.',
+    mapsUrl: MAPS_URL,
+    ctaEn: 'Open Directions on Google Maps',
+  },
+  closing: {
+    blessingEn: 'Your gracious presence is our most cherished blessing.',
+    hostsEn: 'With warmth & gratitude, Jori & Kadam Families',
+    replayEn: 'Replay the Journey',
+  },
+  ui: {
+    invitationAria: 'Wedding invitation',
+    tapToOpen: 'Tap to open',
+    tapToOpenAria: 'Tap to open the invitation',
+    beginWalk: 'Begin the walk',
+    scrollHint: 'Scroll to walk the aisle ↓',
+    addToCalendar: 'Add to Calendar',
+    music: 'Music',
+    mute: 'Mute',
+    musicAria: 'Unmute wedding music',
+    muteAria: 'Mute wedding music',
+    ganeshaAlt: 'Lord Ganesha',
+    lotusDiyaAlt: 'Floating lotus and brass diya',
+    switchLabel: 'मराठी',
+    switchHref: SLUG_PATH,
+    switchLang: 'mr',
+    readItIn: 'Read it in',
+  },
+};
+
+type WeddingContent = typeof EN;
+
+const MR: WeddingContent = {
+  invocation: { english: '॥ श्री गणेशाय नमः ॥' },
+  arrival: { eyebrowEn: 'शुभविवाह निमंत्रण' },
+  couple: {
+    groomEn: 'विशाल जोरी',
+    brideEn: 'भक्ती कदम',
+    combinedEn: 'विशाल & भक्ती',
+    datesSummaryEn: '२६ – २७ डिसेंबर २०२६',
+    supportingEn:
+      'श्री गणेशाच्या कृपाशीर्वादाने, चि. विशाल व चि.सौ.कां. भक्ती यांच्या शुभविवाह सोहळ्यास आपण सहकुटुंब सहपरिवार उपस्थित राहावे, ही आग्रहाची विनंती.',
+  },
+  families: {
+    headingEn: 'आमच्या कुटुंबियांच्या आशीर्वादाने',
+    groomFamilyEn: 'जोरी परिवार',
+    groomParentsTodo: 'TODO: वराच्या आई-वडिलांची नावे',
+    brideFamilyEn: 'कदम परिवार',
+    brideParentsTodo: 'TODO: वधूच्या आई-वडिलांची नावे',
+    requestEn: 'आपल्या उपस्थितीची सादर विनंती करतात',
+  },
+  events: [
+    { ...EN.events[0], titleEn: 'साखरपुडा', dateEn: '२६ डिसेंबर २०२६', dayEn: 'शनिवार', timeEn: 'सायं. ४:०० वा.', venueEn: 'ओम साई बँक्वेट हॉल' },
+    { ...EN.events[1], titleEn: 'हळद', dateEn: '२६ डिसेंबर २०२६', dayEn: 'शनिवार', timeEn: 'सायं. ६:०० वा.', venueEn: 'ओम साई बँक्वेट हॉल' },
+    { ...EN.events[2], titleEn: 'शुभविवाह', dateEn: '२७ डिसेंबर २०२६', dayEn: 'रविवार', timeEn: 'दु. १:२५ वा.', venueEn: 'ओम साई बँक्वेट हॉल' },
+  ],
+  venue: {
+    headingEn: 'विवाहस्थळ',
+    nameEn: 'ओम साई बँक्वेट हॉल',
+    addressEn: 'माळेगाव बुद्रुक, पाहुणेवाडी, फलटण–बारामती रस्ता, महाराष्ट्र.',
+    mapsUrl: MAPS_URL,
+    ctaEn: 'गूगल मॅपवर मार्ग पहा',
+  },
+  closing: {
+    blessingEn: 'आपली उपस्थिती, हाच आमच्यासाठी सर्वात मोठा आशीर्वाद.',
+    hostsEn: 'स्नेहांकित — जोरी व कदम परिवार',
+    replayEn: 'प्रवास पुन्हा अनुभवा',
+  },
+  ui: {
+    invitationAria: 'शुभविवाह निमंत्रण',
+    tapToOpen: 'उघडण्यासाठी स्पर्श करा',
+    tapToOpenAria: 'निमंत्रण उघडण्यासाठी स्पर्श करा',
+    beginWalk: 'मंडपाकडे चला',
+    scrollHint: 'मंडपाकडे जाण्यासाठी स्क्रोल करा ↓',
+    addToCalendar: 'कॅलेंडरमध्ये जोडा',
+    music: 'संगीत',
+    mute: 'आवाज बंद',
+    musicAria: 'लग्नाचे संगीत सुरू करा',
+    muteAria: 'लग्नाचे संगीत बंद करा',
+    ganeshaAlt: 'श्री गणेश',
+    lotusDiyaAlt: 'कमळ आणि पितळी दिवा',
+    switchLabel: 'English',
+    switchHref: `${SLUG_PATH}/en`,
+    switchLang: 'en',
+    readItIn: 'Read it in',
+  },
+};
+
+export const WEDDING_CONTENT: WeddingContent = LANG === 'en' ? EN : MR;
