@@ -38,13 +38,19 @@ const fan = (x: number, wide: boolean) => {
   return `translateX(calc(-50% + ${sign * lerp(K, a) * 100}%)) translateY(${lerp(Y, a)}%) rotate(${sign * lerp(R, a)}deg) scale(${lerp(S, a)})`;
 };
 
+/** Centre three phones fully visible, the next pair half faded, everything beyond fading out. */
+const fade = (x: number) => {
+  const a = Math.abs(x);
+  return a <= 1 ? 1 : a <= 2 ? 1 - 0.65 * (a - 1) : Math.max(0, (0.35 * (3.2 - a)) / 1.2);
+};
+
 /** Place every phone along the fan for ring position p. Transform and opacity only (compositor-cheap);
  *  no per-frame filter, which forced every phone to repaint each frame. */
 function layout(els: HTMLElement[], p: number, wide: boolean) {
   els.forEach((el, i) => {
     const x = dist(i, p);
     el.style.transform = fan(x, wide);
-    el.style.opacity = String(Math.max(0, Math.min(1, (3.6 - Math.abs(x)) / 0.4)));
+    el.style.opacity = String(fade(x));
     el.style.zIndex = String(100 - Math.round(Math.abs(x) * 10));
     el.style.pointerEvents = Math.abs(x) > 2.4 ? "none" : "";
   });
@@ -217,7 +223,7 @@ export function Hero() {
                 onClick={() => select(i)}
                 // Server-rendered starting slot (narrow / md+), so phones sit in the fan before JS takes over.
                 className="absolute left-1/2 top-0 w-[12rem] cursor-pointer will-change-transform [transform:var(--fan-n)] sm:w-[17rem] md:[transform:var(--fan-w)]"
-                style={{ opacity: near > 3.6 ? 0 : 1, zIndex: 100 - Math.round(near * 10), "--fan-n": fan(dist(i, 0), false), "--fan-w": fan(dist(i, 0), true) } as React.CSSProperties}
+                style={{ opacity: fade(dist(i, 0)), zIndex: 100 - Math.round(near * 10), "--fan-n": fan(dist(i, 0), false), "--fan-w": fan(dist(i, 0), true) } as React.CSSProperties}
               >
                 <div className="h-in" style={{ "--i": near } as React.CSSProperties}>
                   <Phone bg={d.bg} light={d.light}>
