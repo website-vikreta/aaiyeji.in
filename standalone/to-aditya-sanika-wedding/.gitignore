@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+build
+dist
+.env
+.env.local
+.env.production
+data/rsvps.json
+data/*.json
+!data/.gitkeep
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+Thumbs.db

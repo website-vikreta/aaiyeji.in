@@ -1,0 +1,9 @@
+:HL["/to-aditya-sanika-wedding/_next/static/chunks/01g0zouh_akrc.css","style"]
+:HL["/to-aditya-sanika-wedding/_next/static/media/01d6212a423b17a1-s.p.1pvupmngxrt5z.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/to-aditya-sanika-wedding/_next/static/media/42b34334b62e1e5a-s.p.3rqg0w444aekk.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/to-aditya-sanika-wedding/_next/static/media/4bd950c905cec094-s.p.2cu9iw-l3ih8o.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/to-aditya-sanika-wedding/_next/static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/to-aditya-sanika-wedding/_next/static/media/cf8b3cb5ff6417ec-s.p.2m4b-9p0tazhi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/to-aditya-sanika-wedding/_next/static/media/d684aea7d0488a9b-s.p.1l3o7kdaw7sd5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"rcjSDVznSR8ddErpGZANs","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
