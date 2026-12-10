@@ -48,9 +48,14 @@ Try the Royal personalisation: `/demo/royal?to=Sharma%20Family`.
 
 Every invitation is its own standalone app in `standalone/{slug}/`, independent
 of this Next app. Its build output is committed in `public/to-{slug}/` and served
-by the rewrites in `next.config.ts`. Two-language invites (Rutika & Abhishek,
-Abhishek & Rutika, Dhaval & Vaishali) have separate `/to-{slug}` and
-`/to-{slug}/en` pages; the single-page ones serve the same page at both.
+by the rewrites in `next.config.ts`. The `/demo` library shows forty-seven
+invitations: three signature demos, the original Rutika & Abhishek client build,
+and forty-three prototype cards.
+
+Two-language invites (Rutika & Abhishek, Abhishek & Rutika, Dhaval & Vaishali,
+Aditya & Sayali) have separate `/to-{slug}` and `/to-{slug}/en` pages, and Aditya
+& Sayali also exposes `/to-{slug}/mr`; the single-page ones serve the same page
+at both `/to-{slug}` and `/to-{slug}/en`.
 
 | Link | Theme |
 | ---- | ----- |
@@ -68,13 +73,43 @@ Abhishek & Rutika, Dhaval & Vaishali) have separate `/to-{slug}` and
 | `/to-kiara-rohan-jaipur-wedding` | A Postcard From Jaipur |
 | `/to-aarya-siddharth-wedding` | Puneri Royal Scroll |
 | `/to-chintan-aishwarya-wedding` | Lavender Garden Doors (Hindi + English at `/en`) |
+| `/to-aarav-ananya-wedding` | Swarg's Four Gardens — Aarav & Ananya |
+| `/to-vineeta-paresh-wedding` | The Shaadi Picture — Vineeta & Paresh |
+| `/to-ira-arjun-wedding` | Sacred Vows — Ira & Arjun |
+| `/to-aaradhya-devansh-wedding` | An Invitation to Udaipur — Aaradhya & Devansh |
+| `/to-rohan-ananya-wedding` | Sakura & Lanterns — Rohan & Ananya |
+| `/to-aarav-kiara-wedding` | Royal Metaverse — Aarav & Kiara |
+| `/to-ananya-karthik-wedding` | Temple Door Splash — Ananya & Karthik |
+| `/to-aarohi-vihaan-wedding` | Moonrise Constellation — Aarohi & Vihaan |
+| `/to-riya-arjun-wedding` | Retro Cinema — Riya & Arjun |
+| `/to-aditya-sayali-wedding` | Puneri Invitation — Aditya & Sayali (Marathi + English at `/mr`, `/en`) |
+| `/to-ananya-devdatta-wedding` | Heritage Wada — Ananya & Devdatta |
+| `/to-shambhavi-aditya-wedding` | The Crimson Affair — Shambhavi & Aditya |
+| `/to-tara-kabir-wedding` | Udaipur Treasure — Tara & Kabir |
+| `/to-meera-siddharth-kerala-wedding` | Backwater Love Letter — Meera & Siddharth |
+| `/to-diya-rohan-wedding` | Garden Written in Love — Diya & Rohan |
+| `/to-kavita-aarav-wedding` | Royal Carriage — Kavita & Aarav |
+| `/to-abhishek-kanika-wedding` | Lantern Field — Abhishek & Kanika |
+| `/to-kritika-rohan-jaipur-wedding` | The Wedding Chronicles — Kritika & Rohan |
+| `/to-kritika-rohan-luxury-wedding` | Cultural Threshold — Kritika & Rohan |
+| `/to-aarav-tanvi-wedding` | Puneri Wedding — Aarav & Tanvi |
+| `/to-ira-kabir-wedding` | Noor-e-Ishq — Ira & Kabir |
+| `/to-meher-zorawar-wedding` | Phulkari & Dhol — Meher & Zorawar |
+| `/to-meera-siddharth-pune-wedding` | Mogra Chandani — Meera & Siddharth |
+| `/to-tara-kabir-rangmahal-wedding` | Surya Rangmahal — Tara & Kabir |
+| `/to-ananya-aarav-wedding` | Royal Museum of Love — Ananya & Aarav |
+| `/to-aditya-sanika-wedding` | The Signature Collection — Aditya & Sanika |
+| `/to-aarav-meera-rajbagh-wedding` | Rajbagh Palace — Aarav & Meera |
+| `/to-kabir-ananya-delhi-wedding` | The Ashok Celebration — Kabir & Ananya |
+| `/to-arjun-nila-wedding` | Thanjavur Temple Wedding — Arjun & Nila |
+| `/to-aarav-meera-wedding` | Doli & Palace — Aarav & Meera |
 | `/preview/to-ragi-saurabh-wedding` | Bollywood Premiere — Ragi & Saurabh |
 
 | App type | Invites | Edit | Build |
 | -------- | ------- | ---- | ----- |
-| Vite + plain JS | rutika-abhishek, abhishek-rutika, dhaval-vaishali, chintan-aishwarya | `index.html` (+ `en/index.html`), `src/main.js`, `src/style.css`, `public/` | `npm install && npm run build` |
-| Next static export | the 10 other prototypes, ragi-saurabh | `src/` | `npm install && npm run build`, then copy `out/` to `public/to-{slug}/` (ragi-saurabh copies itself to `public/preview/`) |
-| Plain static | aarya-siddharth | `index.html`, `script.js`, `style.css` | copy into `public/to-aarya-siddharth-wedding/` |
+| Vite (React or plain JS) | 23 | `index.html`/`src/` and `public/` | `npm install && npm run build` (writes `public/to-{slug}`) |
+| Next static export | 22 | `src/` or `app/` | `npm install && npm run build`, then copy `out/` to `public/to-{slug}/` (ragi-saurabh copies itself to `public/preview/`) |
+| Plain static | 1 | `index.html`, `script.js`, `style.css` | copy into `public/to-aarya-siddharth-wedding/` |
 
 Run builds inside `standalone/{slug}/`. New invite: copy the closest app, change
 `base`/`basePath` and `outDir` to the new slug, build, and add its rewrites in

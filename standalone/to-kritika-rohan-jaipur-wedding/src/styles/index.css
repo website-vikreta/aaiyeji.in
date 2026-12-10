@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F5EBD8;
+    color: #3A1D24;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background-color: #F5EBD8;
+    color: #3A1D24;
+    overflow-x: hidden;
+  }
+}
+
+.paper-surface {
+  background-color: #F5EBD8;
+  background-image: url('/assets/textures/paper-bg.webp');
+  background-size: cover;
+  background-position: center;
+}
+
+.ornamental-overlay {
+  background-image: url('/assets/textures/ornamental-pattern.webp');
+  background-size: 460px 460px;
+  background-repeat: repeat;
+}
+
+@keyframes floatBird {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(10px, -12px, 0) rotate(2deg);
+  }
+}
+
+@keyframes lilyBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(4px, -6px, 0) rotate(1.8deg);
+  }
+}
+
+@keyframes rippleExpand {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-bird {
+  animation: floatBird 7s ease-in-out infinite;
+}
+
+.animate-lily {
+  animation: lilyBob 6.5s ease-in-out infinite;
+}
+
+.animate-ripple {
+  animation: rippleExpand 4.2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-bird,
+  .animate-lily,
+  .animate-ripple {
+    animation: none !important;
+  }
+}

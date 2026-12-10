@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Mail, Instagram } from "lucide-react";
 import { siteConfig, navLinks, hasWhatsApp, hasEmail, hasInstagram, whatsappLink } from "@/lib/site-config";
 import { landingPages } from "@/lib/landing-pages";
-import { allDemoLinks } from "@/lib/demo-library";
+import { footerDemoLinks } from "@/lib/demo-library";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
 import { ButtonLink } from "@/components/ui/button";
@@ -141,7 +141,7 @@ export function SiteFooter() {
           <nav aria-label="Footer: live demos">
             <h2 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-soft">Live demos</h2>
             <ul className="mt-4 space-y-2.5">
-              {allDemoLinks.map((demo) => (
+              {footerDemoLinks.map((demo) => (
                 <li key={demo.href}>
                   {demo.href.startsWith("/to-") ? (
                     <a href={demo.href} className="text-sm text-ivory/75 transition-colors hover:text-ivory">

@@ -1,0 +1,33 @@
+1:"$Sreact.fragment"
+2:I[7121,[],""]
+3:I[4581,[],""]
+7:"static/chunks/501-bddaa01f4e11e52d.js"
+8:"static/chunks/app/page-7c429dd103681776.js"
+9:I[1139,["501","$7","974","$8"],"default"]
+a:I[1015,["501","$7","974","$8"],"default"]
+b:I[4438,["501","$7","974","$8"],"default"]
+c:I[3866,["501","$7","974","$8"],"default"]
+d:I[7058,["501","$7","974","$8"],"default"]
+e:I[9209,["501","$7","974","$8"],"default"]
+f:I[8181,["501","$7","974","$8"],"default"]
+10:I[4222,["501","$7","974","$8"],"default"]
+11:I[1276,["501","$7","974","$8"],"default"]
+12:I[484,[],"OutletBoundary"]
+13:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[484,[],"$16"]
+18:"MetadataBoundary"
+19:I[484,[],"$18"]
+:HL["/to-meher-zorawar-wedding/_next/static/css/d83b23a707df8f75.css","style"]
+:HL["/to-meher-zorawar-wedding/_next/static/css/e428a6776535ea37.css","style"]
+5:X
+6:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"relative min-h-screen","children":[["$","$L9",null,{}],["$","$La",null,{}],["$","$Lb",null,{}],["$","$Lc",null,{}],["$","$Ld",null,{}],["$","$Le",null,{}],["$","$Lf",null,{}],["$","$L10",null,{}],["$","$L11",null,{}]]}],null,["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$5"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/to-meher-zorawar-wedding/_next/static/css/d83b23a707df8f75.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/to-meher-zorawar-wedding/_next/static/css/e428a6776535ea37.css","precedence":"next"}]],["$","html",null,{"lang":"en","className":"__variable_8c147d __variable_e4825e __variable_2f080c __variable_8de15b __variable_8f1ba9","children":["$","body",null,{"className":"antialiased selection:bg-phulkari selection:text-khaddar","children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]]}],"p":"$@4","v":null,"s":"$5"},"c":"$Q6"},"h":{"r":["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Meher & Zorawar — Phulkari & Dhol | Punjabi Wedding Invitation"}],["$","meta","1",{"name":"description","content":"Sat Sri Akal! Join the Gill & Sandhu families in Amritsar (21–23 November 2027) for the Chooda, Jago, Anand Karaj & Royal Punjabi Celebrations of Meher & Zorawar."}],["$","meta","2",{"property":"og:title","content":"Meher & Zorawar — Phulkari & Dhol | Punjabi Wedding Invitation"}],["$","meta","3",{"property":"og:description","content":"21 – 23 November 2027 • Taj Swarna & Phulkari Bagh, Amritsar"}],["$","meta","4",{"property":"og:type","content":"website"}],["$","meta","5",{"name":"twitter:card","content":"summary"}],["$","meta","6",{"name":"twitter:title","content":"Meher & Zorawar — Phulkari & Dhol | Punjabi Wedding Invitation"}],["$","meta","7",{"name":"twitter:description","content":"21 – 23 November 2027 • Taj Swarna & Phulkari Bagh, Amritsar"}]]}]}],null]}],null]}],"p":"$@1a","v":null,"s":"$5"}},"a":"$@1b","u":"$@1c","b":"sQoVKhPO6U92BHQ756ceG"}
+14:null
+5:300
+1c:true
+5:C
+1b:0
+4:"$undefined"
+1a:"$undefined"
+15:"$undefined"

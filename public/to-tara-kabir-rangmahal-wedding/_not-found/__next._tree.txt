@@ -1,0 +1,4 @@
+:HL["/to-tara-kabir-rangmahal-wedding/_next/static/chunks/2eb_z0pdztwyf.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"aAGj2ywz27HUq9akaodYf","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  background-color: #102d25;
+  color: #f1e8d9;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #102d25;
+  color: #f1e8d9;
+  overflow-x: clip;
+  font-family: "Manrope", system-ui, sans-serif;
+}
+
+.parchment-surface {
+  background-color: #f1e8d9;
+  background-image: linear-gradient(
+      rgba(241, 232, 217, 0.86),
+      rgba(241, 232, 217, 0.9)
+    ),
+    url("/assets/aaiyeji%2011/texture-ivory.webp");
+  background-size: auto, 420px auto;
+  background-repeat: repeat, repeat;
+  color: #102d25;
+}
+
+.wax-seal {
+  background: radial-gradient(
+    circle at 35% 30%,
+    #7b2747 0%,
+    #4c142a 58%,
+    #24162d 100%
+  );
+  box-shadow: 0 8px 24px rgba(16, 45, 37, 0.45),
+    inset 0 2px 6px rgba(241, 232, 217, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

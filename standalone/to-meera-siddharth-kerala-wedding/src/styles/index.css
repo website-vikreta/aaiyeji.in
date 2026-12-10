@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  background-color: #f8f5ef;
+  color: #2b332e;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f8f5ef;
+  color: #2b332e;
+  overflow-x: clip;
+  font-family: "Manrope", system-ui, sans-serif;
+}
+
+.kasavu-paper {
+  background-color: #f8f5ef;
+  background-image: linear-gradient(
+      rgba(248, 245, 239, 0.85),
+      rgba(248, 245, 239, 0.92)
+    ),
+    url("/assets/backwater-romance/ivory-kasavu-texture.webp");
+  background-size: auto, 420px auto;
+  background-repeat: repeat, repeat;
+}
+
+.kerala-wax-seal {
+  background: radial-gradient(
+    circle at 35% 30%,
+    #e2cfb0 0%,
+    #c9ad7f 55%,
+    #9f8458 100%
+  );
+  box-shadow: 0 8px 20px rgba(82, 108, 98, 0.25),
+    inset 0 2px 5px rgba(255, 255, 255, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

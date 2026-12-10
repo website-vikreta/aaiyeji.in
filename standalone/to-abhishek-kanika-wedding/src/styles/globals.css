@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFF4E9;
+    color: #311B1E;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background-color: #FFF4E9;
+    color: #311B1E;
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle warm coastal paper texture */
+.sunset-veil {
+  background: linear-gradient(
+    180deg,
+    rgba(232, 73, 141, 0.14) 0%,
+    rgba(255, 120, 111, 0.08) 48%,
+    rgba(8, 123, 167, 0.16) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

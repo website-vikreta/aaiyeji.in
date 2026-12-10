@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #1a0b2e;
+  --color-bg-deep: #0f0620;
+  --color-surface: #2a1248;
+  --color-purple: #3b1c63;
+  --color-gold: #d4a64a;
+  --color-marigold: #f2a104;
+  --color-kumkum: #b3122d;
+  --color-ivory: #f6ecd9;
+  --color-muted: #cbb9d9;
+}
+
+html {
+  background-color: var(--color-bg-deep);
+  color: var(--color-ivory);
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+}
+
+body {
+  background-color: var(--color-bg-deep);
+  color: var(--color-ivory);
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle gold-dust shimmer on headings */
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(
+    115deg,
+    #d4a64a 0%,
+    #f6ecd9 28%,
+    #f2a104 52%,
+    #f6ecd9 76%,
+    #d4a64a 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 7s ease-in-out infinite;
+}
+
+/* Soft candlelit glow behind sacred emblems */
+.candle-glow {
+  background: radial-gradient(
+    circle,
+    rgba(242, 161, 4, 0.24) 0%,
+    rgba(212, 166, 74, 0.12) 42%,
+    rgba(26, 11, 46, 0) 72%
+  );
+}
+
+/* Desktop outer page backdrop with faint paithani border pattern */
+.paithani-backdrop {
+  background-color: var(--color-bg-deep);
+  background-image: linear-gradient(
+      rgba(15, 6, 32, 0.88),
+      rgba(15, 6, 32, 0.92)
+    ),
+    url("/img/paithani-border.webp");
+  background-size: auto, 320px auto;
+  background-repeat: repeat, repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-shimmer-text {
+    animation: none;
+    background: none;
+    color: var(--color-gold);
+  }
+}

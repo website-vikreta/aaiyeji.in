@@ -1,0 +1,12 @@
+{
+  "name": "Aarav & Meera - Royal Wedding Invitation",
+  "short_name": "A & M Wedding",
+  "description": "Royal wedding invitation for Aarav Rathore & Meera Chauhan.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#3D0A14",
+  "theme_color": "#5C1020",
+  "icons": [
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
