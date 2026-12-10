@@ -180,18 +180,21 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
           }
         };
 
+        // Render from the scrubbed tween value (not the raw scroll position) so the
+        // walk eases behind the finger instead of stepping with each touch event.
+        const state = { p: 0 };
         const st = gsap.to(
-          { p: 0 },
+          state,
           {
             p: 1,
             ease: 'none',
+            onUpdate: () => updateScene(state.p),
             scrollTrigger: {
               trigger: track,
               start: 'top top',
               end: 'bottom bottom',
               pin: stage,
-              scrub: 1.3,
-              onUpdate: (self) => updateScene(self.progress),
+              scrub: 1,
             },
           }
         );
@@ -360,10 +363,11 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
 
   return (
     <div ref={trackRef} className="relative w-full h-[690vh] md:h-[910vh]">
-      {/* Pinned 100svh 1-Point Perspective Venue Walk Stage */}
+      {/* Pinned 1-Point Perspective Venue Walk Stage. 100lvh (largest viewport) so no page
+          strip shows below it when the mobile URL bar hides while scrolling. */}
       <div
         ref={stageRef}
-        className="relative h-[100svh] w-full overflow-hidden bg-[#32190F]"
+        className="relative h-[100lvh] w-full overflow-hidden bg-[#32190F]"
       >
         {/* LAYER 1: Seamless Illustrated Venue Aisle & Mandap (starts at scale 1.18 matching GateJourney) */}
         <div
@@ -403,7 +407,7 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
 
         {/* THE FARMAN — the same scroll from the opening; only its text changes as you walk */}
         <div
-          className="relative z-30 flex h-full w-full items-center justify-center px-4 pointer-events-none"
+          className="relative z-30 flex h-full w-full items-center justify-center px-4 pb-[calc(100lvh-100svh)] pointer-events-none"
           style={{ opacity: 1 - wFinale.opacity, visibility: wFinale.opacity > 0.99 ? 'hidden' : undefined }}
         >
           <FarmanSheet height={`max(14px, calc(${OPEN_H} * ${roll.toFixed(3)}))`} elephants={active === 0}>
@@ -574,7 +578,7 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
         {/* Bottom Journey Progress Marker (gold line with diyas that light per placard) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 rounded-full border border-[#B8893A]/65 bg-[#FBF3E4]/92 px-3.5 py-1.5 shadow-md"
+          className="pointer-events-none absolute bottom-[calc(1rem+100lvh-100svh)] left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 rounded-full border border-[#B8893A]/65 bg-[#FBF3E4]/92 px-3.5 py-1.5 shadow-md"
         >
           {MILESTONES.map((m, idx) => {
             const lit = progress >= m.p - 0.03;
