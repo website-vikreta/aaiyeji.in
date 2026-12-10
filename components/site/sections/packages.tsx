@@ -47,7 +47,7 @@ export function Packages() {
         <p className="mx-auto mt-4 max-w-md text-ink-soft">One-time price per invitation. Final quote and any taxes are confirmed before you book.</p>
       </div>
 
-      <div className="mt-16 space-y-5 md:space-y-0">
+      <div className="mt-12 space-y-6 md:space-y-0">
         {packages.map((p, i) => {
           const look = looks[i];
           const dark = i === 2;

@@ -104,13 +104,13 @@ export function Features() {
 
   return (
     <section ref={root} id="features" aria-labelledby="features-title" className="mx-auto max-w-6xl px-4 py-24 sm:px-5 sm:py-32">
-      <div className="f-head mb-10 text-center sm:mb-12">
+      <div className="f-head mb-12 text-center">
         <h2 id="features-title" className="font-display text-4xl font-medium tracking-[-0.03em] sm:text-6xl">
           Everything in one link
         </h2>
         <p className="mx-auto mt-4 max-w-md text-ink-soft">Functions, RSVPs, your language and your cover photo, all in the invite your family opens.</p>
       </div>
-      <div className="grid gap-4 sm:gap-5 lg:grid-cols-6">
+      <div className="grid gap-6 lg:grid-cols-6">
       {blocks.map((b, i) => {
         const wide = i === 0;
         return (

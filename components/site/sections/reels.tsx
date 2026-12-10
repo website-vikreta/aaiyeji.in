@@ -44,7 +44,7 @@ export function Reels() {
         <p className="mx-auto mt-4 max-w-md text-ink-soft">Real invites, straight from our Instagram.</p>
       </div>
 
-      <div className="mt-14">
+      <div className="mt-12">
         <ul className="reel-row flex w-max gap-5">
           {[...reels, ...reels].map((r, i) => (
             <li key={i} aria-hidden={i >= reels.length} className="w-[17rem] shrink-0 sm:w-[19rem]">

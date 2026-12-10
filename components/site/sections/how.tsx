@@ -155,7 +155,7 @@ export function HowItWorks() {
           <p className="mx-auto mt-4 max-w-md text-ink-soft">From your details to a live invite, with a first look the same day.</p>
         </div>
 
-        <ol className="how-grid mt-14 grid gap-6 md:grid-cols-3">
+        <ol className="how-grid mt-12 grid gap-6 md:grid-cols-3">
           {steps.map((s, i) => (
             <li key={s.title} className="how-card flex flex-col overflow-hidden rounded-[1.75rem] border border-line bg-white">
               <div aria-hidden="true" className="relative h-[25rem] overflow-hidden bg-cream">

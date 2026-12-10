@@ -25,7 +25,7 @@ export function Designs() {
   return (
     <section ref={root} id="designs" className="bg-white py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5">
-        <div className="d-head mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="d-head mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <h2 className="font-display text-4xl font-medium leading-[1.05] tracking-[-0.03em] sm:text-6xl">
             Find your{" "}
             <span className="inline-grid size-[0.85em] -rotate-6 place-items-center rounded-[0.22em] bg-coral align-[-0.08em] text-white">
