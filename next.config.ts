@@ -6,7 +6,13 @@ import type { NextConfig } from "next";
 // (see README). These rewrites serve its static pages at the public URLs.
 
 // Hindi/Marathi default page + English at /en (Vite builds: index.html and en/index.html)
-const twoLanguageInvites = ["rutika-abhishek-wedding", "abhishek-rutika-wedding", "dhaval-vaishali-wedding"];
+const twoLanguageInvites = [
+  "rutika-abhishek-wedding",
+  "abhishek-rutika-wedding",
+  "dhaval-vaishali-wedding",
+  "leena-vijay-wedding",
+  "vishal-bhakti-wedding",
+];
 
 // One page that serves both /to-{slug} and the /en link (Next static exports and Vite builds)
 const singlePageInvites = [
@@ -49,6 +55,14 @@ const page = (source: string, destination: string) => [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  async redirects() {
+    // the Leena & Vijay invite is back on its first slug (bride first); keep the short-lived /to-vijay-leena-wedding links working.
+    // 307 (not 308), so browsers never cache a redirect that points the other way.
+    return [
+      { source: "/to-vijay-leena-wedding", destination: "/to-leena-vijay-wedding", permanent: false },
+      { source: "/to-vijay-leena-wedding/:path*", destination: "/to-leena-vijay-wedding/:path*", permanent: false },
+    ];
+  },
   async rewrites() {
     return [
       ...twoLanguageInvites.flatMap((slug) => [
