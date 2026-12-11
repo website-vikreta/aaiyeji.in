@@ -28,6 +28,7 @@ const accent = localFont({
   ],
   variable: "--font-instrument-serif",
   display: "swap",
+  preload: false,
 });
 
 const devanagari = localFont({
@@ -35,6 +36,7 @@ const devanagari = localFont({
   weight: "100 900",
   variable: "--font-notodev",
   display: "swap",
+  preload: false,
 });
 
 // Invitation-card faces of the new site design (self-hosted like the rest).
@@ -45,6 +47,7 @@ const fraunces = localFont({
   ],
   variable: "--font-fraunces",
   display: "swap",
+  preload: false,
 });
 
 const tiro = localFont({
@@ -52,6 +55,7 @@ const tiro = localFont({
   weight: "400",
   variable: "--font-tiro",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
