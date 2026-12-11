@@ -28,12 +28,12 @@ export function EnquiryDialog() {
   return (
     <dialog
       ref={ref}
-      data-lenis-prevent
       aria-labelledby="dlg-title"
       onClick={(e) => e.target === e.currentTarget && ref.current?.close()}
-      className="enquiry-dialog m-auto max-h-[92dvh] w-[min(40rem,calc(100%-1.5rem))] overflow-y-auto overscroll-contain rounded-[2rem] bg-cream p-0 text-ink shadow-[0_60px_120px_-40px_rgb(59_26_40/0.6)] backdrop:bg-plum/40 backdrop:backdrop-blur-sm max-sm:mb-0 max-sm:w-full max-sm:rounded-b-none"
+      className="enquiry-dialog m-auto max-h-[92dvh] w-[min(40rem,calc(100%-1.5rem))] flex-col overflow-hidden rounded-[2rem] bg-cream p-0 text-ink shadow-[0_60px_120px_-40px_rgb(59_26_40/0.6)] backdrop:bg-plum/40 backdrop:backdrop-blur-sm open:flex max-sm:mb-0 max-sm:w-full max-sm:max-h-[94dvh] max-sm:rounded-b-none"
     >
-      <div className="sticky top-0 z-10 flex items-start justify-between gap-4 bg-cream/90 px-6 pb-3 pt-6 backdrop-blur sm:px-8">
+      {/* The header stays put; only the form scrolls, so nothing slides under a half-transparent bar. */}
+      <div className="flex shrink-0 items-start justify-between gap-4 border-b border-line/70 px-5 pb-4 pt-5 sm:px-8 sm:pt-7">
         <div>
           <h2 id="dlg-title" className="font-display text-2xl font-medium tracking-[-0.02em] sm:text-3xl">
             Let&apos;s make your invite
@@ -44,8 +44,8 @@ export function EnquiryDialog() {
           <X className="size-4" aria-hidden="true" />
         </button>
       </div>
-      <div className="px-3 pb-3 sm:px-4 sm:pb-4">
-        <EnquiryForm idPrefix="dlg" className="border-0 bg-white shadow-none" />
+      <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5 sm:px-8 sm:pb-8">
+        <EnquiryForm idPrefix="dlg" flat />
       </div>
     </dialog>
   );

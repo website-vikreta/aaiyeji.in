@@ -7,6 +7,7 @@ import { useGSAP } from "@gsap/react";
 import Link from "next/link";
 import { HomeLink } from "@/components/site/home-link";
 import { ArrowRight, Mail } from "lucide-react";
+import { AskAI } from "@/components/site/sections/ask-ai";
 import { InstagramIcon, Logo, WhatsAppIcon } from "@/components/site/ui";
 import { samples as demos } from "@/lib/demos";
 import { email, instagramUrl, nav, openEnquiry, whatsappDisplay, whatsappHref, navHref } from "@/lib/site";
@@ -123,7 +124,9 @@ export function Footer({ base = "" }: { base?: string }) {
           </div>
         </div>
 
-        <div className="mx-auto mt-12 flex max-w-6xl flex-col items-center justify-between gap-2 border-t border-line px-6 pt-6 text-xs text-ink-soft sm:flex-row sm:px-10">
+        <AskAI className="f-col mx-auto mt-12 max-w-6xl px-6 sm:px-10" />
+
+        <div className="mx-auto mt-6 flex max-w-6xl flex-col items-center justify-between gap-2 px-6 text-xs text-ink-soft sm:flex-row sm:px-10">
           <p>© 2026 Aaiyeji. All rights reserved.</p>
           <p>Made with care in India</p>
         </div>
