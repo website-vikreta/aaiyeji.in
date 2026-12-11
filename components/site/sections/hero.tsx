@@ -228,7 +228,7 @@ export function Hero() {
                 <div className="h-in" style={{ "--i": near } as React.CSSProperties}>
                   <Phone bg={d.bg} light={d.light}>
                     {/* eslint-disable-next-line @next/next/no-img-element -- static screenshot, already sized */}
-                    <img src={`/site/demos/${d.slug}.webp`} alt="" draggable={false} fetchPriority={near <= 1 ? "high" : "auto"} loading={near <= 3 ? "eager" : "lazy"} className="h-full w-full object-cover object-top" />
+                    <img src={`/site/demos/${d.slug}.webp`} alt="" draggable={false} fetchPriority={near === 0 ? "high" : "auto"} loading={near <= 1 ? "eager" : "lazy"} className="h-full w-full object-cover object-top" />
                   </Phone>
                 </div>
               </button>
