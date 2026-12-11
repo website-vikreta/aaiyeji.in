@@ -161,7 +161,8 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
         isDesktop: '(min-width: 768px)',
         isMobile: '(max-width: 767px)',
       },
-      () => {
+      (ctx) => {
+        const { isMobile } = ctx.conditions as { isMobile: boolean };
 
         const updateScene = (p: number) => {
           setProgress(p);
@@ -195,7 +196,8 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
               trigger: track,
               start: 'top top',
               end: 'bottom bottom',
-              scrub: 1,
+              // Longer catch-up on phones: the walk glides after a flick instead of tracking every touch.
+              scrub: isMobile ? 1.8 : 1,
             },
           }
         );
@@ -364,7 +366,7 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
   }
 
   return (
-    <div ref={trackRef} className="relative w-full h-[760vh] md:h-[1000vh]">
+    <div ref={trackRef} className="relative w-full h-[1200vh] md:h-[1000vh]">
       {/* Sticky 1-Point Perspective Venue Walk Stage. CSS sticky (not a GSAP pin, which freezes
           the height in px) + .stage-h so no page strip shows when the mobile URL bar hides. */}
       <div
