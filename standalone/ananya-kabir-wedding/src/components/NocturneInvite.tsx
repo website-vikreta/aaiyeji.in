@@ -468,6 +468,12 @@ export function NocturneInvite({
             With love from the Sen &amp; Varma Families · || शुभ विवाह ||
           </p>
         </div>
+        <p className="relative z-10 mt-8 px-4 pb-6 text-center text-[11px] uppercase tracking-[0.2em] text-[#E6DDD0]/55">
+          Designed with <span aria-label="love">♥</span> by{" "}
+          <a href="https://aaiyeji.in" target="_blank" rel="noopener" className="underline underline-offset-4 hover:opacity-80">
+            aaiyeji.in
+          </a>
+        </p>
       </footer>
     </main>
   );

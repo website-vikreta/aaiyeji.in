@@ -23,6 +23,8 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-[#291010] text-[#F5EAD5] antialiased selection:bg-[#C9A45C]/30 selection:text-[#F5EAD5]">
+        {/* Not metadata.alternates: trailingSlash would append "/" to the canonical */}
+        <link rel="canonical" href="https://aaiyeji.in/to-aarohi-arjun-wedding" />
         {children}
       </body>
     </html>
