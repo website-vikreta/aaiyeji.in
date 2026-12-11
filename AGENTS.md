@@ -1,0 +1,16 @@
+# AI agent instructions
+
+Read by every AI agent and tool working in this repo (Claude Code, Codex, Cursor, Copilot, Gemini and so on) and by scripts.
+
+## Protected branches (all agents and tools)
+
+`main`, `stage` and `releases/**` (for example `releases/2026-12`) only change through a pull request. **Direct push and direct commit are off.**
+
+- Never commit or push to them directly: no `git commit` while one of them is checked out, no `git push` to them, no local merge then push, no fast-forward push, no force push. This includes downmerges and hotfixes. If one of them is checked out, create a branch first (`git checkout -b <type>/<slug>` keeps uncommitted changes).
+- Before any push, check the destination ref. If it is one of these branches, stop and open a PR instead.
+- Work on a feature or fix branch, push it, then open a PR. Normal PRs target the active `releases/YYYY-MM`; target `main` only when the user explicitly says so.
+- Downmerge, after a PR lands in `main`: open a PR `main` into `stage`, then a PR `main` into `releases/YYYY-MM`.
+- Do not merge these PRs yourself unless the user asks for it in that same turn.
+- A conflict or an out-of-date branch is fixed on the PR's own branch, never on the protected branch.
+- GitHub enforcement: the repo ruleset "No Merge" (PR required, no force push, no deletion) must target these branches. Until it does, this file is the only guard.
+- Tool-specific notes: `.claude/rules/protected-branches.md` (Claude Code).
