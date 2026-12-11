@@ -44,6 +44,8 @@ export default function RootLayout({
       className={`${cormorant.variable} ${greatVibes.variable} ${jakarta.variable} antialiased`}
     >
       <body className="min-h-screen bg-ivory text-ink selection:bg-maroon selection:text-ivory">
+        {/* Not metadata.alternates: trailingSlash would append "/" to the canonical */}
+        <link rel="canonical" href="https://aaiyeji.in/to-ananya-vivaan-wedding" />
         {children}
       </body>
     </html>
