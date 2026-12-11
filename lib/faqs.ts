@@ -80,3 +80,13 @@ export function getFaqs(ids: string[]): Faq[] {
     return faq;
   });
 }
+
+/** The short set shown on the homepage and /demo (short answers); /faq lists every question in full. */
+export const featuredFaqs: Faq[] = [
+  { id: "video-or-website", q: "Is it a video or a website?", a: "A website. Guests tap through functions, open directions, play music if they choose, and RSVP. It loads quickly, even on mobile data." },
+  { id: "how-guests-open", q: "How do guests open it?", a: "You share the link, usually on WhatsApp. It opens in the phone's browser. No login, no download, no app, so elders can simply tap and read." },
+  { id: "functions", q: "Can we add every function?", a: "Yes. Signature and Royal include haldi, mehendi, sangeet, wedding and reception, each with its own time, description and venue map." },
+  { id: "languages", q: "Can it be in Marathi, Hindi, Gujarati or Punjabi?", a: "Yes. Signature and Royal include English plus one regional language. We confirm the script and wording with you before design." },
+  { id: "delivery", q: "How long does it take?", a: "24 hours for Essential, 48 for Signature, 72 for Royal, counted from when all your details and photos are confirmed." },
+  { id: "other-occasions", q: "Is it only for weddings?", a: "No. Engagement, roka, anniversaries, griha pravesh, godh bharai, naamkaran and milestone birthdays too. Tell us about yours." },
+];

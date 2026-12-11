@@ -2,14 +2,14 @@
    AAIYEJI — Brand colour tokens (source of truth)
    Edit values here; the app imports this file in app/globals.css.
    Mirror any change in design-tokens.json.
-   Status: initial concept palette, pending formal brand approval.
+   Palette matched to the arch-and-heart logo (maroon + gold).
    ============================================================ */
 
 :root {
   /* Core palette */
-  --aaiyeji-wine: #70233f;   /* Primary brand colour, key buttons, strong accents */
-  --aaiyeji-deep: #351824;   /* Deep text, dark sections, premium contrast */
-  --aaiyeji-gold: #c99b50;   /* Antique-gold details, fine borders, highlights */
+  --aaiyeji-wine: #6e0f1a;   /* Primary brand colour, key buttons, strong accents */
+  --aaiyeji-deep: #3a070c;   /* Deep text, dark sections, premium contrast */
+  --aaiyeji-gold: #cfa05a;   /* Antique-gold details, fine borders, highlights */
   --aaiyeji-ivory: #fbf7f0;  /* Main warm background */
   --aaiyeji-blush: #f0dfda;  /* Soft section / card tint */
   --aaiyeji-sage: #7d927f;   /* Restrained secondary accent */
@@ -17,9 +17,9 @@
   --aaiyeji-white: #ffffff;  /* Clean card surfaces */
 
   /* Derived tones (tuned for contrast and depth) */
-  --aaiyeji-wine-soft: #8a3a58;   /* Hover / lighter wine */
-  --aaiyeji-gold-soft: #e4c98f;   /* Light gold for dark surfaces */
+  --aaiyeji-wine-soft: #8c1d2a;   /* Hover / lighter wine */
+  --aaiyeji-gold-soft: #ecd09c;   /* Light gold for dark surfaces */
   --aaiyeji-ivory-dim: #f4ecdf;   /* Slightly deeper ivory for alternation */
   --aaiyeji-line: #e7dcc9;        /* Hairline borders on light surfaces */
-  --aaiyeji-night: #241019;       /* Darkest wine-night, royal demo surface */
+  --aaiyeji-night: #2a0508;       /* Darkest wine-night, royal demo surface */
 }

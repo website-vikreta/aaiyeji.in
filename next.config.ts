@@ -53,12 +53,15 @@ const page = (source: string, destination: string) => [
 ];
 
 const nextConfig: NextConfig = {
+  // Which deploy this build is for, baked in at build time: "production" only on the production branch
+  // (Netlify CONTEXT; VERCEL_ENV kept as a fallback). Analytics load only when it is "production".
+  env: { DEPLOY_CONTEXT: process.env.CONTEXT || process.env.VERCEL_ENV || "" },
   poweredByHeader: false,
   reactStrictMode: true,
   async redirects() {
-    // the Leena & Vijay invite is back on its first slug (bride first); keep the short-lived /to-vijay-leena-wedding links working.
-    // 307 (not 308), so browsers never cache a redirect that points the other way.
     return [
+      // the Leena & Vijay invite is back on its first slug (bride first); keep the short-lived /to-vijay-leena-wedding links working.
+      // 307 (not 308), so browsers never cache a redirect that points the other way.
       { source: "/to-vijay-leena-wedding", destination: "/to-leena-vijay-wedding", permanent: false },
       { source: "/to-vijay-leena-wedding/:path*", destination: "/to-leena-vijay-wedding/:path*", permanent: false },
     ];
