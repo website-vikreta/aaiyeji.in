@@ -89,12 +89,23 @@ export function ButtonLink({ href, children, variant = "dark", className = "", o
   );
 }
 
-/** The aaiyeji.in logo: heart-infinity mark from the arch logo (public/brand-assets/aaiyeji-mark.png) + AAIYEJI wordmark. */
-export function Logo({ className = "" }: { className?: string }) {
+/**
+ * The aaiyeji.in logo: heart-infinity mark + AAIYEJI wordmark.
+ * The mark is aaiyeji-mark-108.webp (lossless, 3x the 36 px it shows at, 5 KB; the 256 px PNG is only the source).
+ * `nav`: the first thing on screen, so it is fetched with high priority.
+ */
+export function Logo({ className = "", nav = false }: { className?: string; nav?: boolean }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- tiny static brand mark */}
-      <img src="/brand-assets/aaiyeji-mark.png" alt="" width={36} height={36} className="size-8 rounded-lg sm:size-9" />
+      <img
+        src="/brand-assets/aaiyeji-mark-108.webp"
+        alt=""
+        width={36}
+        height={36}
+        fetchPriority={nav ? "high" : undefined}
+        className="size-8 rounded-lg sm:size-9"
+      />
       <span className="font-[family-name:var(--font-brand)] text-[1.25rem] font-bold leading-none tracking-[0.16em] text-wine">AAIYEJI</span>
     </span>
   );
