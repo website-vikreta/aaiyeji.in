@@ -1,13 +1,17 @@
+import { ClickTracker } from "./click-tracker";
+
 /**
  * Optional analytics tags for aaiyeji.in.
  * Both providers are enabled only when their env var is set, so they can be
  * switched off honestly without touching code. The IDs are public client-side
  * values, never secrets.
  *
- * Tags load ONLY on Vercel production deployments (the main branch), so
- * localhost, preview and release-branch deploys never pollute the GA4/Clarity data.
+ * Tags load ONLY on the production deploy (the main branch), so localhost,
+ * deploy previews and release-branch deploys never pollute the GA4/Clarity data.
+ * DEPLOY_CONTEXT is baked in at build time by next.config.ts from Netlify's CONTEXT
+ * ("production" only for the production branch) or Vercel's VERCEL_ENV.
  */
-const isProduction = process.env.VERCEL_ENV === "production";
+const isProduction = process.env.DEPLOY_CONTEXT === "production";
 const gtmId = isProduction ? (process.env.NEXT_PUBLIC_GTM_ID ?? "").trim() : "";
 const clarityId = isProduction ? (process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID ?? "").trim() : "";
 
@@ -43,6 +47,8 @@ export function SiteAnalytics() {
       {validClarityId ? (
         <script id="microsoft-clarity" dangerouslySetInnerHTML={{ __html: clarityScript }} />
       ) : null}
+
+      {validGtmId || validClarityId ? <ClickTracker /> : null}
     </>
   );
 }

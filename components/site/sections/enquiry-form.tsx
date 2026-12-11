@@ -6,6 +6,7 @@ import { packages } from "@/lib/content";
 import { demos, designLabel } from "@/lib/demos";
 import { email, onPick, whatsappHref, type PickField } from "@/lib/site";
 import { validateEnquiry, buildEnquiryMessage, type EnquiryValues } from "@/lib/validation";
+import { track } from "@/lib/analytics";
 
 export const occasionOptions = ["Wedding", "Engagement", "Haldi / Mehendi / Sangeet", "Housewarming", "Naming ceremony", "Birthday", "Other"];
 
@@ -71,6 +72,8 @@ export function EnquiryForm({ idPrefix = "f", id, className = "", occasion = "We
         body: JSON.stringify({ ...values, website: str("website") }),
       });
       if (res.ok) {
+        // The lead, for GA4 + Clarity. Never the name or number: only what was asked for.
+        track("generate_lead", { form: "enquiry", method: "email", occasion: values.occasion, package: values.pkg });
         form.reset();
         setChoice(blank);
         setSentTo(values.name.split(" ")[0]);
@@ -82,7 +85,10 @@ export function EnquiryForm({ idPrefix = "f", id, className = "", occasion = "We
     const text = buildEnquiryMessage(values, pkg ? `${pkg.name} · ${pkg.price}` : "Help me choose");
     const wa = whatsappHref(text);
     const href = wa.startsWith("http") ? wa : email ? `mailto:${email}?subject=${encodeURIComponent("Invitation enquiry")}&body=${encodeURIComponent(text)}` : null;
-    if (href) window.open(href, "_blank", "noopener");
+    if (href) {
+      track("generate_lead", { form: "enquiry", method: href.startsWith("http") ? "whatsapp" : "mailto", occasion: values.occasion, package: values.pkg });
+      window.open(href, "_blank", "noopener");
+    }
     setStatus(href ? "whatsapp" : "failed");
   }
 
