@@ -14,7 +14,7 @@ export function Instagram() {
   return (
     <section
       aria-labelledby="ig-title"
-      className="mx-auto max-w-6xl px-5 pb-20 sm:pb-24"
+      className="mx-auto max-w-6xl px-5 pb-14 sm:pb-24"
     >
       <Reveal>
         <div

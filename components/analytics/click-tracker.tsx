@@ -12,7 +12,7 @@ export function ClickTracker() {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const el = (e.target as Element | null)?.closest<HTMLElement>("a, button, [role='button']");
-      if (!el) return;
+      if (!el || el.closest("[data-no-track]")) return; // e.g. calendar days: not a conversion
       const label = (el.dataset.track || el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
       if (!label) return;
       const href = el.getAttribute("href") ?? "";
@@ -20,7 +20,7 @@ export function ClickTracker() {
         cta_label: label,
         cta_href: href,
         cta_type: href.startsWith("https://wa.me") ? "whatsapp" : href.startsWith("mailto:") ? "email" : href.startsWith("tel:") ? "phone" : el.tagName === "A" ? "link" : "button",
-        cta_section: el.closest("section[id], header, footer, [role='dialog']")?.getAttribute("id") ?? el.closest("header, footer, [role='dialog']")?.tagName.toLowerCase() ?? "",
+        cta_section: el.closest("dialog") ? "enquiry-dialog" : (el.closest("section[id], header, footer")?.getAttribute("id") ?? el.closest("header, footer")?.tagName.toLowerCase() ?? ""),
         page_path: location.pathname,
       });
       // Clarity filters by event name, so also record the label itself.

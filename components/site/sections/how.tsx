@@ -177,7 +177,7 @@ export function HowItWorks() {
   );
 
   return (
-    <section ref={root} id="how-it-works" aria-labelledby="how-title" className="bg-lilac/50 py-24 sm:py-32">
+    <section ref={root} id="how-it-works" aria-labelledby="how-title" className="bg-lilac/50 py-16 sm:py-32">
       <div className="mx-auto max-w-6xl px-5">
         <div className="text-center">
           <h2 id="how-title" className="font-display text-4xl font-medium tracking-[-0.03em] sm:text-6xl">

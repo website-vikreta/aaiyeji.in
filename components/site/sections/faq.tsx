@@ -18,7 +18,7 @@ export function Faq({
     <section
       id="faqs"
       aria-labelledby="faq-title"
-      className="mx-auto max-w-6xl px-5 pb-24 pt-16 sm:py-32"
+      className="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:py-32"
     >
       <Reveal className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div data-reveal>

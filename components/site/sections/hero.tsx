@@ -146,7 +146,7 @@ export function Hero() {
     ));
 
   return (
-    <section ref={root} id="top" className="relative overflow-hidden bg-cream pb-16 pt-32 sm:pt-40">
+    <section ref={root} id="top" className="relative isolate overflow-hidden bg-cream pb-16 pt-32 sm:pt-40">
 
       <div className="relative z-10 mx-auto max-w-5xl px-5 text-center">
         <h1 className="font-display text-[2.6rem] font-medium leading-[1.02] tracking-[-0.04em] text-ink sm:text-[3.4rem] lg:text-[4.75rem]" aria-label="A beautiful way to say you're invited.">

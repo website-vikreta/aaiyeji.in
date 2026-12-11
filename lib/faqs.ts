@@ -86,7 +86,9 @@ export const featuredFaqs: Faq[] = [
   { id: "video-or-website", q: "Is it a video or a website?", a: "A website. Guests tap through functions, open directions, play music if they choose, and RSVP. It loads quickly, even on mobile data." },
   { id: "how-guests-open", q: "How do guests open it?", a: "You share the link, usually on WhatsApp. It opens in the phone's browser. No login, no download, no app, so elders can simply tap and read." },
   { id: "functions", q: "Can we add every function?", a: "Yes. Signature and Royal include haldi, mehendi, sangeet, wedding and reception, each with its own time, description and venue map." },
+  { id: "rsvp", q: "Can guests RSVP?", a: "Yes. Signature and Royal include RSVP with guest count. Royal adds a dashboard and export so the family can track who is coming." },
   { id: "languages", q: "Can it be in Marathi, Hindi, Gujarati or Punjabi?", a: "Yes. Signature and Royal include English plus one regional language. We confirm the script and wording with you before design." },
+  { id: "family-links", q: "Can every family get their own link?", a: "Yes, with Royal. Up to 300 family links are included, each opening with that family's name on the welcome." },
   { id: "delivery", q: "How long does it take?", a: "24 hours for Essential, 48 for Signature, 72 for Royal, counted from when all your details and photos are confirmed." },
   { id: "other-occasions", q: "Is it only for weddings?", a: "No. Engagement, roka, anniversaries, griha pravesh, godh bharai, naamkaran and milestone birthdays too. Tell us about yours." },
 ];

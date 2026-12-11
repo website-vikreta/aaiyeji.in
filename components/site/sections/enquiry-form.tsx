@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, Calendar as CalendarIcon, Check } from "lucide-react";
+import { Calendar } from "@/components/ui/calendar";
 import { packages } from "@/lib/content";
 import { demos, designLabel } from "@/lib/demos";
 import { email, onPick, whatsappHref, type PickField } from "@/lib/site";
@@ -12,16 +13,73 @@ export const occasionOptions = ["Wedding", "Engagement", "Haldi / Mehendi / Sang
 
 const field = "h-12 w-full rounded-xl border border-line bg-white px-4 text-base text-ink sm:text-[15px] outline-none transition-[border-color,box-shadow] placeholder:text-ink-soft/70 focus:border-ink focus:shadow-[0_0_0_4px_rgb(59_26_40/0.07)]";
 // Every enquiry starts on Signature (₹1,999), the package our designs are built on; people can still change it.
-const DEFAULT_PACKAGE = "Signature";
+const DEFAULT_PACKAGE = packages.find((p) => p.featured)?.name ?? "";
 const blank = { names: "", package: DEFAULT_PACKAGE, design: "" };
+
+/**
+ * Event date: our own calendar instead of the browser's. Still submits `date` as yyyy-mm-dd (built from the local
+ * date, not toISOString, which can shift a day), so submit() and validation are unchanged. Past days are disabled.
+ */
+function DateField({ id }: { id: string }) {
+  const [date, setDate] = useState<Date | undefined>();
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const pop = useRef<HTMLDivElement>(null);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const iso = date ? `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}` : "";
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  // On a phone the calendar opens below the fold; bring it fully into view.
+  useEffect(() => {
+    if (open) requestAnimationFrame(() => pop.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+  }, [open]);
+
+  useEffect(() => {
+    const form = box.current?.closest("form");
+    const clear = () => setDate(undefined); // form.reset() after a successful send
+    const away = (e: PointerEvent) => !box.current?.contains(e.target as Node) && setOpen(false);
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    form?.addEventListener("reset", clear);
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", esc);
+    return () => {
+      form?.removeEventListener("reset", clear);
+      document.removeEventListener("pointerdown", away);
+      document.removeEventListener("keydown", esc);
+    };
+  }, []);
+
+  return (
+    <div ref={box} className="relative">
+      <input type="hidden" name="date" value={iso} />
+      <button type="button" id={id} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((o) => !o)} className={`${field} flex items-center justify-between text-left`}>
+        <span className={date ? "" : "text-ink-soft/70"}>{date ? date.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : "Select a date"}</span>
+        <CalendarIcon className="size-4 text-ink-soft" aria-hidden="true" />
+      </button>
+      {open && (
+        <div ref={pop} data-no-track role="dialog" aria-label="Choose event date" className="absolute right-0 top-full z-20 mt-2 rounded-2xl border border-line bg-white shadow-[0_24px_50px_-24px_rgb(59_26_40/0.5)]">
+          <Calendar
+            mode="single"
+            selected={date}
+            defaultMonth={date ?? today}
+            disabled={{ before: today }}
+            onSelect={(d) => (setDate(d), setOpen(false))}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
 
 const label = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-ink-soft";
 
 /**
  * Emails the team through /api/enquiry; if that fails, opens WhatsApp (or email) with the details filled in.
  * Rendered twice (contact section + dialog), so ids are prefixed; both copies follow `pick()` prefills.
+ * `flat`: no card of its own (the dialog supplies the surface and the scrolling).
  */
-export function EnquiryForm({ idPrefix = "f", id, className = "", occasion = "Wedding" }: { idPrefix?: string; id?: string; className?: string; occasion?: string }) {
+export function EnquiryForm({ idPrefix = "f", id, className = "", occasion = "Wedding", flat = false }: { idPrefix?: string; id?: string; className?: string; occasion?: string; flat?: boolean }) {
   const [choice, setChoice] = useState<Record<PickField, string>>(blank);
   const [flash, setFlash] = useState<{ field: PickField; n: number } | null>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "whatsapp" | "failed">("idle");
@@ -97,7 +155,7 @@ export function EnquiryForm({ idPrefix = "f", id, className = "", occasion = "We
   const des = flashOf("design");
 
   return (
-    <form id={id} onSubmit={submit} className={`relative overflow-hidden rounded-[2rem] border border-line bg-white/90 p-6 text-left shadow-[0_40px_80px_-50px_rgb(59_26_40/0.45)] backdrop-blur sm:p-8 ${className}`}>
+    <form id={id} onSubmit={submit} className={`relative text-left ${flat ? "" : "overflow-hidden rounded-[2rem] border border-line bg-white/90 p-6 shadow-[0_40px_80px_-50px_rgb(59_26_40/0.45)] backdrop-blur sm:p-8"} ${className}`}>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <label htmlFor={fid("names")} className={label}>
@@ -131,7 +189,7 @@ export function EnquiryForm({ idPrefix = "f", id, className = "", occasion = "We
           <label htmlFor={fid("date")} className={label}>
             Event date
           </label>
-          <input id={fid("date")} name="date" type="date" className={field} />
+          <DateField id={fid("date")} />
         </div>
         <div>
           <label htmlFor={fid("package")} className={label}>
@@ -141,7 +199,7 @@ export function EnquiryForm({ idPrefix = "f", id, className = "", occasion = "We
             <option value="">Not sure yet</option>
             {packages.map((p) => (
               <option key={p.name} value={p.name}>
-                {p.name} · {p.price}
+                {p.name} · {p.price}{p.featured ? " · Recommended" : ""}
               </option>
             ))}
           </select>
@@ -166,7 +224,7 @@ export function EnquiryForm({ idPrefix = "f", id, className = "", occasion = "We
       </div>
 
       {status === "sent" && (
-        <div role="status" className="absolute inset-0 z-10 flex animate-[fadeUp_.45s_ease-out] flex-col items-center justify-center bg-white px-8 text-center">
+        <div role="status" className={`absolute inset-0 z-10 flex animate-[fadeUp_.45s_ease-out] flex-col items-center justify-center px-8 text-center ${flat ? "bg-cream" : "bg-white"}`}>
           <span className="grid size-16 place-items-center rounded-full bg-ink text-white shadow-[0_20px_40px_-20px_rgb(59_26_40/0.7)]">
             <Check className="size-8" strokeWidth={2.5} aria-hidden="true" />
           </span>
