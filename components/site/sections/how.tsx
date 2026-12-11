@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowRight, Check, Pencil, Users } from "lucide-react";
+import { ArrowRight, CheckCheck, ChevronLeft, Pencil, PhoneCall, Users, Video } from "lucide-react";
 import { Phone } from "@/components/site/ui";
 import { samples as demos } from "@/lib/demos";
 import { openEnquiry } from "@/lib/site";
@@ -68,36 +68,67 @@ function DemoVisual() {
   );
 }
 
-/** Step 3: the link landing in a family WhatsApp group. */
-function ShareVisual() {
-  const left = "how-msg max-w-[82%] self-start rounded-xl rounded-tl-sm bg-white px-2.5 py-1.5 text-[11px] leading-snug text-ink shadow-sm";
-  const right = "how-msg max-w-[82%] self-end rounded-xl rounded-tr-sm bg-[#d9fdd3] px-2.5 py-1.5 text-[11px] leading-snug text-ink shadow-sm";
+/** Time and read ticks in the bottom corner of a bubble, as WhatsApp shows them. */
+function Meta({ time, read = false }: { time: string; read?: boolean }) {
   return (
-    <CardPhone bg="#075e54" light>
+    <span className="float-right ml-1.5 mt-1 inline-flex translate-y-0.5 items-center gap-0.5 text-[7.5px] leading-none text-[#667781]">
+      {time}
+      {read && <CheckCheck className="size-2.5 text-[#53bdeb]" strokeWidth={2.5} aria-hidden="true" />}
+    </span>
+  );
+}
+
+/** Step 3: the link landing in a family WhatsApp group, laid out like the real app. */
+function ShareVisual() {
+  const bubble = "how-msg max-w-[84%] rounded-lg px-2 py-1 text-[10.5px] leading-snug text-[#111b21] shadow-[0_1px_0.5px_rgb(11_20_26/0.13)]";
+  const left = `${bubble} self-start rounded-tl-none bg-white`;
+  const right = `${bubble} self-end rounded-tr-none bg-[#d9fdd3]`;
+  return (
+    <CardPhone bg="#008069" light>
       <div className="flex h-full flex-col">
-        <div className="flex items-center gap-2 px-3 pb-2 text-left text-white">
-          <span className="grid size-7 place-items-center rounded-full bg-white/20"><Users className="size-3.5" aria-hidden="true" /></span>
-          <span>
-            <span className="block text-[12px] font-semibold leading-tight">Family group</span>
-            <span className="block text-[9px] text-white/70">Aai, Baba, Tai, +24</span>
+        <div className="flex items-center gap-1.5 px-1.5 pb-2 text-left text-white">
+          <ChevronLeft className="size-4 shrink-0" aria-hidden="true" />
+          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#dfe5e7] text-[#8696a0]">
+            <Users className="size-3.5" aria-hidden="true" />
           </span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[12px] font-semibold leading-tight">Family group</span>
+            <span className="block truncate text-[8.5px] text-white/75">Aai, Baba, Tai, You, +24</span>
+          </span>
+          <Video className="size-3.5 shrink-0" aria-hidden="true" />
+          <PhoneCall className="mr-1 size-3 shrink-0" aria-hidden="true" />
         </div>
-        <div className="flex flex-1 flex-col gap-1.5 bg-[#efe7dd] px-2.5 pt-2.5 text-left">
-          <p className={left}>Date finalised? 👀</p>
-          <p className={right}>Yes! Here&apos;s our invite 💌</p>
-          <div className={`${right} w-[82%] p-1`}>
-            <span className="block overflow-hidden rounded-lg bg-white">
+        <div className="flex flex-1 flex-col gap-1 bg-[#efeae2] px-2 pt-2 text-left">
+          <span className="mx-auto mb-0.5 rounded-md bg-white px-2 py-0.5 text-[8px] font-medium text-[#54656f] shadow-[0_1px_0.5px_rgb(11_20_26/0.13)]">Today</span>
+          <p className={left}>
+            <span className="block text-[9px] font-semibold text-[#d3396d]">Aai</span>
+            Date finalised? 👀
+            <Meta time="10:41" />
+          </p>
+          <div className={`${right} w-[84%] p-1`}>
+            <span className="block overflow-hidden rounded-md bg-[#f0f2f5]/80">
               {/* eslint-disable-next-line @next/next/no-img-element -- static screenshot */}
               <img src={DEMO} alt="" loading="lazy" className="h-12 w-full object-cover object-[50%_30%]" />
-              <span className="block px-2 py-1">
-                <span className="block text-[10px] font-semibold">Swanandi &amp; Aarav · Shubh Vivah</span>
-                <span className="block text-[9px] text-ink-soft">aaiyeji.in</span>
+              <span className="block px-1.5 py-1">
+                <span className="block text-[9.5px] font-semibold leading-tight">Swanandi &amp; Aarav · Shubh Vivah</span>
+                <span className="mt-0.5 line-clamp-2 block text-[8px] leading-snug text-[#667781]">You are warmly invited to our wedding. Come with your family.</span>
+                <span className="mt-0.5 block text-[8px] text-[#667781]">aaiyeji.in</span>
               </span>
             </span>
+            <span className="block px-1 pt-1">
+              Yes! Here&apos;s our invite 💌
+              <span className="block text-[9px] text-[#027eb5] underline">aaiyeji.in/to-swanandi-aarav-wedding</span>
+              <Meta time="10:42" read />
+            </span>
           </div>
-          <p className={left}>So beautiful 😍 Who made it?</p>
-          <p className={`${right} inline-flex items-center gap-1`}>
-            Aaiyeji! <Check className="size-3 text-[#53bdeb]" aria-hidden="true" />
+          <p className={left}>
+            <span className="block text-[9px] font-semibold text-[#1f7aec]">Tai</span>
+            So beautiful 😍 Who made it?
+            <Meta time="10:43" />
+          </p>
+          <p className={right}>
+            Aaiyeji! ❤️
+            <Meta time="10:43" read />
           </p>
         </div>
       </div>

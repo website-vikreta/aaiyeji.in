@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Nav } from "@/components/site/sections/nav";
 import { Footer } from "@/components/site/sections/footer";
 import { PageEnd } from "@/components/site/sections/page-end";
@@ -63,14 +63,6 @@ export default async function DesignPage({ params }: Props) {
               {client ? d.couple : d.name}
             </h1>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-soft">{d.description}</p>
-
-            <ul className="mt-6 grid max-w-md gap-2 text-sm">
-              {[...d.features, d.lang].map((f) => (
-                <li key={f} className="flex items-center gap-2">
-                  <Check className="size-4 shrink-0 text-coral" aria-hidden="true" /> {f}
-                </li>
-              ))}
-            </ul>
 
             <p className="mt-8 text-sm text-ink-soft">
               {signature.name} · <span className="font-display text-2xl font-semibold text-ink">{signature.priceLabel}</span>
