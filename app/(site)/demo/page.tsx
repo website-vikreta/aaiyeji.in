@@ -64,12 +64,9 @@ export default function DesignsPage() {
                 </div>
               </figure>
               <div className="px-3 pb-6 sm:px-4 lg:px-0 lg:pb-0 lg:pr-6">
-                <span className="rounded-full bg-marigold px-3 py-1 text-xs font-semibold text-plum">
-                  Real wedding
-                </span>
                 <h2
                   id="real-title"
-                  className="mt-5 font-display text-4xl font-medium tracking-[-0.03em] sm:text-5xl"
+                  className="font-display text-4xl font-medium tracking-[-0.03em] sm:text-5xl"
                 >
                   {c.couple}
                 </h2>

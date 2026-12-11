@@ -170,7 +170,7 @@ export function Features() {
           </h3>
           <p className="mt-3 text-sm leading-relaxed opacity-95">Share the link and it opens as a proper card: your photo, your names, your date. Not a bare blue link in the family group.</p>
           <a href={pv.href} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold underline decoration-current/30 underline-offset-4 transition-[text-decoration-color] hover:decoration-current">
-            Real wedding: {pv.couple} <ArrowUpRight className="size-4" aria-hidden="true" />
+            See {pv.couple}&apos;s invite <ArrowUpRight className="size-4" aria-hidden="true" />
           </a>
         </div>
         <div className="relative flex flex-1 items-center justify-center px-5 pb-7 sm:px-8 lg:py-7 lg:pl-0">

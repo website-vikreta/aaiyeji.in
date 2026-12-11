@@ -77,7 +77,7 @@ export default async function DesignPage({ params }: Props) {
 
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-coral">
-              {client ? "Real wedding" : `${d.culture} wedding invitation`}
+              {d.culture} wedding invitation
             </p>
             <h1 className="mt-3 font-display text-5xl font-medium leading-[1.02] tracking-[-0.04em] sm:text-6xl">
               {client ? d.couple : d.name}

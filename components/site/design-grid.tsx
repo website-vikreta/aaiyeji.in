@@ -12,9 +12,8 @@ import { Phone } from "@/components/site/ui";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const REAL = "Real weddings";
-const filters = ["All", ...(demos.some((d) => d.kind === "client") ? [REAL] : []), ...Array.from(new Set(demos.map((d) => d.culture)))];
-const matches = (d: Demo, f: string) => f === "All" || (f === REAL ? d.kind === "client" : d.culture === f);
+const filters = ["All", ...Array.from(new Set(demos.map((d) => d.culture)))];
+const matches = (d: Demo, f: string) => f === "All" || d.culture === f;
 
 /** Opens the enquiry form with this design preselected. */
 export function ChooseDesign({ d, className = "h-10 px-4 text-sm" }: { d: Demo; className?: string }) {
