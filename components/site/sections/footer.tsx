@@ -4,9 +4,10 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Mail } from "lucide-react";
 import { InstagramIcon, Logo, WhatsAppIcon } from "@/components/site/ui";
-import { samples as demos, demoHref } from "@/lib/demos";
+import { samples as demos } from "@/lib/demos";
 import { email, instagramUrl, nav, openEnquiry, whatsappDisplay, whatsappHref, navHref } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -39,8 +40,8 @@ export function Footer({ base = "" }: { base?: string }) {
   ].filter(Boolean) as { label: string; href: string; icon: React.ReactNode }[];
 
   return (
-    <footer ref={root} className="bg-coral p-2.5 sm:p-4">
-      <div className="overflow-hidden rounded-[1.75rem] bg-cream sm:rounded-[2.25rem]">
+    <footer ref={root} className="border-t border-ink/10 bg-cream">
+      <div className="overflow-hidden">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-6 pt-14 sm:px-10 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr] lg:gap-8 lg:pt-20">
           <div className="f-col col-span-2 lg:col-span-1">
             <a href={base || "#top"} aria-label="Aaiyeji home" className="inline-block">
@@ -75,12 +76,11 @@ export function Footer({ base = "" }: { base?: string }) {
           <div className="f-col">
             <h3 className={head}>Popular designs</h3>
             <ul className="mt-4 space-y-1">
-              {demos.slice(0, 4).map((d) => (
+              {demos.map((d) => (
                 <li key={d.slug}>
-                  <a href={demoHref(d)} target="_blank" rel="noopener" className={`group inline-flex items-center gap-1 ${link}`}>
+                  <Link href={`/designs/${d.slug}`} className={link}>
                     {d.name}
-                    <ArrowUpRight className="size-3.5 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
