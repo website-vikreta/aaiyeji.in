@@ -392,3 +392,19 @@ body {
   to { transform: translate3d(var(--dx), 112svh, 0) rotate(540deg); }
 }
 @media (prefers-reduced-motion: reduce) { .akshata { display: none; } }
+
+/*
+ * Walk/opening stage height. Mobile browsers (and in-app webviews, where lvh is unreliable)
+ * grow the viewport when the URL bar hides. --app-h is the tallest viewport height seen and
+ * --vis-h the current one (both set from JS), so the stage always reaches the bottom edge
+ * while the farman and progress pill stay centred in what is actually visible.
+ */
+.stage-h {
+  height: max(100lvh, var(--app-h, 0px));
+}
+.stage-gap {
+  padding-bottom: calc(max(100lvh, var(--app-h, 0px)) - var(--vis-h, 100svh));
+}
+.stage-pill-b {
+  bottom: calc(1rem + max(100lvh, var(--app-h, 0px)) - var(--vis-h, 100svh));
+}

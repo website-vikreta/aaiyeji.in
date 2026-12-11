@@ -4,6 +4,7 @@ import { weddingMusic } from './utils/weddingMusic';
 import { CarpetWalk } from './components/CarpetWalk';
 import { FarmanOpening } from './components/farman/FarmanOpening';
 import { AudioToggle } from './components/NavigationUI';
+import { preloadImages } from './utils/preloadImages';
 
 export function App() {
   // Opening plays on every load; ?skipIntro=1 / ?capture=1 only for QA screenshots
@@ -22,6 +23,29 @@ export function App() {
   useEffect(() => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   }, []);
+
+  // Feed .stage-h / .stage-gap (index.css): tallest viewport height seen, and the current one.
+  // Only CSS variables change on URL-bar show/hide, so nothing re-measures or jumps.
+  useEffect(() => {
+    const root = document.documentElement.style;
+    let maxH = 0;
+    let lastW = window.innerWidth;
+    const update = () => {
+      const h = window.innerHeight;
+      if (window.innerWidth !== lastW) {
+        lastW = window.innerWidth; // rotation / real resize: start over
+        maxH = 0;
+      }
+      maxH = Math.max(maxH, h);
+      root.setProperty('--app-h', `${maxH}px`);
+      root.setProperty('--vis-h', `${h}px`);
+    };
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+
+  useEffect(preloadImages, []);
 
   const handleAudioStart = () => {
     const started = weddingMusic.start();
