@@ -37,7 +37,7 @@ export function Nav({ base = "" }: { base?: string }) {
       {/* Scrolled: full-width frosted white bar, shorter, with the brand's soft plum shadow. */}
       <div className={`mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center px-5 transition-[height] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${solid || open ? "h-16" : "h-20"}`}>
         <HomeLink className="flex items-center justify-self-start">
-          <Logo />
+          <Logo nav />
         </HomeLink>
         <nav aria-label="Primary" className="hidden items-center gap-7 text-sm font-medium text-ink-soft md:flex">
           {nav.map((l) => (

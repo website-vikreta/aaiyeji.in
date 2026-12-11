@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Aaiyeji logo: the heart-infinity mark from the arch logo (public/brand-assets/aaiyeji-mark.png)
+ * Aaiyeji logo: the heart-infinity mark (public/brand-assets/aaiyeji-mark-108.webp, lossless)
  * on its own maroon tile, so it reads on light and dark surfaces alike.
  * The wordmark is styled HTML for crispness at every size.
  */
@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 export function AaiyejiSymbol({ className }: { className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- tiny static brand mark
-    <img src="/brand-assets/aaiyeji-mark.png" alt="" width={64} height={64} className={cn("rounded-[22%]", className)} />
+    <img src="/brand-assets/aaiyeji-mark-108.webp" alt="" width={64} height={64} className={cn("rounded-[22%]", className)} />
   );
 }
 
