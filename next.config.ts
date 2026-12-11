@@ -56,9 +56,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   async redirects() {
-    // the Leena & Vijay invite is back on its first slug (bride first); keep the short-lived /to-vijay-leena-wedding links working.
-    // 307 (not 308), so browsers never cache a redirect that points the other way.
     return [
+      // the Leena & Vijay invite is back on its first slug (bride first); keep the short-lived /to-vijay-leena-wedding links working.
+      // 307 (not 308), so browsers never cache a redirect that points the other way.
       { source: "/to-vijay-leena-wedding", destination: "/to-leena-vijay-wedding", permanent: false },
       { source: "/to-vijay-leena-wedding/:path*", destination: "/to-leena-vijay-wedding/:path*", permanent: false },
     ];

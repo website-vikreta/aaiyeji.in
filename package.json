@@ -2,7 +2,7 @@
   "name": "aaiyeji",
   "version": "0.1.0",
   "private": true,
-  "description": "Aaiyeji \u2014 a digital invitation studio. Marketing site and live invitation demos.",
+  "description": "Aaiyeji — a digital invitation studio. Marketing site and live invitation demos.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "framer-motion": "^12.43.0",
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
     "lucide-react": "^0.545.0",
     "next": "^15.5.4",
     "react": "^19.1.0",

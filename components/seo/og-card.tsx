@@ -21,7 +21,7 @@ export function ogCard({
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          background: "#351824",
+          background: "#3A070C",
           padding: "90px",
           position: "relative",
         }}
@@ -33,7 +33,7 @@ export function ogCard({
             left: 24,
             right: 24,
             bottom: 24,
-            border: "2px solid #C99B50",
+            border: "2px solid #CFA05A",
             display: "flex",
           }}
         />
@@ -41,11 +41,11 @@ export function ogCard({
           <div style={{ fontSize: 96, color: "#FBF7F0", letterSpacing: 14, fontFamily: "serif" }}>
             AAIYEJI
           </div>
-          <div style={{ width: 540, height: 2, background: "#C99B50", marginTop: 26, display: "flex" }} />
+          <div style={{ width: 540, height: 2, background: "#CFA05A", marginTop: 26, display: "flex" }} />
           <div
             style={{
               fontSize: 42,
-              color: "#E4C98F",
+              color: "#ECD09C",
               fontStyle: "italic",
               marginTop: 30,
               fontFamily: "serif",
