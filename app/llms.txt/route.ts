@@ -43,7 +43,7 @@ export function GET() {
     ...landingPages.map((p) => `- [${p.name}](${url(`/${p.slug}`)}): ${p.metaDescription}`),
     `- [Pricing](${url("/pricing")}): every package and add-on.`,
     `- [FAQs](${url("/faq")}): how invitations work, delivery, revisions, languages and RSVP.`,
-    `- [Demo library](${url("/designs")}): live sample invitations to open and explore.`,
+    `- [Demo library](${url("/demo")}): live sample invitations to open and explore.`,
     "",
     "## Live demo invitations (fictional names, venues and dates)",
     "",

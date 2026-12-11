@@ -66,7 +66,7 @@ export function InvitationPage({ demo }: { demo: InvitationDemo }) {
         <div className="border-b border-[var(--inv-line)]">
           <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 px-5 py-3.5">
             <Link
-              href="/designs"
+              href="/demo"
               className="flex items-center gap-2 text-xs font-medium text-[var(--inv-muted)] transition-colors hover:text-[var(--inv-text)]"
             >
               <AaiyejiSymbol className="h-6 w-6" />
@@ -238,7 +238,7 @@ export function InvitationPage({ demo }: { demo: InvitationDemo }) {
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <Link
-                href="/designs"
+                href="/demo"
                 className="rounded-full border border-[var(--inv-line)] px-6 py-3 text-sm font-semibold text-[var(--inv-text)] transition-colors hover:bg-[var(--inv-chip)]"
               >
                 Explore all demos

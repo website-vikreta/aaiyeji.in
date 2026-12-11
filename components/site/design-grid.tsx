@@ -104,8 +104,8 @@ export function DesignGrid({ limit }: { limit?: number }) {
       <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((d, i) => (
           <li key={`${filter}-${d.slug}`} className="d-card group flex flex-col">
-            <Link href={`/designs/${d.slug}`} aria-label={`See ${d.kind === "client" ? `${d.couple}'s invitation` : `the ${d.name} design`}`} className={`relative block overflow-hidden rounded-[1.75rem] ${i % 2 ? "bg-cream" : "bg-lilac"}`}>
-              {/* The whole card opens /designs/<slug>; the eye just says so. */}
+            <Link href={`/demo/${d.slug}`} aria-label={`See ${d.kind === "client" ? `${d.couple}'s invitation` : `the ${d.name} design`}`} className={`relative block overflow-hidden rounded-[1.75rem] ${i % 2 ? "bg-cream" : "bg-lilac"}`}>
+              {/* The whole card opens /demo/<slug>; the eye just says so. */}
               <span aria-hidden="true" className="absolute right-2.5 top-2.5 z-10 grid size-9 place-items-center rounded-full border-[1.5px] border-ink text-ink transition-[opacity,border-width] duration-300 hover:border hover:opacity-60 [&:hover_svg]:stroke-[1.25]">
                 <Eye className="size-4 transition-[stroke-width] duration-300" />
               </span>
@@ -113,7 +113,7 @@ export function DesignGrid({ limit }: { limit?: number }) {
             </Link>
             <div className="mt-5">
               <h3 className="truncate font-display text-xl font-medium tracking-[-0.01em]">
-                <Link href={`/designs/${d.slug}`} className="hover:underline hover:decoration-coral hover:underline-offset-4">{d.kind === "client" ? d.couple : d.name}</Link>
+                <Link href={`/demo/${d.slug}`} className="hover:underline hover:decoration-coral hover:underline-offset-4">{d.kind === "client" ? d.couple : d.name}</Link>
               </h3>
             </div>
             <p className="mt-2 line-clamp-2 min-h-[2.85rem] text-sm max-sm:hidden leading-relaxed text-ink-soft">{d.description}</p>
@@ -129,7 +129,7 @@ export function DesignGrid({ limit }: { limit?: number }) {
 
       {limit && all.length > limit && (
         <div className="mt-14 text-center">
-          <Link href="/designs" className="group inline-flex h-12 items-center gap-2 rounded-full border border-ink/15 bg-white px-6 text-sm font-semibold shadow-[0_12px_30px_-18px_rgb(59_26_40/0.4)] transition-colors hover:border-ink">
+          <Link href="/demo" className="group inline-flex h-12 items-center gap-2 rounded-full border border-ink/15 bg-white px-6 text-sm font-semibold shadow-[0_12px_30px_-18px_rgb(59_26_40/0.4)] transition-colors hover:border-ink">
             See all {demos.length} designs <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>
         </div>

@@ -1,8 +1,8 @@
 # Designs (the /designs page)
 
-How to add an invitation design to the design list at `/designs`. Read this before touching `lib/demos.ts` or `public/site/demos/`. Applies to every person and every AI tool.
+How to add an invitation design to the design list at `/demo`. Read this before touching `lib/demos.ts` or `public/site/demos/`. Applies to every person and every AI tool.
 
-One entry in `lib/demos.ts` shows up everywhere on its own: the `/designs` grid and its filter chips, its own page at `/designs/<slug>`, the enquiry form's "Design" list, and (demos only) the homepage hero, "How it works" and the footer's "Popular designs". Never hand-edit those places for one design.
+One entry in `lib/demos.ts` shows up everywhere on its own: the `/demo` grid and its filter chips, its own page at `/demo/<slug>`, the enquiry form's "Design" list, and (demos only) the homepage hero, "How it works" and the footer's "Popular designs". Never hand-edit those places for one design.
 
 ## What can be listed
 
@@ -18,7 +18,7 @@ One entry in `lib/demos.ts` shows up everywhere on its own: the `/designs` grid 
 | The entry | `lib/demos.ts`, one object in `demos`. Clients first, then demos; the order is the order on the page. |
 | Phone screenshot | `public/site/demos/<slug>.webp`, 600 × ~1070 px (phone, 9:16). |
 | Laptop screenshot | `public/site/demos/<slug>-desktop.webp`, 1200 × 750 px (16:10). |
-| Cards, page layout | `components/site/design-grid.tsx`, `app/(site)/designs/`. Never change them for one design. |
+| Cards, page layout | `components/site/design-grid.tsx`, `app/(site)/demo/`. Never change them for one design. |
 
 `<slug>` is the couple part of the invite URL: `/to-meera-kabir-wedding/` → `meera-kabir`. Lowercase, hyphens, no spaces.
 
@@ -54,6 +54,6 @@ The price on every design page is Signature ₹1,999 and comes from `lib/pricing
 ## Before you push
 
 1. `npx tsc --noEmit` passes.
-2. `/designs` at 390 px and 1280 px: the card shows both screenshots, the badge reads right, the new culture chip (if any) filters correctly.
-3. `/designs/<slug>` opens, "Live demo" opens the live invite, "Choose this" opens the enquiry form with the design picked.
+2. `/demo` at 390 px and 1280 px: the card shows both screenshots, the badge reads right, the new culture chip (if any) filters correctly.
+3. `/demo/<slug>` opens, "Live demo" opens the live invite, "Choose this" opens the enquiry form with the design picked.
 4. The footer's "Popular designs" and the homepage hero still look right with one more design.

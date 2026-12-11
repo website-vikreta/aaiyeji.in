@@ -1,0 +1,410 @@
+@import "tailwindcss";
+
+:root {
+  --parchment: #F6E9D3;
+  --ivory: #FBF3E4;
+  --marigold: #E8892B;
+  --terracotta: #B4532A;
+  --kumkum: #A3262A;
+  --gold: #B8893A;
+  --sage: #7E8F5A;
+  --lotus-pink: #D9798A;
+  --text-brown: #23140C;
+}
+
+html {
+  scroll-behavior: auto;
+  background-color: var(--parchment);
+  color: var(--text-brown);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--parchment);
+  color: var(--text-brown);
+  font-family: 'Cormorant Garamond', 'Tiro Devanagari Marathi', Georgia, serif;
+  overflow-x: clip;
+}
+
+/* Invitation type system: Cormorant (reading + display), Cinzel (engraved capitals), Pinyon (the ampersand only) */
+.font-script {
+  font-family: 'Pinyon Script', 'Cormorant Garamond', 'Tiro Devanagari Marathi', serif;
+  font-weight: 400;
+}
+
+.font-serif-royal {
+  font-family: 'Cormorant Garamond', 'Tiro Devanagari Marathi', Georgia, serif;
+}
+
+.font-label {
+  font-family: 'Cinzel', 'Tiro Devanagari Marathi', 'Cormorant Garamond', serif;
+  text-transform: uppercase;
+}
+
+.font-sans-clean {
+  font-family: 'Cormorant Garamond', 'Tiro Devanagari Marathi', Georgia, serif;
+  font-weight: 600;
+}
+
+.gold-gradient-text {
+  color: #5C1618;
+  text-shadow: 0 1px 0 rgba(255, 250, 240, 0.75);
+}
+
+/* Fixed Full-Viewport Parchment Layer — GPU-promoted, zero seams */
+.parchment-fixed-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transform: translateZ(0);
+  background-color: var(--parchment);
+  background-image:
+    radial-gradient(ellipse at 50% 40%, rgba(251, 243, 228, 0.35) 0%, rgba(214, 186, 140, 0.35) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.32 0 0 0 0 0.16 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: cover, 240px 240px;
+  background-position: center;
+  background-repeat: no-repeat, repeat;
+}
+
+/* Safe-area padding helpers */
+.safe-top {
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+}
+
+/* Reveal stagger: smooth GPU-only variants (no blur filter for 60/120fps) */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.reveal-item[data-variant="scale-in"] {
+  transform: scale(0.93) translate3d(0, 12px, 0);
+}
+
+.reveal-item[data-variant="slide-left"] {
+  transform: translate3d(-24px, 8px, 0);
+}
+
+.reveal-item[data-variant="slide-right"] {
+  transform: translate3d(24px, 8px, 0);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: scale(1) translate3d(0, 0, 0);
+}
+
+/* Subtle Ken Burns living motion for couple portraits */
+@keyframes kenBurnsSlow {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(0, -4px, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Soft lotus timeline node pulse */
+@keyframes lotusPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(196, 143, 53, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(196, 143, 53, 0);
+  }
+}
+
+.animate-lotus-pulse {
+  animation: lotusPulse 2.8s ease-in-out infinite;
+}
+
+/* Organic brass diya flame flicker */
+@keyframes diyaFlicker {
+  0%, 100% {
+    transform: scale(1) skewX(0deg);
+    opacity: 0.96;
+  }
+  33% {
+    transform: scale(1.04, 0.97) skewX(-2deg);
+    opacity: 1;
+  }
+  66% {
+    transform: scale(0.97, 1.05) skewX(2deg);
+    opacity: 0.92;
+  }
+}
+
+.animate-diya-flicker {
+  animation: diyaFlicker 2.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* 3D Temple Door Perspective */
+.temple-door-perspective {
+  perspective: 1600px;
+}
+
+.temple-door-left {
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transition: transform 1700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.temple-door-right {
+  transform-origin: right center;
+  backface-visibility: hidden;
+  transition: transform 1700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Anticipation center-seam golden pulse before doors open */
+@keyframes seamGlowPulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scaleY(0.96);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scaleY(1.02);
+  }
+}
+
+.animate-seam-glow {
+  animation: seamGlowPulse 2.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Gentle hanging lantern sway */
+@keyframes lanternSway {
+  0%, 100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+.animate-lantern-sway {
+  transform-origin: top center;
+  animation: lanternSway 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Pendulum toran sway */
+@keyframes toranPendulum {
+  0%, 100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+.animate-toran-sway {
+  transform-origin: top center;
+  animation: toranPendulum 6.4s ease-in-out infinite;
+}
+
+/* Subtle float for lotus / elephant accents */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+/* Gold shimmer sweep across Paithani divider */
+@keyframes dividerShimmer {
+  0% {
+    transform: translateX(-110%) skewX(-18deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.is-visible .animate-divider-shimmer {
+  animation: dividerShimmer 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s 1 both;
+}
+
+/* Falling sprite petals (GPU transform + opacity only) */
+@keyframes petalSpriteFall {
+  0% {
+    transform: translate3d(0, -10dvh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  55% {
+    transform: translate3d(26px, 50dvh, 0) rotate(140deg);
+    opacity: 0.78;
+  }
+  88% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(-18px, 104dvh, 0) rotate(280deg);
+    opacity: 0;
+  }
+}
+
+.animate-sprite-petal {
+  animation: petalSpriteFall 16s linear infinite;
+  will-change: transform, opacity;
+}
+
+/* Side vines parallax (GPU-only direct transform updated by useScrollParallax) */
+.parallax-vine-slow {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .animate-toran-sway,
+  .animate-float-gentle,
+  .animate-divider-shimmer,
+  .animate-sprite-petal {
+    animation: none !important;
+  }
+  .parallax-vine-slow {
+    transform: none !important;
+    will-change: auto;
+  }
+}
+
+/* ---------- Farman (royal scroll) ---------- */
+.farman-paper {
+  background-color: #f4e4c1;
+  background-image:
+    radial-gradient(ellipse at 50% 50%, rgba(255, 248, 228, 0.7) 0%, rgba(255, 248, 228, 0) 70%),
+    linear-gradient(90deg, rgba(122, 76, 18, 0.22), transparent 7%, transparent 93%, rgba(122, 76, 18, 0.22)),
+    url('./assets/farman/paper.webp');
+  background-size: 100% 100%, 100% 100%, 320px 320px;
+  box-shadow: inset 0 0 36px rgba(122, 76, 18, 0.28);
+}
+
+/* Paithani band: kumkum ground, gold lozenge chain */
+.paithani-band {
+  background-color: #8b1a1e;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M8 1.5 L13 6 L8 10.5 L3 6 Z' fill='%23D9A84E'/%3E%3Ccircle cx='8' cy='6' r='1.4' fill='%238B1A1E'/%3E%3Ccircle cx='0' cy='6' r='0.9' fill='%23F2CF7A'/%3E%3C/svg%3E");
+  background-size: 16px 100%;
+  background-repeat: repeat-x;
+  border-bottom: 1px solid #d9a84e;
+}
+
+@keyframes tasselSway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+.animate-tassel-sway {
+  animation: tasselSway 3.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-tassel-sway { animation: none; }
+}
+
+/* Drifting fog clouds over the venue: soft patches, never a full veil */
+.venue-fog {
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(251, 236, 214, 0.2) 0%, transparent 22%, transparent 64%, rgba(251, 236, 214, 0.3) 100%);
+}
+.venue-fog i {
+  position: absolute;
+  width: 75%;
+  height: 34%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 247, 235, 0.6), rgba(255, 247, 235, 0));
+  animation: fogDrift 40s ease-in-out infinite alternate;
+}
+.venue-fog i:nth-child(1) { left: -22%; bottom: -6%; }
+.venue-fog i:nth-child(2) { right: -24%; bottom: 8%; animation-duration: 48s; animation-delay: -14s; }
+.venue-fog i:nth-child(3) { left: 18%; top: -16%; height: 28%; opacity: 0.7; animation-duration: 56s; animation-delay: -6s; }
+.venue-fog i:nth-child(4) { left: 40%; bottom: 26%; width: 45%; height: 16%; opacity: 0.45; animation-duration: 34s; animation-delay: -20s; }
+@keyframes fogDrift {
+  from { transform: translateX(-7%); }
+  to { transform: translateX(9%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .venue-fog i { animation: none; }
+}
+
+/* Devanagari: letter-spacing breaks the shirorekha, and the serif runs small next to Cormorant */
+:lang(mr) .font-label { letter-spacing: 0.02em !important; }
+
+@keyframes musicRing { from { transform: scale(1); opacity: .7; } to { transform: scale(1.9); opacity: 0; } }
+.music-ring { animation: musicRing 2.2s ease-out infinite; }
+@keyframes musicBob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-2px) rotate(-6deg); } }
+.music-bob { animation: musicBob 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .music-ring, .music-bob { animation: none; } }
+
+/* Ganesh seal: idle breathing glow, light burst on tap */
+@keyframes sealIdle { 0%,100% { box-shadow: 0 4px 12px rgba(40,15,5,.5), 0 0 0 0 rgba(248,222,151,.0); } 50% { box-shadow: 0 4px 12px rgba(40,15,5,.5), 0 0 18px 6px rgba(248,222,151,.55); } }
+.seal-idle { animation: sealIdle 2.4s ease-in-out infinite; }
+@keyframes sealFlash { 0% { transform: translate(-50%,-50%) scale(.25); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(-50%,-50%) scale(2.2); opacity: 0; } }
+.seal-flash { background: radial-gradient(circle, rgba(255,250,225,.95) 0%, rgba(248,222,151,.6) 35%, rgba(248,222,151,0) 70%); animation: sealFlash 900ms ease-out forwards; }
+@media (prefers-reduced-motion: reduce) { .seal-idle { animation: none; } }
+
+/* Finale akshata: rice grains (plain + haldi/kumkum-tinted) and a few petals falling over the mandap */
+.akshata i { position: absolute; top: -4%; border-radius: 50%; animation: akshataFall linear infinite; will-change: transform; }
+.akshata .akshata-r { width: 5px; height: 10px; background: #FFF6DA; box-shadow: 0 0 0 1px rgba(184,137,58,.55), 0 1px 3px rgba(80,40,10,.35); }
+.akshata .akshata-k { width: 5px; height: 10px; background: #E9A23B; box-shadow: 0 0 0 1px rgba(139,26,30,.45); }
+.akshata .akshata-m { width: 11px; height: 8px; border-radius: 60% 40% 60% 40%; background: #E8892B; }
+.akshata .akshata-p { width: 10px; height: 8px; border-radius: 60% 40% 60% 40%; background: #E58BA8; }
+@keyframes akshataFall {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(var(--dx), 112svh, 0) rotate(540deg); }
+}
+@media (prefers-reduced-motion: reduce) { .akshata { display: none; } }
+
+/*
+ * Walk/opening stage height. Mobile browsers (and in-app webviews, where lvh is unreliable)
+ * grow the viewport when the URL bar hides. --app-h is the tallest viewport height seen and
+ * --vis-h the current one (both set from JS), so the stage always reaches the bottom edge
+ * while the farman and progress pill stay centred in what is actually visible.
+ */
+.stage-h {
+  height: max(100lvh, var(--app-h, 0px));
+}
+.stage-gap {
+  padding-bottom: calc(max(100lvh, var(--app-h, 0px)) - var(--vis-h, 100svh));
+}
+.stage-pill-b {
+  bottom: calc(1rem + max(100lvh, var(--app-h, 0px)) - var(--vis-h, 100svh));
+}

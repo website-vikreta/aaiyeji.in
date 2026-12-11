@@ -52,7 +52,7 @@ export function mailtoLink(subject: string, body: string): string | null {
 }
 
 export const navLinks = [
-  { label: "Our Work", href: "/designs" },
+  { label: "Our Work", href: "/demo" },
   { label: "Occasions", href: "/#occasions" },
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Packages", href: "/#pricing" },

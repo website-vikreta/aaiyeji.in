@@ -79,7 +79,7 @@ export function Footer({ base = "" }: { base?: string }) {
             <ul className="mt-4 space-y-1">
               {demos.map((d) => (
                 <li key={d.slug}>
-                  <Link href={`/designs/${d.slug}`} className={link}>
+                  <Link href={`/demo/${d.slug}`} className={link}>
                     {d.name}
                   </Link>
                 </li>
