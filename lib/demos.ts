@@ -17,7 +17,7 @@ export type Demo = {
 
 /**
  * Every invitation we can show: real client weddings first, then demos (copy from aaiyeji/lib/client-sites.ts).
- * To list a new one: add a row + two WebP shots in public/site/demos: <slug>.webp (600 wide, phone) and <slug>-desktop.webp (1200 wide).
+ * To list a new one, follow .ai/standards/designs.md (one row here + two WebP shots in public/site/demos).
  * Real weddings only with the couple's permission.
  */
 export const demos: Demo[] = [

@@ -14,11 +14,11 @@ import { demos, featuredClient as c } from "@/lib/demos";
 export const metadata: Metadata = {
   title: "Designs: open a live invitation",
   description: `Open ${demos.length} live Aaiyeji invitation websites: real weddings and demo designs in English, Marathi and Hindi. Pick one and we'll make it yours.`,
-  alternates: { canonical: "/demo" },
+  alternates: { canonical: "/designs" },
   openGraph: {
     title: "Aaiyeji designs: open a live invitation",
     description: "Real weddings and demo designs, each one live. Open any invitation, tap through it, and see how yours could feel.",
-    url: "/demo",
+    url: "/designs",
   },
 };
 

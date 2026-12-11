@@ -173,8 +173,8 @@ export function Reels() {
         </p>
       </div>
 
-      {/* As wide as the contact ribbon (84rem, so it shrinks with zoom like the rest of the page), clean hard edges. */}
-      <div className="relative mx-auto mt-12 max-w-[84rem]">
+      {/* Edge to edge, like the missingpieceinvites testimonials: about five cards across on a laptop. */}
+      <div className="relative mt-12">
         {([-1, 1] as const).map((dir) => (
           <button
             key={dir}
@@ -198,7 +198,7 @@ export function Reels() {
                 <li
                   key={i}
                   aria-hidden={i >= reels.length}
-                  className="w-[17rem] shrink-0 sm:w-[19rem]"
+                  className="w-[17rem] shrink-0 sm:w-[19rem] xl:w-[min(calc((100vw-5rem)/5),24rem)]"
                 >
                   <a
                     href={r.invite ?? r.href ?? instagramUrl}
@@ -230,7 +230,7 @@ export function Reels() {
                       className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum to-transparent px-6 pb-7 text-center text-white ${r.quote ? "via-plum/90 via-60% pt-36" : "via-plum/70 pt-28"}`}
                     >
                       {r.quote && (
-                        <span className="block font-display text-lg font-medium leading-snug tracking-[-0.01em]">
+                        <span className="block font-display text-lg font-medium leading-snug tracking-[-0.01em] xl:text-base">
                           &ldquo;{r.quote}&rdquo;
                         </span>
                       )}

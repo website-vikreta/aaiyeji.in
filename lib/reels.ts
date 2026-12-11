@@ -15,7 +15,7 @@ export type Reel = {
   quote?: string;
 };
 
-/** Our own reels and real client photos. The section stays hidden while this is empty. */
+/** Real couples in the testimonial slider. Rules for adding one: .ai/standards/testimonials.md. The section stays hidden while this is empty. */
 export const reels: Reel[] = [
   {
     src: "/site/clients/rutika-abhishek/05-mandap-sunset-720.webp",

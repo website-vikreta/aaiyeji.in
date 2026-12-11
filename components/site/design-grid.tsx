@@ -5,7 +5,7 @@ import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Eye } from "lucide-react";
 import { demos, demoHref, designLabel, type Demo } from "@/lib/demos";
 import { openEnquiry } from "@/lib/site";
 import { Phone } from "@/components/site/ui";
@@ -105,7 +105,10 @@ export function DesignGrid({ limit }: { limit?: number }) {
         {list.map((d, i) => (
           <li key={`${filter}-${d.slug}`} className="d-card group flex flex-col">
             <Link href={`/designs/${d.slug}`} aria-label={`See ${d.kind === "client" ? `${d.couple}'s invitation` : `the ${d.name} design`}`} className={`relative block overflow-hidden rounded-[1.75rem] ${i % 2 ? "bg-cream" : "bg-lilac"}`}>
-              <span className="absolute right-4 top-4 z-10 rounded-full bg-ink px-3 py-1 text-[11px] font-semibold text-white">{d.culture} wedding</span>
+              {/* The whole card opens /designs/<slug>; the eye just says so. */}
+              <span aria-hidden="true" className="absolute right-2.5 top-2.5 z-10 grid size-9 place-items-center rounded-full border-[1.5px] border-ink text-ink transition-[opacity,border-width] duration-300 hover:border hover:opacity-60 [&:hover_svg]:stroke-[1.25]">
+                <Eye className="size-4 transition-[stroke-width] duration-300" />
+              </span>
               <Devices d={d} />
             </Link>
             <div className="mt-5">
@@ -126,7 +129,7 @@ export function DesignGrid({ limit }: { limit?: number }) {
 
       {limit && all.length > limit && (
         <div className="mt-14 text-center">
-          <Link href="/demo" className="group inline-flex h-12 items-center gap-2 rounded-full border border-ink/15 bg-white px-6 text-sm font-semibold shadow-[0_12px_30px_-18px_rgb(59_26_40/0.4)] transition-colors hover:border-ink">
+          <Link href="/designs" className="group inline-flex h-12 items-center gap-2 rounded-full border border-ink/15 bg-white px-6 text-sm font-semibold shadow-[0_12px_30px_-18px_rgb(59_26_40/0.4)] transition-colors hover:border-ink">
             See all {demos.length} designs <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>
         </div>

@@ -31,7 +31,14 @@ export function Packages() {
             rotation: looks[i].tilt * 4,
             autoAlpha: 0,
             ease: "none",
-            scrollTrigger: { trigger: card, start: "top 95%", end: "top 55%", scrub: 0.5 },
+            scrollTrigger: {
+              trigger: card,
+              start: "top 95%",
+              end: "top 55%",
+              scrub: 0.5,
+              // Plays once: when a card has fully landed it stays put, even when scrolling back up.
+              once: true,
+            },
           });
         });
       });
@@ -41,7 +48,9 @@ export function Packages() {
   );
 
   return (
-    <section ref={root} id="packages" className="mx-auto max-w-5xl overflow-x-clip px-5 py-24 sm:py-32">
+    <section ref={root} id="pricing" className="mx-auto max-w-5xl overflow-x-clip px-5 py-24 sm:py-32">
+      {/* Old links to /#packages still land here. */}
+      <span id="packages" aria-hidden="true" />
       <div className="text-center">
         <h2 className="font-display text-4xl font-medium tracking-[-0.03em] sm:text-6xl">Our packages</h2>
         <p className="mx-auto mt-4 max-w-md text-ink-soft">One-time price per invitation. Final quote and any taxes are confirmed before you book.</p>

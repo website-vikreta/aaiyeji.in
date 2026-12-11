@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     })),
     { url: url("/pricing"), changeFrequency: "monthly", priority: 0.8 },
-    { url: url("/demo"), changeFrequency: "weekly", priority: 0.8 },
+    { url: url("/designs"), changeFrequency: "weekly", priority: 0.8 },
     { url: url("/faq"), changeFrequency: "monthly", priority: 0.7 },
     ...clientSites.map((site) => ({
       url: url(site.href.replace(/\/en$/, "")),

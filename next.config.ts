@@ -30,6 +30,10 @@ const page = (source: string, destination: string) => [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // The design list moved from /demo to /designs; old links and Google keep working.
+  async redirects() {
+    return [{ source: "/demo", destination: "/designs", permanent: true }];
+  },
   async rewrites() {
     return [
       ...twoLanguageInvites.flatMap((slug) => [

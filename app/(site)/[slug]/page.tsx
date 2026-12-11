@@ -83,7 +83,7 @@ export default async function LandingPage({ params }: Props) {
               <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-ink/75 sm:text-lg">{page.lead}</p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <ButtonLink href="#enquire">Start my invitation</ButtonLink>
-                <ButtonLink href="/demo" variant="outline">
+                <ButtonLink href="/designs" variant="outline">
                   See live demos
                 </ButtonLink>
               </div>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { HomeLink } from "@/components/site/home-link";
 import { Menu, X } from "lucide-react";
 import { Logo, WhatsAppIcon } from "@/components/site/ui";
 import { nav, openEnquiry, whatsappHref, navHref } from "@/lib/site";
@@ -8,12 +9,36 @@ import { nav, openEnquiry, whatsappHref, navHref } from "@/lib/site";
 /** `base="/"` on other pages, so section links jump back to the homepage. */
 export function Nav({ base = "" }: { base?: string }) {
   const [open, setOpen] = useState(false);
+  const [solid, setSolid] = useState(false);
+  const [hidden, setHidden] = useState(false);
+
+  // Like websitevikreta: hide while scrolling down, slide back in on the slightest scroll up.
+  useEffect(() => {
+    let last = scrollY;
+    const onScroll = () => {
+      const y = Math.max(scrollY, 0);
+      setSolid(y > 24);
+      if (Math.abs(y - last) < 4) return; // ignore trackpad jitter
+      setHidden(y > 240 && y > last);
+      last = y;
+    };
+    onScroll();
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => removeEventListener("scroll", onScroll);
+  }, []);
+
+  const show = open || !hidden;
   return (
-    <header className="absolute inset-x-0 top-0 z-50">
-      <div className="mx-auto grid h-20 max-w-6xl grid-cols-[1fr_auto_1fr] items-center px-5">
-        <a href={base || "#top"} aria-label="Aaiyeji home" className="flex items-center justify-self-start">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[translate,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${show ? "translate-y-0" : "-translate-y-full"} ${
+        solid || open ? "border-line bg-white/85 shadow-[0_18px_40px_-28px_rgb(59_26_40/0.45)] backdrop-blur-xl" : "border-transparent"
+      }`}
+    >
+      {/* Scrolled: full-width frosted white bar, shorter, with the brand's soft plum shadow. */}
+      <div className={`mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center px-5 transition-[height] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${solid || open ? "h-16" : "h-20"}`}>
+        <HomeLink className="flex items-center justify-self-start">
           <Logo />
-        </a>
+        </HomeLink>
         <nav aria-label="Primary" className="hidden items-center gap-7 text-sm font-medium text-ink-soft md:flex">
           {nav.map((l) => (
             <a key={l.href} href={navHref(l.href, base)} className="relative py-1 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-coral after:transition-transform after:duration-300 after:ease-out hover:text-ink hover:after:scale-x-100 focus-visible:after:scale-x-100">
@@ -40,7 +65,7 @@ export function Nav({ base = "" }: { base?: string }) {
         </div>
       </div>
       {open && (
-        <nav aria-label="Mobile" className="mx-3 rounded-3xl bg-white p-4 shadow-xl md:hidden">
+        <nav aria-label="Mobile" className="mx-3 mb-3 rounded-3xl bg-white p-4 shadow-xl md:hidden">
           {nav.map((l) => (
             <a key={l.href} href={navHref(l.href, base)} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 font-display text-lg hover:bg-cream">
               {l.label}

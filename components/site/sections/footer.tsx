@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Link from "next/link";
+import { HomeLink } from "@/components/site/home-link";
 import { ArrowRight, Mail } from "lucide-react";
 import { InstagramIcon, Logo, WhatsAppIcon } from "@/components/site/ui";
 import { samples as demos } from "@/lib/demos";
@@ -44,9 +45,9 @@ export function Footer({ base = "" }: { base?: string }) {
       <div className="overflow-hidden">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-6 pt-14 sm:px-10 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr] lg:gap-8 lg:pt-20">
           <div className="f-col col-span-2 lg:col-span-1">
-            <a href={base || "#top"} aria-label="Aaiyeji home" className="inline-block">
+            <HomeLink className="inline-block">
               <Logo />
-            </a>
+            </HomeLink>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-ink-soft">
               A digital invitation studio making personalised invitation websites for weddings and life&apos;s special celebrations. Every detail, every feeling, in one beautiful link.
             </p>

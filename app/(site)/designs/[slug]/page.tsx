@@ -46,7 +46,7 @@ export default async function DesignPage({ params }: Props) {
       <SmoothScroll />
       <Nav base="/" />
       <main id="main" className="mx-auto max-w-6xl px-4 pb-24 pt-28 sm:px-5 sm:pt-32">
-        <Link href="/demo" className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft transition-colors hover:text-ink">
+        <Link href="/designs" className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft transition-colors hover:text-ink">
           <ArrowLeft className="size-4" aria-hidden="true" /> All designs
         </Link>
 

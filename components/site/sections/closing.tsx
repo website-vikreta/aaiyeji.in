@@ -1,7 +1,6 @@
-import { InlinePill, ButtonLink } from "@/components/site/ui";
+import { ButtonLink } from "@/components/site/ui";
 import { Reveal } from "@/components/site/reveal";
 import { ContactRings } from "@/components/site/contact-rings";
-import { byId } from "@/lib/invites";
 import { email, whatsappHref } from "@/lib/site";
 import { EnquiryForm } from "./enquiry-form";
 
@@ -28,7 +27,7 @@ export function Contact({ occasion }: { occasion?: string } = {}) {
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <Reveal className="text-center lg:text-left">
           <h2 data-reveal className="font-display text-[2.6rem] font-medium leading-[1.02] tracking-[-0.04em] sm:text-6xl">
-            Ready to say <InlinePill invite={byId("marigold-haldi")} tilt={6} />
+            Ready to say
             <br />
             you&apos;re invited?
           </h2>
