@@ -37,6 +37,23 @@ const devanagari = localFont({
   display: "swap",
 });
 
+// Invitation-card faces of the new site design (self-hosted like the rest).
+const fraunces = localFont({
+  src: [
+    { path: "./fonts/fraunces-latin.woff2", weight: "100 900", style: "normal" },
+    { path: "./fonts/fraunces-latin-italic.woff2", weight: "100 900", style: "italic" },
+  ],
+  variable: "--font-fraunces",
+  display: "swap",
+});
+
+const tiro = localFont({
+  src: "./fonts/tiro-devanagari-hindi.woff2",
+  weight: "400",
+  variable: "--font-tiro",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
@@ -70,7 +87,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${display.variable} ${body.variable} ${accent.variable} ${devanagari.variable}`}>
+    <html lang="en-IN" className={`${display.variable} ${body.variable} ${accent.variable} ${devanagari.variable} ${fraunces.variable} ${tiro.variable}`}>
       <body className="bg-ivory font-body text-ink antialiased">
         <SiteAnalytics />
         <JsonLd data={graph(organizationNode(), websiteNode())} />

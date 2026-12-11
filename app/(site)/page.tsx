@@ -1,18 +1,18 @@
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { Hero } from "@/components/home/hero";
-import { InvitationShowcase } from "@/components/home/invitation-showcase";
-import { Occasions } from "@/components/home/occasions";
-import { Features } from "@/components/home/features";
-import { GuestPersonalisation } from "@/components/home/guest-personalisation";
-import { Process } from "@/components/home/process";
-import { Pricing } from "@/components/home/pricing";
-import { Trust } from "@/components/home/trust";
-import { Faqs } from "@/components/home/faqs";
-import { EnquirySection } from "@/components/home/enquiry-section";
+import { Nav } from "@/components/site/sections/nav";
+import { Hero } from "@/components/site/sections/hero";
+import { Features } from "@/components/site/sections/features";
+import { Designs } from "@/components/site/sections/designs";
+import { Packages } from "@/components/site/sections/packages";
+import { HowItWorks } from "@/components/site/sections/how";
+import { Statement } from "@/components/site/sections/closing";
+import { PageEnd } from "@/components/site/sections/page-end";
+import { Footer } from "@/components/site/sections/footer";
+import { BackToTop } from "@/components/site/back-to-top";
+import { EnquiryDialog } from "@/components/site/enquiry-dialog";
+import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { JsonLd } from "@/components/seo/json-ld";
 import { siteConfig } from "@/lib/site-config";
-import { faqs } from "@/lib/faqs";
+import { featuredFaqs as faqs } from "@/lib/faqs";
 import { pageMetadata, graph, webPageNode, serviceNode, faqNode } from "@/lib/seo";
 
 const title = `${siteConfig.name} | ${siteConfig.tagline}`;
@@ -45,20 +45,22 @@ export default function HomePage() {
           faqNode("/", faqs)
         )}
       />
-      <SiteHeader />
+      <div className="studio">
+      <SmoothScroll />
+      <Nav />
       <main id="main">
         <Hero />
-        <InvitationShowcase />
-        <Occasions />
+        <Statement />
+        <Designs />
+        <Packages />
+        <HowItWorks />
         <Features />
-        <GuestPersonalisation />
-        <Process />
-        <Pricing />
-        <Trust />
-        <Faqs />
-        <EnquirySection />
+        <PageEnd faqs={{ items: faqs }} />
       </main>
-      <SiteFooter />
+      <Footer />
+      <EnquiryDialog />
+      <BackToTop />
+      </div>
     </>
   );
 }
