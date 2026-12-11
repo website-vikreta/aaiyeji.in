@@ -5,6 +5,7 @@ import { Send, Mail, Instagram, Copy, Check, AlertCircle } from "lucide-react";
 import { siteConfig, hasWhatsApp, hasEmail, hasInstagram, whatsappLink } from "@/lib/site-config";
 import { packages, getPackage } from "@/lib/pricing";
 import { occasionOptions } from "@/lib/occasions";
+import { track } from "@/lib/analytics";
 import {
   validateEnquiry,
   buildEnquiryMessage,
@@ -157,6 +158,7 @@ export function EnquirySection({ defaultOccasion = "" }: { defaultOccasion?: str
         body: JSON.stringify({ ...values, website }),
       });
       if (res.ok) {
+        track("generate_lead", { form: "enquiry", occasion: values.occasion, package: values.pkg });
         setStatus("sent");
         setValues(freshValues);
         return;

@@ -53,6 +53,9 @@ const page = (source: string, destination: string) => [
 ];
 
 const nextConfig: NextConfig = {
+  // Which deploy this build is for, baked in at build time: "production" only on the production branch
+  // (Netlify CONTEXT; VERCEL_ENV kept as a fallback). Analytics load only when it is "production".
+  env: { DEPLOY_CONTEXT: process.env.CONTEXT || process.env.VERCEL_ENV || "" },
   poweredByHeader: false,
   reactStrictMode: true,
   async redirects() {
