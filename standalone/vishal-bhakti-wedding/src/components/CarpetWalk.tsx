@@ -95,15 +95,16 @@ function easedWindow(
 }
 
 const STOPS: [number, number][] = [
-  [0.0, 0.11], // invite
-  [0.1, 0.21], // blessing
-  [0.2, 0.31], // families
-  [0.3, 0.41], // engagement
-  [0.4, 0.51], // photo
-  [0.5, 0.61], // haldi
-  [0.6, 0.71], // wedding
-  [0.7, 0.82], // venue
-  [0.81, 0.95], // closing — then the farman rolls away for the finale
+  [0.0, 0.1], // invite
+  [0.09, 0.19], // blessing
+  [0.18, 0.28], // families
+  [0.27, 0.37], // engagement
+  [0.36, 0.46], // photo
+  [0.45, 0.55], // haldi
+  [0.54, 0.64], // wedding
+  [0.63, 0.73], // venue
+  [0.72, 0.83], // satyanarayan puja (at the residence)
+  [0.82, 0.95], // closing — then the farman rolls away for the finale
 ];
 
 const smoothstep = (a: number, b: number, v: number) => {
@@ -126,14 +127,15 @@ const BTN_PRIMARY =
 
 const MILESTONES = [
   { p: 0.0, label: 'Invitation' },
-  { p: 0.12, label: 'Blessing' },
-  { p: 0.22, label: 'Families' },
-  { p: 0.32, label: 'Engagement' },
-  { p: 0.42, label: 'Moments' },
-  { p: 0.52, label: 'Haldi' },
-  { p: 0.62, label: 'Wedding' },
-  { p: 0.72, label: 'Venue' },
-  { p: 0.83, label: 'Blessing' },
+  { p: 0.11, label: 'Blessing' },
+  { p: 0.2, label: 'Families' },
+  { p: 0.29, label: 'Engagement' },
+  { p: 0.38, label: 'Moments' },
+  { p: 0.47, label: 'Haldi' },
+  { p: 0.56, label: 'Wedding' },
+  { p: 0.65, label: 'Venue' },
+  { p: 0.74, label: 'Satyanarayan' },
+  { p: 0.84, label: 'Blessing' },
   { p: 0.95, label: 'Mandap' },
 ]
 
@@ -193,7 +195,6 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
               trigger: track,
               start: 'top top',
               end: 'bottom bottom',
-              pin: stage,
               scrub: 1,
             },
           }
@@ -215,7 +216,7 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
   const ws = STOPS.map(([s0, e0], i) =>
     easedWindow(progress, s0, e0, { holdStart: i === 0 })
   );
-  const [wInvite, wBlessing, wFamilies, wEvent1, wPhoto2, wEvent2, wEvent3, wVenue, wClosing] = ws;
+  const [wInvite, wBlessing, wFamilies, wEvent1, wPhoto2, wEvent2, wEvent3, wVenue, wPuja, wClosing] = ws;
   // elephants belong to the first face only; they toggle while the farman is rolled up
   const active = ws.reduce((best, w, i) => (w.opacity > ws[best].opacity ? i : best), 0);
   // Finale at the mandap: farman gone, akshata falls, शुभमंगल सावधान
@@ -227,6 +228,9 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
 
   const photoEngagement = CLIENT_PHOTOS[1];
   const venueAddress = WEDDING_CONTENT.venue.addressEn;
+  // banquet-hall events get the hall's address; the puja's venue line is already a full address
+  const eventLocation = (ev: { venueEn: string }) =>
+    ev.venueEn === WEDDING_CONTENT.venue.nameEn ? `${ev.venueEn}, ${venueAddress}` : ev.venueEn;
 
   // A face of the farman: cross-fades in place, only interactive when mostly visible
   const face = (w: WindowResult, node: React.ReactNode) =>
@@ -243,12 +247,12 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
       </div>
     );
 
-  const eventFace = (i: 0 | 1 | 2, art: React.ReactNode) => {
+  const eventFace = (i: 0 | 1 | 2 | 3, art: React.ReactNode) => {
     const ev = WEDDING_CONTENT.events[i];
     return (
       <>
         {art}
-        <h2 className="mt-3 font-serif-royal text-4xl font-semibold text-[#8B1A1E]">{ev.titleEn}</h2>
+        <h2 className="mt-3 font-serif-royal text-4xl leading-tight [@media(max-height:679px)]:mt-1 font-semibold text-[#8B1A1E]">{ev.titleEn}</h2>
         <p className="font-label mt-3 text-xs font-semibold tracking-[0.08em] sm:tracking-[0.16em] text-[#23140C]">
           {ev.dayEn}, {ev.dateEn}
         </p>
@@ -256,8 +260,8 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
         <p className="mt-1 font-serif-royal text-lg italic text-[#3D2416]">{ev.venueEn}</p>
         <button
           type="button"
-          onClick={() => downloadIcs(ev.titleEn, ev.startIso, ev.endIso, `${ev.venueEn}, ${venueAddress}`)}
-          className={`mt-6 ${BTN_PRIMARY}`}
+          onClick={() => downloadIcs(ev.titleEn, ev.startIso, ev.endIso, eventLocation(ev))}
+          className={`mt-6 [@media(max-height:679px)]:mt-3 ${BTN_PRIMARY}`}
         >
           <CalendarPlus className="h-4 w-4" />
           <span>{WEDDING_CONTENT.ui.addToCalendar}</span>
@@ -318,9 +322,7 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
             <p className="mt-1 font-sans-clean text-base">{ev.venueEn}</p>
             <button
               type="button"
-              onClick={() =>
-                downloadIcs(ev.titleEn, ev.startIso, ev.endIso, `${ev.venueEn}, ${venueAddress}`)
-              }
+              onClick={() => downloadIcs(ev.titleEn, ev.startIso, ev.endIso, eventLocation(ev))}
               className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#B8893A] px-6 py-2 font-sans-clean text-xs font-bold uppercase tracking-wider"
             >
               <CalendarPlus className="h-4 w-4" />
@@ -362,12 +364,12 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
   }
 
   return (
-    <div ref={trackRef} className="relative w-full h-[690vh] md:h-[910vh]">
-      {/* Pinned 1-Point Perspective Venue Walk Stage. 100lvh (largest viewport) so no page
-          strip shows below it when the mobile URL bar hides while scrolling. */}
+    <div ref={trackRef} className="relative w-full h-[760vh] md:h-[1000vh]">
+      {/* Sticky 1-Point Perspective Venue Walk Stage. CSS sticky (not a GSAP pin, which freezes
+          the height in px) + .stage-h so no page strip shows when the mobile URL bar hides. */}
       <div
         ref={stageRef}
-        className="relative h-[100lvh] w-full overflow-hidden bg-[#32190F]"
+        className="stage-h sticky top-0 w-full overflow-hidden bg-[#32190F]"
       >
         {/* LAYER 1: Seamless Illustrated Venue Aisle & Mandap (starts at scale 1.18 matching GateJourney) */}
         <div
@@ -407,7 +409,7 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
 
         {/* THE FARMAN — the same scroll from the opening; only its text changes as you walk */}
         <div
-          className="relative z-30 flex h-full w-full items-center justify-center px-4 pb-[calc(100lvh-100svh)] pointer-events-none"
+          className="stage-gap relative z-30 flex h-full w-full items-center justify-center px-4 pointer-events-none"
           style={{ opacity: 1 - wFinale.opacity, visibility: wFinale.opacity > 0.99 ? 'hidden' : undefined }}
         >
           <FarmanSheet height={`max(14px, calc(${OPEN_H} * ${roll.toFixed(3)}))`} elephants={active === 0}>
@@ -438,12 +440,10 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
                 <p className="mt-3 font-serif-royal text-[1.7rem] leading-tight font-semibold text-[#8B1A1E] sm:text-3xl">
                   {WEDDING_CONTENT.families.groomFamilyEn}
                 </p>
-                <p className="mt-1 font-serif-royal text-base leading-snug text-[#3D2416] sm:text-lg">{WEDDING_CONTENT.families.groomParentsTodo}</p>
-                <KalashIcon className="my-2 h-14 w-14" title={WEDDING_CONTENT.ui.kalashAlt} />
+                <KalashIcon className="my-3 h-16 w-16" title={WEDDING_CONTENT.ui.kalashAlt} />
                 <p className="font-serif-royal text-[1.7rem] leading-tight font-semibold text-[#8B1A1E] sm:text-3xl">
                   {WEDDING_CONTENT.families.brideFamilyEn}
                 </p>
-                <p className="mt-1 font-serif-royal text-base leading-snug text-[#3D2416] sm:text-lg">{WEDDING_CONTENT.families.brideParentsTodo}</p>
                 <p className="mx-auto mt-3 max-w-[58%] font-serif-royal text-lg leading-snug italic text-[#23140C] sm:text-xl">{WEDDING_CONTENT.families.requestEn}</p>
               </>
             )}
@@ -473,7 +473,19 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
                   </picture>
                 </div>
                 </div>
-                <p className="mt-4 font-serif-royal text-xl font-semibold text-[#8B1A1E]">{photoEngagement.caption}</p>
+                {(() => {
+                  const [title, date] = photoEngagement.caption.split(' • ');
+                  return (
+                    <>
+                      <p className="mt-4 font-serif-royal text-2xl font-semibold text-[#8B1A1E]">{title}</p>
+                      {date && (
+                        <p className="font-label mt-1 text-xs font-semibold tracking-[0.08em] text-[#23140C] sm:tracking-[0.16em]">
+                          {date}
+                        </p>
+                      )}
+                    </>
+                  );
+                })()}
               </>
             )}
 
@@ -502,6 +514,8 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
                 </a>
               </>
             )}
+
+            {face(wPuja, eventFace(3, <KalashIcon className="h-24 w-24" title="" />))}
 
             {face(
               wClosing,
@@ -578,7 +592,7 @@ export const CarpetWalk: React.FC<CarpetWalkProps> = ({ onReplay }) => {
         {/* Bottom Journey Progress Marker (gold line with diyas that light per placard) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-[calc(1rem+100lvh-100svh)] left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 rounded-full border border-[#B8893A]/65 bg-[#FBF3E4]/92 px-3.5 py-1.5 shadow-md"
+          className="stage-pill-b pointer-events-none absolute left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 rounded-full border border-[#B8893A]/65 bg-[#FBF3E4]/92 px-3.5 py-1.5 shadow-md"
         >
           {MILESTONES.map((m, idx) => {
             const lit = progress >= m.p - 0.03;
