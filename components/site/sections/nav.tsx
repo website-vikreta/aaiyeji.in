@@ -27,11 +27,17 @@ export function Nav({ base = "" }: { base?: string }) {
     return () => removeEventListener("scroll", onScroll);
   }, []);
 
+  // Same scroll lock the enquiry dialog uses, so the page does not move behind the open menu.
+  useEffect(() => {
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    return () => { document.documentElement.style.overflow = ""; };
+  }, [open]);
+
   const show = open || !hidden;
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-[translate,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${show ? "translate-y-0" : "-translate-y-full"} ${
-        solid || open ? "border-line bg-white/85 shadow-[0_18px_40px_-28px_rgb(59_26_40/0.45)] backdrop-blur-xl" : "border-transparent"
+        open ? "border-line bg-white" : solid ? "border-line bg-white/85 shadow-[0_18px_40px_-28px_rgb(59_26_40/0.45)] backdrop-blur-xl" : "border-transparent"
       }`}
     >
       {/* Scrolled: full-width frosted white bar, shorter, with the brand's soft plum shadow. */}
@@ -65,13 +71,14 @@ export function Nav({ base = "" }: { base?: string }) {
         </div>
       </div>
       {open && (
-        <nav aria-label="Mobile" className="mx-3 mb-3 rounded-3xl bg-white p-4 shadow-xl md:hidden">
+        // Full-height sheet under the bar (absolute, not fixed: the header's backdrop-blur is its containing block).
+        <nav aria-label="Mobile" data-lenis-prevent className="absolute inset-x-0 top-full flex h-[calc(100dvh-4rem)] flex-col overflow-y-auto bg-white px-5 pb-6 pt-2 md:hidden">
           {nav.map((l) => (
-            <a key={l.href} href={navHref(l.href, base)} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 font-display text-lg hover:bg-cream">
+            <a key={l.href} href={navHref(l.href, base)} onClick={() => setOpen(false)} className="border-b border-line/70 px-1 py-4 font-display text-2xl text-ink">
               {l.label}
             </a>
           ))}
-          <button type="button" onClick={() => (setOpen(false), openEnquiry())} className="mt-2 block w-full rounded-full bg-ink py-3 text-center font-semibold text-white">
+          <button type="button" onClick={() => (setOpen(false), openEnquiry())} className="mt-auto block w-full rounded-full bg-ink py-4 text-center font-semibold text-white">
             Start my invite
           </button>
         </nav>

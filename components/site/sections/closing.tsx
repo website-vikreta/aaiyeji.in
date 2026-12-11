@@ -22,7 +22,7 @@ export function Statement() {
 
 export function Contact({ occasion }: { occasion?: string } = {}) {
   return (
-    <section id="contact" className="relative overflow-hidden bg-cream px-5 pb-24 pt-24 lg:pb-56 lg:pt-32">
+    <section id="contact" className="relative overflow-hidden bg-cream px-5 pb-16 pt-16 sm:pb-24 sm:pt-24 lg:pb-56 lg:pt-32">
       <ContactRings />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <Reveal className="text-center lg:text-left">

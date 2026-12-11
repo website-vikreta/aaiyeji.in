@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { Star } from "lucide-react";
 import { ButtonLink } from "@/components/site/ui";
 import { packages } from "@/lib/content";
 import { pick } from "@/lib/site";
@@ -48,7 +49,7 @@ export function Packages() {
   );
 
   return (
-    <section ref={root} id="pricing" className="mx-auto max-w-5xl overflow-x-clip px-5 py-24 sm:py-32">
+    <section ref={root} id="pricing" className="mx-auto max-w-5xl overflow-x-clip px-5 py-16 sm:py-32">
       {/* Old links to /#packages still land here. */}
       <span id="packages" aria-hidden="true" />
       <div className="text-center">
@@ -62,6 +63,11 @@ export function Packages() {
           const dark = i === 2;
           return (
             <article key={p.name} className={`p-card relative rounded-[1.75rem] p-7 shadow-[0_30px_60px_-40px_rgb(27_20_36/0.5)] sm:p-10 [rotate:calc(var(--tilt)*0.35)] md:[rotate:var(--tilt)] ${look.card}`} style={{ "--tilt": `${look.tilt}deg`, zIndex: i + 1 } as React.CSSProperties}>
+              {p.featured && (
+                <span className="absolute -top-3 left-7 inline-flex items-center gap-1.5 rounded-full bg-coral px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-white shadow-[0_10px_24px_-10px_rgb(110_15_26/0.7)] sm:left-10">
+                  <Star className="size-3 fill-current" aria-hidden="true" /> Recommended
+                </span>
+              )}
               <div className="flex flex-wrap items-baseline justify-between gap-3">
                 <h3 className="font-display text-3xl font-medium tracking-[-0.02em] sm:text-4xl">
                   <span className={dark ? "text-white/60" : "text-ink-soft"}>0{i + 1}</span> {p.name}

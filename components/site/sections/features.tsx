@@ -103,8 +103,8 @@ export function Features() {
   );
 
   return (
-    <section ref={root} id="features" aria-labelledby="features-title" className="mx-auto max-w-6xl px-4 py-24 sm:px-5 sm:py-32">
-      <div className="f-head mb-12 text-center">
+    <section ref={root} id="features" aria-labelledby="features-title" className="mx-auto max-w-6xl px-4 py-16 sm:px-5 sm:py-32">
+      <div className="f-head mb-8 text-center sm:mb-12">
         <h2 id="features-title" className="font-display text-4xl font-medium tracking-[-0.03em] sm:text-6xl">
           Everything in one link
         </h2>
