@@ -9,7 +9,7 @@ export const LANG: Language =
   typeof document !== 'undefined' && document.documentElement.lang === 'en' ? 'en' : 'mr';
 
 export interface WeddingEventContent {
-  id: 'engagement' | 'haldi' | 'wedding';
+  id: 'engagement' | 'haldi' | 'wedding' | 'satyanarayan';
   titleEn: string;
   dateEn: string;
   dayEn: string;
@@ -36,9 +36,7 @@ const EN = {
   families: {
     headingEn: 'With the Blessings of Our Families',
     groomFamilyEn: 'Jori Family',
-    groomParentsTodo: 'TODO: Add Groom’s Parents’ Names',
     brideFamilyEn: 'Kadam Family',
-    brideParentsTodo: 'TODO: Add Bride’s Parents’ Names',
     requestEn: 'cordially request the honour of your presence',
   },
   events: [
@@ -71,6 +69,16 @@ const EN = {
       venueEn: 'Om Sai Banquet Hall',
       startIso: '2026-12-27T13:25:00+05:30',
       endIso: '2026-12-27T16:00:00+05:30',
+    },
+    {
+      id: 'satyanarayan',
+      titleEn: 'Satyanarayan Mahapuja',
+      dateEn: '30 December 2026',
+      dayEn: 'Wednesday',
+      timeEn: '2:25 PM IST',
+      venueEn: 'At residence: Jambut (Sharadwadi), Tal. Shirur, Dist. Pune',
+      startIso: '2026-12-30T14:25:00+05:30',
+      endIso: '2026-12-30T17:00:00+05:30',
     },
   ] as WeddingEventContent[],
   venue: {
@@ -123,19 +131,25 @@ const MR: WeddingContent = {
   families: {
     headingEn: 'आमच्या कुटुंबियांच्या आशीर्वादाने',
     groomFamilyEn: 'जोरी परिवार',
-    groomParentsTodo: 'TODO: वराच्या आई-वडिलांची नावे',
     brideFamilyEn: 'कदम परिवार',
-    brideParentsTodo: 'TODO: वधूच्या आई-वडिलांची नावे',
     requestEn: 'आपल्या उपस्थितीची सादर विनंती करतात',
   },
   events: [
-    { ...EN.events[0], titleEn: 'साखरपुडा', dateEn: '२६ डिसेंबर २०२६', dayEn: 'शनिवार', timeEn: 'सायं. ४:०० वा.', venueEn: 'ओम साई बँक्वेट हॉल' },
-    { ...EN.events[1], titleEn: 'हळद', dateEn: '२६ डिसेंबर २०२६', dayEn: 'शनिवार', timeEn: 'सायं. ६:०० वा.', venueEn: 'ओम साई बँक्वेट हॉल' },
-    { ...EN.events[2], titleEn: 'शुभविवाह', dateEn: '२७ डिसेंबर २०२६', dayEn: 'रविवार', timeEn: 'दु. १:२५ वा.', venueEn: 'ओम साई बँक्वेट हॉल' },
+    { ...EN.events[0], titleEn: 'साखरपुडा', dateEn: '२६ डिसेंबर २०२६', dayEn: 'शनिवार', timeEn: 'सायं. ४:०० वा.', venueEn: 'ओम साई बैंक्‍वेट हॉल' },
+    { ...EN.events[1], titleEn: 'हळद', dateEn: '२६ डिसेंबर २०२६', dayEn: 'शनिवार', timeEn: 'सायं. ६:०० वा.', venueEn: 'ओम साई बैंक्‍वेट हॉल' },
+    { ...EN.events[2], titleEn: 'शुभविवाह', dateEn: '२७ डिसेंबर २०२६', dayEn: 'रविवार', timeEn: 'दु. १:२५ वा.', venueEn: 'ओम साई बैंक्‍वेट हॉल' },
+    {
+      ...EN.events[3],
+      titleEn: 'सत्यनारायण महापूजा',
+      dateEn: '३० डिसेंबर २०२६',
+      dayEn: 'बुधवार',
+      timeEn: 'दु. २:२५ वा.',
+      venueEn: 'निवासस्थानी: मु. पो. जांबुत (शरदवाडी), ता. शिरूर, जि. पुणे',
+    },
   ],
   venue: {
     headingEn: 'विवाहस्थळ',
-    nameEn: 'ओम साई बँक्वेट हॉल',
+    nameEn: 'ओम साई बैंक्‍वेट हॉल',
     addressEn: 'माळेगाव बुद्रुक, पाहुणेवाडी, फलटण–बारामती रस्ता, महाराष्ट्र.',
     mapsUrl: MAPS_URL,
     ctaEn: 'गूगल मॅपवर मार्ग पहा',
@@ -163,7 +177,7 @@ const MR: WeddingContent = {
     switchLang: 'en',
     readItIn: 'Read it in',
     share: 'निमंत्रण पाठवा',
-    shareText: 'विशाल & भक्ती यांच्या शुभविवाहाचे सस्नेह निमंत्रण. २६–२७ डिसेंबर २०२६, ओम साई बँक्वेट हॉल.',
+    shareText: 'विशाल & भक्ती यांच्या शुभविवाहाचे सस्नेह निमंत्रण. २६–२७ डिसेंबर २०२६, ओम साई बैंक्‍वेट हॉल.',
   },
 };
 

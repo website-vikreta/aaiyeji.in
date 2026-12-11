@@ -236,7 +236,7 @@ Text on the scroll, in elegant Marathi Devanagari calligraphy, deep maroon (#8B1
 "शुभविवाह" (small, gold, spaced)
 "विशाल & भक्ती" (large, the main focus)
 "२६ – २७ डिसेंबर २०२६" (small)
-"ओम साई बँक्वेट हॉल, फलटण–बारामती रस्ता" (small italic)
+"ओम साई बैंक्वेट हॉल, फलटण–बारामती रस्ता" (small italic)
 A small gold Ganesha emblem above the text.
 
 Background: a softly blurred wedding aisle with marigold-wrapped white pillars, marigold torans with brass bells, banana leaves and brass samai lamps, a red carpet leading to a mandap, warm peach-gold sunset light, light drifting fog at the floor, a few falling rose petals.
@@ -293,7 +293,7 @@ TEXT — Marathi Devanagari only, perfectly spelled, exactly as given, centred, 
    "हळद — शनिवार, २६ डिसेंबर २०२६ — सायं. ६:०० वा."
    "शुभविवाह — रविवार, २७ डिसेंबर २०२६ — दु. १:२५ वा." (slightly bolder, highlighted as the main event)
 9. "विवाहस्थळ" (small heading, gold)
-   "ओम साई बँक्वेट हॉल" (medium)
+   "ओम साई बैंक्वेट हॉल" (medium)
    "माळेगाव बुद्रुक, पाहुणेवाडी, फलटण–बारामती रस्ता, महाराष्ट्र" (small)
 10. A thin gold ornamental rule, then:
    "आपली उपस्थिती, हाच आमच्यासाठी सर्वात मोठा आशीर्वाद." (small italic)
