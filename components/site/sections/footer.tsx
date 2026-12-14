@@ -78,13 +78,16 @@ export function Footer({ base = "" }: { base?: string }) {
           <div className="f-col">
             <h3 className={head}>Popular designs</h3>
             <ul className="mt-4 space-y-1">
-              {demos.map((d) => (
-                <li key={d.slug}>
-                  <Link href={`/demo/${d.slug}`} className={link}>
-                    {d.name}
-                  </Link>
-                </li>
-              ))}
+              {demos
+                .filter((d) => d.kind === "demo")
+                .slice(0, 6)
+                .map((d) => (
+                  <li key={d.slug}>
+                    <Link href={`/demo/${d.slug}`} className={link}>
+                      {d.name}
+                    </Link>
+                  </li>
+                ))}
             </ul>
           </div>
 
