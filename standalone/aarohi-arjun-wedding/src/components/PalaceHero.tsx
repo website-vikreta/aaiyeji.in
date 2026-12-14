@@ -24,7 +24,7 @@ export default function PalaceHero() {
       {/* Full-bleed Illustrated Grand Palace Staircase */}
       <motion.div style={{ y: bgY }} className="absolute inset-0">
         <img
-          src="/to-aarohi-arjun-wedding/images/palace-hero.jpg"
+          src="/to-aarohi-arjun-wedding/images/palace-hero.webp"
           alt="Royal Indian heritage palace grand staircase with chandeliers and marigold garlands"
           className="w-full h-full object-cover object-center"
         />

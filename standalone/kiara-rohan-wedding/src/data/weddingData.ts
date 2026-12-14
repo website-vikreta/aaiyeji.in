@@ -65,7 +65,7 @@ export const WEDDING_ALBUM_DATA = {
     subtitle: 'A story written in the stars, played on repeat.',
     title: 'OUR LOVE, ON REPEAT',
     ctaLabel: 'Open Invitation',
-    coverImage: '/to-kiara-rohan-wedding/images/hero-cover.jpg',
+    coverImage: '/to-kiara-rohan-wedding/images/hero-cover.webp',
   },
 
   playlist: [
@@ -120,7 +120,7 @@ export const WEDDING_ALBUM_DATA = {
       annotation: '♩ 78 BPM · Vinyl Shop, Mumbai',
       story:
         'We reached for the exact same vintage Kishore Kumar record on a rainy Saturday afternoon—and neither of us wanted to let go.',
-      image: '/to-kiara-rohan-wedding/images/story-1.jpg',
+      image: '/to-kiara-rohan-wedding/images/story-1.webp',
       imageAlt: 'Vintage vinyl turntable spinning in warm light',
     },
     {
@@ -131,7 +131,7 @@ export const WEDDING_ALBUM_DATA = {
       annotation: '♫ Acoustic Interlude',
       story:
         'One shared masala chai turned into a four-hour conversation about old cinema, midnight playlists, and places we dreamed of seeing.',
-      image: '/to-kiara-rohan-wedding/images/story-2.jpg',
+      image: '/to-kiara-rohan-wedding/images/story-2.webp',
       imageAlt: 'Warm evening tea and snacks',
     },
     {
@@ -142,7 +142,7 @@ export const WEDDING_ALBUM_DATA = {
       annotation: '◉ 35mm Film Roll #14',
       story:
         'Weekend road trips with windows rolled down, handwritten postcards tucked into luggage, and a camera roll full of quiet mornings.',
-      image: '/to-kiara-rohan-wedding/images/story-3.jpg',
+      image: '/to-kiara-rohan-wedding/images/story-3.webp',
       imageAlt: 'Vintage 35mm film camera',
     },
     {
@@ -153,7 +153,7 @@ export const WEDDING_ALBUM_DATA = {
       annotation: '♪ Candlelight Ballad',
       story:
         'Somewhere between burnt toast Sundays and long airport goodbyes, we realized home was never a city—it was each other.',
-      image: '/to-kiara-rohan-wedding/images/story-4.jpg',
+      image: '/to-kiara-rohan-wedding/images/story-4.webp',
       imageAlt: 'Romantic candlelight dinner table',
     },
     {
@@ -164,7 +164,7 @@ export const WEDDING_ALBUM_DATA = {
       annotation: '♡ Grand Finale · Side B',
       story:
         'Under the twilight skies of Udaipur, we press play on our favourite chapter yet—surrounded by everyone we love.',
-      image: '/to-kiara-rohan-wedding/images/story-5.jpg',
+      image: '/to-kiara-rohan-wedding/images/story-5.webp',
       imageAlt: 'Blush and sage wedding florals',
     },
   ] as StoryTrack[],
@@ -182,7 +182,7 @@ export const WEDDING_ALBUM_DATA = {
       dressCode: 'Sage Green & Blush Florals',
       description:
         'An intimate afternoon of botanical henna, acoustic folk melodies, and sunlit courtyard conversations.',
-      image: '/to-kiara-rohan-wedding/images/event-mehendi.jpg',
+      image: '/to-kiara-rohan-wedding/images/event-mehendi.webp',
       paletteBg: '#D8E4D2',
       paletteAccent: '#304D3C',
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Udaipur+Rajasthan+India',
@@ -201,7 +201,7 @@ export const WEDDING_ALBUM_DATA = {
       dressCode: 'Warm Ivory & Marigold',
       description:
         'Golden morning light, cascading marigold strings, turmeric blessings, and joyful laughter by the water.',
-      image: '/to-kiara-rohan-wedding/images/event-haldi.jpg',
+      image: '/to-kiara-rohan-wedding/images/event-haldi.webp',
       paletteBg: '#F8F1E8',
       paletteAccent: '#783F52',
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Lake+Pichola+Udaipur+Rajasthan',
@@ -220,7 +220,7 @@ export const WEDDING_ALBUM_DATA = {
       dressCode: 'Muted Berry & Forest Emerald',
       description:
         'A retro cinema-inspired evening of vinyl classics, family choreographies, and dancing beneath warm fairy lights.',
-      image: '/to-kiara-rohan-wedding/images/event-sangeet.jpg',
+      image: '/to-kiara-rohan-wedding/images/event-sangeet.webp',
       paletteBg: '#783F52',
       paletteAccent: '#F5DDE2',
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Fateh+Sagar+Udaipur+Rajasthan',
@@ -239,7 +239,7 @@ export const WEDDING_ALBUM_DATA = {
       dressCode: 'Traditional Indian Heritage',
       description:
         'Sacred pheras at dusk beside the lake, framed by blush roses, olive foliage, and timeless vows.',
-      image: '/to-kiara-rohan-wedding/images/event-wedding.jpg',
+      image: '/to-kiara-rohan-wedding/images/event-wedding.webp',
       paletteBg: '#F5DDE2',
       paletteAccent: '#304D3C',
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=City+Palace+Udaipur+Rajasthan',
@@ -258,7 +258,7 @@ export const WEDDING_ALBUM_DATA = {
       dressCode: 'Formal Evening Elegance',
       description:
         'An unhurried candlelight supper with live jazz-sitar fusion, toasts, and our final dance of the weekend.',
-      image: '/to-kiara-rohan-wedding/images/event-reception.jpg',
+      image: '/to-kiara-rohan-wedding/images/event-reception.webp',
       paletteBg: '#304D3C',
       paletteAccent: '#F8F1E8',
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Udaipur+Rajasthan+India',
@@ -270,7 +270,7 @@ export const WEDDING_ALBUM_DATA = {
   gallery: [
     {
       id: 'g1',
-      src: '/to-kiara-rohan-wedding/images/story-1.jpg',
+      src: '/to-kiara-rohan-wedding/images/story-1.webp',
       alt: 'Vintage vinyl record spinning',
       caption: 'Where our first playlist began',
       filmFrame: 'FRAME 01A',
@@ -278,7 +278,7 @@ export const WEDDING_ALBUM_DATA = {
     },
     {
       id: 'g2',
-      src: '/to-kiara-rohan-wedding/images/event-mehendi.jpg',
+      src: '/to-kiara-rohan-wedding/images/event-mehendi.webp',
       alt: 'Intricate henna artistry and flowers',
       caption: 'Afternoon details in sage & blush',
       filmFrame: 'FRAME 02A',
@@ -286,7 +286,7 @@ export const WEDDING_ALBUM_DATA = {
     },
     {
       id: 'g3',
-      src: '/to-kiara-rohan-wedding/images/story-3.jpg',
+      src: '/to-kiara-rohan-wedding/images/story-3.webp',
       alt: '35mm analog film camera',
       caption: 'Captured on 35mm film',
       filmFrame: 'FRAME 03A',
@@ -294,7 +294,7 @@ export const WEDDING_ALBUM_DATA = {
     },
     {
       id: 'g4',
-      src: '/to-kiara-rohan-wedding/images/event-haldi.jpg',
+      src: '/to-kiara-rohan-wedding/images/event-haldi.webp',
       alt: 'Marigold garlands in sunlight',
       caption: 'Golden hour marigolds',
       filmFrame: 'FRAME 04A',
@@ -302,7 +302,7 @@ export const WEDDING_ALBUM_DATA = {
     },
     {
       id: 'g5',
-      src: '/to-kiara-rohan-wedding/images/story-5.jpg',
+      src: '/to-kiara-rohan-wedding/images/story-5.webp',
       alt: 'Wedding floral arrangement',
       caption: 'Soft eucalyptus & blush blooms',
       filmFrame: 'FRAME 05A',
@@ -310,7 +310,7 @@ export const WEDDING_ALBUM_DATA = {
     },
     {
       id: 'g6',
-      src: '/to-kiara-rohan-wedding/images/venue-palace.jpg',
+      src: '/to-kiara-rohan-wedding/images/venue-palace.webp',
       alt: 'Udaipur palace courtyard architecture',
       caption: 'Our Udaipur backdrop',
       filmFrame: 'FRAME 06A',
@@ -322,7 +322,7 @@ export const WEDDING_ALBUM_DATA = {
     date: '21 February 2027',
     venue: 'Heritage Lake Palace Courtyard, Udaipur',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=City+Palace+Udaipur+Rajasthan',
-    bgImage: '/to-kiara-rohan-wedding/images/venue-palace.jpg',
+    bgImage: '/to-kiara-rohan-wedding/images/venue-palace.webp',
     isoStart: '20270221T183000',
     isoEnd: '20270221T223000',
   },

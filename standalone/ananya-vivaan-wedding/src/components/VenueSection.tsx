@@ -30,7 +30,7 @@ export default function VenueSection() {
           <div className="grid lg:grid-cols-12">
             <div className="lg:col-span-6 relative min-h-[260px] sm:min-h-[340px] overflow-hidden">
               <Image
-                src="/to-ananya-vivaan-wedding/images/venue-palace.jpg"
+                src="/to-ananya-vivaan-wedding/images/venue-palace.webp"
                 alt="Twilight view of royal Udaipur heritage courtyard"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"

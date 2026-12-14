@@ -20,7 +20,7 @@ export default function Footer() {
         <div className="relative p-2.5 sm:p-3 bg-[#401313] border border-[#C9A45C]/45 shadow-[0_28px_65px_-16px_rgba(0,0,0,0.85)]">
           <div className="overflow-hidden aspect-[16/9] relative">
             <img
-              src="/to-aarohi-arjun-wedding/images/palace-closing.jpg"
+              src="/to-aarohi-arjun-wedding/images/palace-closing.webp"
               alt="Royal Indian heritage palace courtyard with floral garlands and brass urlis"
               loading="lazy"
               className="w-full h-full object-cover object-center scale-[1.03]"

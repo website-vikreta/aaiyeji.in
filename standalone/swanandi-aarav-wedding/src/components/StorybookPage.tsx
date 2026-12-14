@@ -230,7 +230,7 @@ export default function StorybookPage() {
             <div className="lg:col-span-6 flex justify-center">
               <div className="relative w-full max-w-[460px] aspect-[3/4]">
                 <Image
-                  src="/to-swanandi-aarav-wedding/images/02-hero-couple-arch.jpg"
+                  src="/to-swanandi-aarav-wedding/images/02-hero-couple-arch.webp"
                   alt="Illustrated Marathi bride and groom beneath marigold toran arch"
                   fill
                   priority
@@ -315,7 +315,7 @@ export default function StorybookPage() {
           {/* Floating Botanical Illustration along Right Margin */}
           <div className="hidden md:block absolute right-0 top-0 bottom-0 w-[38%] max-w-[440px] pointer-events-none opacity-90">
             <Image
-              src="/to-swanandi-aarav-wedding/images/03-blessings-border.jpg"
+              src="/to-swanandi-aarav-wedding/images/03-blessings-border.webp"
               alt="Marigold, mango leaf and diya floral border"
               fill
               sizes="440px"
@@ -380,7 +380,7 @@ export default function StorybookPage() {
               <div className="relative w-72 h-72 sm:w-96 sm:h-96 rounded-full p-2.5 ring-2 ring-[#FACC15]/60 shadow-[0_24px_70px_rgba(0,0,0,0.45)]">
                 <div className="relative w-full h-full rounded-full overflow-hidden">
                   <Image
-                    src="/to-swanandi-aarav-wedding/images/04-kolam-ritual.jpg"
+                    src="/to-swanandi-aarav-wedding/images/04-kolam-ritual.webp"
                     alt="Vibrant rangoli kolam and brass diyas wedding ritual illustration"
                     fill
                     sizes="384px"
@@ -450,7 +450,7 @@ export default function StorybookPage() {
             <div className="lg:col-span-6 lg:order-2 flex justify-center reveal-up">
               <div className="relative w-full max-w-[460px] aspect-[3/4] arch-illus-frame overflow-hidden shadow-[0_24px_65px_rgba(127,29,29,0.22)]">
                 <Image
-                  src="/to-swanandi-aarav-wedding/images/05-mandap-sunset.jpg"
+                  src="/to-swanandi-aarav-wedding/images/05-mandap-sunset.webp"
                   alt="Bride and groom taking Saptapadi pheras beneath sunset marigold mandapam"
                   fill
                   sizes="(max-width: 1024px) 100vw, 460px"
@@ -485,7 +485,7 @@ export default function StorybookPage() {
           {/* Edge Floral Artwork */}
           <div className="absolute inset-0 pointer-events-none opacity-85">
             <Image
-              src="/to-swanandi-aarav-wedding/images/06-celebrations-floral.jpg"
+              src="/to-swanandi-aarav-wedding/images/06-celebrations-floral.webp"
               alt="Haldi, marigold and mango leaf floral celebration borders"
               fill
               sizes="100vw"
@@ -574,7 +574,7 @@ export default function StorybookPage() {
             <div className="lg:col-span-6 flex justify-center reveal-up">
               <div className="relative w-full max-w-[460px] aspect-[3/4] arch-illus-frame overflow-hidden ring-2 ring-[#FACC15]/50 shadow-[0_24px_65px_rgba(0,0,0,0.45)]">
                 <Image
-                  src="/to-swanandi-aarav-wedding/images/07-venue-lawns.jpg"
+                  src="/to-swanandi-aarav-wedding/images/07-venue-lawns.webp"
                   alt="Twilight heritage courtyard lawn with fairy lights and marigold archway"
                   fill
                   sizes="(max-width: 1024px) 100vw, 460px"

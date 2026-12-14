@@ -1,4 +1,4 @@
-// Builds the WhatsApp / social share cards: public/img/og.jpg (English) and og-hi.jpg (Hindi).
+// Builds the WhatsApp / social share cards: public/img/og.webp (English) and og-hi.webp (Hindi).
 // Usage: node tools/og.mjs      (needs playwright + Chrome; set PW_FROM=/path/to/package.json if it is installed elsewhere)
 // Couple art: drop a transparent cut-out at public/img/og-couple.webp and re-run; until then the Ganesh emblem sits in the arch.
 import { createRequire } from "node:module";
@@ -49,7 +49,7 @@ ${hasCouple ? `<img class="cp" src="${img("og-couple.webp")}">` : `<img class="e
 };
 
 const b = await chromium.launch({ executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
-for (const [lang, file] of [["en", "og.jpg"], ["hi", "og-hi.jpg"]]) {
+for (const [lang, file] of [["en", "og.webp"], ["hi", "og-hi.webp"]]) {
   const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
   const f = resolve(tmpdir(), `og-${lang}.html`); writeFileSync(f, card(lang));
   await p.goto(pathToFileURL(f).href, { waitUntil: "networkidle" });

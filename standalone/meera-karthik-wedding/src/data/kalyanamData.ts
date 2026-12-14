@@ -151,35 +151,35 @@ export const STORY_MILESTONES = [
 
 export const GALLERY_MOMENTS = [
   {
-    src: "/to-meera-karthik-wedding/images/hero-mandapam.jpg",
+    src: "/to-meera-karthik-wedding/images/hero-mandapam.webp",
     alt: "Meera and Karthik beneath the marigold mandapam",
     caption: "Beneath the Marigold Mandapam",
     sub: "Golden hour in Mylapore",
     frame: "arch" as const,
   },
   {
-    src: "/to-meera-karthik-wedding/images/couple-jaimala.jpg",
+    src: "/to-meera-karthik-wedding/images/couple-jaimala.webp",
     alt: "Exchanging fragrant jasmine and rose garlands",
     caption: "Maalai Maatral",
     sub: "Jasmine & crimson roses",
     frame: "oval" as const,
   },
   {
-    src: "/to-meera-karthik-wedding/images/ceremony-nalangu.jpg",
+    src: "/to-meera-karthik-wedding/images/ceremony-nalangu.webp",
     alt: "Morning Haldi and Nalangu celebrations with turmeric and petals",
     caption: "Manjal & Marigold Rain",
     sub: "Morning Nalangu laughter",
     frame: "scallop" as const,
   },
   {
-    src: "/to-meera-karthik-wedding/images/ceremony-muhurtham.jpg",
+    src: "/to-meera-karthik-wedding/images/ceremony-muhurtham.webp",
     alt: "Sacred Agni fire and glowing brass kuthuvilakku oil lamps",
     caption: "Agni & Kuthuvilakku",
     sub: "The sacred Muhurtham altar",
     frame: "arch" as const,
   },
   {
-    src: "/to-meera-karthik-wedding/images/venue-courtyard.jpg",
+    src: "/to-meera-karthik-wedding/images/venue-courtyard.webp",
     alt: "Heritage Chettinad courtyard pavilion with teak pillars and kolam",
     caption: "Athangudi & Kolam Courtyard",
     sub: "Dakshin Heritage Pavilion",

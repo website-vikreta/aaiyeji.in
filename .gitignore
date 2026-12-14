@@ -48,5 +48,5 @@ graphify-out/
 /standalone/*/.turbo/
 /standalone/*/data/
 # ...except this invitation keeps its editable content source there.
-!/standalone/to-aarav-tanvi-wedding/data/
-!/standalone/to-aarav-tanvi-wedding/data/**
+!/standalone/aarav-tanvi-wedding/data/
+!/standalone/aarav-tanvi-wedding/data/**

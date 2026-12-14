@@ -51,7 +51,7 @@ export default function JaipurCityscape() {
           >
             <div className="col-span-7 bg-[#F4D9DC]/50 p-3 border border-[#C5A36A]/50">
               <img
-                src="/to-kiara-rohan-jaipur-wedding/images/jaipur-jharokha.jpg"
+                src="/to-kiara-rohan-jaipur-wedding/images/jaipur-jharokha.webp"
                 alt="Jaipur sandstone jharokha window"
                 loading="lazy"
                 className="w-full aspect-[4/5] object-cover"
@@ -59,7 +59,7 @@ export default function JaipurCityscape() {
             </div>
             <div className="col-span-5 bg-[#B8C9A8]/45 p-3 border border-[#71866A]/45">
               <img
-                src="/to-kiara-rohan-jaipur-wedding/images/venue-palace.jpg"
+                src="/to-kiara-rohan-jaipur-wedding/images/venue-palace.webp"
                 alt="Jaipur pink courtyard architecture"
                 loading="lazy"
                 className="w-full aspect-[3/4] object-cover"

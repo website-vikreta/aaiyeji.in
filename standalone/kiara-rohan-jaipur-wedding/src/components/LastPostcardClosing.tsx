@@ -38,7 +38,7 @@ export default function LastPostcardClosing() {
     >
       <div className="absolute inset-0">
         <img
-          src="/to-kiara-rohan-jaipur-wedding/images/jaipur-peacocks.jpg"
+          src="/to-kiara-rohan-jaipur-wedding/images/jaipur-peacocks.webp"
           alt="Jaipur palace garden closing illustration"
           loading="lazy"
           className="w-full h-full object-cover opacity-30"

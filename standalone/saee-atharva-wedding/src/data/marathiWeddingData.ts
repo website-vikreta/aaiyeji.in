@@ -72,7 +72,7 @@ export const MARATHI_RITUALS: MarathiRitual[] = [
     day: "Sat, 11 Dec",
     time: "11:00 AM",
     location: "Tulsi Angan Courtyard",
-    image: "/to-saee-atharva-wedding/images/kelvan-halad.jpg",
+    image: "/to-saee-atharva-wedding/images/kelvan-halad.webp",
     isoStart: "20271211T110000",
     isoEnd: "20271211T133000",
     description:
@@ -87,7 +87,7 @@ export const MARATHI_RITUALS: MarathiRitual[] = [
     day: "Sat, 11 Dec",
     time: "4:00 PM",
     location: "Wada Wooden Verandah",
-    image: "/to-saee-atharva-wedding/images/kelvan-halad.jpg",
+    image: "/to-saee-atharva-wedding/images/kelvan-halad.webp",
     isoStart: "20271211T160000",
     isoEnd: "20271211T183000",
     description:
@@ -102,7 +102,7 @@ export const MARATHI_RITUALS: MarathiRitual[] = [
     day: "Sat, 11 Dec",
     time: "7:30 PM",
     location: "Mulshi Courtyard Stage",
-    image: "/to-saee-atharva-wedding/images/wada-hero.jpg",
+    image: "/to-saee-atharva-wedding/images/wada-hero.webp",
     isoStart: "20271211T193000",
     isoEnd: "20271211T233000",
     description:
@@ -117,7 +117,7 @@ export const MARATHI_RITUALS: MarathiRitual[] = [
     day: "Sun, 12 Dec",
     time: "5:00 PM (Muhurat 5:42 PM)",
     location: "Banyan Mandap",
-    image: "/to-saee-atharva-wedding/images/antarpat-lagna.jpg",
+    image: "/to-saee-atharva-wedding/images/antarpat-lagna.webp",
     isoStart: "20271212T170000",
     isoEnd: "20271212T183000",
     description:
@@ -132,7 +132,7 @@ export const MARATHI_RITUALS: MarathiRitual[] = [
     day: "Sun, 12 Dec",
     time: "6:30 PM Onwards",
     location: "Mandap & Heritage Dining Hall",
-    image: "/to-saee-atharva-wedding/images/marathi-couple.jpg",
+    image: "/to-saee-atharva-wedding/images/marathi-couple.webp",
     isoStart: "20271212T183000",
     isoEnd: "20271212T230000",
     description:

@@ -32,7 +32,7 @@ export default function VenueSection() {
             <div className="lg:col-span-7 relative">
               <div className="relative h-[360px] sm:h-[460px] w-full temple-arch-frame overflow-hidden shadow-[0_24px_65px_rgba(0,0,0,0.45)] ring-2 ring-[#FBBF24]/50">
                 <Image
-                  src="/to-meera-karthik-wedding/images/venue-courtyard.jpg"
+                  src="/to-meera-karthik-wedding/images/venue-courtyard.webp"
                   alt="Dakshin Heritage Courtyard with teak pillars and kolam"
                   fill
                   sizes="(max-width: 1024px) 100vw, 60vw"

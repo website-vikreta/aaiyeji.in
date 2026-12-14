@@ -23,7 +23,7 @@ export default function CoupleSection() {
             <div className="relative w-full max-w-[420px] p-3 bg-[#401313] border border-[#C9A45C]/50 shadow-[0_28px_65px_-16px_rgba(0,0,0,0.8)]">
               <div className="overflow-hidden aspect-[3/4] relative">
                 <img
-                  src="/to-aarohi-arjun-wedding/images/palace-couple.jpg"
+                  src="/to-aarohi-arjun-wedding/images/palace-couple.webp"
                   alt="Aarohi and Arjun on the royal palace staircase"
                   loading="lazy"
                   className="w-full h-full object-cover object-top"

@@ -67,7 +67,7 @@ export const EXPEDITION_DATA = {
       date: 'October 2023',
       title: 'Two Cups of Masala Chai',
       note: '“A five-minute coffee turned into three hours of stories, shared playlists, and a wax-sealed promise to meet again.”',
-      image: '/to-kiara-rohan-jaipur-wedding/images/story-letters.jpg',
+      image: '/to-kiara-rohan-jaipur-wedding/images/story-letters.webp',
       imageAlt: 'Two brass cups of tea beside a wax-sealed letter',
       rotation: '-rotate-2',
     },
@@ -78,7 +78,7 @@ export const EXPEDITION_DATA = {
       date: 'March 2025',
       title: 'Springtime in the Pink City',
       note: '“Walking through sandstone courtyards with blush blooms in hand—we knew right then this city held our forever.”',
-      image: '/to-kiara-rohan-jaipur-wedding/images/story-bouquet.jpg',
+      image: '/to-kiara-rohan-jaipur-wedding/images/story-bouquet.webp',
       imageAlt: 'Blush rose and sage eucalyptus bouquet',
       rotation: 'rotate-2',
     },
@@ -89,7 +89,7 @@ export const EXPEDITION_DATA = {
       date: 'February 2027',
       title: 'Garlands of Crimson & Jasmine',
       note: '“Now we gather our dearest people for four days of music, marigolds, and magic.”',
-      image: '/to-kiara-rohan-jaipur-wedding/images/story-varmala.jpg',
+      image: '/to-kiara-rohan-jaipur-wedding/images/story-varmala.webp',
       imageAlt: 'Crimson rose and jasmine wedding varmala garlands',
       rotation: '-rotate-1',
     },
@@ -108,7 +108,7 @@ export const EXPEDITION_DATA = {
       dressCode: 'Jaipuri Green & Botanical Prints',
       description:
         'A lush botanical afternoon of intricate henna, folk melodies, and rose-water refreshments under sage canopies.',
-      image: '/to-kiara-rohan-jaipur-wedding/images/event-mehendi.jpg',
+      image: '/to-kiara-rohan-jaipur-wedding/images/event-mehendi.webp',
       mapX: 16,
       mapY: 62,
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Rambagh+Jaipur+Rajasthan',
@@ -127,7 +127,7 @@ export const EXPEDITION_DATA = {
       dressCode: 'Warm Ivory & Marigold Yellow',
       description:
         'Sunlit sandstone arches, cascading marigold strings, turmeric blessings, and joyful morning laughter.',
-      image: '/to-kiara-rohan-jaipur-wedding/images/event-haldi.jpg',
+      image: '/to-kiara-rohan-jaipur-wedding/images/event-haldi.webp',
       mapX: 36,
       mapY: 32,
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Amer+Road+Jaipur+Rajasthan',
@@ -146,7 +146,7 @@ export const EXPEDITION_DATA = {
       dressCode: 'Dusty Rose & Deep Forest',
       description:
         'An electric evening of vintage Bollywood rhythms, glowing brass lanterns, and dancing beneath the desert stars.',
-      image: '/to-kiara-rohan-jaipur-wedding/images/event-sangeet.jpg',
+      image: '/to-kiara-rohan-jaipur-wedding/images/event-sangeet.webp',
       mapX: 56,
       mapY: 68,
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Civil+Lines+Jaipur+Rajasthan',
@@ -165,7 +165,7 @@ export const EXPEDITION_DATA = {
       dressCode: 'Traditional Royal Rajasthani',
       description:
         'Sacred pheras at twilight inside Jaipur’s iconic pink sandstone courtyard, surrounded by roses and candlelight.',
-      image: '/to-kiara-rohan-jaipur-wedding/images/event-wedding.jpg',
+      image: '/to-kiara-rohan-jaipur-wedding/images/event-wedding.webp',
       mapX: 74,
       mapY: 36,
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=City+Palace+Jaipur+Rajasthan',
@@ -184,7 +184,7 @@ export const EXPEDITION_DATA = {
       dressCode: 'Blush Pink & Antique Gold Elegance',
       description:
         'Our grand finale supper beside lotus fountains with live sitar-jazz, toasts, and a final dance.',
-      image: '/to-kiara-rohan-jaipur-wedding/images/event-reception.jpg',
+      image: '/to-kiara-rohan-jaipur-wedding/images/event-reception.webp',
       mapX: 89,
       mapY: 60,
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Rambagh+Palace+Jaipur+Rajasthan',
@@ -208,7 +208,7 @@ export const EXPEDITION_DATA = {
     {
       id: 'f1',
       timecode: '00:12:08',
-      src: '/to-kiara-rohan-jaipur-wedding/images/venue-palace.jpg',
+      src: '/to-kiara-rohan-jaipur-wedding/images/venue-palace.webp',
       alt: 'Jaipur palace courtyard at sunset',
       subtitle: '“Scene I — The sun dips behind sandstone domes.”',
       size: 'wide',
@@ -216,7 +216,7 @@ export const EXPEDITION_DATA = {
     {
       id: 'f2',
       timecode: '00:24:19',
-      src: '/to-kiara-rohan-jaipur-wedding/images/story-bouquet.jpg',
+      src: '/to-kiara-rohan-jaipur-wedding/images/story-bouquet.webp',
       alt: 'Blush roses and sage eucalyptus',
       subtitle: '“Blush petals & morning dew.”',
       size: 'tall',
@@ -224,7 +224,7 @@ export const EXPEDITION_DATA = {
     {
       id: 'f3',
       timecode: '00:41:55',
-      src: '/to-kiara-rohan-jaipur-wedding/images/event-mehendi.jpg',
+      src: '/to-kiara-rohan-jaipur-wedding/images/event-mehendi.webp',
       alt: 'Botanical courtyard',
       subtitle: '“Afternoon songs in the garden.”',
       size: 'medium',
@@ -232,7 +232,7 @@ export const EXPEDITION_DATA = {
     {
       id: 'f4',
       timecode: '01:03:11',
-      src: '/to-kiara-rohan-jaipur-wedding/images/jaipur-peacocks.jpg',
+      src: '/to-kiara-rohan-jaipur-wedding/images/jaipur-peacocks.webp',
       alt: 'Peacocks beside a lotus fountain',
       subtitle: '“Two peacocks by the lotus pool.”',
       size: 'wide',
@@ -240,7 +240,7 @@ export const EXPEDITION_DATA = {
     {
       id: 'f5',
       timecode: '01:18:40',
-      src: '/to-kiara-rohan-jaipur-wedding/images/event-wedding.jpg',
+      src: '/to-kiara-rohan-jaipur-wedding/images/event-wedding.webp',
       alt: 'Floral wedding mandap',
       subtitle: '“Sacred promises under roses.”',
       size: 'tall',
@@ -248,7 +248,7 @@ export const EXPEDITION_DATA = {
     {
       id: 'f6',
       timecode: '01:32:04',
-      src: '/to-kiara-rohan-jaipur-wedding/images/story-letters.jpg',
+      src: '/to-kiara-rohan-jaipur-wedding/images/story-letters.webp',
       alt: 'Brass tea cups and sealed letter',
       subtitle: '“Still warm from our first conversation.”',
       size: 'medium',

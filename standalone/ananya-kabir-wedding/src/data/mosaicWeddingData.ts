@@ -117,7 +117,7 @@ export const CELEBRATIONS: CelebrationEvent[] = [
     details:
       "Warm kahwa counters, hand-painted bangle artisans, and unhurried portraits beneath the blue jharokhas.",
     moodKey: "peacock",
-    image: "/to-ananya-kabir-wedding/images/ceremony-mehendi.jpg",
+    image: "/to-ananya-kabir-wedding/images/ceremony-mehendi.webp",
     imageAlt: "Ananya and Kabir family Mehendi gathering in Jaipur garden",
   },
   {
@@ -140,7 +140,7 @@ export const CELEBRATIONS: CelebrationEvent[] = [
     details:
       "Winter velvet shawls will be draped at every seat around heated copper sigris.",
     moodKey: "sapphire",
-    image: "/to-ananya-kabir-wedding/images/ceremony-sangeet.jpg",
+    image: "/to-ananya-kabir-wedding/images/ceremony-sangeet.webp",
     imageAlt: "Evening Sangeet celebration under illuminated palace domes",
   },
   {
@@ -163,7 +163,7 @@ export const CELEBRATIONS: CelebrationEvent[] = [
     details:
       "Followed by a seated Rajasthani & Bengali heritage lunch in the sunlit pergola.",
     moodKey: "limestone",
-    image: "/to-ananya-kabir-wedding/images/ceremony-haldi.jpg",
+    image: "/to-ananya-kabir-wedding/images/ceremony-haldi.webp",
     imageAlt: "Sunlit Haldi ritual with marigold petals and brass vessels",
   },
   {
@@ -186,7 +186,7 @@ export const CELEBRATIONS: CelebrationEvent[] = [
     details:
       "Followed immediately by the royal family feast in the Inner Courtyard under starlit skies.",
     moodKey: "bronze",
-    image: "/to-ananya-kabir-wedding/images/mandap-candlelight.jpg",
+    image: "/to-ananya-kabir-wedding/images/mandap-candlelight.webp",
     imageAlt: "Candlelit pheras mandap inside sandstone Jaipur baradari",
   },
 ];
@@ -197,7 +197,7 @@ export const STORY_CHAPTERS = [
     heading: "A shared table over old architectural sketches",
     caption:
       "Both Ananya and Kabir arrived separately at a winter conservation talk in Jaipur — and spent three hours arguing politely over the best tea stall near Hawa Mahal.",
-    image: "/to-ananya-kabir-wedding/images/couple-veranda.jpg",
+    image: "/to-ananya-kabir-wedding/images/couple-veranda.webp",
     imageAlt: "Ananya and Kabir smiling together in a sunlit limestone veranda",
   },
   {
@@ -205,7 +205,7 @@ export const STORY_CHAPTERS = [
     heading: "Two cities bridged by midnight calls & family kitchens",
     caption:
       "From Durga Pujo pandals with the Sens to Diwali card nights with the Varmas, our two homes grew into one long before we picked a date.",
-    image: "/to-ananya-kabir-wedding/images/couple-twilight-hero.jpg",
+    image: "/to-ananya-kabir-wedding/images/couple-twilight-hero.webp",
     imageAlt: "Ananya and Kabir dressed for evening festivities in an indigo mosaic arch",
   },
   {
@@ -213,7 +213,7 @@ export const STORY_CHAPTERS = [
     heading: "Returning where it started — beneath Amber’s arches",
     caption:
       "We wanted our wedding to feel like walking into our families’ favorite candlelit courtyard: unhurried, deeply traditional, and glowing with loved ones.",
-    image: "/to-ananya-kabir-wedding/images/mandap-candlelight.jpg",
+    image: "/to-ananya-kabir-wedding/images/mandap-candlelight.webp",
     imageAlt: "Amber Baradari mandap lit by hundreds of brass diyas at dusk",
   },
 ];

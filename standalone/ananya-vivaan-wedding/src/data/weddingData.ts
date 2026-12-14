@@ -138,27 +138,27 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
 
 export const GALLERY_ITEMS = [
   {
-    src: "/to-ananya-vivaan-wedding/images/couple-portrait.jpg",
+    src: "/to-ananya-vivaan-wedding/images/couple-portrait.webp",
     title: "Ananya & Vivaan",
     caption: "Golden hour beneath the blush rose pergola",
   },
   {
-    src: "/to-ananya-vivaan-wedding/images/hero-palace.jpg",
+    src: "/to-ananya-vivaan-wedding/images/hero-palace.webp",
     title: "The Royal Welcome",
     caption: "Candlelit sandstone archway adorned with mogra & roses",
   },
   {
-    src: "/to-ananya-vivaan-wedding/images/floral-courtyard.jpg",
+    src: "/to-ananya-vivaan-wedding/images/floral-courtyard.webp",
     title: "Courtyard of Blooms",
     caption: "Marigold curtains & brass urlis awaiting the Haldi",
   },
   {
-    src: "/to-ananya-vivaan-wedding/images/wedding-details.jpg",
+    src: "/to-ananya-vivaan-wedding/images/wedding-details.webp",
     title: "Sacred Traditions",
     caption: "Sindoor, mogra buds, brass diya & heirloom brocade",
   },
   {
-    src: "/to-ananya-vivaan-wedding/images/venue-palace.jpg",
+    src: "/to-ananya-vivaan-wedding/images/venue-palace.webp",
     title: "Twilight at the Mandap",
     caption: "Floating petals and heritage reflections in Udaipur",
   },
