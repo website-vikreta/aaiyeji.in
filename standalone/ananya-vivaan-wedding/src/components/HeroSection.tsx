@@ -132,7 +132,7 @@ export default function HeroSection({ guestName }: { guestName: string }) {
                 <div className="relative overflow-hidden rounded-t-[220px] rounded-b-3xl border-2 border-gold/80 bg-ivory/95 p-3 shadow-[0_28px_80px_rgba(0,0,0,0.55)]">
                   <div className="relative overflow-hidden rounded-t-[208px] rounded-b-2xl aspect-[3/4]">
                     <Image
-                      src="/to-ananya-vivaan-wedding/images/hero-palace.webp"
+                      src="/to-ananya-vivaan-wedding/images/hero-palace.jpg"
                       alt="Candlelit Rajasthani sandstone palace archway decorated with blush roses and mogra garlands"
                       fill
                       priority

@@ -297,7 +297,7 @@ export function NocturneInvite({
                 >
                   <div className="relative h-full w-full overflow-hidden mehrab-arch-frame">
                     <Image
-                      src="/to-ananya-kabir-wedding/images/couple-twilight-hero.webp"
+                      src="/to-ananya-kabir-wedding/images/couple-twilight-hero.jpg"
                       alt="Ananya Sen and Kabir Varma in a twilight Jaipur courtyard"
                       fill
                       priority
@@ -408,7 +408,7 @@ export function NocturneInvite({
               <div className="relative aspect-[4/3] w-full overflow-hidden border border-[#E09C5C]/45 p-2">
                 <div className="relative h-full w-full overflow-hidden">
                   <Image
-                    src="/to-ananya-kabir-wedding/images/venue-baradari.webp"
+                    src="/to-ananya-kabir-wedding/images/venue-baradari.jpg"
                     alt="The Amber Baradari and sandstone courtyard palace in Jaipur"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"

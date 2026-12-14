@@ -37,7 +37,7 @@ export default function EnvelopeOpener({ onOpened }: Props) {
       {/* Subtle painted marigold backdrop peeking behind parted curtains */}
       <div className="absolute inset-0 bg-[#F6E5CC]">
         <Image
-          src="/to-swanandi-aarav-wedding/images/01-envelope-scene.webp"
+          src="/to-swanandi-aarav-wedding/images/01-envelope-scene.jpg"
           alt="Marigold and jasmine wedding floral artwork"
           fill
           priority

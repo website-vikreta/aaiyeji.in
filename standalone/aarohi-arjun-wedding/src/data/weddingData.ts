@@ -82,7 +82,7 @@ export const WEDDING_DATA = {
       description:
         'An intimate afternoon of henna artistry, folk melodies, rose-petal urlis, and warm palace hospitality.',
       attire: 'Heritage Greens & Antique Gold',
-      illustration: '/to-aarohi-arjun-wedding/images/event-mehendi.webp',
+      illustration: '/to-aarohi-arjun-wedding/images/event-mehendi.jpg',
       mapsQuery: 'https://www.google.com/maps/search/?api=1&query=The+Royal+Courtyard+Jaipur+Rajasthan',
       isoStart: '20261009T160000',
       isoEnd: '20261009T200000',
@@ -98,7 +98,7 @@ export const WEDDING_DATA = {
       description:
         'Morning sunlight filtering through sandstone jharokhas, cascading marigolds, and sacred turmeric blessings.',
       attire: 'Marigold Yellow & Ivory',
-      illustration: '/to-aarohi-arjun-wedding/images/event-haldi.webp',
+      illustration: '/to-aarohi-arjun-wedding/images/event-haldi.jpg',
       mapsQuery: 'https://www.google.com/maps/search/?api=1&query=The+Palace+Garden+Jaipur+Rajasthan',
       isoStart: '20261010T110000',
       isoEnd: '20261010T140000',
@@ -114,7 +114,7 @@ export const WEDDING_DATA = {
       description:
         'An enchanted evening under crystal chandeliers with classical rhythms, family performances, and candlelight.',
       attire: 'Deep Burgundy & Champagne Gold',
-      illustration: '/to-aarohi-arjun-wedding/images/event-sangeet.webp',
+      illustration: '/to-aarohi-arjun-wedding/images/event-sangeet.jpg',
       mapsQuery: 'https://www.google.com/maps/search/?api=1&query=The+Grand+Ballroom+Jaipur+Rajasthan',
       isoStart: '20261010T190000',
       isoEnd: '20261010T233000',
@@ -130,7 +130,7 @@ export const WEDDING_DATA = {
       description:
         'Sacred Vedic vows beneath a carved gold and crimson-rose mandap as two families become one.',
       attire: 'Traditional Royal Indian',
-      illustration: '/to-aarohi-arjun-wedding/images/event-wedding.webp',
+      illustration: '/to-aarohi-arjun-wedding/images/event-wedding.jpg',
       mapsQuery: 'https://www.google.com/maps/search/?api=1&query=The+Royal+Palace+Jaipur+Rajasthan',
       isoStart: '20261011T190000',
       isoEnd: '20261011T233000',
@@ -146,7 +146,7 @@ export const WEDDING_DATA = {
       description:
         'A regal banquet celebrating the newlyweds amidst warm candlelight, music, and timeless heritage.',
       attire: 'Evening Regal Formal',
-      illustration: '/to-aarohi-arjun-wedding/images/event-reception.webp',
+      illustration: '/to-aarohi-arjun-wedding/images/event-reception.jpg',
       mapsQuery: 'https://www.google.com/maps/search/?api=1&query=The+Grand+Palace+Jaipur+Rajasthan',
       isoStart: '20261012T200000',
       isoEnd: '20261012T235900',

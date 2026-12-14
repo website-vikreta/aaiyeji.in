@@ -35,7 +35,7 @@ export default function StorySection() {
               />
               <div className="relative h-[420px] sm:h-[500px] w-full temple-arch-frame overflow-hidden shadow-[0_24px_60px_rgba(127,29,29,0.22)]">
                 <Image
-                  src="/to-meera-karthik-wedding/images/couple-jaimala.webp"
+                  src="/to-meera-karthik-wedding/images/couple-jaimala.jpg"
                   alt="Meera and Karthik laughing while exchanging jasmine and rose garlands"
                   fill
                   sizes="(max-width: 1024px) 100vw, 448px"

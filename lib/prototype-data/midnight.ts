@@ -117,7 +117,7 @@ export const CELEBRATIONS: CelebrationEvent[] = [
     details:
       "Warm kahwa counters, hand-painted bangle artisans, and unhurried portraits beneath the blue jharokhas.",
     moodKey: "peacock",
-    image: "/images/ceremony-mehendi.webp",
+    image: "/images/ceremony-mehendi.jpg",
     imageAlt: "Ananya and Kabir family Mehendi gathering in Jaipur garden",
   },
   {
@@ -140,7 +140,7 @@ export const CELEBRATIONS: CelebrationEvent[] = [
     details:
       "Winter velvet shawls will be draped at every seat around heated copper sigris.",
     moodKey: "sapphire",
-    image: "/images/ceremony-sangeet.webp",
+    image: "/images/ceremony-sangeet.jpg",
     imageAlt: "Evening Sangeet celebration under illuminated palace domes",
   },
   {
@@ -163,7 +163,7 @@ export const CELEBRATIONS: CelebrationEvent[] = [
     details:
       "Followed by a seated Rajasthani & Bengali heritage lunch in the sunlit pergola.",
     moodKey: "limestone",
-    image: "/images/ceremony-haldi.webp",
+    image: "/images/ceremony-haldi.jpg",
     imageAlt: "Sunlit Haldi ritual with marigold petals and brass vessels",
   },
   {
@@ -186,7 +186,7 @@ export const CELEBRATIONS: CelebrationEvent[] = [
     details:
       "Followed immediately by the royal family feast in the Inner Courtyard under starlit skies.",
     moodKey: "bronze",
-    image: "/images/mandap-candlelight.webp",
+    image: "/images/mandap-candlelight.jpg",
     imageAlt: "Candlelit pheras mandap inside sandstone Jaipur baradari",
   },
 ];
@@ -197,7 +197,7 @@ export const STORY_CHAPTERS = [
     heading: "A shared table over old architectural sketches",
     caption:
       "Both Ananya and Kabir arrived separately at a winter conservation talk in Jaipur — and spent three hours arguing politely over the best tea stall near Hawa Mahal.",
-    image: "/images/couple-veranda.webp",
+    image: "/images/couple-veranda.jpg",
     imageAlt: "Ananya and Kabir smiling together in a sunlit limestone veranda",
   },
   {
@@ -205,7 +205,7 @@ export const STORY_CHAPTERS = [
     heading: "Two cities bridged by midnight calls & family kitchens",
     caption:
       "From Durga Pujo pandals with the Sens to Diwali card nights with the Varmas, our two homes grew into one long before we picked a date.",
-    image: "/images/couple-twilight-hero.webp",
+    image: "/images/couple-twilight-hero.jpg",
     imageAlt: "Ananya and Kabir dressed for evening festivities in an indigo mosaic arch",
   },
   {
@@ -213,7 +213,7 @@ export const STORY_CHAPTERS = [
     heading: "Returning where it started — beneath Amber’s arches",
     caption:
       "We wanted our wedding to feel like walking into our families’ favorite candlelit courtyard: unhurried, deeply traditional, and glowing with loved ones.",
-    image: "/images/mandap-candlelight.webp",
+    image: "/images/mandap-candlelight.jpg",
     imageAlt: "Amber Baradari mandap lit by hundreds of brass diyas at dusk",
   },
 ];

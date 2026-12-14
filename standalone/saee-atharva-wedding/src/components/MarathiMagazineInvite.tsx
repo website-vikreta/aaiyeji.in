@@ -250,7 +250,7 @@ export default function MarathiMagazineInvite({
               <div className="scallop-medallion relative h-full w-full bg-zari-amber p-2.5">
                 <div className="scallop-medallion relative h-full w-full overflow-hidden">
                   <Image
-                    src="/to-saee-atharva-wedding/images/wada-hero.webp"
+                    src="/to-saee-atharva-wedding/images/wada-hero.jpg"
                     alt="Carved Maharashtrian heritage Wada decorated with mogra and marigolds"
                     fill
                     priority
@@ -265,7 +265,7 @@ export default function MarathiMagazineInvite({
             <div className="-mt-10 sm:mt-14 sm:-ml-16 relative h-56 w-56 sm:h-72 sm:w-72 shrink-0 rounded-full border-4 border-honey-ivory bg-mango-mist p-2 shadow-[0_22px_50px_rgba(50,22,24,0.22)]">
               <div className="relative h-full w-full overflow-hidden rounded-full border-2 border-zari-amber/80">
                 <Image
-                  src="/to-saee-atharva-wedding/images/marathi-couple.webp"
+                  src="/to-saee-atharva-wedding/images/marathi-couple.jpg"
                   alt="Saee and Atharva in traditional Marathi wedding attire"
                   fill
                   sizes="288px"

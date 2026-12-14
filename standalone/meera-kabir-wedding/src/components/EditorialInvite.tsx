@@ -283,7 +283,7 @@ export default function EditorialInvite({ guestName }: { guestName: string }) {
                 <JharokhaArchFrame>
                   <div className="relative aspect-[3/4] w-full">
                     <Image
-                      src="/to-meera-kabir-wedding/images/jodhpur-hero.webp"
+                      src="/to-meera-kabir-wedding/images/jodhpur-hero.jpg"
                       alt="Sandstone haveli archway with bougainvillea in Jodhpur"
                       fill
                       priority
@@ -500,7 +500,7 @@ export default function EditorialInvite({ guestName }: { guestName: string }) {
               <div className="relative rounded-t-[110px] rounded-b-3xl border border-honey-gold/65 bg-blush-silk p-3">
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-[98px] rounded-b-2xl">
                   <Image
-                    src="/to-meera-kabir-wedding/images/jodhpur-table.webp"
+                    src="/to-meera-kabir-wedding/images/jodhpur-table.jpg"
                     alt="Courtyard dining table at Umaid Heritage Haveli"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
