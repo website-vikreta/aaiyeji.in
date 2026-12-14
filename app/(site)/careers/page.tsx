@@ -1,27 +1,28 @@
-import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Nav } from "@/components/site/sections/nav";
 import { Footer } from "@/components/site/sections/footer";
 import { EnquiryDialog } from "@/components/site/enquiry-dialog";
 import { BackToTop } from "@/components/site/back-to-top";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
-import { CareerList } from "@/components/site/careers/career-list";
-import { Reveal } from "@/components/site/reveal";
+import { Container } from "@/components/ui/container";
+import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { careers } from "@/lib/careers";
-import { email, whatsappHref } from "@/lib/site";
-import { hasEmail, hasWhatsApp } from "@/lib/site-config";
+import { email } from "@/lib/site";
+import { hasEmail } from "@/lib/site-config";
 import { pageMetadata, graph, webPageNode, breadcrumbNode } from "@/lib/seo";
 
 const path = "/careers";
-const title = "Careers at Aaiyeji | Open Roles & Internships";
+const title = "Careers at Aaiyeji | Internships and Open Roles";
 const description =
-  "Explore careers at Aaiyeji, including a Social Media Growth Intern role in Instagram content, trend research and audience growth. Flexible, remote-friendly internships.";
+  "Open roles and internships at Aaiyeji, a digital invitation studio. Remote-friendly roles for students and freshers.";
 
 export const metadata = pageMetadata({
   title,
   description,
   path,
-  keywords: ["Aaiyeji careers", "Aaiyeji internship", "social media internship", "Instagram internship India", "digital marketing internship"],
+  keywords: ["Aaiyeji careers", "Aaiyeji internship", "social media internship", "remote internship India"],
   absoluteTitle: true,
 });
 
@@ -43,78 +44,70 @@ export default function CareersPage() {
         <SmoothScroll />
         <Nav base="/" />
         <main id="main">
-          <section className="relative overflow-hidden px-5 pb-12 pt-28 sm:pb-14 sm:pt-36">
-            <div className="mx-auto max-w-6xl">
-              <div className="grid gap-8 border-b border-line pb-10 md:grid-cols-[1fr_0.85fr] md:items-end md:gap-16">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-coral">Careers at Aaiyeji</p>
-                  <h1 className="mt-4 font-display text-[4rem] font-medium leading-[0.9] tracking-[-0.055em] text-ink sm:text-7xl lg:text-[7rem]">
-                    Careers
-                  </h1>
-                </div>
-                <p className="max-w-md text-[15px] leading-relaxed text-ink-soft sm:text-lg">
-                  We&apos;re a small, hands-on studio building digital invitations that families keep. If you care about craft, culture and the internet &mdash; and want your work to be seen &mdash; you&apos;ll feel at home here.
+          <section>
+            <Container className="pb-4 pt-28 sm:pt-36">
+              <Breadcrumbs crumbs={crumbs} />
+              <div className="mx-auto mt-8 max-w-2xl text-center">
+                <h1 className="font-display text-[2.5rem] font-medium leading-[1.02] tracking-[-0.04em] text-ink sm:text-5xl lg:text-[4rem]">
+                  Work with us
+                </h1>
+                <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-ink/75 sm:text-lg">
+                  We are a small team making digital invitations for weddings and family celebrations. Here are the roles open right now.
                 </p>
               </div>
-            </div>
+            </Container>
           </section>
 
-          <section aria-labelledby="open-roles-title" className="px-5 pb-20 pt-10 sm:pb-28 sm:pt-14">
-            <div className="mx-auto max-w-6xl">
-              <Reveal>
-                <div data-reveal className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-                  <h2 id="open-roles-title" className="font-display text-4xl font-medium tracking-[-0.03em] sm:text-5xl">
-                    Open Roles
-                  </h2>
-                  <p className="max-w-md text-sm leading-relaxed text-ink-soft sm:text-right">
-                    All roles are flexible and available in hybrid and remote formats.
-                  </p>
-                </div>
-              </Reveal>
+          <section aria-labelledby="open-roles" className="pb-20 pt-10 sm:pb-28 sm:pt-14">
+            <Container className="max-w-3xl">
+              <h2 id="open-roles" className="sr-only">
+                Open roles
+              </h2>
 
-              <div className="mt-8">
-                <CareerList
-                  roles={careers}
-                  aside={
-                    (hasEmail || hasWhatsApp) && (
-                      <div className="flex h-full flex-col justify-between rounded-[1.75rem] bg-plum p-6 text-white sm:p-8">
-                        <div>
-                          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-marigold">Open application</p>
-                          <h3 className="mt-4 font-display text-3xl font-medium leading-[1.08] tracking-[-0.03em] sm:text-4xl">
-                            Nothing fits yet?
+              {careers.length > 0 ? (
+                <ul className="space-y-4">
+                  {careers.map((role) => (
+                    <li key={role.slug}>
+                      <Link
+                        href={`/careers/${role.slug}`}
+                        className="group block rounded-3xl border border-line bg-paper p-6 transition-[border-color,box-shadow] duration-300 hover:border-wine/40 hover:shadow-[0_24px_48px_-32px_rgb(59_26_40/0.45)] sm:p-8"
+                      >
+                        <div className="flex items-start justify-between gap-4">
+                          <h3 className="font-display text-2xl font-medium tracking-[-0.02em] text-ink sm:text-3xl">
+                            {role.title}
                           </h3>
-                          <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/75">
-                            We&apos;re always happy to meet people who care about the details. Say hello &mdash; we read everything.
-                          </p>
+                          <ArrowUpRight
+                            className="mt-1 size-5 shrink-0 text-ink-soft transition-[translate,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-wine"
+                            aria-hidden="true"
+                          />
                         </div>
-                        <div className="mt-8 flex flex-wrap gap-3">
-                          {hasEmail && (
-                            <a
-                              href={`mailto:${email}`}
-                              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-ink"
-                            >
-                              Email us
-                              <ArrowRight className="size-4" aria-hidden="true" />
-                            </a>
-                          )}
-                          {hasWhatsApp && (
-                            <a
-                              href={whatsappHref("Hi Aaiyeji! I'd like to talk about a career at Aaiyeji.")}
-                              target="_blank"
-                              rel="noopener"
-                              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-cream px-5 text-sm font-semibold text-ink transition-colors duration-300 hover:bg-marigold"
-                            >
-                              WhatsApp us
-                              <ArrowRight className="size-4" aria-hidden="true" />
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    )
-                  }
-                />
-              </div>
-            </div>
+                        <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{role.summary}</p>
+                        <ul className="mt-5 flex flex-wrap gap-2 text-xs font-medium text-ink/80">
+                          {[role.type, role.duration, role.location, role.stipend].map((item) => (
+                            <li key={item} className="rounded-full bg-cream px-3 py-1.5">
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="rounded-3xl border border-line bg-paper px-6 py-10 text-center text-ink-soft">
+                  No open roles right now. Check back soon.
+                </p>
+              )}
+
+              {hasEmail && (
+                <p className="mt-10 text-center text-sm text-ink-soft">
+                  Don&apos;t see a role for you? Write to us at{" "}
+                  <a href={`mailto:${email}`} className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-wine">
+                    {email}
+                  </a>
+                </p>
+              )}
+            </Container>
           </section>
         </main>
         <Footer base="/" />
