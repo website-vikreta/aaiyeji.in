@@ -2,7 +2,7 @@
  * The public demo library - every invitation experience Aaiyeji can show.
  * Template demos come from lib/invitation-demos.ts; the Rutika & Abhishek
  * site is the real client build served at /to-rutika-abhishek-wedding.
- * The thirteen demo invitations are standalone apps (standalone/{slug}), built
+ * The forty-three demo invitations are standalone apps (standalone/{slug}), built
  * into public/to-{slug} and served by the rewrites in next.config.ts.
  */
 
@@ -83,7 +83,7 @@ export const rutikaSite = {
   features: ["Marathi + English", "Envelope reveal", "Venue map", "Background music"],
 };
 
-/** Compact list used by the footer and the demo index. */
+/** Every demo link; /demo and the sitemap use the full library. */
 export const allDemoLinks = [
   ...templateDemoSites.map((demo) => ({
     label: demo.styleName,
@@ -101,3 +101,6 @@ export const allDemoLinks = [
     note: demo.couple,
   })),
 ];
+
+/** Featured and newest demos, keeping the footer compact; /demo lists all. */
+export const footerDemoLinks = [...allDemoLinks.slice(0, 4), ...allDemoLinks.slice(-4)];

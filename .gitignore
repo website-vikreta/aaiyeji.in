@@ -39,6 +39,7 @@ graphify-out/
 
 # generated /en aliases for single-page invites (see next.config.ts)
 /public/to-*/en/index.html
+!/public/to-aditya-sayali-wedding/en/index.html
 /public/preview/to-*/en/index.html
 
 # standalone invite apps (built output is committed in public/)
@@ -47,3 +48,6 @@ graphify-out/
 /standalone/*/node_modules/
 /standalone/*/.turbo/
 /standalone/*/data/
+# ...except this invitation keeps its editable content source there.
+!/standalone/aarav-tanvi-wedding/data/
+!/standalone/aarav-tanvi-wedding/data/**

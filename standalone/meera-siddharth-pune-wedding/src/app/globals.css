@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+:root {
+  --peshwa-forest: #102d25;
+  --peshwa-forest-deep: #091c17;
+  --peshwa-plum: #24162d;
+  --peshwa-plum-mid: #1d1427;
+  --peshwa-parchment: #f1e8d9;
+  --peshwa-parchment-warm: #eadcc6;
+  --peshwa-gold: #c5a36a;
+  --peshwa-gold-light: #e2c58f;
+  --peshwa-rose: #c9a3a7;
+  --peshwa-emerald: #3c5147;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--peshwa-forest);
+  color: var(--peshwa-parchment);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--peshwa-forest);
+  color: var(--peshwa-parchment);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.locked {
+  overflow: hidden;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-sans-editorial {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.font-devanagari {
+  font-family: var(--font-devanagari), Georgia, serif;
+}
+
+/* Warm handmade parchment surface with delicate woven paper fiber grain */
+.parchment-surface {
+  background-color: #f1e8d9;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(197, 163, 106, 0.14), transparent 46%),
+    radial-gradient(circle at 84% 88%, rgba(201, 163, 167, 0.14), transparent 48%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(16, 45, 37, 0.015) 0px,
+      rgba(16, 45, 37, 0.015) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(197, 163, 106, 0.018) 0px,
+      rgba(197, 163, 106, 0.018) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+  color: #102d25;
+}
+
+/* Tactile crimson-plum wax seal */
+.wax-seal {
+  background: radial-gradient(circle at 35% 30%, #7b2747, #4c142a 58%, #24162d);
+  box-shadow:
+    0 10px 26px rgba(16, 45, 37, 0.55),
+    0 0 0 1px rgba(197, 163, 106, 0.5),
+    inset 0 2px 6px rgba(241, 232, 217, 0.3);
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(42px, 108vh, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fireflyPulse {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.25);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4.8s ease-in-out infinite;
+}
+
+.animate-petal {
+  animation: petalDrift var(--petal-duration, 16s) linear infinite;
+  animation-delay: var(--petal-delay, 0s);
+}
+
+.animate-firefly {
+  animation: fireflyPulse var(--pulse-duration, 4s) ease-in-out infinite;
+  animation-delay: var(--pulse-delay, 0s);
+}
+
+/* Subtle section reveal */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-gentle,
+  .animate-petal,
+  .animate-firefly {
+    animation: none;
+  }
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

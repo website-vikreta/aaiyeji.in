@@ -1,0 +1,525 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">An illustrated royal portrait of Aditya and Sanika</title>
+  <desc id="desc">A hand-illustrated bride and groom in ivory and deep crimson wedding attire, framed by a gold Mughal arch, marigolds and palace details in sapphire and gold.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="80" y1="20" x2="720" y2="980" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0a1634"/>
+      <stop offset="0.48" stop-color="#071027"/>
+      <stop offset="1" stop-color="#040915"/>
+    </linearGradient>
+    <radialGradient id="bgGlow" cx="0.5" cy="0.37" r="0.66">
+      <stop offset="0" stop-color="#2e4a91" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#1b2e65" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#050a18" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moon" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f7dea0" stop-opacity="0.2"/>
+      <stop offset="0.55" stop-color="#d4a64f" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#d4a64f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="archWash" x1="180" y1="120" x2="620" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#183058" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#0e1d42" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#071024" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="100" y1="60" x2="700" y2="950" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f8e7b8"/>
+      <stop offset="0.24" stop-color="#e2c27f"/>
+      <stop offset="0.52" stop-color="#b88739"/>
+      <stop offset="0.76" stop-color="#f0d391"/>
+      <stop offset="1" stop-color="#946725"/>
+    </linearGradient>
+    <linearGradient id="goldSoft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9ecc8"/>
+      <stop offset="1" stop-color="#c79a4a"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1="180" y1="520" x2="440" y2="940" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f4ead8"/>
+      <stop offset="0.52" stop-color="#eadcc2"/>
+      <stop offset="1" stop-color="#cdb692"/>
+    </linearGradient>
+    <linearGradient id="ivoryDeep" x1="220" y1="550" x2="390" y2="930" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e6d6b8"/>
+      <stop offset="1" stop-color="#b59a6d"/>
+    </linearGradient>
+    <linearGradient id="maroon" x1="220" y1="540" x2="400" y2="940" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a263a"/>
+      <stop offset="0.46" stop-color="#6d172b"/>
+      <stop offset="1" stop-color="#350913"/>
+    </linearGradient>
+    <linearGradient id="blouse" x1="410" y1="500" x2="670" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8d243a"/>
+      <stop offset="0.5" stop-color="#70182d"/>
+      <stop offset="1" stop-color="#500f21"/>
+    </linearGradient>
+    <linearGradient id="skirt" x1="400" y1="750" x2="690" y2="960" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7d1e33"/>
+      <stop offset="0.56" stop-color="#5e1124"/>
+      <stop offset="1" stop-color="#390814"/>
+    </linearGradient>
+    <linearGradient id="veil" x1="480" y1="270" x2="670" y2="940" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7b2438" stop-opacity="0.54"/>
+      <stop offset="0.55" stop-color="#5e1729" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#360a15" stop-opacity="0.58"/>
+    </linearGradient>
+    <linearGradient id="skinGroom" x1="335" y1="320" x2="410" y2="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d39b72"/>
+      <stop offset="0.52" stop-color="#b97c54"/>
+      <stop offset="1" stop-color="#8f5738"/>
+    </linearGradient>
+    <linearGradient id="skinBride" x1="450" y1="310" x2="528" y2="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e0af88"/>
+      <stop offset="0.55" stop-color="#c88e66"/>
+      <stop offset="1" stop-color="#9d6546"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="480" y1="280" x2="560" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a1d20"/>
+      <stop offset="0.55" stop-color="#191215"/>
+      <stop offset="1" stop-color="#0c090c"/>
+    </linearGradient>
+    <linearGradient id="turban" x1="310" y1="260" x2="410" y2="350" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fbf3e2"/>
+      <stop offset="0.55" stop-color="#eddcc0"/>
+      <stop offset="1" stop-color="#d2b88f"/>
+    </linearGradient>
+    <linearGradient id="turbanBand" x1="310" y1="310" x2="405" y2="345" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9e752f"/>
+      <stop offset="0.45" stop-color="#efd490"/>
+      <stop offset="1" stop-color="#a8782b"/>
+    </linearGradient>
+    <radialGradient id="ruby">
+      <stop offset="0" stop-color="#e77a73"/>
+      <stop offset="0.45" stop-color="#a92d3c"/>
+      <stop offset="1" stop-color="#5b1120"/>
+    </radialGradient>
+    <radialGradient id="pearl">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="0.45" stop-color="#f4e7ce"/>
+      <stop offset="1" stop-color="#b9a477"/>
+    </radialGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#01030b" flood-opacity="0.45"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" seed="14"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.32"/>
+      </feComponentTransfer>
+    </filter>
+    <pattern id="jaali" width="68" height="68" patternUnits="userSpaceOnUse">
+      <path d="M34 0 68 34 34 68 0 34Z" fill="none" stroke="#d8b56a" stroke-width="0.7"/>
+      <path d="M34 12 56 34 34 56 12 34Z" fill="none" stroke="#d8b56a" stroke-width="0.45"/>
+      <circle cx="34" cy="34" r="2" fill="#d8b56a"/>
+    </pattern>
+    <clipPath id="panelClip">
+      <rect x="31" y="31" width="738" height="938" rx="5"/>
+    </clipPath>
+    <clipPath id="groomBodyClip">
+      <path d="M345 494C314 504 267 512 222 542c-42 28-63 76-74 135-12 66-14 169-14 266h324c4-89 3-168-5-229-8-69-25-134-56-179-16-24-35-35-52-41Z"/>
+    </clipPath>
+    <clipPath id="brideBodyClip">
+      <path d="M478 490c-36 23-62 66-69 128-7 62-9 151-7 240l-1 78h291c3-95 2-181-6-247-9-80-32-140-72-174-31-26-67-36-98-33Z"/>
+    </clipPath>
+    <g id="marigold">
+      <circle r="10.5" fill="#9f4e24"/>
+      <g fill="#d18535">
+        <ellipse cx="0" cy="-8" rx="4.6" ry="8"/>
+        <ellipse cx="0" cy="8" rx="4.6" ry="8"/>
+        <ellipse cx="-8" cy="0" rx="8" ry="4.6"/>
+        <ellipse cx="8" cy="0" rx="8" ry="4.6"/>
+        <ellipse cx="5.6" cy="-5.6" rx="4.2" ry="7.2" transform="rotate(45 5.6 -5.6)"/>
+        <ellipse cx="-5.6" cy="5.6" rx="4.2" ry="7.2" transform="rotate(45 -5.6 5.6)"/>
+        <ellipse cx="5.6" cy="5.6" rx="7.2" ry="4.2" transform="rotate(45 5.6 5.6)"/>
+        <ellipse cx="-5.6" cy="-5.6" rx="7.2" ry="4.2" transform="rotate(45 -5.6 -5.6)"/>
+      </g>
+      <circle r="3.1" fill="#f1cf82"/>
+    </g>
+    <path id="leaf" d="M0 0C7-11 20-13 27-4 19 8 6 10 0 0Z" fill="#596544"/>
+    <path id="paisley" d="M0 0c-12-9-16-26-6-40 9-13 28-12 35 2 6 12-3 23-14 22-9-1-13-9-9-16 3-5 9-5 12-1" fill="none" stroke="#d8b56a" stroke-width="1.1" stroke-linecap="round"/>
+    <g id="cornerFlourish" fill="none" stroke="url(#gold)" stroke-linecap="round">
+      <path d="M40 126V57c0-9 8-17 17-17h69" stroke-width="1.5"/>
+      <path d="M49 120V68c0-9 7-16 16-16h55" stroke-width="0.7" opacity="0.55"/>
+      <path d="M57 88c-7-11-1-23 11-23 9 0 15 8 12 16-3 7-12 8-17 2-3-5 0-11 5-12" stroke-width="1.1"/>
+      <circle cx="62" cy="79" r="1.7" fill="#d8b56a" stroke="none"/>
+    </g>
+  </defs>
+
+  <rect width="800" height="1000" fill="#03060f"/>
+  <g clip-path="url(#panelClip)">
+    <rect x="31" y="31" width="738" height="938" fill="url(#bg)"/>
+    <rect x="31" y="31" width="738" height="938" fill="url(#bgGlow)"/>
+    <circle cx="400" cy="377" r="245" fill="url(#moon)"/>
+    <circle cx="400" cy="373" r="126" fill="none" stroke="#d8b56a" stroke-opacity="0.09" stroke-width="1"/>
+    <circle cx="400" cy="373" r="142" fill="none" stroke="#d8b56a" stroke-opacity="0.06" stroke-width="0.7" stroke-dasharray="1 9"/>
+
+    <g opacity="0.075">
+      <rect x="80" y="120" width="640" height="470" fill="url(#jaali)"/>
+    </g>
+
+    <g opacity="0.18" fill="#09132b" stroke="#d8b56a" stroke-width="0.55" stroke-opacity="0.24">
+      <path d="M65 930V800c0-38 28-70 65-74 37-4 65 30 65 67v137Z"/>
+      <path d="M607 930V795c0-36 26-67 62-72 39-5 69 28 69 67v140Z"/>
+      <path d="M83 806c12-30 34-47 60-48M620 802c11-27 30-43 54-46" fill="none"/>
+      <path d="M275 930V790c0-42 36-77 81-77s81 35 81 77v140Z" opacity="0.45"/>
+    </g>
+
+    <path d="M94 934V380c0-104 45-173 117-207 42-21 76-27 111-38 28-31 53-45 78-47 25 2 50 16 78 47 35 11 69 17 111 38 72 34 117 103 117 207v554Z" fill="url(#archWash)" stroke="url(#gold)" stroke-opacity="0.34" stroke-width="1.3"/>
+    <path d="M111 934V389c0-95 40-158 107-190 40-20 73-26 106-36 28-31 51-44 76-46 25 2 48 15 76 46 33 10 66 16 106 36 67 32 107 95 107 190v545Z" fill="none" stroke="#d8b56a" stroke-opacity="0.17" stroke-width="0.8"/>
+    <path d="M132 934V401c0-81 35-137 93-167 37-19 67-24 98-33 26-29 50-43 75-45 25 2 49 16 75 45 31 9 61 14 98 33 58 30 93 86 93 167v533Z" fill="none" stroke="#d8b56a" stroke-opacity="0.1" stroke-width="0.65" stroke-dasharray="1 8"/>
+
+    <g opacity="0.38" fill="none" stroke="#d8b56a" stroke-width="1.1" stroke-linecap="round">
+      <path d="M400 88v22M389 96l22 10M411 96l-22 10M378 110l42 12M422 110l-42 12"/>
+      <circle cx="400" cy="84" r="2.6"/>
+      <circle cx="400" cy="125" r="1.8"/>
+    </g>
+
+    <g opacity="0.5" fill="none" stroke="#f0d391" stroke-width="1.1" stroke-linecap="round">
+      <path d="M190 197c7-7 15-7 21 0 6-7 14-7 21 0"/>
+      <path d="M570 208c6-6 13-6 18 0 5-6 12-6 18 0"/>
+    </g>
+
+    <g opacity="0.55">
+      <path d="M171 173c13 52 21 111 31 174" fill="none" stroke="#b4873b" stroke-width="1.2"/>
+      <use href="#marigold" transform="translate(179 206) scale(0.72)"/>
+      <use href="#marigold" transform="translate(187 252) scale(0.58)"/>
+      <use href="#marigold" transform="translate(194 297) scale(0.7)"/>
+      <use href="#marigold" transform="translate(201 342) scale(0.55)"/>
+      <use href="#leaf" transform="translate(190 230) rotate(68) scale(0.48)"/>
+      <use href="#leaf" transform="translate(200 320) rotate(-110) scale(0.44)"/>
+      <path d="M629 174c-13 52-21 111-31 174" fill="none" stroke="#b4873b" stroke-width="1.2"/>
+      <use href="#marigold" transform="translate(620 207) scale(0.72)"/>
+      <use href="#marigold" transform="translate(612 254) scale(0.59)"/>
+      <use href="#marigold" transform="translate(605 298) scale(0.7)"/>
+      <use href="#marigold" transform="translate(598 343) scale(0.55)"/>
+      <use href="#leaf" transform="translate(610 231) rotate(-68) scale(0.48)"/>
+      <use href="#leaf" transform="translate(600 321) rotate(110) scale(0.44)"/>
+    </g>
+
+    <g opacity="0.22" fill="#f2d89b">
+      <circle cx="147" cy="438" r="1.2"/>
+      <circle cx="173" cy="485" r="0.8"/>
+      <circle cx="655" cy="450" r="1"/>
+      <circle cx="628" cy="520" r="0.8"/>
+      <circle cx="210" cy="620" r="0.9"/>
+      <circle cx="592" cy="660" r="1.1"/>
+      <circle cx="150" cy="730" r="0.8"/>
+      <circle cx="650" cy="780" r="0.9"/>
+    </g>
+
+    <!-- Groom's stole -->
+    <path d="M251 536c-20 65-42 155-65 262-18 81-30 142-35 201h79c7-75 19-160 37-244 13-60 27-126 40-203Z" fill="url(#maroon)" opacity="0.96"/>
+    <path d="M268 545c-18 62-38 144-58 239-17 75-28 133-33 189" fill="none" stroke="#d8b56a" stroke-opacity="0.72" stroke-width="2.1"/>
+    <path d="M258 548c-17 58-36 135-55 225-16 72-27 130-31 187" fill="none" stroke="#f3d998" stroke-opacity="0.22" stroke-width="0.8"/>
+    <g opacity="0.48" fill="none" stroke="#f1d590" stroke-width="0.8">
+      <path d="M240 621c10 5 14 15 12 26-10-1-16-8-16-18 0-4 1-6 4-8Z"/>
+      <path d="M220 706c10 5 14 15 12 26-10-1-16-8-16-18 0-4 1-6 4-8Z"/>
+      <path d="M200 800c10 5 14 15 12 26-10-1-16-8-16-18 0-4 1-6 4-8Z"/>
+      <circle cx="255" cy="675" r="1.2"/>
+      <circle cx="233" cy="764" r="1.2"/>
+      <circle cx="211" cy="854" r="1.2"/>
+    </g>
+
+    <!-- Groom's sherwani -->
+    <path d="M346 493c-29 10-78 18-125 49-41 27-62 76-73 134-12 66-14 170-14 268h327c4-90 3-169-5-231-8-68-25-133-55-178-16-23-35-34-55-42Z" fill="url(#ivory)" filter="url(#softShadow)"/>
+    <g clip-path="url(#groomBodyClip)">
+      <path d="M174 538c51-31 101-43 136-48l-20 70c-32 12-69 34-100 65-25 25-43 63-53 108-13 61-15 147-14 238h-39c-1-96 2-191 14-250 10-51 30-89 76-118Z" fill="#fff8e9" opacity="0.34"/>
+      <path d="M410 536c22 38 35 86 43 140 9 62 12 145 9 237l-1 32h-89c4-91 1-171-7-237-8-65-22-119-44-161Z" fill="#b49a6d" opacity="0.18"/>
+      <path d="M154 673c23-42 64-76 116-95M440 694c-17-51-47-91-87-114" fill="none" stroke="#b08f59" stroke-opacity="0.37" stroke-width="1.4"/>
+      <path d="M163 874c76-1 170-1 287 0" fill="none" stroke="#b08f59" stroke-opacity="0.24" stroke-width="1"/>
+      <g opacity="0.55" fill="none" stroke="url(#gold)" stroke-width="1">
+        <path d="M292 603c16-9 31-10 43-2 9 6 11 17 6 25-6 9-18 10-26 4-6-5-7-13-2-19 5-5 13-4 16 1"/>
+        <path d="M316 642c-7 10-8 22-3 34M305 649c-11 3-19 10-23 21M329 657c10 1 18 7 23 16"/>
+        <path d="M230 686c10-8 22-9 32-2 8 5 10 15 5 22-5 8-16 9-23 3-6-4-6-12-2-17 4-4 11-4 15 0"/>
+        <path d="M251 717c-8 10-10 21-6 32"/>
+        <circle cx="327" cy="620" r="1.4"/>
+        <circle cx="243" cy="704" r="1.3"/>
+        <circle cx="358" cy="696" r="1.2"/>
+        <circle cx="203" cy="760" r="1.1"/>
+      </g>
+      <g opacity="0.32" fill="#fff8e8">
+        <circle cx="342" cy="554" r="1.5"/>
+        <circle cx="318" cy="571" r="1"/>
+        <circle cx="366" cy="588" r="1.1"/>
+        <circle cx="286" cy="640" r="0.9"/>
+        <circle cx="215" cy="600" r="0.8"/>
+      </g>
+    </g>
+
+    <path d="M347 497c-50 16-98 36-131 64-33 28-49 72-56 121" fill="none" stroke="#b49a6d" stroke-opacity="0.4" stroke-width="1.1"/>
+    <path d="M380 519c10 55 15 121 15 207 0 69-2 142-5 218" fill="none" stroke="#f4e4c9" stroke-opacity="0.72" stroke-width="7"/>
+    <path d="M380 519c10 55 15 121 15 207 0 69-2 142-5 218" fill="none" stroke="#a27b3b" stroke-opacity="0.7" stroke-width="1.2"/>
+    <path d="M374 519c10 56 15 122 15 207 0 69-2 142-5 218" fill="none" stroke="#fff9ea" stroke-opacity="0.42" stroke-width="0.8"/>
+    <g fill="url(#goldSoft)" stroke="#7b561f" stroke-width="0.7">
+      <circle cx="393" cy="599" r="3.1"/>
+      <circle cx="395" cy="659" r="3.1"/>
+      <circle cx="397" cy="719" r="3.1"/>
+      <circle cx="399" cy="779" r="3.1"/>
+      <circle cx="401" cy="839" r="3.1"/>
+      <circle cx="403" cy="899" r="3.1"/>
+    </g>
+
+    <!-- Groom's collar & brooch -->
+    <path d="M331 489c9 18 21 31 38 38 13 6 27 5 37-3l-13-19c-16 9-32 5-47-12Z" fill="#f9f0df" stroke="#b48e4a" stroke-width="1"/>
+    <path d="M340 490c9 17 20 27 34 32" fill="none" stroke="#a87f39" stroke-opacity="0.6" stroke-width="1"/>
+    <circle cx="373" cy="544" r="10.5" fill="url(#gold)" stroke="#7e591e" stroke-width="1"/>
+    <circle cx="373" cy="544" r="6.5" fill="url(#ruby)"/>
+    <circle cx="370.8" cy="541.8" r="1.4" fill="#ffd9cf" opacity="0.55"/>
+
+    <!-- Groom's neck -->
+    <path d="M337 425c-2 34-8 56-16 73l70 8c7-28 10-53 7-81Z" fill="url(#skinGroom)"/>
+    <path d="M337 450c10 12 24 19 42 20l-3 16c-17-1-30-9-39-23Z" fill="#8d5838" opacity="0.19"/>
+
+    <!-- Groom's face -->
+    <path d="M337 333c11-27 37-36 55-22 9 7 10 27 8 40-2 10-2 17 1 27 4 10 16 18 14 24-2 5-9 2-14 4 2 6 2 12-2 15-4 4-6 10-6 15 0 9-7 16-19 15-18-1-31-12-38-28-5-11-6-24-4-36 1-19-2-40 5-54Z" fill="url(#skinGroom)"/>
+    <path d="M389 357c-7-1-13 1-17 6 3 4 7 5 12 4M398 401c-7 2-11 5-11 9M392 418c-3 1-6 3-8 6" fill="none" stroke="#7d4a31" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M382 425c3 4 9 6 15 5 4-1 6-3 7-6-4 1-8 1-12-1-4-1-7-3-10-6Z" fill="#71312f"/>
+    <path d="M384 423c5 3 11 3 16 0" fill="none" stroke="#e4ad89" stroke-opacity="0.64" stroke-width="0.8"/>
+    <path d="M347 435c11 14 27 19 43 11-8 9-20 14-32 10-7-2-10-10-11-21Z" fill="#5a3424" opacity="0.22"/>
+    <path d="M337 380c8-9 19-13 30-10" fill="none" stroke="#673d2c" stroke-opacity="0.32" stroke-width="1"/>
+    <path d="M378 360c7-4 15-3 20 2" fill="none" stroke="#3c2820" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M382 372c5-3 10-2 14 1 3 3 2 7-2 8-5 1-10-1-12-5-1-2 0-3 0-4Z" fill="#f9efe0"/>
+    <circle cx="390" cy="374.5" r="3.1" fill="#39251c"/>
+    <circle cx="391" cy="373.6" r="1.2" fill="#f7ead8"/>
+    <path d="M383 372c4-2 8-2 12 0" fill="none" stroke="#3d2820" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M383 381c4 1 8 1 11-1" fill="none" stroke="#8a5437" stroke-opacity="0.8" stroke-width="0.9"/>
+
+    <!-- Groom's ear -->
+    <path d="M339 385c-9-10-15-3-13 10 2 14 10 22 19 18 4-7 2-19-6-28Z" fill="#b77b53" stroke="#845031" stroke-opacity="0.55" stroke-width="0.8"/>
+    <path d="M333 391c4-1 7 2 8 7 1 5 0 9-3 10" fill="none" stroke="#7c4b31" stroke-opacity="0.55" stroke-width="0.9"/>
+
+    <!-- Groom's side hair -->
+    <path d="M336 333c-3 14-2 29-1 44-6-14-9-31-4-45 5-13 16-22 28-27 0 10 1 24-5 34-4-9-11-12-18-6Z" fill="#211719"/>
+
+    <!-- Turban -->
+    <path d="M310 338c-9-31 3-62 30-78 25-15 55-8 70 14 8 12 8 30 0 48-23-10-58-7-100 16Z" fill="url(#turban)" stroke="#b08e56" stroke-width="1"/>
+    <path d="M311 329c25-16 61-20 98-3-4 9-11 16-18 22-24-8-50-6-80 5Z" fill="#e3d1b2"/>
+    <path d="M320 290c16-26 44-36 67-26M326 309c17-19 40-25 60-18M334 330c18-14 41-18 60-11" fill="none" stroke="#cbb085" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/>
+    <path d="M322 322c20-8 43-10 66-3" fill="none" stroke="url(#turbanBand)" stroke-width="7.5"/>
+    <path d="M322 322c20-8 43-10 66-3" fill="none" stroke="#f8e7b8" stroke-opacity="0.4" stroke-width="1"/>
+    <path d="M312 341c28-15 60-18 94-8 2 8 1 15-2 22-26-8-54-5-88 9-4-7-5-14-4-23Z" fill="url(#turban)" stroke="#b38d51" stroke-width="0.8"/>
+    <path d="M321 341c25-9 50-9 76-2" fill="none" stroke="#d9c39a" stroke-width="1.3"/>
+    <path d="M314 353c28-10 56-11 88-5" fill="none" stroke="#be9d65" stroke-opacity="0.6" stroke-width="0.9"/>
+
+    <!-- Sarpech & kalgi -->
+    <path d="M394 326c7-5 15-4 19 3-5 6-12 8-20 5Z" fill="url(#gold)" stroke="#7b551e" stroke-width="0.6"/>
+    <circle cx="402" cy="330" r="3.2" fill="url(#ruby)"/>
+    <path d="M402 320c4-18 15-27 28-28-2 14-10 24-23 30" fill="url(#goldSoft)" stroke="#896126" stroke-width="0.7"/>
+    <path d="M405 316c4-12 11-19 20-21M409 306c-4-11-2-21 5-29 5 10 4 20-1 29" fill="none" stroke="#e4c581" stroke-width="1.1" stroke-linecap="round"/>
+    <circle cx="414" cy="276" r="2.4" fill="#f4d992"/>
+    <path d="M312 349c-5 6-7 12-7 19" fill="none" stroke="#d8b56a" stroke-opacity="0.45" stroke-width="0.8"/>
+
+    <!-- Bridal veil -->
+    <path d="M468 315c44-35 105-28 141 12 27 29 38 81 45 146 10 92 18 218 27 461H533c-4-124-9-236-15-338-6-110-17-217-50-281Z" fill="url(#veil)"/>
+    <path d="M471 315c42-32 99-26 134 11 26 28 37 78 44 141 11 92 19 217 28 457" fill="none" stroke="#d8b56a" stroke-opacity="0.46" stroke-width="1.3"/>
+    <path d="M482 325c37-24 85-19 115 12 24 25 34 69 41 124 11 85 19 201 28 418" fill="none" stroke="#f7e1a5" stroke-opacity="0.12" stroke-width="4"/>
+    <g opacity="0.29" fill="none" stroke="#f1d590" stroke-width="0.9">
+      <path d="M554 402c13-8 27-7 36 3 7 8 6 21-4 27-9 5-20 1-23-8-3-8 3-15 11-14 6 1 9 7 7 12"/>
+      <path d="M590 475c11-7 23-6 31 3 6 7 5 18-3 23-8 4-17 0-19-8-2-6 3-12 9-11"/>
+      <path d="M606 583c9-6 20-5 27 3 5 6 4 15-3 19-7 4-15 0-17-7-1-5 3-10 8-9"/>
+      <path d="M630 720c9-5 18-4 24 3 5 6 4 14-3 18-6 3-14 0-15-6-1-5 3-9 7-8"/>
+      <circle cx="570" cy="462" r="1.4"/>
+      <circle cx="597" cy="538" r="1.2"/>
+      <circle cx="619" cy="664" r="1.3"/>
+      <circle cx="644" cy="812" r="1.2"/>
+    </g>
+
+    <!-- Bride's hair & bun -->
+    <path d="M463 328c2-25 19-45 47-48 26-3 45 13 49 36 2 16-4 32-12 43-4-21-18-34-39-37-20-3-34 2-45 6Z" fill="url(#hair)"/>
+    <path d="M544 344c21-9 40 5 43 24 3 18-9 34-26 36-17 2-30-12-30-28 0-13 5-25 13-32Z" fill="url(#hair)"/>
+    <path d="M549 354c14-5 27 3 29 16 2 12-7 23-19 24-11 1-20-8-20-19 0-9 4-17 10-21Z" fill="#2b1c20"/>
+    <path d="M555 367c8-2 14 3 15 10 1 7-4 12-11 13-6 0-11-5-11-11 0-5 2-10 7-12Z" fill="#3b262a"/>
+    <g fill="url(#goldSoft)" stroke="#876026" stroke-width="0.5">
+      <circle cx="567" cy="348" r="3.2"/>
+      <circle cx="581" cy="362" r="2.4"/>
+      <circle cx="573" cy="381" r="2"/>
+      <path d="M565 340l12-6 2 5-11 5Z"/>
+    </g>
+
+    <!-- Bride's blouse -->
+    <path d="M478 490c-36 23-62 66-69 128-7 62-9 151-7 240l-1 78h291c3-95 2-181-6-247-9-80-32-140-72-174-31-26-67-36-98-33Z" fill="url(#blouse)" filter="url(#softShadow)"/>
+    <g clip-path="url(#brideBodyClip)">
+      <path d="M449 497c-25 26-40 61-45 104l132-14c-7-39-27-70-58-90Z" fill="#a8374d" opacity="0.24"/>
+      <path d="M627 535c25 31 39 72 45 123 9 72 10 162 7 246l-1 32H561c3-93 1-176-7-244-8-71-22-129-45-174Z" fill="#f0b2a6" opacity="0.05"/>
+      <path d="M424 831c89 2 179 2 269 0M418 875c98 3 192 3 283 0" fill="none" stroke="#f0d391" stroke-opacity="0.18" stroke-width="1"/>
+      <g opacity="0.7" fill="none" stroke="url(#gold)" stroke-width="1">
+        <path d="M474 794c14-18 33-19 45-4 8 10 6 25-5 32-10 6-23 0-26-11-2-9 5-16 13-14 6 2 8 8 6 13"/>
+        <path d="M532 806c12-16 29-17 40-4 7 9 5 22-5 28-9 5-20 0-22-10-2-8 4-14 11-12"/>
+        <path d="M604 797c11-14 26-15 35-3 7 8 5 20-4 25-8 5-18 0-20-9-1-7 4-12 10-11"/>
+        <path d="M454 851c12-15 28-16 38-4 7 9 5 21-4 26-8 5-18 0-20-9-1-7 4-12 10-11"/>
+        <path d="M529 860c13-17 31-18 42-4 8 10 6 24-5 30-9 5-21 0-23-10-2-8 4-14 11-12"/>
+        <path d="M610 855c11-14 27-15 36-3 7 8 5 20-4 25-8 4-18 0-20-9-1-7 4-12 10-11"/>
+        <path d="M482 908c11-14 27-15 36-3 7 8 5 20-4 25-8 5-18 0-20-9-1-7 4-12 10-11"/>
+        <path d="M562 914c13-17 31-18 42-4 8 10 6 24-5 30-9 5-21 0-23-10-2-8 4-14 11-12"/>
+      </g>
+      <g stroke="#f1d590" stroke-opacity="0.3" stroke-width="0.8">
+        <path d="M437 813c15-24 30-48 46-73M459 837c16-31 33-62 50-94M492 848c13-35 27-70 41-105M530 855c10-37 20-74 31-111M573 858c7-40 14-80 21-120M619 863c2-43 4-86 7-129" fill="none"/>
+      </g>
+      <g fill="#f5d99d" opacity="0.62">
+        <circle cx="469" cy="769" r="1.5"/>
+        <circle cx="527" cy="778" r="1.4"/>
+        <circle cx="590" cy="772" r="1.5"/>
+        <circle cx="455" cy="826" r="1.2"/>
+        <circle cx="514" cy="839" r="1.3"/>
+        <circle cx="584" cy="833" r="1.2"/>
+        <circle cx="646" cy="860" r="1.1"/>
+      </g>
+    </g>
+
+    <!-- Blouse neckline skin -->
+    <path d="M469 494c-13 21-17 48-9 66 9 20 30 31 51 25 22-6 35-28 33-50-1-16-9-31-20-42-17 9-37 9-55 1Z" fill="url(#skinBride)"/>
+    <path d="M469 494c-13 21-17 48-9 66 9 20 30 31 51 25 22-6 35-28 33-50-1-16-9-31-20-42" fill="none" stroke="#d8b56a" stroke-width="2"/>
+    <path d="M461 568c12 11 28 17 44 14 16-2 29-10 38-22" fill="none" stroke="#f0d391" stroke-opacity="0.55" stroke-width="0.8"/>
+
+    <!-- Dupatta across blouse -->
+    <path d="M434 534c47 24 133 56 224 98l-32 122c-86-30-159-67-218-112Z" fill="#6f1a2e" opacity="0.9"/>
+    <path d="M434 534c47 24 133 56 224 98" fill="none" stroke="#e5c681" stroke-width="2.2"/>
+    <path d="M408 642c63 43 136 77 218 102" fill="none" stroke="#e5c681" stroke-width="1.4" stroke-opacity="0.8"/>
+    <g opacity="0.55" fill="none" stroke="#f1d590" stroke-width="0.9">
+      <path d="M496 567c10-6 20-4 25 4 4 7-1 15-9 15-7 1-12-4-11-10 1-4 5-6 8-4"/>
+      <path d="M555 604c11-6 21-4 26 5 4 7-1 15-9 15-7 0-12-5-11-10 1-4 5-7 8-4"/>
+      <path d="M612 645c10-5 19-3 24 5 4 6-1 14-8 14-6 0-11-5-10-9 1-4 4-6 7-4"/>
+      <circle cx="526" cy="594" r="1.1"/>
+      <circle cx="583" cy="631" r="1.1"/>
+      <circle cx="638" cy="672" r="1.1"/>
+    </g>
+
+    <!-- Waistband -->
+    <path d="M402 742c91 5 181 5 272 0l3 45c-93 5-186 5-279 0Z" fill="url(#gold)" stroke="#7b571f" stroke-width="0.8"/>
+    <path d="M407 750c89 4 176 4 265 0M405 777c92 4 184 4 275 0" fill="none" stroke="#fff0c1" stroke-opacity="0.42" stroke-width="0.8"/>
+    <g fill="url(#ruby)" stroke="#7c541b" stroke-width="0.5">
+      <path d="M430 757l8-4 8 4-8 5Z"/>
+      <path d="M475 759l8-4 8 4-8 5Z"/>
+      <path d="M520 761l8-4 8 4-8 5Z"/>
+      <path d="M565 761l8-4 8 4-8 5Z"/>
+      <path d="M610 759l8-4 8 4-8 5Z"/>
+      <path d="M655 757l8-4 8 4-8 5Z"/>
+    </g>
+
+    <!-- Bride's neck -->
+    <path d="M463 432c-2 30-7 54-16 72l73 10c5-25 7-49 4-73Z" fill="url(#skinBride)"/>
+    <path d="M466 455c12 12 27 19 45 21l-2 15c-17-1-31-10-41-24Z" fill="#8f5b40" opacity="0.16"/>
+
+    <!-- Bride's face -->
+    <path d="M469 334c-10-24 7-38 29-35 17 2 28 17 30 37 2 16-1 31-4 43-3 10-1 18 4 24 5 5 10 10 7 14-3 4-10 3-14 4 2 6 2 12-2 15-4 4-5 9-4 14 1 7-5 13-14 13-15 1-27-8-34-20-6-11-9-25-8-38 1-17-1-34 2-47Z" fill="url(#skinBride)"/>
+    <path d="M461 360c-7-1-12 2-15 7 3 3 7 4 11 2M451 397c-6 2-10 5-10 9M462 418c3 4 7 6 11 7" fill="none" stroke="#895538" stroke-opacity="0.48" stroke-width="1.05" stroke-linecap="round"/>
+    <path d="M455 424c4 3 9 4 14 2 3-1 5-3 6-5-4 1-8 1-12 0-3-1-6-2-8-4Z" fill="#7c2a3d"/>
+    <path d="M457 422c4 2 9 2 13 0" fill="none" stroke="#e6b190" stroke-opacity="0.7" stroke-width="0.8"/>
+    <path d="M474 436c-8 9-18 12-29 8 6 7 15 10 23 8 5-1 7-7 6-16Z" fill="#7d4e35" opacity="0.16"/>
+    <path d="M463 360c7-3 14-2 18 2" fill="none" stroke="#422b22" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M468 372c5-3 10-2 13 2 2 3 1 6-3 7-5 0-9-2-10-5-1-2 0-3 0-4Z" fill="#f9efe3"/>
+    <circle cx="475" cy="374.5" r="2.8" fill="#3c271d"/>
+    <circle cx="476" cy="373.7" r="1.1" fill="#f8ecdc"/>
+    <path d="M468 371c4-2 8-1 11 1" fill="none" stroke="#422b22" stroke-width="1.15" stroke-linecap="round"/>
+    <path d="M469 381c4 1 7 0 10-2" fill="none" stroke="#8d583b" stroke-opacity="0.7" stroke-width="0.85"/>
+    <path d="M477 349c5 2 9 5 12 10" fill="none" stroke="#733f2c" stroke-opacity="0.32" stroke-width="0.9"/>
+    <circle cx="479" cy="354" r="2.2" fill="#8f1f33"/>
+    <circle cx="478.4" cy="353.4" r="0.65" fill="#f3d998"/>
+
+    <!-- Bride's ear -->
+    <path d="M518 385c9-10 15-3 13 10-2 14-10 21-19 17-4-7-1-18 6-27Z" fill="#c78c64" stroke="#8e5a3d" stroke-opacity="0.55" stroke-width="0.8"/>
+    <path d="M523 391c-4-1-7 2-8 7-1 5 1 9 4 10" fill="none" stroke="#855337" stroke-opacity="0.6" stroke-width="0.9"/>
+
+    <!-- Maang tikka & nose ring -->
+    <path d="M491 307c-1 13-5 25-13 35" fill="none" stroke="#d8b56a" stroke-width="1.2"/>
+    <path d="M487 306l4 3 4-3 3 5-7 4-7-4Z" fill="url(#gold)" stroke="#856026" stroke-width="0.5"/>
+    <path d="M478 344l5-6 5 6-5 10Z" fill="url(#gold)" stroke="#856026" stroke-width="0.6"/>
+    <circle cx="483" cy="345" r="2.2" fill="url(#ruby)"/>
+    <circle cx="477" cy="355" r="1.7" fill="#9b2437"/>
+
+    <circle cx="447" cy="399" r="10" fill="none" stroke="#e4c37d" stroke-width="2"/>
+    <circle cx="447" cy="399" r="7.3" fill="none" stroke="#b18135" stroke-width="0.7"/>
+    <path d="M456 395c16-3 36 2 55 10" fill="none" stroke="#d8b56a" stroke-opacity="0.72" stroke-width="1"/>
+    <path d="M465 397c0 4 2 7 5 8M478 400c0 4 2 7 5 8M491 403c0 4 2 7 5 7M504 407c0 4 2 6 5 7" fill="none" stroke="#f1d590" stroke-opacity="0.5" stroke-width="0.8"/>
+
+    <!-- Jhumka -->
+    <path d="M524 422c7 4 12 10 12 17 0 8-6 14-14 14-9 0-15-6-15-14 0-6 4-11 9-14Z" fill="url(#gold)" stroke="#805921" stroke-width="0.7"/>
+    <path d="M511 434c2 5 6 8 11 8 6 0 10-3 12-8" fill="none" stroke="#f8e7b8" stroke-opacity="0.68" stroke-width="0.9"/>
+    <g fill="url(#goldSoft)" stroke="#8a6326" stroke-width="0.4">
+      <circle cx="504" cy="455" r="3"/>
+      <circle cx="512" cy="459" r="2.4"/>
+      <circle cx="520" cy="461" r="2.1"/>
+      <circle cx="528" cy="458" r="2.4"/>
+      <circle cx="536" cy="454" r="3"/>
+    </g>
+
+    <!-- Hairline over forehead -->
+    <path d="M461 334c3-18 16-31 36-34 19-3 34 7 38 25-15-8-29-9-44-3-13 5-23 12-30 12Z" fill="url(#hair)"/>
+    <path d="M495 301c-2 9-2 18 0 27" fill="none" stroke="#3a272b" stroke-opacity="0.55" stroke-width="1"/>
+    <path d="M459 331c-4 7-5 15-4 23" fill="none" stroke="#2b1b20" stroke-opacity="0.55" stroke-width="1.2"/>
+
+    <!-- Veil over crown -->
+    <path d="M458 333c1-21 14-39 33-46 18-7 39-2 51 12-3 9-9 16-18 20-18-11-40-7-55 10-3 4-7 5-11 4Z" fill="#6f1c30" opacity="0.6"/>
+    <path d="M460 330c5-21 21-37 41-41 14-3 28 1 38 10" fill="none" stroke="#e2c17a" stroke-opacity="0.62" stroke-width="1.2"/>
+
+    <!-- Necklace -->
+    <path d="M457 527c17 11 39 14 60 6" fill="none" stroke="#e8ca87" stroke-width="3.2"/>
+    <path d="M455 539c20 15 45 18 68 7" fill="none" stroke="#d8b56a" stroke-width="1.5"/>
+    <path d="M454 551c21 18 48 22 73 8" fill="none" stroke="#f1d590" stroke-width="1.1"/>
+    <g fill="url(#pearl)" stroke="#9d834e" stroke-width="0.4">
+      <circle cx="460" cy="535" r="2.2"/>
+      <circle cx="470" cy="540" r="2.2"/>
+      <circle cx="480" cy="543" r="2.2"/>
+      <circle cx="491" cy="543" r="2.2"/>
+      <circle cx="502" cy="539" r="2.2"/>
+      <circle cx="512" cy="533" r="2.2"/>
+    </g>
+    <path d="M484 558l7 8 7-8-7-5Z" fill="url(#gold)" stroke="#835d24" stroke-width="0.6"/>
+    <circle cx="491" cy="566" r="5" fill="url(#ruby)"/>
+    <circle cx="489.5" cy="564" r="1.2" fill="#ffd8cd" opacity="0.6"/>
+    <path d="M491 571v21" stroke="#d8b56a" stroke-width="0.8"/>
+    <g fill="url(#pearl)">
+      <circle cx="491" cy="596" r="2.8"/>
+      <circle cx="491" cy="605" r="2.1"/>
+    </g>
+
+    <!-- Foreground flowers -->
+    <g opacity="0.74">
+      <use href="#leaf" transform="translate(56 948) rotate(-32) scale(0.6)"/>
+      <use href="#leaf" transform="translate(104 972) rotate(24) scale(0.52)"/>
+      <use href="#leaf" transform="translate(700 960) rotate(28) scale(0.58)"/>
+      <use href="#leaf" transform="translate(744 930) rotate(-24) scale(0.52)"/>
+      <use href="#marigold" transform="translate(70 956) scale(0.76)"/>
+      <use href="#marigold" transform="translate(105 975) scale(0.62)"/>
+      <use href="#marigold" transform="translate(680 975) scale(0.65)"/>
+      <use href="#marigold" transform="translate(721 954) scale(0.78)"/>
+      <use href="#marigold" transform="translate(760 976) scale(0.54)"/>
+    </g>
+
+    <g opacity="0.62" fill="#a8324b">
+      <path d="M218 284c8 3 12 10 10 18-9 0-16-5-18-13 0-3 3-5 8-5Z" transform="rotate(-22 218 284)"/>
+      <path d="M596 292c-8 3-12 10-10 18 9 0 16-5 18-13 0-3-3-5-8-5Z" transform="rotate(22 596 292)"/>
+      <path d="M250 878c8 3 12 10 10 18-9 0-16-5-18-13 0-3 3-5 8-5Z" transform="rotate(36 250 878)"/>
+      <path d="M579 901c-8 3-12 10-10 18 9 0 16-5 18-13 0-3-3-5-8-5Z" transform="rotate(-32 579 901)"/>
+    </g>
+    <g opacity="0.55" fill="#e0b960">
+      <path d="M205 330c5 1 9 5 9 10-5 1-10-1-12-5-1-2 1-4 3-5Z"/>
+      <path d="M594 343c-5 1-9 5-9 10 5 1 10-1 12-5 1-2-1-4-3-5Z"/>
+      <path d="M235 833c5 1 9 5 9 10-5 1-10-1-12-5-1-2 1-4 3-5Z"/>
+      <path d="M606 812c-5 1-9 5-9 10 5 1 10-1 12-5 1-2-1-4-3-5Z"/>
+    </g>
+
+    <rect x="31" y="31" width="738" height="938" filter="url(#grain)" opacity="0.14" style="mix-blend-mode:soft-light"/>
+  </g>
+
+  <!-- Frame -->
+  <rect x="22" y="22" width="756" height="956" rx="8" fill="none" stroke="url(#gold)" stroke-width="2"/>
+  <rect x="32" y="32" width="736" height="936" rx="5" fill="none" stroke="#f2d99f" stroke-opacity="0.34" stroke-width="0.8"/>
+  <rect x="39" y="39" width="722" height="922" rx="3" fill="none" stroke="#d8b56a" stroke-opacity="0.12" stroke-width="0.6"/>
+
+  <use href="#cornerFlourish"/>
+  <use href="#cornerFlourish" transform="translate(800 0) scale(-1 1)"/>
+  <use href="#cornerFlourish" transform="translate(800 1000) scale(-1 -1)"/>
+  <use href="#cornerFlourish" transform="translate(0 1000) scale(1 -1)"/>
+
+  <g fill="url(#gold)" opacity="0.9">
+    <path d="M400 46l5 9h-10Z"/>
+    <path d="M400 954l5-9h-10Z"/>
+    <circle cx="46" cy="500" r="2.2"/>
+    <circle cx="754" cy="500" r="2.2"/>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+:HL["/to-meera-siddharth-pune-wedding/_next/static/chunks/0e8sfn7vr-k03.css","style"]
+:HL["/to-meera-siddharth-pune-wedding/_next/static/media/01d6212a423b17a1-s.p.1pvupmngxrt5z.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/to-meera-siddharth-pune-wedding/_next/static/media/07a755e77bda0400-s.p.27u35dp__llqx.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/to-meera-siddharth-pune-wedding/_next/static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/to-meera-siddharth-pune-wedding/_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/to-meera-siddharth-pune-wedding/_next/static/media/a346945796e13181-s.p.0y0w7afv-0ok6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"ShRFdF7DB79L0vfQ1d_7e","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
