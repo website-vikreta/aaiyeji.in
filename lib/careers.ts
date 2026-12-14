@@ -12,6 +12,9 @@ export type CareerRole = {
   stipend: string;
   openings: number;
   summary: string;
+  isNew: boolean;
+  isUrgent: boolean;
+  skills: string[];
   responsibilities: string[];
   requirements: string[];
 };
@@ -27,6 +30,16 @@ export const careers: CareerRole[] = [
     openings: 2,
     summary:
       "Help grow Aaiyeji on Instagram. You will plan and make content for our page and learn how organic growth works on real projects.",
+    isNew: true,
+    isUrgent: true,
+    skills: [
+      "Instagram content",
+      "Trend research",
+      "Hooks and captions",
+      "Audience engagement",
+      "Organic growth",
+      "AI tools",
+    ],
     responsibilities: [
       "Make reels and posts for Aaiyeji's Instagram",
       "Find trends and formats that suit wedding and family invites",
