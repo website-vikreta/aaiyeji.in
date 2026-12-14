@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Check, Loader2 } from "lucide-react";
+import { ArrowRight, Check, FileText, Loader2 } from "lucide-react";
 import { track } from "@/lib/analytics";
 import { isValidWhatsAppNumber } from "@/lib/validation";
-import { isValidLink, type CareerRole } from "@/lib/careers";
+import { MAX_RESUME_BYTES, MAX_RESUME_MB, type CareerRole } from "@/lib/careers";
 
 const field =
   "h-13 w-full rounded-2xl border border-line bg-white px-4 text-base text-ink outline-none transition-[border-color,box-shadow] placeholder:text-ink-soft/60 focus:border-ink focus:shadow-[0_0_0_4px_rgb(59_26_40/0.07)]";
@@ -25,8 +25,16 @@ function validate(data: FormData): Errors {
   if (get("name").length < 2) errors.name = "Please enter your full name.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(get("email"))) errors.email = "Please enter a valid email.";
   if (get("phone") && !isValidWhatsAppNumber(get("phone"))) errors.phone = "Please enter a valid phone number.";
-  if (!isValidLink(get("resume"))) errors.resume = "Please paste a link that starts with https://";
+  const resumeError = checkResume(data.get("resume"));
+  if (resumeError) errors.resume = resumeError;
   return errors;
+}
+
+function checkResume(file: FormDataEntryValue | null | undefined): string {
+  if (!(file instanceof File) || file.size === 0) return "Please attach your resume as a PDF.";
+  if (!file.name.toLowerCase().endsWith(".pdf")) return "Please choose a PDF file.";
+  if (file.size > MAX_RESUME_BYTES) return `That PDF is over ${MAX_RESUME_MB} MB. Please upload a smaller file.`;
+  return "";
 }
 
 /** Application form. Posts to /api/careers, which emails it to the team through EmailJS. */
@@ -35,6 +43,13 @@ export function CareerApplyForm({ role }: { role: CareerRole }) {
   const [errors, setErrors] = useState<Errors>({});
   const [formError, setFormError] = useState("");
   const [firstName, setFirstName] = useState("");
+  const [file, setFile] = useState<{ name: string; size: number } | null>(null);
+
+  function pickFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const picked = e.target.files?.[0];
+    setFile(picked ? { name: picked.name, size: picked.size } : null);
+    setErrors((prev) => ({ ...prev, resume: picked ? checkResume(picked) || undefined : undefined }));
+  }
 
   const clear = (key: Field) => setErrors((prev) => (prev[key] ? { ...prev, [key]: undefined } : prev));
 
@@ -66,6 +81,7 @@ export function CareerApplyForm({ role }: { role: CareerRole }) {
       track("generate_lead", { form: "career", method: "email", role: role.slug });
       setFirstName(String(data.get("name") ?? "").trim().split(/\s+/)[0] ?? "");
       form.reset();
+      setFile(null);
       setStatus("sent");
     } catch {
       setFormError("Could not send your application. Please check your connection and try again.");
@@ -141,24 +157,38 @@ export function CareerApplyForm({ role }: { role: CareerRole }) {
         </div>
 
         <div>
-          <label htmlFor="career-resume" className={label}>
-            Resume link
+          <span className={label}>
+            Resume <span className={hint}>(PDF, max {MAX_RESUME_MB} MB)</span>
+          </span>
+          <label
+            htmlFor="career-resume"
+            className={`flex cursor-pointer items-center gap-3 rounded-2xl border border-dashed bg-cream/50 px-4 py-3.5 transition-colors hover:border-ink/40 has-[:focus-visible]:border-ink ${
+              errors.resume ? "border-coral" : "border-line"
+            }`}
+          >
+            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-wine shadow-[0_8px_20px_-12px_rgb(59_26_40/0.4)]">
+              <FileText className="size-5" aria-hidden="true" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[15px] font-medium text-ink">{file ? file.name : "Choose a PDF"}</span>
+              <span className="mt-0.5 block text-sm text-ink-soft">
+                {file ? `${(file.size / 1024 / 1024).toFixed(1)} MB` : `PDF only, up to ${MAX_RESUME_MB} MB`}
+              </span>
+            </span>
+            <span className="shrink-0 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-ink">
+              {file ? "Change" : "Browse"}
+            </span>
+            <input
+              id="career-resume"
+              name="resume"
+              type="file"
+              accept="application/pdf,.pdf"
+              onChange={pickFile}
+              className="sr-only"
+              aria-invalid={Boolean(errors.resume)}
+              aria-describedby={describedBy("resume")}
+            />
           </label>
-          <input
-            id="career-resume"
-            name="resume"
-            type="url"
-            inputMode="url"
-            maxLength={300}
-            placeholder="https://"
-            className={field}
-            aria-invalid={Boolean(errors.resume)}
-            aria-describedby={describedBy("resume", "career-resume-hint")}
-            onChange={() => clear("resume")}
-          />
-          <p id="career-resume-hint" className="mt-1.5 text-sm text-ink-soft">
-            Google Drive (set to &quot;Anyone with the link&quot;), LinkedIn or portfolio.
-          </p>
           {errors.resume && <p id="career-resume-error" className={errorText}>{errors.resume}</p>}
         </div>
 
@@ -171,7 +201,7 @@ export function CareerApplyForm({ role }: { role: CareerRole }) {
             name="notes"
             rows={4}
             maxLength={1000}
-            placeholder="Your Instagram, work you are proud of, or why you want this role"
+            placeholder="Your Instagram, portfolio or LinkedIn, or why you want this role"
             className={`${field} h-auto resize-none py-3`}
           />
         </div>

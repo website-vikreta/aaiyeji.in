@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { getCareerRole, isValidLink } from "@/lib/careers";
+import { getCareerRole, MAX_RESUME_BYTES, MAX_RESUME_MB } from "@/lib/careers";
+import { saveResume } from "@/lib/resume-store";
 import { isValidWhatsAppNumber, normalizePhone } from "@/lib/validation";
 
 export const runtime = "nodejs";
@@ -12,11 +13,13 @@ const PRIVATE_KEY = process.env.EMAILJS_PRIVATE_KEY ?? "";
 const TO_EMAIL = (process.env.ENQUIRY_TO_EMAIL ?? "").trim();
 
 const bad = (status: number, error: string) => NextResponse.json({ success: false, error }, { status });
+const pdfError = "Please attach your resume as a PDF.";
 
 /**
- * POST /api/careers: role, name, email, phone, resume (a link), notes, plus a hidden honeypot.
- * Checks every field again, then emails the application through the same EmailJS
- * template as the enquiry form (its "To Email" must be {{to_email}}).
+ * POST /api/careers (multipart): role, name, email, phone, notes, resume (PDF), plus a hidden honeypot.
+ * Checks every field again, stores the PDF in Netlify Blobs, then emails the application
+ * with a download link through the same EmailJS template as the enquiry form
+ * (its "To Email" must be {{to_email}}).
  */
 export async function POST(req: Request) {
   let form: FormData;
@@ -45,13 +48,30 @@ export async function POST(req: Request) {
   const name = str("name", 80);
   const email = str("email", 120);
   const phone = str("phone", 20);
-  const resume = str("resume", 300);
   const notes = str("notes", 1000);
 
   if (name.length < 2) return bad(400, "Please enter your full name.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return bad(400, "Please enter a valid email.");
   if (phone && !isValidWhatsAppNumber(phone)) return bad(400, "Please enter a valid phone number.");
-  if (!isValidLink(resume)) return bad(400, "Please paste a link that starts with https://");
+
+  const resume = form.get("resume");
+  if (!(resume instanceof File) || resume.size === 0) return bad(400, pdfError);
+  if (!resume.name.toLowerCase().endsWith(".pdf")) return bad(400, pdfError);
+  if (resume.size > MAX_RESUME_BYTES) return bad(400, `Your resume must be under ${MAX_RESUME_MB} MB.`);
+
+  const data = await resume.arrayBuffer();
+  // Check the file really is a PDF, not just named like one.
+  if (new TextDecoder().decode(data.slice(0, 5)) !== "%PDF-") return bad(400, pdfError);
+
+  const fileName = resume.name.replace(/[^\w.\- ]+/g, "").slice(0, 120) || "resume.pdf";
+  let resumeUrl: string;
+  try {
+    const id = await saveResume(data, fileName);
+    resumeUrl = `${new URL(req.url).origin}/api/careers/resume/${id}`;
+  } catch (err) {
+    console.error("[careers] resume upload failed:", err);
+    return bad(502, "Could not upload your resume");
+  }
 
   const digits = normalizePhone(phone);
   const message = [
@@ -60,7 +80,7 @@ export async function POST(req: Request) {
     `Name: ${name}`,
     `Email: ${email}`,
     `Phone: ${phone || "Not given"}`,
-    `Resume: ${resume}`,
+    `Resume (PDF): ${resumeUrl}`,
     `Notes: ${notes || "None"}`,
   ].join("\n");
 
@@ -88,7 +108,7 @@ export async function POST(req: Request) {
           package: "Careers",
           service: role.title,
           notes: notes || "None",
-          resume,
+          resume: resumeUrl,
           message,
         },
       }),

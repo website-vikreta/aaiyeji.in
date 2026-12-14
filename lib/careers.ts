@@ -57,15 +57,12 @@ export const careers: CareerRole[] = [
   },
 ];
 
-/** A resume or portfolio link: http(s) with a real host. */
-export function isValidLink(value: string) {
-  try {
-    const url = new URL(value);
-    return (url.protocol === "https:" || url.protocol === "http:") && url.hostname.includes(".");
-  } catch {
-    return false;
-  }
-}
+/**
+ * Largest resume PDF. Netlify caps a function request at 6 MB and binary bodies are
+ * base64-encoded on the way in (about 4/3 larger), so 4 MB is the safe ceiling.
+ */
+export const MAX_RESUME_MB = 4;
+export const MAX_RESUME_BYTES = MAX_RESUME_MB * 1024 * 1024;
 
 export function getCareerRole(slug: string) {
   return careers.find((role) => role.slug === slug);
