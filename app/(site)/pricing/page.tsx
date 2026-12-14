@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { Pricing } from "@/components/home/pricing";
-import { Faqs } from "@/components/home/faqs";
-import { EnquirySection } from "@/components/home/enquiry-section";
+import { Nav } from "@/components/site/sections/nav";
+import { Footer } from "@/components/site/sections/footer";
+import { PageEnd } from "@/components/site/sections/page-end";
+import { EnquiryDialog } from "@/components/site/enquiry-dialog";
+import { BackToTop } from "@/components/site/back-to-top";
+import { SmoothScroll } from "@/components/site/smooth-scroll";
+import { Packages } from "@/components/site/sections/packages";
 import { Container } from "@/components/ui/container";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -63,13 +65,15 @@ export default function PricingPage() {
           faqNode(path, pricingFaqs)
         )}
       />
-      <SiteHeader />
+      <div className="studio">
+      <SmoothScroll />
+      <Nav base="/" />
       <main id="main">
-        <section className="bg-ivory bg-grain">
-          <Container className="py-14 sm:py-20">
+        <section>
+          <Container className="pb-4 pt-28 sm:pt-36">
             <Breadcrumbs crumbs={crumbs} />
             <div className="mx-auto mt-8 max-w-3xl text-center">
-              <h1 className="font-display text-[2.5rem] font-bold leading-[1.02] tracking-[-0.04em] text-deep sm:text-5xl lg:text-[4rem]">
+              <h1 className="font-display text-[2.5rem] font-medium leading-[1.02] tracking-[-0.04em] text-ink sm:text-5xl lg:text-[4rem]">
                 Digital invitation pricing
               </h1>
               <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-ink/75 sm:text-lg">{lead}</p>
@@ -89,16 +93,13 @@ export default function PricingPage() {
             </div>
           </Container>
         </section>
-        <Pricing />
-        <Faqs
-          items={pricingFaqs}
-          eyebrow="Pricing"
-          title="Pricing questions, answered."
-          description="What is included, what costs extra, and when."
-        />
-        <EnquirySection />
+        <Packages />
+        <PageEnd faqs={{ items: pricingFaqs, title: "Pricing questions, answered.", description: "What is included, what costs extra, and when." }} />
       </main>
-      <SiteFooter />
+      <Footer base="/" />
+      <EnquiryDialog />
+      <BackToTop />
+      </div>
     </>
   );
 }

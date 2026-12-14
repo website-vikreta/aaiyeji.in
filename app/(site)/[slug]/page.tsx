@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check, Clock, IndianRupee, Smartphone } from "lucide-react";
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { InvitationShowcase } from "@/components/home/invitation-showcase";
-import { Process } from "@/components/home/process";
-import { Pricing } from "@/components/home/pricing";
-import { Faqs } from "@/components/home/faqs";
-import { EnquirySection } from "@/components/home/enquiry-section";
+import { Check, Clock, IndianRupee, Smartphone } from "lucide-react";
+import { Nav } from "@/components/site/sections/nav";
+import { Footer } from "@/components/site/sections/footer";
+import { PageEnd } from "@/components/site/sections/page-end";
+import { Designs } from "@/components/site/sections/designs";
+import { HowItWorks } from "@/components/site/sections/how";
+import { Packages } from "@/components/site/sections/packages";
+import { EnquiryDialog } from "@/components/site/enquiry-dialog";
+import { BackToTop } from "@/components/site/back-to-top";
+import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { Container } from "@/components/ui/container";
-import { ButtonLink } from "@/components/ui/button";
-import { ArchMotif } from "@/components/ui/decor";
+import { ButtonLink } from "@/components/site/ui";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
-import { landingPages, getLandingPage, occasionTitle } from "@/lib/landing-pages";
+import { landingPages, getLandingPage } from "@/lib/landing-pages";
 import { occasions } from "@/lib/occasions";
 import { pageMetadata, graph, webPageNode, serviceNode, faqNode, breadcrumbNode } from "@/lib/seo";
 
@@ -23,6 +24,15 @@ type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
   return landingPages.map((p) => ({ slug: p.slug }));
 }
+
+// Which enquiry-form occasion each page preselects.
+const formOccasion: Record<string, string> = {
+  wedding: "Wedding",
+  engagement: "Engagement",
+  housewarming: "Housewarming",
+  naamkaran: "Naming ceremony",
+  birthday: "Birthday",
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = getLandingPage((await params).slug);
@@ -59,27 +69,21 @@ export default async function LandingPage({ params }: Props) {
           faqNode(path, page.faqs)
         )}
       />
-      <SiteHeader />
+      <div className="studio">
+      <SmoothScroll />
+      <Nav base="/" />
       <main id="main">
-        <section className="relative overflow-hidden bg-ivory bg-grain">
-          <ArchMotif className="pointer-events-none absolute left-1/2 top-[-20rem] h-[46rem] -translate-x-1/2 text-gold/20 sm:top-[-24rem] sm:h-[54rem]" />
-          <Container className="relative py-14 sm:py-20 lg:py-24">
+        <section className="relative overflow-hidden">
+          <Container className="relative pb-14 pt-28 sm:pb-20 sm:pt-36">
             <Breadcrumbs crumbs={crumbs} />
             <div className="mx-auto mt-8 max-w-3xl text-center">
-              <p className="flex items-center justify-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-wine/80">
-                <span aria-hidden="true" className="h-1.5 w-1.5 bg-gold" />
-                {page.eyebrow}
-              </p>
-              <h1 className="mt-5 font-display text-[2.5rem] font-bold leading-[1.02] tracking-[-0.04em] text-deep sm:text-5xl lg:text-[4rem]">
+              <h1 className="font-display text-[2.5rem] font-medium leading-[1.02] tracking-[-0.04em] text-ink sm:text-5xl lg:text-[4rem]">
                 {page.h1}
               </h1>
               <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-ink/75 sm:text-lg">{page.lead}</p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-                <ButtonLink href="#enquire" size="lg">
-                  Start my invitation
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </ButtonLink>
-                <ButtonLink href="/demo" variant="outline" size="lg">
+                <ButtonLink href="#enquire">Start my invitation</ButtonLink>
+                <ButtonLink href="/demo" variant="outline">
                   See live demos
                 </ButtonLink>
               </div>
@@ -105,13 +109,13 @@ export default async function LandingPage({ params }: Props) {
           <Container>
             <h2
               id="included-heading"
-              className="text-center font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.03em] text-deep sm:text-4xl"
+              className="text-center font-display text-[2rem] font-medium leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl"
             >
               What your {page.name.toLowerCase()} includes
             </h2>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {page.points.map((point) => (
-                <article key={point.title} className="rounded-lg border border-line bg-paper p-5">
+                <article key={point.title} className="rounded-[1.5rem] border border-line bg-white p-6">
                   <h3 className="flex items-start gap-2 font-display text-[1.1rem] font-semibold leading-snug text-deep">
                     <Check className="mt-1 h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
                     {point.title}
@@ -123,15 +127,9 @@ export default async function LandingPage({ params }: Props) {
           </Container>
         </section>
 
-        <InvitationShowcase />
-        <Process />
-        <Pricing />
-        <Faqs
-          items={page.faqs}
-          eyebrow={page.eyebrow}
-          title={`${page.name} questions, answered.`}
-          description="Straight answers about price, delivery and how guests open it."
-        />
+        <Designs />
+        <Packages />
+        <HowItWorks />
 
         <section className="py-14 sm:py-16" aria-labelledby="more-occasions-heading">
           <Container>
@@ -169,9 +167,15 @@ export default async function LandingPage({ params }: Props) {
           </Container>
         </section>
 
-        <EnquirySection defaultOccasion={occasionTitle(page)} />
+        <PageEnd
+          occasion={formOccasion[page.occasionId] ?? "Other"}
+          faqs={{ items: page.faqs, title: `${page.name} questions, answered.`, description: "Straight answers about price, delivery and how guests open it." }}
+        />
       </main>
-      <SiteFooter />
+      <Footer base="/" />
+      <EnquiryDialog />
+      <BackToTop />
+      </div>
     </>
   );
 }

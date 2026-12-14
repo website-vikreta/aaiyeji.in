@@ -989,6 +989,12 @@ img {
   color: rgba(251, 243, 228, 0.72);
 }
 
+.footer-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ========================
    FLOATING MUSIC BUTTON
    ======================== */

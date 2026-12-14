@@ -42,6 +42,8 @@ export default function RootLayout({
       className={`${cormorant.variable} ${sacramento.variable} ${jakarta.variable} antialiased`}
     >
       <body className="min-h-screen bg-petal-milk text-berry-ink selection:bg-berry selection:text-petal-milk">
+        {/* Not metadata.alternates: trailingSlash would append "/" to the canonical */}
+        <link rel="canonical" href="https://aaiyeji.in/to-meera-kabir-wedding" />
         {children}
       </body>
     </html>

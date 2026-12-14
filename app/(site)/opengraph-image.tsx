@@ -4,6 +4,6 @@ export const alt = "Aaiyeji | a beautiful way to say, you’re invited.";
 export const size = ogSize;
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
   return ogCard();
 }

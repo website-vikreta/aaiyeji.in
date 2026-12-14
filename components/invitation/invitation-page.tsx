@@ -58,8 +58,6 @@ export function InvitationPage({ demo }: { demo: InvitationDemo }) {
       ? "bg-gold text-night hover:bg-gold-soft"
       : "bg-wine text-ivory hover:bg-wine-soft";
 
-  const symbolTone = demo.theme === "royal" ? "dark" : "light";
-
   return (
     <div className={cn(`theme-${demo.theme}`, "min-h-screen bg-[var(--inv-bg)] text-[var(--inv-text)]")}>
       {/* Invitation content — inert while the welcome gate is up */}
@@ -71,7 +69,7 @@ export function InvitationPage({ demo }: { demo: InvitationDemo }) {
               href="/demo"
               className="flex items-center gap-2 text-xs font-medium text-[var(--inv-muted)] transition-colors hover:text-[var(--inv-text)]"
             >
-              <AaiyejiSymbol tone={symbolTone} className="h-6 w-6" />
+              <AaiyejiSymbol className="h-6 w-6" />
               Aaiyeji · Demo library
             </Link>
             <div className="flex items-center gap-3">
@@ -232,7 +230,7 @@ export function InvitationPage({ demo }: { demo: InvitationDemo }) {
         <footer className="border-t border-[var(--inv-line)]">
           <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 px-5 py-10 text-center">
             <Link href="/" className="flex items-center gap-2.5" aria-label="Aaiyeji — home">
-              <AaiyejiSymbol tone={symbolTone} className="h-8 w-8" />
+              <AaiyejiSymbol className="h-8 w-8" />
               <span className="font-display text-lg font-semibold tracking-[0.22em]">AAIYEJI</span>
             </Link>
             <p className="text-sm text-[var(--inv-muted)]">

@@ -1,0 +1,32 @@
+name: Build check
+
+# Runs on every PR into a release branch and on every update of one.
+# The PR check fails if install, typecheck, lint or the production build fails.
+on:
+  pull_request:
+    branches: ["releases/**"]
+  push:
+    branches: ["releases/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build

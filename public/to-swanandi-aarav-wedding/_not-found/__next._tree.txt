@@ -1,4 +1,4 @@
-:HL["/to-swanandi-aarav-wedding/_next/static/chunks/20pi5a100cknb.css","style"]
+:HL["/to-swanandi-aarav-wedding/_next/static/chunks/40gbvt7wp_exx.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"BMo1sXtHHZNsz2u_wajM7","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"VBWTy4Z5YI9gSetfUNB_b","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

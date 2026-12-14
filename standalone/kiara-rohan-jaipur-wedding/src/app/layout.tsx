@@ -23,6 +23,8 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-[#FFF5ED] text-[#354B3A] antialiased selection:bg-[#F4D9DC] selection:text-[#354B3A]">
+        {/* Not metadata.alternates: trailingSlash would append "/" to the canonical */}
+        <link rel="canonical" href="https://aaiyeji.in/to-kiara-rohan-jaipur-wedding" />
         {children}
       </body>
     </html>

@@ -49,16 +49,17 @@ Try the Royal personalisation: `/demo/royal?to=Sharma%20Family`.
 
 Every client invitation is its own standalone app in `standalone/{slug}/`,
 independent of this Next app. Its build output is committed in `public/to-{slug}/` and served
-by the rewrites in `next.config.ts`. The `/demo` library shows forty-seven
-invitations: three signature demos, the original Rutika & Abhishek client build,
-and forty-three invitation cards. Thirty of those cards were added in the
-demo-library expansion, each with its own `standalone/{slug}/` source and
-`public/to-{slug}/` build.
+by the rewrites in `next.config.ts`. The `/demo` library shows forty-three
+invitation designs: the original Rutika & Abhishek client build plus forty-two
+demo designs, each with a phone and desktop WebP card. Thirty of those demo
+cards were added in the demo-library expansion, each with its own
+`standalone/{slug}/` source and `public/to-{slug}/` build. The older signature
+samples remain available under `/demo/`.
 
 Two-language invites (Rutika & Abhishek, Abhishek & Rutika, Dhaval & Vaishali,
-Aditya & Sayali) have separate `/to-{slug}` and `/to-{slug}/en` pages, and Aditya
-& Sayali also exposes `/to-{slug}/mr`; the single-page ones serve the same page
-at both `/to-{slug}` and `/to-{slug}/en`.
+Leena & Vijay, Vishal & Bhakti) have separate `/to-{slug}` and `/to-{slug}/en`
+pages, and Aditya & Sayali also exposes `/to-{slug}/mr`; the single-page ones
+serve the same page at both `/to-{slug}` and `/to-{slug}/en`.
 
 | Link | Theme |
 | ---- | ----- |
@@ -78,6 +79,7 @@ at both `/to-{slug}` and `/to-{slug}/en`.
 | `/to-kiara-rohan-jaipur-wedding` | A Postcard From Jaipur |
 | `/to-aarya-siddharth-wedding` | Puneri Royal Scroll |
 | `/to-chintan-aishwarya-wedding` | Lavender Garden Doors (Hindi + English at `/en`) |
+| `/to-vishal-bhakti-wedding` | Farman Aisle Walk — Vishal & Bhakti (Marathi + English at `/en`) |
 | `/to-aarav-ananya-wedding` | Swarg's Four Gardens — Aarav & Ananya |
 | `/to-vineeta-paresh-wedding` | The Shaadi Picture — Vineeta & Paresh |
 | `/to-ira-arjun-wedding` | Sacred Vows — Ira & Arjun |
@@ -112,10 +114,10 @@ at both `/to-{slug}` and `/to-{slug}/en`.
 
 | App type | Invites | Edit | Build |
 | -------- | ------- | ---- | ----- |
-| Vite (React or plain JS) | 24 | `index.html`/`src/` and `public/` | `npm install && npm run build` (writes `public/to-{slug}`) |
+| Vite (React or plain JS) | 25 | `index.html`/`src/` and `public/` (vishal-bhakti also has `en/index.html`) | `npm install && npm run build` (writes `public/to-{slug}`) |
 | Next static export | 22 | `src/` or `app/` | `npm install && npm run build`, then copy `out/` to `public/to-{slug}/` (ragi-saurabh copies itself to `public/preview/`) |
 | Plain static | 1 | `index.html`, `script.js`, `style.css` | copy into `public/to-aarya-siddharth-wedding/` |
-| **Total** | **47** | | |
+| **Total** | **48** | | |
 
 All committed photographic and decorative raster artwork is WebP (with AVIF
 responsive variants where an invitation emits them). Source images live beside
@@ -126,8 +128,9 @@ replacing an image.
 
 Run builds inside `standalone/{slug}/`. New invite: copy the closest app, change
 `base`/`basePath` and `outDir` to the new slug, build, and add its rewrites in
-`next.config.ts`. `lib/client-sites.ts` + `lib/demo-library.ts` feed the cards on
-`/demo`. RSVP requests from the prototypes and demo library are handled by the
+`next.config.ts`. `lib/demos.ts` feeds the design cards on `/demo` and
+`/demo/{slug}`; `lib/client-sites.ts` feeds the sitemap and legacy sample
+library. RSVP requests from the prototypes and demo library are handled by the
 shared `/api/rsvp` route, which keeps each prototype’s seed data and accepts only
 an allowlisted set of fields per invitation. Request bodies are capped at 12 KB,
 names at 120 characters, messages at 1,000 characters, and arrays at 12 short

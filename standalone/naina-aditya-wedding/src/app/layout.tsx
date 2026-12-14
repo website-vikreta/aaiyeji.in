@@ -49,6 +49,8 @@ export default function RootLayout({
       className={`${abril.variable} ${greatVibes.variable} ${lora.variable} ${spaceMono.variable} antialiased`}
     >
       <body className="min-h-screen bg-cinema-cream text-reel-ink selection:bg-poster-red selection:text-cinema-cream">
+        {/* Not metadata.alternates: trailingSlash would append "/" to the canonical */}
+        <link rel="canonical" href="https://aaiyeji.in/to-naina-aditya-wedding" />
         {children}
       </body>
     </html>

@@ -53,6 +53,12 @@ export default function Footer() {
       <div className="text-[#FBBF24]">
         <TempleGopuramSkyline className="h-20 sm:h-28" />
       </div>
+      <p className="relative z-10 mt-8 px-4 pb-6 text-center text-[11px] uppercase tracking-[0.2em] text-[#FEF3C7]/80">
+        Designed with <span aria-label="love">♥</span> by{" "}
+        <a href="https://aaiyeji.in" target="_blank" rel="noopener" className="underline underline-offset-4 hover:opacity-80">
+          aaiyeji.in
+        </a>
+      </p>
     </footer>
   );
 }

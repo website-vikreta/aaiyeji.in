@@ -38,6 +38,8 @@ export default function RootLayout({
       className={`${cinzel.variable} ${lora.variable} ${dmSans.variable}`}
     >
       <body className="antialiased selection:bg-[#DFB164]/30 selection:text-[#F5EFE3]">
+        {/* Not metadata.alternates: trailingSlash would append "/" to the canonical */}
+        <link rel="canonical" href="https://aaiyeji.in/to-ananya-kabir-wedding" />
         {children}
       </body>
     </html>

@@ -66,6 +66,9 @@ type Node = Record<string, unknown>;
 
 const india = { "@type": "Country", name: "India" };
 
+/** Every page, the site and the organisation name the logo as their image, so AI assistants and search show the logo, not a screenshot. */
+const logoImage = () => ({ "@type": "ImageObject", url: abs(LOGO_PATH), width: 512, height: 512 });
+
 export function organizationNode(): Node {
   const sameAs = [siteConfig.instagramUrl].filter(Boolean);
   return {
@@ -74,7 +77,8 @@ export function organizationNode(): Node {
     name: siteConfig.name,
     alternateName: "Aaiyeji.in",
     url: SITE,
-    logo: { "@type": "ImageObject", url: abs(LOGO_PATH), width: 512, height: 512 },
+    logo: logoImage(),
+    image: logoImage(),
     description: siteConfig.description,
     slogan: siteConfig.tagline,
     areaServed: india,
@@ -105,6 +109,7 @@ export function websiteNode(): Node {
     name: siteConfig.name,
     description: siteConfig.description,
     inLanguage: "en-IN",
+    image: logoImage(),
     publisher: { "@id": ORG_ID },
   };
 }
@@ -130,6 +135,9 @@ export function webPageNode({
     name,
     description,
     inLanguage: "en-IN",
+    image: logoImage(),
+    primaryImageOfPage: logoImage(),
+    thumbnailUrl: abs(LOGO_PATH),
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": ORG_ID },
     ...(breadcrumb ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
@@ -156,6 +164,7 @@ export function serviceNode({
     name,
     serviceType,
     description,
+    image: logoImage(),
     provider: { "@id": ORG_ID },
     areaServed: india,
     offers: packages.map((p) => ({
