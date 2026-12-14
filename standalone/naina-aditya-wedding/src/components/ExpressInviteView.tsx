@@ -159,7 +159,7 @@ export default function ExpressInviteView({
             <div className="relative w-full max-w-md pb-10 sm:pr-6">
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[28px] shadow-[0_28px_65px_rgba(66,18,35,0.22)]">
                 <Image
-                  src="/to-naina-aditya-wedding/images/hero-train-poster.webp"
+                  src="/to-naina-aditya-wedding/images/hero-train-poster.jpg"
                   alt="Storybook illustration of Naina and Aditya on the Mohabbat Express train at sunset"
                   fill
                   priority
@@ -180,7 +180,7 @@ export default function ExpressInviteView({
               <div className="hidden sm:block absolute -bottom-2 right-0 w-44 rotate-3 rounded-2xl bg-cinema-cream p-1.5 shadow-[0_18px_40px_rgba(43,21,24,0.25)]">
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl">
                   <Image
-                    src="/to-naina-aditya-wedding/images/couple-portrait.webp"
+                    src="/to-naina-aditya-wedding/images/couple-portrait.jpg"
                     alt="Portrait of Naina and Aditya under marigold garlands"
                     fill
                     sizes="176px"
@@ -324,7 +324,7 @@ export default function ExpressInviteView({
           <div className="lg:col-span-5">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-[0_22px_55px_rgba(66,18,35,0.16)]">
               <Image
-                src="/to-naina-aditya-wedding/images/couple-portrait.webp"
+                src="/to-naina-aditya-wedding/images/couple-portrait.jpg"
                 alt="Naina and Aditya smiling together in traditional bridal attire under marigold garlands"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"

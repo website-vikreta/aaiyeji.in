@@ -16,7 +16,7 @@ const abs = (path: string) => `${SITE}${path}`;
 export const ORG_ID = `${SITE}/#organization`;
 export const WEBSITE_ID = `${SITE}/#website`;
 /** Stable raster logo for Google (needs >= 112px, not an SVG). */
-export const LOGO_PATH = "/brand-assets/aaiyeji-logo-512.webp";
+export const LOGO_PATH = "/brand-assets/aaiyeji-logo-512.png";
 
 const robots: Metadata["robots"] = {
   index: true,

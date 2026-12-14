@@ -35,7 +35,7 @@ export default function StorySection() {
             <div className="relative w-full max-w-[290px] overflow-hidden rounded-t-[150px] rounded-b-2xl border-2 border-gold/70 bg-ivory p-2 shadow-md">
               <div className="relative overflow-hidden rounded-t-[140px] rounded-b-xl aspect-[3/4]">
                 <Image
-                  src="/to-ananya-vivaan-wedding/images/couple-portrait.webp"
+                  src="/to-ananya-vivaan-wedding/images/couple-portrait.jpg"
                   alt="Ananya and Vivaan beneath a blush rose pergola"
                   fill
                   sizes="290px"

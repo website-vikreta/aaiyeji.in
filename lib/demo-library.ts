@@ -63,7 +63,7 @@ export const rutikaSite = {
   marathiHref: "/to-rutika-abhishek-wedding",
   pathLabel: "aaiyeji.in/to-rutika-abhishek-wedding/en",
   pathLabelMarathi: "aaiyeji.in/to-rutika-abhishek-wedding",
-  image: "/to-rutika-abhishek-wedding/images/og-cover-en.webp",
+  image: "/to-rutika-abhishek-wedding/images/og-cover-en.jpg",
   imageAlt:
     "Rutika and Abhishek walking hand in hand towards a marigold-covered mandap at Star Lawns, Bhusawal",
   gallery: [

@@ -14,7 +14,7 @@ export default function HeroSection() {
       {/* Full-bleed Romantic Mandapam Photograph */}
       <div className="absolute inset-0">
         <Image
-          src="/to-meera-karthik-wedding/images/hero-mandapam.webp"
+          src="/to-meera-karthik-wedding/images/hero-mandapam.jpg"
           alt="Meera and Karthik beneath the marigold mandapam"
           fill
           priority

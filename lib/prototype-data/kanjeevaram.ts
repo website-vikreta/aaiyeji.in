@@ -151,35 +151,35 @@ export const STORY_MILESTONES = [
 
 export const GALLERY_MOMENTS = [
   {
-    src: "/images/hero-mandapam.webp",
+    src: "/images/hero-mandapam.jpg",
     alt: "Meera and Karthik beneath the marigold mandapam",
     caption: "Beneath the Marigold Mandapam",
     sub: "Golden hour in Mylapore",
     frame: "arch" as const,
   },
   {
-    src: "/images/couple-jaimala.webp",
+    src: "/images/couple-jaimala.jpg",
     alt: "Exchanging fragrant jasmine and rose garlands",
     caption: "Maalai Maatral",
     sub: "Jasmine & crimson roses",
     frame: "oval" as const,
   },
   {
-    src: "/images/ceremony-nalangu.webp",
+    src: "/images/ceremony-nalangu.jpg",
     alt: "Morning Haldi and Nalangu celebrations with turmeric and petals",
     caption: "Manjal & Marigold Rain",
     sub: "Morning Nalangu laughter",
     frame: "scallop" as const,
   },
   {
-    src: "/images/ceremony-muhurtham.webp",
+    src: "/images/ceremony-muhurtham.jpg",
     alt: "Sacred Agni fire and glowing brass kuthuvilakku oil lamps",
     caption: "Agni & Kuthuvilakku",
     sub: "The sacred Muhurtham altar",
     frame: "arch" as const,
   },
   {
-    src: "/images/venue-courtyard.webp",
+    src: "/images/venue-courtyard.jpg",
     alt: "Heritage Chettinad courtyard pavilion with teak pillars and kolam",
     caption: "Athangudi & Kolam Courtyard",
     sub: "Dakshin Heritage Pavilion",
