@@ -113,7 +113,7 @@ export default async function CareerRolePage({ params }: Props) {
                 </div>
               </div>
 
-              <div className="lg:sticky lg:top-24 lg:self-start">
+              <div className="lg:self-start">
                 <CareerApplyForm role={role} />
               </div>
             </div>
