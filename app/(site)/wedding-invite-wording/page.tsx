@@ -15,9 +15,9 @@ import { wordingFaqs } from "@/lib/wording";
 import { pageMetadata, graph, webPageNode, articleNode, faqNode, breadcrumbNode } from "@/lib/seo";
 
 const path = "/wedding-invite-wording";
-const title = "Wedding Invite Message & Wording for WhatsApp (Friends, Boss, Hindi, Marathi)";
+const title = "Wedding Invite Message, Quotes & Wording for WhatsApp (Friends, Boss, Hindi, Marathi, Tamil)";
 const description =
-  "Copy-paste Indian wedding invite messages for WhatsApp & SMS: wording for friends, boss, office colleagues, parents, Hindi and Marathi lagna patrika samples.";
+  "Copy-paste Indian wedding invite messages, phrases and quotes for WhatsApp, SMS & email: wording for friends, boss, colleagues, parents, teachers, Hindi, Marathi and Tamil samples.";
 
 export const metadata = pageMetadata({
   title,
@@ -26,6 +26,10 @@ export const metadata = pageMetadata({
   keywords: [
     "wedding invite message for friends",
     "wedding invite sms for friends",
+    "wedding invitation wordings to invite friends",
+    "wedding invite quotes for friends",
+    "wedding invite quotes for whatsapp",
+    "wedding invite phrases",
     "wedding invitation invite wording",
     "wedding card invite wording",
     "wedding ceremony invite wording",
@@ -33,6 +37,12 @@ export const metadata = pageMetadata({
     "modern wedding invite wording",
     "wedding invite message to boss",
     "wedding invite for office colleagues",
+    "wedding invite message from parents",
+    "we cordially invite you to our wedding quotes",
+    "wedding invite mail sample",
+    "wedding invite subject line",
+    "wedding invite dress code wording",
+    "tamil wedding invitation wordings to invite friends",
     "how to invite for wedding in hindi",
     "how to invite for wedding in marathi",
   ],
@@ -68,7 +78,7 @@ export default function WeddingInviteWordingPage() {
                   Wedding invite wording &amp; WhatsApp messages
                 </h1>
                 <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-ink/75 sm:text-lg">
-                  Copy a warm wedding invite message for friends, your boss, office colleagues or family elders in English, Hindi or Marathi. Pair it with one Aaiyeji invitation link so guests see every function, venue map and RSVP without downloading a PDF.
+                  Copy a warm wedding invite message, quote or email introduction for friends, your boss, teachers, office colleagues or parents in English, Hindi, Marathi or Tamil. Pair it with one Aaiyeji invitation link so guests see every function, dress code, venue map and RSVP without downloading a PDF.
                 </p>
                 <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                   <ButtonLink href="/demo">Explore live invite designs</ButtonLink>
