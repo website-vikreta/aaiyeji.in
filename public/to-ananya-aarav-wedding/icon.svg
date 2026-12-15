@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#24221F"/>
+  <rect x="4" y="4" width="56" height="56" rx="9" stroke="#B49A70" stroke-width="1.5" stroke-opacity="0.75"/>
+  <path d="M18 46V28C18 20.268 24.268 14 32 14C39.732 14 46 20.268 46 28V46" stroke="#B49A70" stroke-width="1.75"/>
+  <path d="M22 46V28.5C22 22.701 26.477 18 32 18C37.523 18 42 22.701 42 28.5V46" stroke="#E9DFC9" stroke-width="0.9" stroke-opacity="0.55"/>
+  <path d="M14 46H50" stroke="#B49A70" stroke-width="1.75"/>
+  <text x="32" y="36" text-anchor="middle" fill="#E9DFC9" font-family="Georgia, serif" font-size="13" letter-spacing="1">A·A</text>
+</svg>

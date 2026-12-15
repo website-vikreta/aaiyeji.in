@@ -127,7 +127,7 @@ export default async function LandingPage({ params }: Props) {
           </Container>
         </section>
 
-        <Designs />
+        <Designs initialFilter={page.culture} />
         <Packages />
         <HowItWorks />
 
@@ -153,6 +153,22 @@ export default async function LandingPage({ params }: Props) {
                   className="inline-flex rounded-full border border-line bg-paper px-4 py-2 text-sm text-deep transition-colors hover:border-wine/40 hover:text-wine"
                 >
                   Pricing
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/wedding-invite-wording"
+                  className="inline-flex rounded-full border border-line bg-paper px-4 py-2 text-sm text-deep transition-colors hover:border-wine/40 hover:text-wine"
+                >
+                  Invite wording
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/guides"
+                  className="inline-flex rounded-full border border-line bg-paper px-4 py-2 text-sm text-deep transition-colors hover:border-wine/40 hover:text-wine"
+                >
+                  Guides
                 </Link>
               </li>
               <li>

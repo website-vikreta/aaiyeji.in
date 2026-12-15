@@ -10,6 +10,7 @@ import { INITIAL_STORYBOOK_BLESSINGS as shubhSeed } from "@/lib/prototype-data/s
 export const dynamic = "force-dynamic";
 
 type Entry = Record<string, unknown>;
+type Body = Record<string, unknown>;
 
 interface SiteState {
   entries: Entry[];
@@ -33,6 +34,123 @@ const seeds: Record<string, SiteState> = {
   "swanandi-aarav-wedding": { entries: shubhSeed as unknown as Entry[] },
 };
 
+// New demo apps that share this route but do not keep their own seed data.
+const prototypeSites = new Set([
+  "ira-kabir-wedding",
+  "meher-zorawar-wedding",
+  "meera-siddharth-pune-wedding",
+  "tara-kabir-rangmahal-wedding",
+  "ananya-aarav-wedding",
+  "aditya-sanika-wedding",
+]);
+
+// Only the fields each invitation actually posts are accepted. Anything else
+// is rejected before the request can reach the guestbook state.
+const siteFields: Record<string, readonly string[]> = {
+  "naina-aditya-wedding": [
+    "name",
+    "attending",
+    "guests",
+    "dietary",
+    "dialogue",
+  ],
+  "meera-kabir-wedding": ["name", "attending", "guests", "dietary", "note"],
+  "meera-karthik-wedding": [
+    "name",
+    "relation",
+    "attending",
+    "guests",
+    "events",
+    "dietary",
+    "blessing",
+  ],
+  "saee-atharva-wedding": ["name", "attending", "guests", "dietary", "note"],
+  "ananya-kabir-wedding": [
+    "name",
+    "relation",
+    "attending",
+    "guests",
+    "events",
+    "dietary",
+    "blessing",
+  ],
+  "swanandi-aarav-wedding": [
+    "name",
+    "relation",
+    "attending",
+    "guests",
+    "blessing",
+  ],
+  "ananya-vivaan-wedding": [
+    "action",
+    "name",
+    "attending",
+    "guestCount",
+    "selectedEvents",
+    "blessing",
+  ],
+  "ananya-aarav-wedding": [
+    "guestName",
+    "guestCount",
+    "attending",
+    "message",
+  ],
+  "ira-kabir-wedding": [
+    "name",
+    "side",
+    "attending",
+    "guests",
+    "ceremonies",
+    "songRequest",
+    "message",
+  ],
+  "meher-zorawar-wedding": [
+    "name",
+    "side",
+    "attending",
+    "guests",
+    "ceremonies",
+    "bhangraTrack",
+    "message",
+  ],
+  "tara-kabir-rangmahal-wedding": [
+    "name",
+    "side",
+    "attending",
+    "guests",
+    "ceremonies",
+    "blessing",
+  ],
+  "meera-siddharth-pune-wedding": [
+    "name",
+    "side",
+    "attending",
+    "guests",
+    "ceremonies",
+    "blessing",
+  ],
+  "aditya-sanika-wedding": [
+    "name",
+    "code",
+    "phone",
+    "attending",
+    "guests",
+    "events",
+    "meal",
+    "message",
+    "website",
+  ],
+};
+
+const mealOptions = new Set(["vegetarian", "jain", "non-vegetarian", "vegan"]);
+
+const maxBodyBytes = 12 * 1024;
+const maxNameLength = 120;
+const maxLabelLength = 120;
+const maxMessageLength = 1000;
+const maxListItems = 12;
+const maxListItemLength = 80;
+
 const states = new Map<string, SiteState>();
 
 function stateFor(site: string): SiteState {
@@ -49,15 +167,19 @@ function stateFor(site: string): SiteState {
   return state;
 }
 
+function knownSite(site: string): boolean {
+  return Boolean(seeds[site]) || prototypeSites.has(site);
+}
+
 function siteFromRequest(request: Request): string | null {
   const requested = new URL(request.url).searchParams.get("site");
-  if (requested && seeds[requested]) return requested;
+  if (requested && knownSite(requested)) return requested;
 
   const referer = request.headers.get("referer");
   if (referer) {
     try {
       const match = new URL(referer).pathname.match(/^\/to-([^/]+)/);
-      if (match && seeds[match[1]]) return match[1];
+      if (match && knownSite(match[1])) return match[1];
     } catch {
       // Ignore malformed referers and fall through to the generic response.
     }
@@ -66,18 +188,101 @@ function siteFromRequest(request: Request): string | null {
   return null;
 }
 
-function text(value: unknown, fallback = ""): string {
-  return String(value ?? fallback).trim();
+class PayloadError extends Error {}
+
+function invalid(): never {
+  throw new PayloadError("Invalid request.");
 }
 
-function guestCount(value: unknown, max: number, fallback = 2): number {
-  return Math.max(1, Math.min(max, Number(value ?? fallback) || fallback));
+function parseBody(raw: string): Body {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return invalid();
+  }
+
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    return invalid();
+  }
+
+  return parsed as Body;
 }
 
-function stringList(value: unknown, fallback: string[]): string[] {
-  if (!Array.isArray(value)) return fallback;
-  const items = value.map((item) => String(item).trim()).filter(Boolean);
-  return items.length ? items : fallback;
+function assertKnownFields(site: string, body: Body): void {
+  const allowed = siteFields[site];
+  if (!allowed) invalid();
+
+  for (const key of Object.keys(body)) {
+    if (!allowed.includes(key)) invalid();
+  }
+}
+
+function stringField(
+  body: Body,
+  key: string,
+  maxLength: number,
+  fallback = ""
+): string {
+  const raw = body[key];
+  if (raw === undefined || raw === null) return fallback;
+  if (typeof raw !== "string") return invalid();
+
+  const value = raw.trim();
+  if (value.length > maxLength) return invalid();
+  return value || fallback;
+}
+
+function nameFromBody(body: Body): string {
+  const name =
+    (body.name !== undefined ? stringField(body, "name", maxNameLength) : "") ||
+    (body.guestName !== undefined
+      ? stringField(body, "guestName", maxNameLength)
+      : "");
+
+  if (!name) invalid();
+  return name;
+}
+
+function attendingField(
+  body: Body,
+  options: readonly string[] = ["yes", "no"]
+): string {
+  const raw = body.attending;
+  if (raw === undefined || raw === null) return options[0];
+  if (typeof raw !== "string" || !options.includes(raw)) return invalid();
+  return raw;
+}
+
+function countField(body: Body, key: string, max: number): number {
+  const raw = body[key];
+  if (raw === undefined || raw === null || raw === "") return 2;
+  if (typeof raw !== "number" && typeof raw !== "string") return invalid();
+
+  const value = Number(raw);
+  if (!Number.isFinite(value)) return invalid();
+  return Math.max(1, Math.min(max, Math.trunc(value)));
+}
+
+function listField(
+  body: Body,
+  key: string,
+  fallback: readonly string[]
+): string[] {
+  const raw = body[key];
+  if (raw === undefined || raw === null) return [...fallback];
+  if (!Array.isArray(raw) || raw.length > maxListItems) return invalid();
+
+  const values: string[] = [];
+  for (const item of raw) {
+    if (typeof item !== "string") return invalid();
+    const value = item.trim();
+    if (!value) continue;
+    if (value.length > maxListItemLength) return invalid();
+    if (!values.includes(value)) values.push(value);
+  }
+
+  return values.length ? values : [...fallback];
 }
 
 function today(): string {
@@ -90,6 +295,13 @@ function today(): string {
 
 function badRequest(message: string) {
   return NextResponse.json({ error: message }, { status: 400 });
+}
+
+function payloadTooLarge() {
+  return NextResponse.json(
+    { error: "Request is too large." },
+    { status: 413 }
+  );
 }
 
 export async function GET(request: Request) {
@@ -105,6 +317,12 @@ export async function GET(request: Request) {
     });
   }
 
+  // Let the newer invitations keep their built-in guestbook entries until a
+  // guest actually posts something through this shared route.
+  if (prototypeSites.has(site) && state.entries.length === 0) {
+    return NextResponse.json({});
+  }
+
   return NextResponse.json({ entries: state.entries });
 }
 
@@ -112,21 +330,40 @@ export async function POST(request: Request) {
   const site = siteFromRequest(request);
   if (!site) return badRequest("Unknown invitation.");
 
-  let body: Record<string, unknown>;
+  const declaredLength = Number(request.headers.get("content-length") ?? "");
+  if (Number.isFinite(declaredLength) && declaredLength > maxBodyBytes) {
+    return payloadTooLarge();
+  }
+
+  let raw: string;
   try {
-    body = (await request.json()) as Record<string, unknown>;
+    raw = await request.text();
   } catch {
     return badRequest("Invalid request.");
   }
 
-  if (!body || typeof body !== "object") {
-    return badRequest("Invalid request.");
+  if (new TextEncoder().encode(raw).length > maxBodyBytes) {
+    return payloadTooLarge();
   }
 
+  try {
+    const body = parseBody(raw);
+    assertKnownFields(site, body);
+    return handlePost(site, body);
+  } catch (error) {
+    if (error instanceof PayloadError) return badRequest("Invalid request.");
+    throw error;
+  }
+}
+
+function handlePost(site: string, body: Body): NextResponse {
   const state = stateFor(site);
 
   if (site === "ananya-vivaan-wedding") {
-    if (body.action === "light_diya") {
+    const action = stringField(body, "action", 40);
+
+    if (action) {
+      if (action !== "light_diya") invalid();
       state.diyasLit = (state.diyasLit ?? 108) + 1;
       return NextResponse.json({
         wishes: state.wishes ?? [],
@@ -134,12 +371,12 @@ export async function POST(request: Request) {
       });
     }
 
-    const name = text(body.name);
-    if (!name) return badRequest("Guest name is required.");
-
-    const attending = body.attending === "blessings" ? "blessings" : "yes";
-    const guests = text(body.guestCount, "2 Guests") || "2 Guests";
-    const blessing = text(body.blessing);
+    const name = nameFromBody(body);
+    const attending = attendingField(body, ["yes", "blessings"]);
+    listField(body, "selectedEvents", []);
+    const guests =
+      stringField(body, "guestCount", 40, "2 Guests") || "2 Guests";
+    const blessing = stringField(body, "blessing", maxMessageLength);
     const wish: Entry = {
       id: `wish-${Date.now()}`,
       name,
@@ -168,14 +405,18 @@ export async function POST(request: Request) {
     );
   }
 
-  const name = text(body.name);
-  if (!name) return badRequest("Name is required.");
+  const name = nameFromBody(body);
 
   if (site === "naina-aditya-wedding") {
-    const attending = body.attending === "no" ? "no" : "yes";
-    const guests = guestCount(body.guests, 12);
-    const dietary = text(body.dietary, "Pure Veg Express") || "Pure Veg Express";
-    const dialogue = text(body.dialogue);
+    const attending = attendingField(body);
+    const guests = countField(body, "guests", 12);
+    const dietary = stringField(
+      body,
+      "dietary",
+      maxLabelLength,
+      "Pure Veg Express"
+    );
+    const dialogue = stringField(body, "dialogue", maxMessageLength);
     const entry: Entry = {
       id: `f-${Date.now()}`,
       name,
@@ -197,10 +438,15 @@ export async function POST(request: Request) {
   }
 
   if (site === "meera-kabir-wedding") {
-    const attending = body.attending === "no" ? "no" : "yes";
-    const guests = guestCount(body.guests, 10);
-    const dietary = text(body.dietary, "Pure Vegetarian") || "Pure Vegetarian";
-    const note = text(body.note);
+    const attending = attendingField(body);
+    const guests = countField(body, "guests", 10);
+    const dietary = stringField(
+      body,
+      "dietary",
+      maxLabelLength,
+      "Pure Vegetarian"
+    );
+    const note = stringField(body, "note", maxMessageLength);
     const entry: Entry = {
       id: `r-${Date.now()}`,
       name,
@@ -222,12 +468,22 @@ export async function POST(request: Request) {
   }
 
   if (site === "meera-karthik-wedding") {
-    const relation = text(body.relation, "Invited Guest") || "Invited Guest";
-    const attending = body.attending === "no" ? "no" : "yes";
-    const guests = guestCount(body.guests, 10);
-    const events = stringList(body.events, ["Subha Muhurtham"]);
-    const dietary = text(body.dietary, "Sattvic Vegetarian") || "Sattvic Vegetarian";
-    const blessing = text(body.blessing);
+    const relation = stringField(
+      body,
+      "relation",
+      maxLabelLength,
+      "Invited Guest"
+    );
+    const attending = attendingField(body);
+    const guests = countField(body, "guests", 10);
+    const events = listField(body, "events", ["Subha Muhurtham"]);
+    const dietary = stringField(
+      body,
+      "dietary",
+      maxLabelLength,
+      "Sattvic Vegetarian"
+    );
+    const blessing = stringField(body, "blessing", maxMessageLength);
     const entry: Entry = {
       id: `ashirwad-${Date.now()}`,
       name,
@@ -252,10 +508,15 @@ export async function POST(request: Request) {
   }
 
   if (site === "saee-atharva-wedding") {
-    const attending = body.attending === "no" ? "no" : "yes";
-    const guests = guestCount(body.guests, 12);
-    const dietary = text(body.dietary, "Traditional Pure Veg") || "Traditional Pure Veg";
-    const note = text(body.note);
+    const attending = attendingField(body);
+    const guests = countField(body, "guests", 12);
+    const dietary = stringField(
+      body,
+      "dietary",
+      maxLabelLength,
+      "Traditional Pure Veg"
+    );
+    const note = stringField(body, "note", maxMessageLength);
     const entry: Entry = {
       id: `m-${Date.now()}`,
       name,
@@ -277,12 +538,22 @@ export async function POST(request: Request) {
   }
 
   if (site === "ananya-kabir-wedding") {
-    const relation = text(body.relation, "Invited Guest") || "Invited Guest";
-    const attending = body.attending === "no" ? "no" : "yes";
-    const guests = guestCount(body.guests, 10);
-    const events = stringList(body.events, ["Pheras"]);
-    const dietary = text(body.dietary, "No Restrictions") || "No Restrictions";
-    const blessing = text(body.blessing);
+    const relation = stringField(
+      body,
+      "relation",
+      maxLabelLength,
+      "Invited Guest"
+    );
+    const attending = attendingField(body);
+    const guests = countField(body, "guests", 10);
+    const events = listField(body, "events", ["Pheras"]);
+    const dietary = stringField(
+      body,
+      "dietary",
+      maxLabelLength,
+      "No Restrictions"
+    );
+    const blessing = stringField(body, "blessing", maxMessageLength);
     const entry: Entry = {
       id: `lantern-${Date.now()}`,
       name,
@@ -306,24 +577,192 @@ export async function POST(request: Request) {
     );
   }
 
-  const relation = text(body.relation, "Invited Guest") || "Invited Guest";
-  const attending = body.attending === "no" ? "no" : "yes";
-  const guests = guestCount(body.guests, 10);
-  const blessing = text(body.blessing);
+  if (site === "swanandi-aarav-wedding") {
+    const relation = stringField(
+      body,
+      "relation",
+      maxLabelLength,
+      "Invited Guest"
+    );
+    const attending = attendingField(body);
+    const guests = countField(body, "guests", 10);
+    const blessing = stringField(body, "blessing", maxMessageLength);
+    const entry: Entry = {
+      id: `sb-${Date.now()}`,
+      name,
+      relation,
+      attending,
+      guests: attending === "yes" ? guests : 0,
+      blessing:
+        blessing ||
+        (attending === "yes"
+          ? "Joining both families at Sahyadri Heritage Lawns in Pune!"
+          : "Sending warmest Ashirwad and prayers from afar."),
+      createdAt: today(),
+    };
+
+    state.entries = [entry, ...state.entries].slice(0, 36);
+    return NextResponse.json({ entry, entries: state.entries }, { status: 201 });
+  }
+
+  if (site === "ananya-aarav-wedding") {
+    const attending = attendingField(body);
+    const guests =
+      attending === "yes" ? countField(body, "guestCount", 10) : 0;
+    const message = stringField(body, "message", maxMessageLength);
+    const entry: Entry = {
+      id: `guest-${Date.now()}`,
+      name,
+      guestName: name,
+      attending,
+      guests,
+      guestCount: guests,
+      message,
+      createdAt: today(),
+    };
+
+    state.entries = [entry, ...state.entries].slice(0, 40);
+    return NextResponse.json({ entry, entries: state.entries }, { status: 201 });
+  }
+
+  if (site === "ira-kabir-wedding") {
+    const side = stringField(body, "side", maxLabelLength);
+    const attending = attendingField(body);
+    const guests = attending === "yes" ? countField(body, "guests", 10) : 0;
+    const ceremonies =
+      attending === "yes" ? listField(body, "ceremonies", []) : [];
+    const songRequest = stringField(body, "songRequest", maxLabelLength);
+    const message = stringField(body, "message", maxMessageLength);
+    const entry: Entry = {
+      id: `guest-${Date.now()}`,
+      name,
+      side,
+      attending,
+      guests,
+      ceremonies,
+      songRequest,
+      message,
+      createdAt: today(),
+    };
+
+    state.entries = [entry, ...state.entries].slice(0, 40);
+    return NextResponse.json({ entry, entries: state.entries }, { status: 201 });
+  }
+
+  if (site === "meher-zorawar-wedding") {
+    const side = stringField(body, "side", maxLabelLength);
+    const attending = attendingField(body);
+    const guests = attending === "yes" ? countField(body, "guests", 10) : 0;
+    const ceremonies =
+      attending === "yes" ? listField(body, "ceremonies", []) : [];
+    const bhangraTrack = stringField(body, "bhangraTrack", maxLabelLength);
+    const message = stringField(body, "message", maxMessageLength);
+    const entry: Entry = {
+      id: `guest-${Date.now()}`,
+      name,
+      side,
+      attending,
+      guests,
+      ceremonies,
+      bhangraTrack,
+      message,
+      createdAt: today(),
+    };
+
+    state.entries = [entry, ...state.entries].slice(0, 40);
+    return NextResponse.json({ entry, entries: state.entries }, { status: 201 });
+  }
+
+  if (
+    site === "tara-kabir-rangmahal-wedding" ||
+    site === "meera-siddharth-pune-wedding"
+  ) {
+    const side = stringField(body, "side", maxLabelLength);
+    const attending = attendingField(body);
+    const guests = attending === "yes" ? countField(body, "guests", 10) : 0;
+    const ceremonies =
+      attending === "yes" ? listField(body, "ceremonies", []) : [];
+    const blessing = stringField(body, "blessing", maxMessageLength);
+    const entry: Entry = {
+      id: `guest-${Date.now()}`,
+      name,
+      side,
+      attending,
+      guests,
+      ceremonies,
+      blessing,
+      createdAt: today(),
+    };
+
+    state.entries = [entry, ...state.entries].slice(0, 40);
+    return NextResponse.json({ entry, entries: state.entries }, { status: 201 });
+  }
+
+  if (site === "aditya-sanika-wedding") {
+    // Honeypot submissions are acknowledged but never stored.
+    const website = stringField(body, "website", 200);
+    if (website) {
+      return NextResponse.json({ entries: state.entries }, { status: 201 });
+    }
+
+    const code = stringField(body, "code", maxNameLength);
+    const phone = stringField(body, "phone", 40);
+    const attending = attendingField(body);
+    const guests = attending === "yes" ? countField(body, "guests", 10) : 0;
+    const events = attending === "yes" ? listField(body, "events", []) : [];
+    const meal = stringField(body, "meal", maxLabelLength, "vegetarian");
+    if (!mealOptions.has(meal)) invalid();
+    const message = stringField(body, "message", maxMessageLength);
+    const entry: Entry = {
+      id: `rsvp-${Date.now()}`,
+      code: code || name,
+      name,
+      phone,
+      attending,
+      guests,
+      events,
+      meal,
+      message,
+      createdAt: today(),
+      updatedAt: today(),
+    };
+
+    state.entries = [entry, ...state.entries].slice(0, 40);
+    return NextResponse.json({ entry, entries: state.entries }, { status: 201 });
+  }
+
+  // Defensive fallback for any future invitation wired into `prototypeSites`.
+  // Every field is validated above, so nothing from the request is spread in.
+  const attending = attendingField(body);
+  const guestCount =
+    attending === "yes"
+      ? countField(
+          body,
+          body.guestCount !== undefined ? "guestCount" : "guests",
+          10
+        )
+      : 0;
+  const guestName =
+    body.guestName !== undefined
+      ? stringField(body, "guestName", maxNameLength)
+      : name;
   const entry: Entry = {
-    id: `sb-${Date.now()}`,
+    id: `guest-${Date.now()}`,
     name,
-    relation,
+    guestName,
     attending,
-    guests: attending === "yes" ? guests : 0,
-    blessing:
-      blessing ||
-      (attending === "yes"
-        ? "Joining both families at Sahyadri Heritage Lawns in Pune!"
-        : "Sending warmest Ashirwad and prayers from afar."),
+    guests: guestCount,
+    guestCount,
+    side: stringField(body, "side", maxLabelLength),
+    events: listField(body, "events", []),
+    ceremonies: listField(body, "ceremonies", []),
+    songRequest: stringField(body, "songRequest", maxLabelLength),
+    bhangraTrack: stringField(body, "bhangraTrack", maxLabelLength),
+    blessing: stringField(body, "blessing", maxMessageLength),
+    message: stringField(body, "message", maxMessageLength),
     createdAt: today(),
   };
 
-  state.entries = [entry, ...state.entries].slice(0, 36);
+  state.entries = [entry, ...state.entries].slice(0, 40);
   return NextResponse.json({ entry, entries: state.entries }, { status: 201 });
 }

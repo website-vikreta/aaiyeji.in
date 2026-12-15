@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  --lacquer-red: #8c1d18;
+  --lacquer-deep: #5c100d;
+  --ink-black: #0d0c0b;
+  --charcoal-wood: #171412;
+  --warm-ivory: #f4efe6;
+  --shoji-cream: #e8dfd1;
+  --champagne-gold: #c6a769;
+  --wood-brown: #5a3e28;
+  --bamboo-green: #4f6346;
+  --sakura-pink: #eabec8;
+  --stone-grey: #7d7972;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--ink-black);
+    color: var(--warm-ivory);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--ink-black);
+  }
+}
+
+.font-serif-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-jp {
+  font-family: 'Noto Serif JP', serif;
+}
+
+/* Subtle washi paper texture overlay */
+.washi-overlay {
+  background-image: radial-gradient(rgba(244, 239, 230, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Shoji lattice pattern */
+.shoji-grid {
+  background-image:
+    linear-gradient(to right, rgba(198, 167, 105, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(198, 167, 105, 0.09) 1px, transparent 1px);
+  background-size: 64px 96px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0c0b;
+}
+::-webkit-scrollbar-thumb {
+  background: #3d332a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c6a769;
+}
+
+@keyframes sakuraFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(120px, 105vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes waterRipple {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

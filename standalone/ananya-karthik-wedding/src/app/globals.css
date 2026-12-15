@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  background-color: #5A0F1E;
+  color: #FFF8E7;
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Temple-border kolam dot pattern */
+.temple-kolam-border {
+  background-image: radial-gradient(circle at 6px 6px, rgba(212, 165, 55, 0.25) 1.25px, transparent 1.25px);
+  background-size: 16px 16px;
+}
+
+/* Gopuram stepped top border accent */
+.gopuram-step {
+  clip-path: polygon(
+    0% 100%, 0% 45%, 15% 45%, 15% 22%, 35% 22%, 35% 0%,
+    65% 0%, 65% 22%, 85% 22%, 85% 45%, 100% 45%, 100% 100%
+  );
+}
+
+/* Touch-friendly horizontal scroll-snap */
+.snap-carousel {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.snap-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+/* 3D Temple Door perspective */
+.temple-door-stage {
+  perspective: 1400px;
+}
+.temple-door-left {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+.temple-door-right {
+  transform-origin: right center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+/* Brass lamp flame flicker */
+@keyframes lampFlicker {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scaleY(1.12) scaleX(0.92);
+    opacity: 1;
+  }
+}
+
+.lamp-flame-lit {
+  transform-origin: bottom center;
+  animation: lampFlicker 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp-flame-lit {
+    animation: none;
+  }
+}

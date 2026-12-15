@@ -1,0 +1,48 @@
+# Careers (`/careers`)
+
+How to add, update or close an open role at Aaiyeji. Applies to every person and every AI tool.
+
+One entry in `lib/careers.ts` updates everything automatically: the `/careers` list and its filter chips, `/careers/<slug>`, its Open Graph share card, `JobPosting` JSON-LD, `sitemap.xml`, `/llms.txt` and `/api/careers` validation. Never duplicate role copy into components or API routes.
+
+## Where things go
+
+| What | Where |
+|---|---|
+| Open roles data | `lib/careers.ts`, one `CareerRole` object in `careers` |
+| Role list & filters | `components/site/careers/career-list.tsx` |
+| Apply form | `components/site/careers/career-apply-form.tsx` |
+| Listing & detail pages | `app/(site)/careers/page.tsx`, `app/(site)/careers/[slug]/page.tsx` |
+| Share cards | `app/(site)/careers/**/opengraph-image.tsx` |
+
+## Writing the role copy (keep it short and scannable)
+
+- **`summary`:** 1 to 2 plain sentences (about 110–160 characters; the `/careers` card cuts after 3 lines). State what the person will actually work on and learn. Avoid hype words ("rockstar", "ninja", "passionate self-starter") and em dashes.
+- **`skills`:** 4 to 6 short tags (1–3 words each, Title or sentence case, e.g. `"Instagram content"`, `"Trend research"`). The `/careers` card shows the first 4 tags plus a `+N` pill.
+- **`responsibilities` ("What you will do"):** 4 to 6 short, single-line bullet points (about 6–12 words each). Start each bullet with a plain action verb (`Make...`, `Write...`, `Find...`, `Track...`). No multi-sentence paragraphs and no trailing periods.
+- **`requirements` ("Who can apply"):** 4 to 5 honest, single-line bullet points (about 5–12 words each). State who is welcome and what tools or habits actually matter.
+
+## Field rules
+
+| Field | Rule | Example |
+|---|---|---|
+| `slug` | Lowercase kebab-case, matches role title. Never rename after sharing links. | `"social-media-growth-intern"` |
+| `title` | Clear, searchable role title, 2–5 words, Title Case. | `"Social Media Growth Intern"` |
+| `type` | `"Internship"`, `"Full-time"`, or `"Part-time"`. (`"Internship"` maps to `INTERN` in `JobPosting` schema.) | `"Internship"` |
+| `duration` | Plain duration (e.g. `"3 months"`, `"Ongoing"`). | `"3 months"` |
+| `location` | Honest work mode. | `"Remote / hybrid"` |
+| `stipend` | Exact pay shown on cards and page. | `"₹1,500 / month"` |
+| `stipendInr` | Numeric monthly INR for `JobPosting` JSON-LD (omit if unpaid/variable). | `1500` |
+| `datePosted` | ISO date `YYYY-MM-DD` when the role went live. | `"2026-12-14"` |
+| `openings` | Positive integer (`1`, `2`, ...). | `2` |
+| `isNew` / `isUrgent` | Controls the `"New"` and `"Hiring urgently"` badges and filter chips. | `true` / `true` |
+
+## Closing a role
+
+Remove the closed role from `careers` in `lib/careers.ts`. Keep `careers` as `[]` if no roles are open — `/careers` and the empty state handle zero roles cleanly, and `app/api/careers/route.ts` rejects submissions for removed slugs.
+
+## Before you push
+
+1. `npm run typecheck`, `npm run lint` and `npm run build` pass.
+2. `/careers` shows the card cleanly (tags, stipend, singular/plural openings, working filter chips and click loader).
+3. `/careers/<slug>` renders the bullets, `<Breadcrumbs />`, `JobPosting` JSON-LD and `/careers/<slug>/opengraph-image` (without `₹` breaking the OG font).
+4. Submit a test PDF in `npm run dev` and confirm `POST /api/careers` returns `200` with the applicant's email and resume URL in the received mail.

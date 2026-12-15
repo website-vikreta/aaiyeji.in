@@ -7,8 +7,8 @@ creates personalised digital invitation websites for weddings and life’s
 special celebrations. Built with Next.js (App Router), TypeScript and Tailwind CSS.
 
 This first release is an **enquiry/conversion website** — no checkout, no
-accounts, no backend. The content architecture is data-driven so a future
-template system/CMS can plug into `lib/` without rewriting pages.
+accounts, no production database. The content architecture is data-driven so a
+future template system/CMS can plug into `lib/` without rewriting pages.
 
 ## Quick start
 
@@ -39,23 +39,34 @@ npm run lint       # ESLint (next/core-web-vitals + typescript)
 Demo invitations include a welcome gate, bilingual toggle (where included),
 family introductions, ceremony timeline, venue + map link, live countdown,
 gallery, **clearly-labelled demo RSVP (nothing is sent or stored)**, share /
-copy-link / add-to-calendar (.ics), and a music control that explains the
-tap-to-play feature (no audio is bundled — nothing licensed is available yet).
+copy-link / add-to-calendar (.ics), and an optional music control where the
+soundscape is generated with the Web Audio API. No audio file is bundled for
+these template demos.
 
 Try the Royal personalisation: `/demo/royal?to=Sharma%20Family`.
 
 ### Client invitation sites
 
-Every invitation is its own standalone app in `standalone/{slug}/`, independent
-of this Next app. Its build output is committed in `public/to-{slug}/` and served
-by the rewrites in `next.config.ts`. Two-language invites (Rutika & Abhishek,
-Abhishek & Rutika, Dhaval & Vaishali) have separate `/to-{slug}` and
-`/to-{slug}/en` pages; the single-page ones serve the same page at both.
+Every client invitation is its own standalone app in `standalone/{slug}/`,
+independent of this Next app. Its build output is committed in `public/to-{slug}/` and served
+by the rewrites in `next.config.ts`. The `/demo` library shows forty-three
+invitation designs: the original Rutika & Abhishek client build plus forty-two
+demo designs, each with a phone and desktop WebP card. Thirty of those demo
+cards were added in the demo-library expansion, each with its own
+`standalone/{slug}/` source and `public/to-{slug}/` build. The older signature
+samples remain available under `/demo/`.
+
+Two-language invites (Rutika & Abhishek, Abhishek & Rutika, Dhaval & Vaishali,
+Leena & Vijay, Vishal & Bhakti) have separate `/to-{slug}` and `/to-{slug}/en`
+pages, and Aditya & Sayali also exposes `/to-{slug}/mr`; the single-page ones
+serve the same page at both `/to-{slug}` and `/to-{slug}/en`.
 
 | Link | Theme |
 | ---- | ----- |
 | `/to-rutika-abhishek-wedding` | Rutika & Abhishek — the original client wedding |
 | `/to-abhishek-rutika-wedding` | Groom-first variant |
+| `/to-dhaval-vaishali-wedding` | Dhaval & Vaishali — Pichwai garden (Hindi + English) |
+| `/to-leena-vijay-wedding` | Leena & Vijay — Marathi–South Indian temple celebration (Marathi + English) |
 | `/to-naina-aditya-wedding` | Filmy Express |
 | `/to-meera-kabir-wedding` | Indigo & Terracotta |
 | `/to-meera-karthik-wedding` | Kanjeevaram Kalyanam |
@@ -69,20 +80,65 @@ Abhishek & Rutika, Dhaval & Vaishali) have separate `/to-{slug}` and
 | `/to-aarya-siddharth-wedding` | Puneri Royal Scroll |
 | `/to-chintan-aishwarya-wedding` | Lavender Garden Doors (Hindi + English at `/en`) |
 | `/to-vishal-bhakti-wedding` | Farman Aisle Walk — Vishal & Bhakti (Marathi + English at `/en`) |
+| `/to-aarav-ananya-wedding` | Swarg's Four Gardens — Aarav & Ananya |
+| `/to-vineeta-paresh-wedding` | The Shaadi Picture — Vineeta & Paresh |
+| `/to-ira-arjun-wedding` | Sacred Vows — Ira & Arjun |
+| `/to-aaradhya-devansh-wedding` | An Invitation to Udaipur — Aaradhya & Devansh |
+| `/to-rohan-ananya-wedding` | Sakura & Lanterns — Rohan & Ananya |
+| `/to-aarav-kiara-wedding` | Royal Metaverse — Aarav & Kiara |
+| `/to-ananya-karthik-wedding` | Temple Door Splash — Ananya & Karthik |
+| `/to-aarohi-vihaan-wedding` | Moonrise Constellation — Aarohi & Vihaan |
+| `/to-riya-arjun-wedding` | Retro Cinema — Riya & Arjun |
+| `/to-aditya-sayali-wedding` | Puneri Invitation — Aditya & Sayali (Marathi + English at `/mr`, `/en`) |
+| `/to-ananya-devdatta-wedding` | Heritage Wada — Ananya & Devdatta |
+| `/to-shambhavi-aditya-wedding` | The Crimson Affair — Shambhavi & Aditya |
+| `/to-tara-kabir-wedding` | Udaipur Treasure — Tara & Kabir |
+| `/to-meera-siddharth-kerala-wedding` | Backwater Love Letter — Meera & Siddharth |
+| `/to-diya-rohan-wedding` | Garden Written in Love — Diya & Rohan |
+| `/to-kavita-aarav-wedding` | Royal Carriage — Kavita & Aarav |
+| `/to-abhishek-kanika-wedding` | Lantern Field — Abhishek & Kanika |
+| `/to-kritika-rohan-jaipur-wedding` | The Wedding Chronicles — Kritika & Rohan |
+| `/to-kritika-rohan-luxury-wedding` | Cultural Threshold — Kritika & Rohan |
+| `/to-aarav-tanvi-wedding` | Puneri Wedding — Aarav & Tanvi |
+| `/to-ira-kabir-wedding` | Noor-e-Ishq — Ira & Kabir |
+| `/to-meher-zorawar-wedding` | Phulkari & Dhol — Meher & Zorawar |
+| `/to-meera-siddharth-pune-wedding` | Mogra Chandani — Meera & Siddharth |
+| `/to-tara-kabir-rangmahal-wedding` | Surya Rangmahal — Tara & Kabir |
+| `/to-ananya-aarav-wedding` | Royal Museum of Love — Ananya & Aarav |
+| `/to-aditya-sanika-wedding` | The Signature Collection — Aditya & Sanika |
+| `/to-aarav-meera-rajbagh-wedding` | Rajbagh Palace — Aarav & Meera |
+| `/to-kabir-ananya-delhi-wedding` | The Ashok Celebration — Kabir & Ananya |
+| `/to-arjun-nila-wedding` | Thanjavur Temple Wedding — Arjun & Nila |
+| `/to-aarav-meera-wedding` | Doli & Palace — Aarav & Meera |
 | `/preview/to-ragi-saurabh-wedding` | Bollywood Premiere — Ragi & Saurabh |
 
 | App type | Invites | Edit | Build |
 | -------- | ------- | ---- | ----- |
-| Vite + React | vishal-bhakti | `index.html` + `en/index.html`, `src/` (copy in `src/content/wedding.ts`), `public/` | `npm install && npm run build` |
-| Vite + plain JS | rutika-abhishek, abhishek-rutika, dhaval-vaishali, chintan-aishwarya | `index.html` (+ `en/index.html`), `src/main.js`, `src/style.css`, `public/` | `npm install && npm run build` |
-| Next static export | the 10 other prototypes, ragi-saurabh | `src/` | `npm install && npm run build`, then copy `out/` to `public/to-{slug}/` (ragi-saurabh copies itself to `public/preview/`) |
-| Plain static | aarya-siddharth | `index.html`, `script.js`, `style.css` | copy into `public/to-aarya-siddharth-wedding/` |
+| Vite (React or plain JS) | 25 | `index.html`/`src/` and `public/` (vishal-bhakti also has `en/index.html`) | `npm install && npm run build` (writes `public/to-{slug}`) |
+| Next static export | 22 | `src/` or `app/` | `npm install && npm run build`, then copy `out/` to `public/to-{slug}/` (ragi-saurabh copies itself to `public/preview/`) |
+| Plain static | 1 | `index.html`, `script.js`, `style.css` | copy into `public/to-aarya-siddharth-wedding/` |
+| **Total** | **48** | | |
+
+All committed photographic and decorative raster artwork is WebP (with AVIF
+responsive variants where an invitation emits them). Source images live beside
+each app (`src/assets/`, `public/images/`, `public/assets/`) and are converted
+with `sharp` at quality 80 before a build; only the Next.js metadata icons in
+`app/(site)/` remain PNG. Keep the source and built copies in sync when
+replacing an image.
 
 Run builds inside `standalone/{slug}/`. New invite: copy the closest app, change
 `base`/`basePath` and `outDir` to the new slug, build, and add its rewrites in
-`next.config.ts`. `lib/client-sites.ts` + `lib/demo-library.ts` feed the cards on `/demo`. RSVP requests from the
-original prototypes are handled by the shared `/api/rsvp` route, which keeps
-each prototype’s seed data and response shape.
+`next.config.ts`. `lib/demos.ts` feeds the design cards on `/demo` and
+`/demo/{slug}`; `lib/client-sites.ts` feeds the sitemap and legacy sample
+library. RSVP requests from the prototypes and demo library are handled by the
+shared `/api/rsvp` route, which keeps each prototype’s seed data and accepts only
+an allowlisted set of fields per invitation. Request bodies are capped at 12 KB,
+names at 120 characters, messages at 1,000 characters, and arrays at 12 short
+entries.
+
+Aditya & Sanika includes a private `/admin` ledger. Its standalone app requires
+`RSVP_ADMIN_KEY` in `standalone/aditya-sanika-wedding/.env.local`; there is no
+demo default, so the gate stays locked until a key is set.
 
 ## Environment variables
 
@@ -110,6 +166,7 @@ Enquiry form behaviour:
 
 ```
 app/                    Routes, layout, global styles, SEO (OG image, sitemap, robots)
+app/api/rsvp/           Shared demo RSVP route (allowlisted fields, seed data)
 components/
   analytics/            Optional Google Tag Manager + Microsoft Clarity loaders
   layout/               Header (accessible mobile nav), footer
@@ -122,7 +179,7 @@ brand-assets/           ★ Brand source of truth (editable masters + guidelines
 public/brand-assets/    Runtime copies served by Next.js (keep in sync — see brand-assets/README.md)
 public/images/demos/    Original SVG gallery artwork for the demos
 standalone/{slug}/      Source of each invitation (own app, own package.json)
-public/to-{slug}/       Built invitation, served at /to-{slug} (rewrites in next.config.ts)
+public/to-{slug}/       Built invitation and WebP assets, served at /to-{slug} (rewrites in next.config.ts)
 lib/client-sites.ts     /demo card metadata for the demo invitations
 ```
 
@@ -154,12 +211,14 @@ for usage, sync commands and status.
 - Demo RSVPs are demonstrations — nothing is sent or stored.
 - Analytics/tracking load only when their env vars are set. Add a privacy
   disclosure covering Google Tag Manager/GA4 and Microsoft Clarity before launch.
-- Music never autoplays; no copyrighted audio is bundled.
+- Music never autoplays. The demo-library invites added here bundle no audio
+  files; where sound is offered it is generated with the Web Audio API.
 
 ## Before launch
 
 1. Set the real environment variables (`.env.local` / hosting settings).
 2. Replace the concept logo if formal brand artwork is approved.
 3. Add real, approved testimonials to `lib/trust.ts` (structure is ready).
-4. Optionally bundle licensed audio for the demos’ music feature.
+4. Only add licensed audio where a client requests it; do not commit commercial
+   tracks. The demo-library invites ship no audio files.
 5. Run `npm run typecheck && npm run lint && npm run build`.

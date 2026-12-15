@@ -1,0 +1,5 @@
+:HL["/to-ira-kabir-wedding/_next/static/css/8cd5d2cf83e22ecb.css","style"]
+:HL["/to-ira-kabir-wedding/_next/static/css/e73bf8eb77759a64.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"t47CBPEfVu65iFLIBYzd8","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
