@@ -231,6 +231,270 @@ export const guides: Guide[] = [
       ...getFaqs(["music", "languages", "how-guests-open"]),
     ],
   },
+  {
+    slug: "wedding-invite-logo-and-monogram-ideas",
+    title: "Wedding Invite Logo & Couple Monogram Ideas for Digital Invitations",
+    metaTitle: "Wedding Invite Logo & Couple Monogram Ideas | Indian E-Invite Guide",
+    metaDescription:
+      "How to pick or design a crisp wedding invite logo and couple monogram for your digital invitation website, WhatsApp preview and welcome crest.",
+    keywords: [
+      "wedding invite logo",
+      "wedding monogram logo",
+      "couple logo for wedding invitation",
+      "indian wedding crest design",
+    ],
+    eyebrow: "Logo & monograms",
+    lead: "A custom wedding invite logo or couple monogram ties your entire celebration together—appearing cleanly at the top of your digital invitation website, on your WhatsApp link preview and on welcome signage without pixelating on small phone screens.",
+    readTime: "3 min read",
+    sections: [
+      {
+        heading: "Popular Indian wedding invite logo styles",
+        body: "Keep the monogram balanced with one focal motif and clear serif initials so it stays legible even at 48px on mobile headers:",
+        bullets: [
+          "Botanical & lotus wreath: Two fine-line initials framed inside a lotus, marigold or olive wreath.",
+          "Royal Rajasthani crest: Architectural jharokha arch or palace dome framing the couple's intertwined letters.",
+          "Minimal editorial serif: Crisp intertwined first letters in Fraunces or Instrument Serif with the wedding date underneath.",
+        ],
+      },
+      {
+        heading: "Why crisp vector or high-DPI logos matter online",
+        body: "Low-resolution PNG logos pasted into PDFs look blurry when guests pinch-zoom on WhatsApp. Digital invitation websites render SVG or high-DPI crests cleanly on Retina iPhones and desktop displays alike.",
+      },
+    ],
+    relatedLinks: [
+      { label: "See handcrafted wedding designs", href: "/demo" },
+      { label: "Front page & cover ideas", href: "/guides/wedding-invite-front-page-cover-and-ideas" },
+      { label: "Design your invite online (from ₹999)", href: "/online-wedding-invite-creator" },
+    ],
+    faqs: [
+      {
+        id: "guide-logo-include",
+        q: "Do we need a wedding invite logo before ordering an Aaiyeji invitation?",
+        a: "No. If you already have a couple monogram we place it cleanly on your site, and if not, each Aaiyeji design includes cultural motifs and balanced monogram typography tailored to your names.",
+      },
+      ...getFaqs(["what", "delivery", "revisions"]),
+    ],
+  },
+  {
+    slug: "indian-wedding-invite-symbols-and-ganesh-ji",
+    title: "Indian Wedding Invite Symbols & How to Invite Ganesh Ji Respectfully",
+    metaTitle: "Wedding Invite Symbols & Ganesh Ji Mantra | Hindu, Sikh, Muslim & Christian",
+    metaDescription:
+      "Guide to traditional Indian wedding invite symbols, how to invite Ganesh Ji for your wedding in Hindi & English, and sacred openings across Hindu, Sikh, Muslim and Christian invites.",
+    keywords: [
+      "wedding invite symbols",
+      "how to invite ganesh ji for wedding",
+      "how to invite ganesh ji for wedding in hindi",
+      "wedding invite meaning",
+    ],
+    eyebrow: "Tradition & meaning",
+    lead: "In Indian weddings, opening an invitation with an auspicious symbol carries deep family meaning. From inviting Ganesh Ji on a Hindu lagna patrika to Ek Onkar, Bismillah or Cross crests, placing sacred emblems respectfully sets the tone for your celebration.",
+    readTime: "4 min read",
+    sections: [
+      {
+        heading: "How to invite Ganesh Ji for your wedding (Hindi & English)",
+        body: "Before sending wedding invites to family and guests, Hindu households traditionally place the first invitation at a Ganesh temple or start the digital welcome card with an invocation:",
+        bullets: [
+          "Traditional Hindi opening: ॥ श्री गणेशाय नमः ॥ (Shri Ganeshaya Namah) or वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥",
+          "English meaning & greeting: 'With the blessings of Lord Ganesha, we seek a smooth and joyous beginning as we invite your family to bless the couple.'",
+          "Symbolic pairing: Keep a small Ganesh line-art crest or kalash motif centered above parents' names at the very top of the page.",
+        ],
+      },
+      {
+        heading: "Auspicious wedding invite symbols across Indian communities",
+        body: "Choose clean, dignified motifs that honour your heritage without crowding the mobile screen:",
+        bullets: [
+          "Hindu & Marathi / Gujarati weddings: Shri Ganesh emblem, Mangal Kalash, Shubh Labh, Diya, Shehnai or Lotus.",
+          "Sikh Anand Karaj weddings: Khanda or Ik Onkar placed respectfully at the header above family invitations.",
+          "Muslim Nikah & Walima invites: Bismillah calligraphy crest, crescent moon and geometric Mughal jali.",
+          "Christian & Goan weddings: Minimal gold or floral cross crest framing the ceremony header.",
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: "Copy Hindi, Marathi & Tamil wordings", href: "/wedding-invite-wording" },
+      { label: "Marathi lagna patrika websites", href: "/marathi-wedding-invitation" },
+      { label: "Explore cultural wedding demos", href: "/demo" },
+    ],
+    faqs: [
+      {
+        id: "guide-symbols-hindi",
+        q: "Can our digital invite include ॥ श्री गणेशाय नमः ॥ in Devanagari font?",
+        a: "Yes. Signature and Royal packages support English plus Hindi, Marathi or other regional scripts cleanly alongside traditional cultural crests.",
+      },
+      ...getFaqs(["languages", "how-guests-open"]),
+    ],
+  },
+  {
+    slug: "wedding-invite-front-page-cover-and-ideas",
+    title: "Wedding Invite Front Page, Cover Screen & Cool E-Invite Ideas",
+    metaTitle: "Wedding Invite Front Page, Banner & Cool Cover Page Ideas | Aaiyeji",
+    metaDescription:
+      "Design the perfect digital wedding invite front page, cover screen or banner: what text goes on page one, pastel & royal themes, and interactive reveal ideas.",
+    keywords: [
+      "wedding invite front page",
+      "wedding invite cover page",
+      "wedding invite banner",
+      "wedding invite header",
+      "cool wedding invite ideas",
+      "pastel wedding invite",
+    ],
+    eyebrow: "Design & cover ideas",
+    lead: "Whether you call it a wedding invite front page, cover page or digital welcome banner, the first screen decides whether guests feel enchanted in the first 3 seconds. Focus on names, date, city and one inviting open action—never walls of fine print.",
+    readTime: "3 min read",
+    sections: [
+      {
+        heading: "What belongs on the wedding invite front page / header",
+        body: "Keep the hero cover calm, balanced and mobile-first so elders and friends can read it without zooming:",
+        bullets: [
+          "Opening blessing or header line (such as family blessings or Shubh Vivah).",
+          "Bride and Groom's names in high-contrast display typography.",
+          "Wedding dates & city at a glance, plus a clear scroll or Open Invite trigger.",
+        ],
+      },
+      {
+        heading: "Cool wedding invite ideas that guests actually love",
+        body: "Move beyond flat Canva boxes with thoughtful interactive touches that feel celebratory:",
+        bullets: [
+          "Pastel wedding invite garden doors or velvet envelope/antarpat reveal animations.",
+          "Boarding pass or newspaper cover page styling (like Filmy Express and The Shaadi Picture).",
+          "Guest-family personalisation so each uncle or college friend sees their own name on the cover page.",
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: "Open interactive front-page demos", href: "/demo" },
+      { label: "Wedding invite logo & monogram ideas", href: "/guides/wedding-invite-logo-and-monogram-ideas" },
+      { label: "Compare packages (from ₹999)", href: "/pricing" },
+    ],
+    faqs: [
+      ...getFaqs(["what", "family-links", "music"]),
+    ],
+  },
+  {
+    slug: "caricature-wedding-invite-video-vs-website",
+    title: "Caricature Wedding Invite Video vs Website: How Couples Combine Both",
+    metaTitle: "Caricature Wedding Invite Video vs Digital Website | E-Invite Ideas",
+    metaDescription:
+      "Love a caricature wedding invite video or pre-wedding clip? See how Indian couples pair custom illustrations or short videos with a practical maps + RSVP wedding website.",
+    keywords: [
+      "caricature wedding invite video",
+      "wedding e invite video template free",
+      "pre wedding invite template",
+      "e invite video for wedding",
+    ],
+    eyebrow: "Illustration & video",
+    lead: "A caricature wedding invite video brings instant smiles on WhatsApp—but guests still ask for the venue Google Maps link and function timings on the wedding morning. Pairing custom artwork or a pre-wedding save-the-date with an interactive invitation website gives you both.",
+    readTime: "3 min read",
+    sections: [
+      {
+        heading: "Why free video templates alone frustrate guests",
+        body: "Generic wedding e-invite video templates pack timings into moving frames that guests have to pause, screenshot and squint at. Free templates also embed watermarks or stiff transitions that feel impersonal.",
+      },
+      {
+        heading: "How to pair caricature art with one smart link",
+        body: "Host your invitation as a clean mobile webpage on Aaiyeji so guests enjoy the story and still reach every practical detail effortlessly:",
+        bullets: [
+          "Pre-wedding save the date teaser + full multi-function schedule below.",
+          "One-tap Google Maps directions and live countdown to the wedding.",
+          "Built-in RSVP form so families get accurate headcounts without endless WhatsApp calls.",
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: "Website vs Video vs Canva PDF", href: "/guides/digital-wedding-website-vs-video-invite" },
+      { label: "Explore live demos", href: "/demo" },
+      { label: "Wedding invitation websites (from ₹999)", href: "/wedding-invitation-website" },
+    ],
+    faqs: [
+      ...getFaqs(["what", "rsvp", "delivery"]),
+    ],
+  },
+  {
+    slug: "wedding-invite-guest-list-and-rsvp-tracker",
+    title: "Wedding Invite Guest List Excel Template & RSVP Flow Chart Guide",
+    metaTitle: "Wedding Invite List Excel Template & RSVP Tracker | Indian Wedding Guide",
+    metaDescription:
+      "Organise your Indian wedding invite list with a clean Excel column layout and timeline flow chart—plus how live digital RSVP replaces manual spreadsheet chasing.",
+    keywords: [
+      "wedding invite list excel template",
+      "wedding invite acceptance",
+      "wedding invite flow chart",
+      "wedding rsvp tracker india",
+    ],
+    eyebrow: "Planning & RSVP",
+    lead: "Before sending a single WhatsApp message, families save dozens of hours by structuring one shared guest list and RSVP flow chart. Start with clean columns per family, and let your digital invite website collect wedding invite acceptances automatically.",
+    readTime: "4 min read",
+    sections: [
+      {
+        heading: "Best columns for your wedding invite list Excel / Google Sheet",
+        body: "Set up these 7 columns so both families stay aligned across Save the Date and final invitations:",
+        bullets: [
+          "Family / Guest Name & City (used to personalise Royal family links).",
+          "Side & Circle (Bride Family, Groom Family, Office, College Friends).",
+          "WhatsApp Number & Preferred Language (English, Hindi, Marathi, Gujarati or Punjabi).",
+          "Functions Invited (Haldi, Sangeet, Wedding, Reception).",
+          "Invite Sent Date, Wedding Invite Acceptance Status (Pending / Attending / Regrets) & Headcount.",
+        ],
+      },
+      {
+        heading: "Simple wedding invite flow chart (Timeline)",
+        body: "Follow a calm 3-stage sending rhythm so outstation guests can book travel early:",
+        bullets: [
+          "2–3 months ahead: Share Save the Date link on WhatsApp with international and outstation guests.",
+          "3–4 weeks ahead: Send the full multi-function Aaiyeji invitation link with venue maps.",
+          "10–14 days ahead: Review RSVP dashboard / export counts to finalise catering and hotel rooms.",
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: "How to send your invite on WhatsApp", href: "/guides/how-to-send-wedding-invite-on-whatsapp" },
+      { label: "See Royal RSVP dashboard & family links", href: "/pricing" },
+      { label: "Invite foreign guests smoothly", href: "/guides/how-to-invite-foreign-guests-indian-wedding" },
+    ],
+    faqs: [
+      ...getFaqs(["rsvp", "family-links", "how-guests-open"]),
+    ],
+  },
+  {
+    slug: "wedding-kirtan-and-cultural-e-invites",
+    title: "Hindu, Muslim, Bengali & Kirtan Digital E-Invites Across India",
+    metaTitle: "Hindu, Muslim, Bengali & Wedding Kirtan E-Invites | Cultural Designs",
+    metaDescription:
+      "Explore handcrafted cultural digital invitations across India: Hindu vivah, Muslim nikah & walima, Bengali subho bibaho and wedding kirtan / mata ki chowki e-invites.",
+    keywords: [
+      "wedding kirtan invite",
+      "hindu wedding e invite",
+      "muslim wedding e invite",
+      "bengali wedding e invite",
+    ],
+    eyebrow: "Regional & faith traditions",
+    lead: "Indian celebrations span dozens of sacred traditions—from wedding kirtan and mata ki chowki evenings to Hindu vivah, Muslim nikah, Bengali biye, Malayali kalyanam and Goan weddings. Every community deserves authentic motifs, language and wording on one clean WhatsApp link.",
+    readTime: "3 min read",
+    sections: [
+      {
+        heading: "Ceremony-specific e-invites we craft",
+        body: "Pick from live cultural demos in our library or request a custom made-to-order celebration link tailored to your family rituals:",
+        bullets: [
+          "Hindu wedding & kirtan / bhajan sandhya e-invites with Ganesh or lotus crests and panchang timings.",
+          "Muslim nikah & walima e-invites featuring crescent, emerald & gold Mughal lattice elegance.",
+          "Bengali, Gujarati, Marathi, Punjabi, Rajasthani & South Indian cultural templates in regional scripts.",
+        ],
+      },
+      {
+        heading: "Every generation opens it smoothly",
+        body: "Whether an elder taps from family WhatsApp or a cousin opens it overseas, your cultural invite loads fast in any browser with zero app download.",
+      },
+    ],
+    relatedLinks: [
+      { label: "Browse all 11+ cultural demo styles", href: "/demo" },
+      { label: "Wedding invite symbols & Ganesh Ji", href: "/guides/indian-wedding-invite-symbols-and-ganesh-ji" },
+      { label: "Start your invitation (from ₹999)", href: "/wedding-invitation-website" },
+    ],
+    faqs: [
+      ...getFaqs(["languages", "other-occasions", "delivery"]),
+    ],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {

@@ -18,6 +18,11 @@ const aiCrawlers = [
 ];
 
 export default function robots(): MetadataRoute.Robots {
+  // Only the production branch (main -> aaiyeji.in) is crawlable; localhost, PR previews
+  // and release branches stay blocked so search engines never index non-production copies.
+  if (process.env.DEPLOY_CONTEXT !== "production") {
+    return { rules: { userAgent: "*", disallow: "/" } };
+  }
   // Pages that must stay out of search (demo templates with fictional people,
   // real client invitations) use a noindex meta tag instead of a Disallow here:
   // a crawler has to fetch a page to see its noindex.

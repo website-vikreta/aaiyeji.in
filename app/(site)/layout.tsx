@@ -4,7 +4,7 @@ import "./globals.css";
 import { SiteAnalytics } from "@/components/analytics/site-analytics";
 import { siteConfig } from "@/lib/site-config";
 import { JsonLd } from "@/components/seo/json-ld";
-import { graph, organizationNode, websiteNode } from "@/lib/seo";
+import { graph, organizationNode, siteRobots, websiteNode } from "@/lib/seo";
 
 // Self-hosted (app/fonts) so builds never depend on Google Fonts being reachable.
 const display = localFont({
@@ -86,7 +86,7 @@ export const metadata: Metadata = {
     title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
   },
-  robots: { index: true, follow: true },
+  robots: siteRobots,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

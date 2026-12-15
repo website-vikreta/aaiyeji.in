@@ -6,7 +6,8 @@ export type WordingCategory =
   | "From Parents"
   | "Formal & Reception"
   | "Hindi"
-  | "Marathi";
+  | "Marathi"
+  | "Tamil";
 
 export interface WordingSample {
   id: string;
@@ -24,6 +25,7 @@ export const wordingCategories: WordingCategory[] = [
   "Formal & Reception",
   "Hindi",
   "Marathi",
+  "Tamil",
 ];
 
 export const wordingSamples: WordingSample[] = [
@@ -49,6 +51,13 @@ export const wordingSamples: WordingSample[] = [
     text: `We are thrilled to invite you to celebrate our wedding and reception! Your presence means the world to us. Tap our invitation link for exact timings, Google Maps location and quick RSVP: [Your Aaiyeji Link]`,
   },
   {
+    id: "friends-quotes",
+    category: "Friends",
+    title: "Wedding invitation wordings & quotes to invite friends on WhatsApp",
+    useCase: "Wedding invite quotes for friends / WhatsApp",
+    text: `Two imperfect people, one lifelong promise, and we cannot celebrate without our favourite humans. Consider these your official wedding invite quotes for WhatsApp: save the date, bring your energy and tap our invitation link for functions, dress notes and venue maps: [Your Aaiyeji Link]`,
+  },
+  {
     id: "boss-polite",
     category: "Boss & Colleagues",
     title: "Respectful wedding invite message to boss / manager",
@@ -61,6 +70,13 @@ export const wordingSamples: WordingSample[] = [
     title: "Wedding invite message for office colleagues",
     useCase: "Team chat / WhatsApp",
     text: `Hi team! I'm tying the knot on [Date] and would love for all of you to join the celebrations with your families. All ceremony timings, venue directions and RSVP details are in this single link: [Your Aaiyeji Link]`,
+  },
+  {
+    id: "colleagues-email",
+    category: "Boss & Colleagues",
+    title: "Wedding invite mail sample & subject line (and inviting a teacher)",
+    useCase: "Email / Teacher / Mentor",
+    text: `Subject line: Warmly inviting you to [Bride] & [Groom]'s wedding celebration ([Date])\n\nDear [Name / Sir / Ma'am], with gratitude for your guidance over the years, we would be honoured to have you attend our wedding on [Date] at [Venue]. Every ceremony detail, map pin and RSVP is available in this link: [Your Aaiyeji Link]`,
   },
   {
     id: "parents-daughter",
@@ -77,6 +93,13 @@ export const wordingSamples: WordingSample[] = [
     text: `Together with our families, we cordially invite your gracious presence to bless our son [Groom] and [Bride] as they begin their new journey together on [Date]. View the complete ceremony schedule and map here: [Your Aaiyeji Link]`,
   },
   {
+    id: "parents-brother",
+    category: "From Parents",
+    title: "Wedding invite message from parents & for brother's wedding",
+    useCase: "Brother's wedding / Family",
+    text: `With the blessings of our parents and elders, we joyfully share a wedding invite message from our family to celebrate our brother [Groom]'s marriage with [Bride] on [Date] at [Venue]. Please open the link for complete timings, Google Maps directions and RSVP: [Your Aaiyeji Link]`,
+  },
+  {
     id: "formal-ceremony",
     category: "Formal & Reception",
     title: "Modern English wedding ceremony wording",
@@ -89,6 +112,13 @@ export const wordingSamples: WordingSample[] = [
     title: "Wedding reception invitation wording",
     useCase: "Reception-only guests",
     text: `Join us for an evening of dinner, music and celebration at the Wedding Reception of [Bride] & [Groom] on [Date] at [Time], [Venue]. Tap for venue directions and RSVP: [Your Aaiyeji Link]`,
+  },
+  {
+    id: "formal-quotes-cordial",
+    category: "Formal & Reception",
+    title: "We cordially invite you to our wedding quotes & dress code wording",
+    useCase: "Formal introduction & attire note",
+    text: `We cordially invite your gracious presence as we exchange vows and begin our life together on [Date] at [Venue]. Dress code wording: Festive Indian or Indo-Western for evening celebrations; yellow or pastel tones for morning rituals. View full schedule and RSVP: [Your Aaiyeji Link]`,
   },
   {
     id: "hindi-ganesh",
@@ -117,6 +147,13 @@ export const wordingSamples: WordingSample[] = [
     title: "मित्र-मैत्रिणींसाठी मराठी WhatsApp आमंत्रण",
     useCase: "Marathi friends",
     text: `नमस्कार मंडळी! [दिनांक] ला आमचं लग्न ठरलंय! हळद, संगीत आणि लग्नसोहळ्याला तुमची उपस्थिती हवीच. सर्व कार्यक्रमांची वेळ, लोकेशन मॅप आणि RSVP साठी आमची डिजिटल पत्रिका नक्की उघडा: [Your Aaiyeji Link]`,
+  },
+  {
+    id: "tamil-friends",
+    category: "Tamil",
+    title: "Tamil wedding invitation wordings to invite friends (தமிழ் + English)",
+    useCase: "Tamil kalyanam / Friends & family",
+    text: `வணக்கம்! எங்கள் திருமண வைபவத்திற்கு ([Date], [Venue]) உங்கள் குடும்பத்தினருடன் அன்புடன் அழைக்கிறோம். முகூர்த்த நேரம், வழித்தடம் (Google Maps) மற்றும் RSVP விவரங்களை இங்கே பார்க்கவும் — Come bless us and celebrate with great filter coffee and sadya! [Your Aaiyeji Link]`,
   },
 ];
 

@@ -49,6 +49,17 @@ const fade = (x: number) => {
 function layout(els: HTMLElement[], p: number, wide: boolean) {
   els.forEach((el, i) => {
     const x = dist(i, p);
+    // Mobile only: keep off-stage phones hidden so the browser skips loading/compositing ~36 invisible frames.
+    if (!wide) {
+      const off = Math.abs(x) > 3.4;
+      el.style.display = off ? "none" : "block";
+      if (off) {
+        el.firstElementChild?.classList.remove("h-in");
+        return;
+      }
+    } else {
+      el.style.display = "";
+    }
     el.style.transform = fan(x, wide);
     el.style.opacity = String(fade(x));
     el.style.zIndex = String(100 - Math.round(Math.abs(x) * 10));
@@ -222,7 +233,7 @@ export function Hero() {
                 aria-label={`Open the ${d.name} live demo`}
                 onClick={() => select(i)}
                 // Server-rendered starting slot (narrow / md+), so phones sit in the fan before JS takes over.
-                className="absolute left-1/2 top-0 w-[12rem] cursor-pointer will-change-transform [transform:var(--fan-n)] sm:w-[17rem] md:[transform:var(--fan-w)]"
+                className={`absolute left-1/2 top-0 w-[12rem] cursor-pointer [transform:var(--fan-n)] sm:w-[17rem] md:will-change-transform md:[transform:var(--fan-w)] ${near > 3.2 ? "hidden md:block" : ""}`}
                 style={{ opacity: fade(dist(i, 0)), zIndex: 100 - Math.round(near * 10), "--fan-n": fan(dist(i, 0), false), "--fan-w": fan(dist(i, 0), true) } as React.CSSProperties}
               >
                 <div className="h-in" style={{ "--i": near } as React.CSSProperties}>

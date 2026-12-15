@@ -54,10 +54,14 @@ export const landingPages: LandingPage[] = [
       "haldi wedding invite",
       "indian wedding reception invite",
       "wedding invite and save the date",
+      "wedding invite service",
+      "pro wedding invite",
+      "pre wedding invite template",
+      "pastel wedding invite",
     ],
     eyebrow: "Wedding invitations",
     h1: "Wedding invitation websites, made to share on WhatsApp.",
-    lead: "Aaiyeji designs personalised Indian wedding e-invites and invitation websites: one WhatsApp link with your save the date, every function from haldi to reception, venue maps, a countdown and RSVP on any phone. Packages start at ₹999 and are delivered in 24 to 72 hours.",
+    lead: "Aaiyeji is a bespoke wedding invite service designing personalised Indian wedding e-invites, pre-wedding save-the-dates and pastel or royal invitation websites: one WhatsApp link with every function from haldi to reception, venue maps, a countdown and RSVP on any phone. Packages start at ₹999 and are delivered in 24 to 72 hours.",
     points: [
       {
         title: "Every function in one link",
@@ -554,6 +558,50 @@ export const landingPages: LandingPage[] = [
         a: madeToOrderPrice,
       },
       ...getFaqs(["how-guests-open", "rsvp", "other-occasions"]),
+    ],
+  },
+  {
+    slug: "online-wedding-invite-creator",
+    occasionId: "wedding",
+    name: "Online wedding invite creator",
+    metaTitle: "Online Wedding Invite Creator | Design Your Wedding Invite Online from ₹999",
+    metaDescription:
+      "Skip slow DIY apps: design your wedding invite online with Aaiyeji's bespoke studio. Personalised Indian wedding e-invite link with maps, languages and RSVP in 24–72 hours.",
+    keywords: [
+      "online wedding invite creator",
+      "design wedding invite online",
+      "pro wedding invite",
+      "wedding invite service",
+      "best e invite for wedding",
+    ],
+    eyebrow: "Done-for-you invite studio",
+    h1: "Design your wedding invite online without struggling with DIY apps.",
+    lead: "Instead of spending weekends fighting tiny fonts in a generic online wedding invite creator or mobile maker app, pick a handcrafted Aaiyeji design and let our studio build your complete invitation website—with venue maps, regional language support and RSVP—in 24 to 72 hours from ₹999.",
+    points: [
+      {
+        title: "No broken Canva layouts or cropped text",
+        text: "Every wedding website is responsive on iPhone, Android and desktop with clean typography in English plus regional scripts.",
+      },
+      {
+        title: "Every ritual & map pin set up for you",
+        text: "Send us your function list and venues on WhatsApp; we handle schedules, countdowns, dress notes and Google Maps pins.",
+      },
+      {
+        title: "Pro wedding invite polish from ₹999",
+        text: "Clear one-time packages (₹999 Essential, ₹1,999 Signature, ₹3,999 Royal) with revisions included before sharing.",
+      },
+      {
+        title: "Interactive RSVP & family links",
+        text: "Collect guest counts cleanly and welcome up to 300 guest families by name on their own personal link (Royal).",
+      },
+    ],
+    faqs: [
+      {
+        id: "creator-diy",
+        q: "How is Aaiyeji different from a free DIY wedding invite maker app?",
+        a: "DIY invite maker apps leave you cropping images or compressing PDFs manually and rarely support multi-function Indian schedules, Google Maps pins, regional fonts and guest RSVP in one fast mobile webpage. Aaiyeji crafts the complete website for you in 24 to 72 hours starting at ₹999.",
+      },
+      ...getFaqs(["what", "how-guests-open", "functions", "rsvp", "delivery", "revisions"]),
     ],
   },
 ];
