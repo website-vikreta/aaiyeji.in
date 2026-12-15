@@ -44,8 +44,8 @@ export default function CareersPage() {
         <SmoothScroll />
         <Nav base="/" />
         <main id="main">
-          <section className="relative overflow-hidden px-5 pb-12 pt-28 sm:pb-14 sm:pt-36">
-            <div className="mx-auto max-w-6xl">
+          <section className="relative overflow-hidden pb-12 pt-28 sm:pb-14 sm:pt-36">
+            <div className="mx-auto max-w-6xl px-5">
               <div className="mb-6 flex justify-start">
                 <Breadcrumbs crumbs={crumbs} />
               </div>
@@ -62,8 +62,8 @@ export default function CareersPage() {
             </div>
           </section>
 
-          <section aria-labelledby="open-roles-title" className="px-5 pb-20 pt-10 sm:pb-28 sm:pt-14">
-            <div className="mx-auto max-w-6xl">
+          <section aria-labelledby="open-roles-title" className="pb-20 pt-10 sm:pb-28 sm:pt-14">
+            <div className="mx-auto max-w-6xl px-5">
               <Reveal>
                 <div data-reveal className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
                   <h2 id="open-roles-title" className="font-display text-4xl font-medium tracking-[-0.03em] sm:text-5xl">

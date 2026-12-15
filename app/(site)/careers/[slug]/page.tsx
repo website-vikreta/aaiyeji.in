@@ -81,14 +81,14 @@ export default async function CareerRolePage({ params }: Props) {
         <Nav base="/" />
         <main id="main">
           <Container className="pb-20 pt-28 sm:pb-28 sm:pt-36">
-            <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-4">
+              <Breadcrumbs crumbs={crumbs} />
               <Link
                 href="/careers"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-soft transition-colors hover:text-wine"
               >
                 <ArrowLeft className="size-4" aria-hidden="true" /> All roles
               </Link>
-              <Breadcrumbs crumbs={crumbs} />
             </div>
 
             <div className="mt-8 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
