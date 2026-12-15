@@ -9,23 +9,40 @@ import { PageEnd } from "@/components/site/sections/page-end";
 import { DesignsHero } from "@/components/site/designs-hero";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { Reveal } from "@/components/site/reveal";
+import { JsonLd } from "@/components/seo/json-ld";
 import { demos, featuredClient as c } from "@/lib/demos";
+import { pageMetadata, graph, webPageNode, breadcrumbNode } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Designs: open a live invitation",
-  description: `Open ${demos.length} live Aaiyeji invitation websites: real weddings and demo designs in English, Marathi and Hindi. Pick one and we'll make it yours.`,
-  alternates: { canonical: "/demo" },
-  openGraph: {
-    title: "Aaiyeji designs: open a live invitation",
-    description: "Real weddings and demo designs, each one live. Open any invitation, tap through it, and see how yours could feel.",
-    url: "/demo",
-  },
-};
+const demoTitle = "Wedding E-Invite Designs: Open a Live Invitation";
+const demoDescription = `Open ${demos.length} live Aaiyeji wedding invitation websites: Marathi, Rajasthani, Tamil, Punjabi and Gujarati designs in English, Marathi and Hindi. Pick one and we'll make it yours.`;
+
+export const metadata: Metadata = pageMetadata({
+  title: demoTitle,
+  description: demoDescription,
+  path: "/demo",
+  keywords: [
+    "indian wedding e invite",
+    "wedding e invite template",
+    "whatsapp wedding invite template",
+    "marathi wedding invite template",
+    "digital wedding invitation designs",
+    "Aaiyeji demos",
+  ],
+});
 
 /* eslint-disable @next/next/no-img-element -- local, pre-sized photos */
 export default function DesignsPage() {
   return (
     <>
+      <JsonLd
+        data={graph(
+          webPageNode({ path: "/demo", name: demoTitle, description: demoDescription, type: "CollectionPage", breadcrumb: true }),
+          breadcrumbNode("/demo", [
+            ["Home", "/"],
+            ["Designs", "/demo"],
+          ])
+        )}
+      />
       <div className="studio">
       <SmoothScroll />
       <Nav base="/" />

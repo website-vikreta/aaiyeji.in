@@ -1,10 +1,11 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { Star } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import { ButtonLink } from "@/components/site/ui";
 import { packages } from "@/lib/content";
 import { pick } from "@/lib/site";
@@ -18,7 +19,7 @@ const looks = [
   { card: "bg-coral text-white md:ml-[18%] md:-mt-10", tilt: -1.5 },
 ];
 
-export function Packages() {
+export function Packages({ showPricingLink = true }: { showPricingLink?: boolean } = {}) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -91,6 +92,14 @@ export function Packages() {
           );
         })}
       </div>
+
+      {showPricingLink && (
+        <div className="mt-10 text-center">
+          <Link href="/pricing" className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink underline decoration-line underline-offset-4 transition-colors hover:text-coral hover:decoration-coral">
+            Compare packages, add-ons &amp; pricing FAQs <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+      )}
     </section>
   );
 }

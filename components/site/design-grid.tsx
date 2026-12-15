@@ -27,12 +27,13 @@ export function ChooseDesign({ d, className = "h-10 px-4 text-sm" }: { d: Demo; 
 /* eslint-disable @next/next/no-img-element -- static, pre-sized screenshots */
 /** Mobile: just the phone view, big and centred. sm and up: laptop with the phone resting in front of it. */
 export function Devices({ d }: { d: Demo }) {
+  const label = `${d.kind === "client" ? d.couple : d.name}: ${d.culture} digital wedding invitation (${d.lang})`;
   return (
     <>
       <div className="px-[18%] pb-8 pt-14 sm:hidden">
         <div className="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5">
           <Phone bg={d.bg} light={d.light}>
-            <img src={`/site/demos/${d.slug}.webp`} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+            <img src={`/site/demos/${d.slug}.webp`} alt={label} loading="lazy" className="h-full w-full object-cover object-top" />
           </Phone>
         </div>
       </div>
@@ -40,7 +41,7 @@ export function Devices({ d }: { d: Demo }) {
       <div className="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5">
         <div className="mx-auto w-[88%] rounded-t-[0.9rem] bg-[#1d1417] p-[2.2%] pb-[3%] shadow-[0_30px_50px_-30px_rgb(59_26_40/0.7)]">
           <div className="aspect-[16/10] overflow-hidden rounded-[0.3rem] bg-black">
-            <img src={`/site/demos/${d.slug}-desktop.webp`} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+            <img src={`/site/demos/${d.slug}-desktop.webp`} alt={label} loading="lazy" className="h-full w-full object-cover object-top" />
           </div>
         </div>
         <div className="relative h-[0.65rem] rounded-b-[0.8rem] bg-gradient-to-b from-[#e2dcd8] to-[#a79e9b] shadow-[0_14px_20px_-12px_rgb(59_26_40/0.6)]">
@@ -59,9 +60,9 @@ export function Devices({ d }: { d: Demo }) {
 /* eslint-enable @next/next/no-img-element */
 
 /** Filter chips + design cards. With `limit`, shows that many and links to the full /demo page. */
-export function DesignGrid({ limit }: { limit?: number }) {
+export function DesignGrid({ limit, initialFilter = "All" }: { limit?: number; initialFilter?: string }) {
   const root = useRef<HTMLDivElement>(null);
-  const [filter, setFilter] = useState("All");
+  const [filter, setFilter] = useState(filters.includes(initialFilter) ? initialFilter : "All");
   const all = demos.filter((d) => matches(d, filter));
   const list = limit ? all.slice(0, limit) : all;
 

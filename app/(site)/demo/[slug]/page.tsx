@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { Nav } from "@/components/site/sections/nav";
 import { Footer } from "@/components/site/sections/footer";
 import { PageEnd } from "@/components/site/sections/page-end";
@@ -9,8 +9,12 @@ import { EnquiryDialog } from "@/components/site/enquiry-dialog";
 import { BackToTop } from "@/components/site/back-to-top";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { ChooseDesign, Devices } from "@/components/site/design-grid";
+import { Breadcrumbs } from "@/components/seo/breadcrumbs";
+import { JsonLd } from "@/components/seo/json-ld";
 import { demos, demoHref } from "@/lib/demos";
 import { packages } from "@/lib/pricing";
+import { getLandingPageForCulture } from "@/lib/landing-pages";
+import { pageMetadata, graph, webPageNode, serviceNode, breadcrumbNode } from "@/lib/seo";
 import { invitationDemos, getInvitationDemo } from "@/lib/invitation-demos";
 import { InvitationPage } from "@/components/invitation/invitation-page";
 
@@ -41,13 +45,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       openGraph: { title: `${demo.seo.title} · Aaiyeji sample invitation`, description: demo.seo.description, url: `/demo/${demo.slug}` },
     };
   }
-  const title = `${d.kind === "client" ? d.couple : d.name}: ${d.culture} wedding invitation`;
-  return {
+  const label = d.kind === "client" ? d.couple : d.name;
+  const title = `${label}: ${d.culture} Digital Wedding Invite (${d.lang})`;
+  return pageMetadata({
     title,
-    description: d.description,
-    alternates: { canonical: `/demo/${d.slug}` },
-    openGraph: { title, description: d.description, url: `/demo/${d.slug}` },
-  };
+    description: `${d.description} Available in ${d.lang} from ${signature.priceLabel}, ready in ${signature.deliveryHours} hours on WhatsApp.`,
+    path: `/demo/${d.slug}`,
+    keywords: [
+      `${d.culture.toLowerCase()} wedding invitation`,
+      `${d.culture.toLowerCase()} wedding e-invite`,
+      "digital wedding invitation website",
+      "WhatsApp wedding invite",
+      d.name,
+    ],
+  });
 }
 
 /** One design, product-page style: the devices on the left, what it is and how to get it on the right. */
@@ -60,48 +71,94 @@ export default async function DesignPage({ params }: Props) {
     return <InvitationPage demo={demo} />;
   }
   const client = d.kind === "client";
+  const label = client ? d.couple : d.name;
+  const path = `/demo/${d.slug}`;
+  const crumbs: [string, string][] = [
+    ["Home", "/"],
+    ["Designs", "/demo"],
+    [label, path],
+  ];
+  const culturePage = getLandingPageForCulture(d.culture);
 
   return (
-    <div className="studio">
-      <SmoothScroll />
-      <Nav base="/" />
-      <main id="main" className="mx-auto max-w-6xl px-4 pb-24 pt-28 sm:px-5 sm:pt-32">
-        <Link href="/demo" className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft transition-colors hover:text-ink">
-          <ArrowLeft className="size-4" aria-hidden="true" /> All designs
-        </Link>
-
-        <div className="mt-6 grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-          <div className="overflow-hidden rounded-[2rem] bg-lilac">
-            <Devices d={d} />
+    <>
+      <JsonLd
+        data={graph(
+          webPageNode({ path, name: `${label}: ${d.culture} wedding invitation`, description: d.description, breadcrumb: true }),
+          serviceNode({ path, name: `${label} (${d.culture} wedding invitation website)`, description: d.description }),
+          breadcrumbNode(path, crumbs)
+        )}
+      />
+      <div className="studio">
+        <SmoothScroll />
+        <Nav base="/" />
+        <main id="main" className="mx-auto max-w-6xl px-4 pb-24 pt-28 sm:px-5 sm:pt-32">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <Link href="/demo" className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft transition-colors hover:text-ink">
+              <ArrowLeft className="size-4" aria-hidden="true" /> All designs
+            </Link>
+            <Breadcrumbs crumbs={crumbs} />
           </div>
 
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-coral">
-              {d.culture} wedding invitation
-            </p>
-            <h1 className="mt-3 font-display text-5xl font-medium leading-[1.02] tracking-[-0.04em] sm:text-6xl">
-              {client ? d.couple : d.name}
-            </h1>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-soft">{d.description}</p>
+          <div className="mt-6 grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+            <div className="overflow-hidden rounded-[2rem] bg-lilac">
+              <Devices d={d} />
+            </div>
 
-            <p className="mt-8 text-sm text-ink-soft">
-              {signature.name} · <span className="font-display text-2xl font-semibold text-ink">{signature.priceLabel}</span>
-              {client && " · made to look like this one, with your names"}
-            </p>
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-coral">
+                {d.culture} wedding invitation · {d.lang}
+              </p>
+              <h1 className="mt-3 font-display text-5xl font-medium leading-[1.02] tracking-[-0.04em] sm:text-6xl">
+                {label}
+              </h1>
+              <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-soft">{d.description}</p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-4">
-              <ChooseDesign d={d} className="h-12 px-6" />
-              <a href={demoHref(d)} target="_blank" rel="noopener" className="inline-flex h-12 items-center gap-1.5 rounded-full border border-ink/15 bg-white px-6 font-semibold transition-colors hover:border-ink">
-                {client ? "Open invite" : "Live demo"} <ArrowUpRight className="size-4 text-coral" aria-hidden="true" />
-              </a>
+              <ul className="mt-6 flex flex-wrap gap-2" aria-label="Included sections">
+                {d.features.map((f) => (
+                  <li key={f} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-ink">
+                    <Check className="size-3.5 text-sage" aria-hidden="true" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-8 text-sm text-ink-soft">
+                {signature.name} · <span className="font-display text-2xl font-semibold text-ink">{signature.priceLabel}</span> · ready in {signature.deliveryHours} hours
+                {client && " · made to look like this one, with your names"}
+              </p>
+
+              <div className="mt-5 flex flex-wrap items-center gap-4">
+                <ChooseDesign d={d} className="h-12 px-6" />
+                <a href={demoHref(d)} target="_blank" rel="noopener" className="inline-flex h-12 items-center gap-1.5 rounded-full border border-ink/15 bg-white px-6 font-semibold transition-colors hover:border-ink">
+                  {client ? "Open invite" : "Live demo"} <ArrowUpRight className="size-4 text-coral" aria-hidden="true" />
+                </a>
+              </div>
+
+              <p className="mt-6 text-sm text-ink-soft">
+                Explore{" "}
+                {culturePage ? (
+                  <Link href={`/${culturePage.slug}`} className="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-coral">
+                    {culturePage.name.toLowerCase()}s
+                  </Link>
+                ) : (
+                  <Link href="/wedding-invitation-website" className="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-coral">
+                    wedding invitation websites
+                  </Link>
+                )}
+                {" · "}
+                <Link href="/pricing" className="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-coral">
+                  Compare all packages
+                </Link>
+              </p>
             </div>
           </div>
-        </div>
-      </main>
-      <PageEnd />
-      <Footer base="/" />
-      <EnquiryDialog />
-      <BackToTop />
-    </div>
+        </main>
+        <PageEnd />
+        <Footer base="/" />
+        <EnquiryDialog />
+        <BackToTop />
+      </div>
+    </>
   );
 }

@@ -2,9 +2,11 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { landingPages } from "@/lib/landing-pages";
 import { clientSites } from "@/lib/client-sites";
+import { demos } from "@/lib/demos";
+import { guides } from "@/lib/guides";
 
 // Only indexable, canonical URLs belong here:
-// - /demo/{slug} template demos are noindex (fictional people), so they are left out.
+// - /demo/{slug} template demos (royal, floral, minimal) are noindex, so they are left out.
 // - Real client invitations are noindex (standalone/{slug}), so they are left out.
 // - Demo invitations are listed at their canonical URL (/to-{slug}), not the /en alias.
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -18,6 +20,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: url("/pricing"), changeFrequency: "monthly", priority: 0.8 },
     { url: url("/demo"), changeFrequency: "weekly", priority: 0.8 },
+    ...demos.map((d) => ({
+      url: url(`/demo/${d.slug}`),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    { url: url("/wedding-invite-wording"), changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/guides"), changeFrequency: "monthly", priority: 0.7 },
+    ...guides.map((g) => ({
+      url: url(`/guides/${g.slug}`),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     { url: url("/faq"), changeFrequency: "monthly", priority: 0.7 },
     ...clientSites.map((site) => ({
       url: url(site.href.replace(/\/en$/, "")),
