@@ -19,11 +19,15 @@ export const WEBSITE_ID = `${SITE}/#website`;
 /** Stable raster logo for Google (needs >= 112px, not an SVG). */
 export const LOGO_PATH = "/brand-assets/aaiyeji-logo-512.png";
 
-const robots: Metadata["robots"] = {
-  index: true,
-  follow: true,
-  googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
-};
+export const isProduction = process.env.DEPLOY_CONTEXT === "production";
+
+export const siteRobots: Metadata["robots"] = isProduction
+  ? {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+    }
+  : { index: false, follow: false };
 
 /**
  * Metadata for one site page. `title` goes through the layout template
@@ -57,7 +61,7 @@ export function pageMetadata({
       description,
     },
     twitter: { card: "summary_large_image", title: fullTitle, description },
-    robots,
+    robots: siteRobots,
   };
 }
 

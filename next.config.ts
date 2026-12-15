@@ -101,6 +101,10 @@ const nextConfig: NextConfig = {
   env: { DEPLOY_CONTEXT: process.env.CONTEXT || process.env.VERCEL_ENV || "" },
   poweredByHeader: false,
   reactStrictMode: true,
+  async headers() {
+    if ((process.env.CONTEXT || process.env.VERCEL_ENV || "") === "production") return [];
+    return [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
+  },
   async redirects() {
     return [
       // the Leena & Vijay invite is back on its first slug (bride first); keep the short-lived /to-vijay-leena-wedding links working.
