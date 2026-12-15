@@ -46,7 +46,7 @@ export function GET() {
     `- [Pricing](${url("/pricing")}): every package and add-on.`,
     `- [FAQs](${url("/faq")}): how invitations work, delivery, revisions, languages and RSVP.`,
     `- [Demo library](${url("/demo")}): live sample invitations to open and explore.`,
-    `- [Wedding invite wording](${url("/wedding-invite-wording")}): copy-paste WhatsApp & card messages for friends, boss, parents, Hindi and Marathi.`,
+    `- [Wedding invite wording](${url("/wedding-invite-wording")}): copy-paste WhatsApp & card messages, quotes and email samples for friends, boss, parents, Hindi, Marathi and Tamil.`,
     `- [Guides](${url("/guides")}): practical Indian wedding e-invite guides.`,
     ...guides.map((g) => `- [${g.title}](${url(`/guides/${g.slug}`)}): ${g.metaDescription}`),
     `- [Careers](${url("/careers")}): open roles and internships at Aaiyeji.`,
