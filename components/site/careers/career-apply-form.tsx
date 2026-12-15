@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowRight, Check, FileText, Loader2 } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowRight, Check, FileText, Loader2, X } from "lucide-react";
 import { track } from "@/lib/analytics";
 import { isValidWhatsAppNumber } from "@/lib/validation";
 import { MAX_RESUME_BYTES, MAX_RESUME_MB, type CareerRole } from "@/lib/careers";
@@ -43,12 +43,23 @@ export function CareerApplyForm({ role }: { role: CareerRole }) {
   const [errors, setErrors] = useState<Errors>({});
   const [formError, setFormError] = useState("");
   const [firstName, setFirstName] = useState("");
+  const [submittedEmail, setSubmittedEmail] = useState("");
   const [file, setFile] = useState<{ name: string; size: number } | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   function pickFile(e: React.ChangeEvent<HTMLInputElement>) {
     const picked = e.target.files?.[0];
     setFile(picked ? { name: picked.name, size: picked.size } : null);
+    setFormError("");
     setErrors((prev) => ({ ...prev, resume: picked ? checkResume(picked) || undefined : undefined }));
+  }
+
+  function clearFile(e: React.MouseEvent) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (fileInputRef.current) fileInputRef.current.value = "";
+    setFile(null);
+    setErrors((prev) => ({ ...prev, resume: undefined }));
   }
 
   const clear = (key: Field) => setErrors((prev) => (prev[key] ? { ...prev, [key]: undefined } : prev));
@@ -78,8 +89,9 @@ export function CareerApplyForm({ role }: { role: CareerRole }) {
         setStatus("failed");
         return;
       }
-      track("generate_lead", { form: "career", method: "email", role: role.slug });
+      track("generate_lead", { form: "career", method: "email", role: role.slug, page_path: location.pathname });
       setFirstName(String(data.get("name") ?? "").trim().split(/\s+/)[0] ?? "");
+      setSubmittedEmail(String(data.get("email") ?? "").trim());
       form.reset();
       setFile(null);
       setStatus("sent");
@@ -160,35 +172,48 @@ export function CareerApplyForm({ role }: { role: CareerRole }) {
           <span className={label}>
             Resume <span className={hint}>(PDF, max {MAX_RESUME_MB} MB)</span>
           </span>
-          <label
-            htmlFor="career-resume"
-            className={`flex cursor-pointer items-center gap-3 rounded-2xl border border-dashed bg-cream/50 px-4 py-3.5 transition-colors hover:border-ink/40 has-[:focus-visible]:border-ink ${
-              errors.resume ? "border-coral" : "border-line"
-            }`}
-          >
-            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-wine shadow-[0_8px_20px_-12px_rgb(59_26_40/0.4)]">
-              <FileText className="size-5" aria-hidden="true" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-[15px] font-medium text-ink">{file ? file.name : "Choose a PDF"}</span>
-              <span className="mt-0.5 block text-sm text-ink-soft">
-                {file ? `${(file.size / 1024 / 1024).toFixed(1)} MB` : `PDF only, up to ${MAX_RESUME_MB} MB`}
+          <div className="relative">
+            <label
+              htmlFor="career-resume"
+              className={`flex cursor-pointer items-center gap-3 rounded-2xl border border-dashed bg-cream/50 px-4 py-3.5 transition-colors hover:border-ink/40 has-[:focus-visible]:border-ink ${
+                file ? "pr-14" : ""
+              } ${errors.resume ? "border-coral" : "border-line"}`}
+            >
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-wine shadow-[0_8px_20px_-12px_rgb(59_26_40/0.4)]">
+                <FileText className="size-5" aria-hidden="true" />
               </span>
-            </span>
-            <span className="shrink-0 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-ink">
-              {file ? "Change" : "Browse"}
-            </span>
-            <input
-              id="career-resume"
-              name="resume"
-              type="file"
-              accept="application/pdf,.pdf"
-              onChange={pickFile}
-              className="sr-only"
-              aria-invalid={Boolean(errors.resume)}
-              aria-describedby={describedBy("resume")}
-            />
-          </label>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[15px] font-medium text-ink">{file ? file.name : "Choose a PDF"}</span>
+                <span className="mt-0.5 block text-sm text-ink-soft">
+                  {file ? `${(file.size / 1024 / 1024).toFixed(1)} MB` : `PDF only, up to ${MAX_RESUME_MB} MB`}
+                </span>
+              </span>
+              <span className="shrink-0 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-ink">
+                {file ? "Change" : "Browse"}
+              </span>
+              <input
+                ref={fileInputRef}
+                id="career-resume"
+                name="resume"
+                type="file"
+                accept="application/pdf,.pdf"
+                onChange={pickFile}
+                className="sr-only"
+                aria-invalid={Boolean(errors.resume)}
+                aria-describedby={describedBy("resume")}
+              />
+            </label>
+            {file && (
+              <button
+                type="button"
+                onClick={clearFile}
+                aria-label="Remove selected resume"
+                className="absolute right-3 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full border border-line bg-white text-ink-soft transition-colors hover:border-ink hover:text-ink"
+              >
+                <X className="size-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
           {errors.resume && <p id="career-resume-error" className={errorText}>{errors.resume}</p>}
         </div>
 
@@ -250,7 +275,10 @@ export function CareerApplyForm({ role }: { role: CareerRole }) {
           <h3 className="mt-6 font-display text-3xl font-medium tracking-[-0.02em] text-ink">
             Thank you{firstName && `, ${firstName}`}!
           </h3>
-          <p className="mt-3 max-w-xs text-ink-soft">We got your application and will reply within a week.</p>
+          <p className="mt-3 max-w-sm text-ink-soft">
+            We received your application for <span className="font-medium text-ink">{role.title}</span> and will reply
+            {submittedEmail ? ` to ${submittedEmail}` : ""} within a week.
+          </p>
           <button
             type="button"
             onClick={() => setStatus("idle")}

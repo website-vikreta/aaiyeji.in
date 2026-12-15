@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Loader2 } from "lucide-react";
 import type { CareerRole } from "@/lib/careers";
 
 const filters = [
@@ -17,6 +17,7 @@ type FilterId = (typeof filters)[number]["id"];
 /** Filter chips + the role cards. Kept client-side so the page itself stays a server component. */
 export function CareerList({ roles, aside }: { roles: CareerRole[]; aside?: React.ReactNode }) {
   const [filter, setFilter] = useState<FilterId>("active");
+  const [openingSlug, setOpeningSlug] = useState<string | null>(null);
   const shown = roles.filter((role) =>
     filter === "new" ? role.isNew : filter === "urgent" ? role.isUrgent : true
   );
@@ -42,11 +43,20 @@ export function CareerList({ roles, aside }: { roles: CareerRole[]; aside?: Reac
       </div>
 
       <div className="mt-8 grid gap-5 lg:grid-cols-2">
-        {shown.map((role) => (
+        {shown.map((role) => {
+          const isOpening = openingSlug === role.slug;
+          return (
           <Link
             key={role.slug}
             href={`/careers/${role.slug}`}
-            className="group flex h-full flex-col rounded-[1.75rem] border border-line bg-white p-6 transition-[translate,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-coral/40 hover:shadow-[0_32px_60px_-38px_rgb(59_26_40/0.45)] sm:p-8"
+            aria-busy={isOpening}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              setOpeningSlug(role.slug);
+            }}
+            className={`group flex h-full flex-col rounded-[1.75rem] border border-line bg-white p-6 transition-[translate,border-color,box-shadow,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-coral/40 hover:shadow-[0_32px_60px_-38px_rgb(59_26_40/0.45)] sm:p-8 ${
+              isOpening ? "pointer-events-none opacity-80" : ""
+            }`}
           >
             <div className="flex flex-wrap items-center gap-2">
               {role.isNew && (
@@ -60,7 +70,7 @@ export function CareerList({ roles, aside }: { roles: CareerRole[]; aside?: Reac
                 </span>
               )}
               <span className="ml-auto text-xs text-ink-soft">
-                {role.type} · {role.openings} openings
+                {role.type} · {role.openings} {role.openings === 1 ? "opening" : "openings"}
               </span>
             </div>
 
@@ -89,19 +99,24 @@ export function CareerList({ roles, aside }: { roles: CareerRole[]; aside?: Reac
 
             <div className="mt-auto flex items-end justify-between gap-4 pt-8">
               <span className="text-sm font-medium text-ink">{role.stipend}</span>
-              <span className="inline-flex items-center gap-1 text-sm font-semibold text-ink transition-colors duration-300 group-hover:text-coral">
-                View &amp; Apply
-                <ArrowUpRight
-                  className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors duration-300 group-hover:text-coral">
+                {isOpening ? "Opening…" : "View & Apply"}
+                {isOpening ? (
+                  <Loader2 className="size-4 animate-spin text-coral" aria-hidden="true" />
+                ) : (
+                  <ArrowUpRight
+                    className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                )}
               </span>
             </div>
           </Link>
-        ))}
+          );
+        })}
         {shown.length > 0 && <div key="open-application" className="contents">{aside}</div>}
         {shown.length === 0 && (
-          <p key="empty" className="mt-8 rounded-[1.5rem] border border-line bg-white/60 px-6 py-10 text-center text-sm text-ink-soft">
+          <p key="empty" className="rounded-[1.5rem] border border-line bg-white/60 px-6 py-10 text-center text-sm text-ink-soft lg:col-span-2">
             No roles in this view right now. Try another filter, or say hello below.
           </p>
         )}

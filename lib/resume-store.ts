@@ -37,3 +37,12 @@ export async function readResume(id: string): Promise<Resume | null> {
   if (!found) return null;
   return { data: found.data, name: String(found.metadata.name ?? "resume.pdf") };
 }
+
+export async function deleteResume(id: string): Promise<void> {
+  const s = store();
+  if (!s) {
+    devFiles.delete(id);
+    return;
+  }
+  await s.delete(id);
+}

@@ -9,9 +9,10 @@ import { BackToTop } from "@/components/site/back-to-top";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { Container } from "@/components/ui/container";
 import { CareerApplyForm } from "@/components/site/careers/career-apply-form";
+import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { careers, getCareerRole } from "@/lib/careers";
-import { pageMetadata, graph, webPageNode, breadcrumbNode } from "@/lib/seo";
+import { pageMetadata, graph, webPageNode, breadcrumbNode, jobPostingNode } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,10 +26,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const role = getCareerRole((await params).slug);
   if (!role) return {};
   return pageMetadata({
-    title: `${role.title} | Careers`,
-    description: role.summary,
+    title: `${role.title} (${role.location}) | Careers`,
+    description: `${role.summary} ${role.type}, ${role.duration}, ${role.stipend}.`,
     path: `/careers/${role.slug}`,
-    keywords: [role.title, "Aaiyeji careers", "Aaiyeji internship", "remote internship India"],
+    keywords: [role.title, ...role.skills, "Aaiyeji careers", "Aaiyeji internship", "remote internship India"],
   });
 }
 
@@ -71,6 +72,7 @@ export default async function CareerRolePage({ params }: Props) {
       <JsonLd
         data={graph(
           webPageNode({ path, name: `${role.title} | Careers at Aaiyeji`, description: role.summary, breadcrumb: true }),
+          jobPostingNode(role),
           breadcrumbNode(path, crumbs)
         )}
       />
@@ -79,12 +81,15 @@ export default async function CareerRolePage({ params }: Props) {
         <Nav base="/" />
         <main id="main">
           <Container className="pb-20 pt-28 sm:pb-28 sm:pt-36">
-            <Link
-              href="/careers"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-soft transition-colors hover:text-wine"
-            >
-              <ArrowLeft className="size-4" aria-hidden="true" /> All roles
-            </Link>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <Link
+                href="/careers"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-soft transition-colors hover:text-wine"
+              >
+                <ArrowLeft className="size-4" aria-hidden="true" /> All roles
+              </Link>
+              <Breadcrumbs crumbs={crumbs} />
+            </div>
 
             <div className="mt-8 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
               <div>

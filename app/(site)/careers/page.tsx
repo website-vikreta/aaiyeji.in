@@ -6,6 +6,7 @@ import { BackToTop } from "@/components/site/back-to-top";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { CareerList } from "@/components/site/careers/career-list";
 import { Reveal } from "@/components/site/reveal";
+import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { careers } from "@/lib/careers";
 import { email, whatsappHref } from "@/lib/site";
@@ -45,6 +46,9 @@ export default function CareersPage() {
         <main id="main">
           <section className="relative overflow-hidden px-5 pb-12 pt-28 sm:pb-14 sm:pt-36">
             <div className="mx-auto max-w-6xl">
+              <div className="mb-6 flex justify-start">
+                <Breadcrumbs crumbs={crumbs} />
+              </div>
               <div className="grid gap-8 border-b border-line pb-10 md:grid-cols-[1fr_0.85fr] md:items-end md:gap-16">
                 <div>
                   <h1 className="font-display text-[4rem] font-medium leading-[0.9] tracking-[-0.055em] text-ink sm:text-7xl lg:text-[7rem]">

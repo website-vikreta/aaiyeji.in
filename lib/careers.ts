@@ -10,6 +10,9 @@ export type CareerRole = {
   duration: string;
   location: string;
   stipend: string;
+  /** Numeric monthly stipend in INR for JobPosting structured data. */
+  stipendInr?: number;
+  datePosted: string;
   openings: number;
   summary: string;
   isNew: boolean;
@@ -27,6 +30,8 @@ export const careers: CareerRole[] = [
     duration: "3 months",
     location: "Remote / hybrid",
     stipend: "₹1,500 / month",
+    stipendInr: 1500,
+    datePosted: "2026-12-14",
     openings: 2,
     summary:
       "Help grow Aaiyeji on Instagram. You will plan and make content for our page and learn how organic growth works on real projects.",

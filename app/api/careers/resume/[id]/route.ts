@@ -15,6 +15,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
       "Content-Type": "application/pdf",
       "Content-Disposition": `inline; filename="${resume.name}"`,
       "Cache-Control": "private, no-store",
+      "X-Content-Type-Options": "nosniff",
       "X-Robots-Tag": "noindex, nofollow",
     },
   });

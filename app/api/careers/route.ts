@@ -1,19 +1,32 @@
 import { NextResponse } from "next/server";
 import { getCareerRole, MAX_RESUME_BYTES, MAX_RESUME_MB } from "@/lib/careers";
-import { saveResume } from "@/lib/resume-store";
+import { deleteResume, saveResume } from "@/lib/resume-store";
+import { siteConfig } from "@/lib/site-config";
 import { isValidWhatsAppNumber, normalizePhone } from "@/lib/validation";
 
 export const runtime = "nodejs";
 
 // Server-only (no NEXT_PUBLIC_), so the private key never reaches the browser.
 const SERVICE_ID = process.env.EMAILJS_SERVICE_ID ?? "";
-const TEMPLATE_ID = process.env.EMAILJS_TEMPLATE_ID ?? "";
+const TEMPLATE_ID = process.env.EMAILJS_CAREERS_TEMPLATE_ID || process.env.EMAILJS_TEMPLATE_ID || "";
 const PUBLIC_KEY = process.env.EMAILJS_PUBLIC_KEY ?? "";
 const PRIVATE_KEY = process.env.EMAILJS_PRIVATE_KEY ?? "";
 const TO_EMAIL = (process.env.ENQUIRY_TO_EMAIL ?? "").trim();
 
 const bad = (status: number, error: string) => NextResponse.json({ success: false, error }, { status });
 const pdfError = "Please attach your resume as a PDF.";
+
+/** Resolve public origin cleanly behind Netlify / CDN proxies so resume links in email never point to localhost. */
+function requestOrigin(req: Request): string {
+  const host = (req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "").split(",")[0].trim();
+  if (host) {
+    const proto = (req.headers.get("x-forwarded-proto") ?? "").split(",")[0].trim() || (/^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(host) ? "http" : "https");
+    return `${proto}://${host}`;
+  }
+  const reqOrigin = new URL(req.url).origin;
+  if (!/localhost|127\.0\.0\.1/.test(reqOrigin)) return reqOrigin;
+  return siteConfig.url;
+}
 
 /**
  * POST /api/careers (multipart): role, name, email, phone, notes, resume (PDF), plus a hidden honeypot.
@@ -64,16 +77,25 @@ export async function POST(req: Request) {
   if (new TextDecoder().decode(data.slice(0, 5)) !== "%PDF-") return bad(400, pdfError);
 
   const fileName = resume.name.replace(/[^\w.\- ]+/g, "").slice(0, 120) || "resume.pdf";
+  let resumeId: string;
   let resumeUrl: string;
   try {
-    const id = await saveResume(data, fileName);
-    resumeUrl = `${new URL(req.url).origin}/api/careers/resume/${id}`;
+    resumeId = await saveResume(data, fileName);
+    resumeUrl = `${requestOrigin(req)}/api/careers/resume/${resumeId}`;
   } catch (err) {
     console.error("[careers] resume upload failed:", err);
     return bad(502, "Could not upload your resume");
   }
 
   const digits = normalizePhone(phone);
+  // Shared enquiry EmailJS template only displays `notes`, so keep email + resume link visible there too.
+  const sharedNotes = [
+    `Email: ${email}`,
+    `Resume (${fileName}): ${resumeUrl}`,
+    notes ? `Notes: ${notes}` : null,
+  ]
+    .filter(Boolean)
+    .join(" | ");
   const message = [
     `New application: ${role.title}`,
     "",
@@ -107,19 +129,23 @@ export async function POST(req: Request) {
           event_date: "Not applicable",
           package: "Careers",
           service: role.title,
-          notes: notes || "None",
+          notes: sharedNotes,
+          applicant_notes: notes || "None",
           resume: resumeUrl,
+          resume_name: fileName,
           message,
         },
       }),
     });
     if (!res.ok) {
       console.error("[careers] EmailJS failed:", res.status, await res.text());
+      await deleteResume(resumeId).catch(() => {});
       return bad(502, "Could not send");
     }
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error("[careers] send error:", err);
+    await deleteResume(resumeId).catch(() => {});
     return bad(502, "Could not send");
   }
 }
