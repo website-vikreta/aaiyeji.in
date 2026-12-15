@@ -59,11 +59,11 @@ export default async function GuideDetailPage({ params }: Props) {
         <main id="main">
           <article>
             <Container className="max-w-3xl pb-10 pt-28 sm:pt-36">
-              <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="space-y-4">
+                <Breadcrumbs crumbs={crumbs} />
                 <Link href="/guides" className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft transition-colors hover:text-ink">
                   <ArrowLeft className="size-4" aria-hidden="true" /> All guides
                 </Link>
-                <Breadcrumbs crumbs={crumbs} />
               </div>
 
               <div className="mt-8 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-coral">

@@ -93,11 +93,11 @@ export default async function DesignPage({ params }: Props) {
         <SmoothScroll />
         <Nav base="/" />
         <main id="main" className="mx-auto max-w-6xl px-4 pb-24 pt-28 sm:px-5 sm:pt-32">
-          <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-4">
+            <Breadcrumbs crumbs={crumbs} />
             <Link href="/demo" className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft transition-colors hover:text-ink">
               <ArrowLeft className="size-4" aria-hidden="true" /> All designs
             </Link>
-            <Breadcrumbs crumbs={crumbs} />
           </div>
 
           <div className="mt-6 grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
