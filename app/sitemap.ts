@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
+import { careers } from "@/lib/careers";
 import { landingPages } from "@/lib/landing-pages";
 import { clientSites } from "@/lib/client-sites";
 import { demos } from "@/lib/demos";
@@ -33,6 +34,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     })),
     { url: url("/faq"), changeFrequency: "monthly", priority: 0.7 },
+    { url: url("/careers"), changeFrequency: "monthly", priority: 0.6 },
+    ...careers.map((role) => ({
+      url: url(`/careers/${role.slug}`),
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
     ...clientSites.map((site) => ({
       url: url(site.href.replace(/\/en$/, "")),
       changeFrequency: "yearly" as const,

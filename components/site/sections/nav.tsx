@@ -45,7 +45,7 @@ export function Nav({ base = "" }: { base?: string }) {
         <HomeLink className="flex items-center justify-self-start">
           <Logo nav />
         </HomeLink>
-        <nav aria-label="Primary" className="hidden items-center gap-7 text-sm font-medium text-ink-soft md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-7 text-sm font-medium text-ink-soft lg:flex">
           {nav.map((l) => (
             <a key={l.href} href={navHref(l.href, base)} className="relative py-1 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-coral after:transition-transform after:duration-300 after:ease-out hover:text-ink hover:after:scale-x-100 focus-visible:after:scale-x-100">
               {l.label}
@@ -62,17 +62,17 @@ export function Nav({ base = "" }: { base?: string }) {
           >
             <WhatsAppIcon className="size-8" />
           </a>
-          <button type="button" onClick={() => openEnquiry()} className="hidden h-10 items-center rounded-full bg-ink px-5 text-sm font-semibold text-white transition-colors hover:bg-coral md:inline-flex">
+          <button type="button" onClick={() => openEnquiry()} className="hidden h-10 items-center rounded-full bg-ink px-5 text-sm font-semibold text-white transition-colors hover:bg-coral lg:inline-flex">
             Start my invite
           </button>
-          <button onClick={() => setOpen(!open)} className="grid size-10 place-items-center md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
+          <button onClick={() => setOpen(!open)} className="grid size-10 place-items-center lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
         </div>
       </div>
       {open && (
         // Full-height sheet under the bar (absolute, not fixed: the header's backdrop-blur is its containing block).
-        <nav aria-label="Mobile" data-lenis-prevent className="absolute inset-x-0 top-full flex h-[calc(100dvh-4rem)] flex-col overflow-y-auto bg-white px-5 pb-6 pt-2 md:hidden">
+        <nav aria-label="Mobile" data-lenis-prevent className="absolute inset-x-0 top-full flex h-[calc(100dvh-4rem)] flex-col overflow-y-auto bg-white px-5 pb-6 pt-2 lg:hidden">
           {nav.map((l) => (
             <a key={l.href} href={navHref(l.href, base)} onClick={() => setOpen(false)} className="border-b border-line/70 px-1 py-4 font-display text-2xl text-ink">
               {l.label}
