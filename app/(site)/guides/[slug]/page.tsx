@@ -58,7 +58,7 @@ export default async function GuideDetailPage({ params }: Props) {
         <Nav base="/" />
         <main id="main">
           <article>
-            <Container className="max-w-3xl pb-10 pt-28 sm:pt-36">
+            <Container className="pb-10 pt-28 sm:pt-36">
               <div className="space-y-4">
                 <Breadcrumbs crumbs={crumbs} />
                 <Link href="/guides" className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft transition-colors hover:text-ink">
@@ -66,7 +66,8 @@ export default async function GuideDetailPage({ params }: Props) {
                 </Link>
               </div>
 
-              <div className="mt-8 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-coral">
+              <div className="mx-auto mt-8 max-w-3xl">
+              <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-coral">
                 <span>{guide.eyebrow}</span>
                 <span className="inline-flex items-center gap-1 font-normal normal-case tracking-normal text-ink-soft">
                   <Clock className="size-3.5" aria-hidden="true" />
@@ -117,6 +118,7 @@ export default async function GuideDetailPage({ params }: Props) {
                     </li>
                   ))}
                 </ul>
+              </div>
               </div>
             </Container>
           </article>

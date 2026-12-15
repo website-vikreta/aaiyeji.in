@@ -92,7 +92,7 @@ export default async function DesignPage({ params }: Props) {
       <div className="studio">
         <SmoothScroll />
         <Nav base="/" />
-        <main id="main" className="mx-auto max-w-6xl px-4 pb-24 pt-28 sm:px-5 sm:pt-32">
+        <main id="main" className="mx-auto max-w-6xl px-5 pb-24 pt-28 sm:pt-36">
           <div className="space-y-4">
             <Breadcrumbs crumbs={crumbs} />
             <Link href="/demo" className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft transition-colors hover:text-ink">
