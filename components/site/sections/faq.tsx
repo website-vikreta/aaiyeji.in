@@ -1,8 +1,9 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Plus } from "lucide-react";
-import { featuredFaqs, type Faq as FaqItem } from "@/lib/faqs";
+import Link from "next/link";
+import { ArrowRight, Plus } from "lucide-react";
+import { faqs as allFaqs, featuredFaqs, type Faq as FaqItem } from "@/lib/faqs";
 import { Reveal } from "@/components/site/reveal";
 import { LineArt } from "@/components/site/line-art";
 
@@ -29,6 +30,14 @@ export function Faq({
             {title}
           </h2>
           <p className="mt-4 max-w-sm text-ink-soft">{description}</p>
+          {items.length < allFaqs.length && (
+            <Link
+              href="/faq"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink underline decoration-line underline-offset-4 transition-colors hover:text-coral hover:decoration-coral"
+            >
+              Read all FAQs <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          )}
           <LineArt
             scroll
             src="/site/art/couple-gathbandhan.webp"

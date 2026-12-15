@@ -10,6 +10,7 @@ import { ArrowRight, Mail } from "lucide-react";
 import { AskAI } from "@/components/site/sections/ask-ai";
 import { InstagramIcon, Logo, WhatsAppIcon } from "@/components/site/ui";
 import { samples as demos } from "@/lib/demos";
+import { landingPages } from "@/lib/landing-pages";
 import { email, instagramUrl, nav, openEnquiry, whatsappDisplay, whatsappHref, navHref } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -44,7 +45,7 @@ export function Footer({ base = "" }: { base?: string }) {
   return (
     <footer ref={root} className="border-t border-ink/10 bg-cream">
       <div className="overflow-hidden">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-6 pt-14 sm:px-10 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr] lg:gap-8 lg:pt-20">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-6 pt-14 sm:px-10 lg:grid-cols-[1.35fr_0.9fr_1fr_1fr_1.1fr] lg:gap-8 lg:pt-20">
           <div className="f-col col-span-2 lg:col-span-1">
             <HomeLink className="inline-block">
               <Logo />
@@ -70,6 +71,39 @@ export function Footer({ base = "" }: { base?: string }) {
                   <a href={navHref(l.href, base)} className={link}>
                     {l.label}
                   </a>
+                </li>
+              ))}
+              <li>
+                <Link href="/pricing" className={link}>
+                  Pricing &amp; add-ons
+                </Link>
+              </li>
+              <li>
+                <Link href="/wedding-invite-wording" className={link}>
+                  Invite wording
+                </Link>
+              </li>
+              <li>
+                <Link href="/guides" className={link}>
+                  Wedding guides
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className={link}>
+                  All FAQs
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Occasions" className="f-col">
+            <h3 className={head}>Occasions</h3>
+            <ul className="mt-4 space-y-1">
+              {landingPages.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/${p.slug}`} className={link}>
+                    {p.name}
+                  </Link>
                 </li>
               ))}
             </ul>

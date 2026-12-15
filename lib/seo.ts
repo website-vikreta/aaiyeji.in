@@ -191,6 +191,35 @@ export function faqNode(path: string, items: Faq[]): Node {
   };
 }
 
+export function articleNode({
+  path,
+  headline,
+  description,
+  datePublished = "2026-12-15",
+  dateModified = "2026-12-15",
+}: {
+  path: string;
+  headline: string;
+  description: string;
+  datePublished?: string;
+  dateModified?: string;
+}): Node {
+  const url = abs(path);
+  return {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline,
+    description,
+    inLanguage: "en-IN",
+    datePublished,
+    dateModified,
+    image: logoImage(),
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+  };
+}
+
 /** crumbs: [name, path][] starting at Home. */
 export function breadcrumbNode(path: string, crumbs: [string, string][]): Node {
   return {
