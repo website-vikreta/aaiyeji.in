@@ -75,7 +75,7 @@ const india = { "@type": "Country", name: "India" };
 const logoImage = () => ({ "@type": "ImageObject", url: abs(LOGO_PATH), width: 512, height: 512 });
 
 export function organizationNode(): Node {
-  const sameAs = [siteConfig.instagramUrl].filter(Boolean);
+  const sameAs = [siteConfig.instagramUrl, siteConfig.youtubeUrl].filter(Boolean);
   return {
     "@type": "Organization",
     "@id": ORG_ID,

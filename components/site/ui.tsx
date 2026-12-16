@@ -129,3 +129,12 @@ export function InstagramIcon({ className = "size-[18px]" }: { className?: strin
     </svg>
   );
 }
+
+export function YoutubeIcon({ className = "size-[18px]" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+      <rect x="2.5" y="5" width="19" height="14" rx="4.5" />
+      <polygon points="10 9.2 15.6 12 10 14.8" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}

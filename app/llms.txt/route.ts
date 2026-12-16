@@ -16,6 +16,7 @@ export function GET() {
     hasWhatsApp ? `- WhatsApp: +${siteConfig.whatsappNumber} (https://wa.me/${siteConfig.whatsappNumber})` : null,
     hasEmail ? `- Email: ${siteConfig.contactEmail}` : null,
     siteConfig.instagramUrl ? `- Instagram: ${siteConfig.instagramHandle} (${siteConfig.instagramUrl})` : null,
+    siteConfig.youtubeUrl ? `- YouTube: ${siteConfig.youtubeHandle} (${siteConfig.youtubeUrl})` : null,
     `- Enquiry form: ${url("/#enquire")}`,
   ].filter(Boolean);
 
