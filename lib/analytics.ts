@@ -6,13 +6,21 @@ type Params = Record<string, string | number | undefined>;
 
 declare global {
   interface Window {
-    dataLayer?: Record<string, unknown>[];
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
     clarity?: (...args: unknown[]) => void;
   }
 }
 
 export function track(event: string, params: Params = {}) {
   if (typeof window === "undefined") return;
-  window.dataLayer?.push({ event, ...params });
+  const clean = Object.fromEntries(Object.entries(params).filter(([, v]) => v !== undefined));
+  if (window.gtag) {
+    window.gtag("event", event, clean);
+    // G-PJRY3ZSJ9L marks qualify_lead as a GA4 key event, so record leads there too.
+    if (event === "generate_lead") window.gtag("event", "qualify_lead", clean);
+  } else {
+    window.dataLayer?.push({ event, ...clean });
+  }
   window.clarity?.("event", event);
 }
