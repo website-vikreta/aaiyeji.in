@@ -90,7 +90,7 @@ export default function CareersPage() {
                             We&apos;re always happy to meet people who care about the details. Say hello, we read everything.
                           </p>
                         </div>
-                        <div className="mt-8 flex flex-wrap gap-3">
+                        <div className="mt-8 flex flex-wrap gap-3" data-no-lead>
                           {hasEmail && (
                             <a
                               href={`mailto:${email}`}
