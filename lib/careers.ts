@@ -27,7 +27,7 @@ export const careers: CareerRole[] = [
     slug: "social-media-growth-intern",
     title: "Social Media Growth Intern",
     type: "Internship",
-    duration: "3 months",
+    duration: "2 months",
     location: "Remote / hybrid",
     stipend: "Unpaid",
     datePosted: "2026-12-14",

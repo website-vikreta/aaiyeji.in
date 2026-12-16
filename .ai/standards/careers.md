@@ -13,6 +13,7 @@ One entry in `lib/careers.ts` updates everything automatically: the `/careers` l
 | Apply form | `components/site/careers/career-apply-form.tsx` |
 | Listing & detail pages | `app/(site)/careers/page.tsx`, `app/(site)/careers/[slug]/page.tsx` |
 | Share cards | `app/(site)/careers/**/opengraph-image.tsx` |
+| Hiring posters | `.ai/standards/hiring-posters.md` & `.ai/standards/hiring-poster-template.jpg` |
 
 ## Writing the role copy (keep it short and scannable)
 
