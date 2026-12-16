@@ -111,13 +111,14 @@ serve the same page at both `/to-{slug}` and `/to-{slug}/en`.
 | `/to-arjun-nila-wedding` | Thanjavur Temple Wedding — Arjun & Nila |
 | `/to-aarav-meera-wedding` | Doli & Palace — Aarav & Meera |
 | `/preview/to-ragi-saurabh-wedding` | Bollywood Premiere — Ragi & Saurabh |
+| `/to-khushbu-jitesh-wedding` | Royal Curtain — Jitesh & Khushbu |
 
 | App type | Invites | Edit | Build |
 | -------- | ------- | ---- | ----- |
-| Vite (React or plain JS) | 25 | `index.html`/`src/` and `public/` (vishal-bhakti also has `en/index.html`) | `npm install && npm run build` (writes `public/to-{slug}`) |
+| Vite (React or plain JS) | 26 | `index.html`/`src/` and `public/` (vishal-bhakti also has `en/index.html`) | `npm install && npm run build` (writes `public/to-{slug}`) |
 | Next static export | 22 | `src/` or `app/` | `npm install && npm run build`, then copy `out/` to `public/to-{slug}/` (ragi-saurabh copies itself to `public/preview/`) |
 | Plain static | 1 | `index.html`, `script.js`, `style.css` | copy into `public/to-aarya-siddharth-wedding/` |
-| **Total** | **48** | | |
+| **Total** | **49** | | |
 
 All committed photographic and decorative raster artwork is WebP (with AVIF
 responsive variants where an invitation emits them). Source images live beside
