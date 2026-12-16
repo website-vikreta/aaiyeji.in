@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { HomeLink } from "@/components/site/home-link";
 import { Menu, X } from "lucide-react";
 import { Logo, WhatsAppIcon } from "@/components/site/ui";
@@ -46,10 +47,10 @@ export function Nav({ base = "" }: { base?: string }) {
           <Logo nav />
         </HomeLink>
         <nav aria-label="Primary" className="hidden items-center gap-7 text-sm font-medium text-ink-soft lg:flex">
-          {nav.map((l) => (
-            <a key={l.href} href={navHref(l.href, base)} className="relative py-1 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-coral after:transition-transform after:duration-300 after:ease-out hover:text-ink hover:after:scale-x-100 focus-visible:after:scale-x-100">
+          {nav.filter((l) => l.href !== "/contact").map((l) => (
+            <Link key={l.href} href={navHref(l.href, base)} className="relative py-1 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-coral after:transition-transform after:duration-300 after:ease-out hover:text-ink hover:after:scale-x-100 focus-visible:after:scale-x-100">
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="col-start-3 flex items-center justify-end gap-2.5">
@@ -74,9 +75,9 @@ export function Nav({ base = "" }: { base?: string }) {
         // Full-height sheet under the bar (absolute, not fixed: the header's backdrop-blur is its containing block).
         <nav aria-label="Mobile" data-lenis-prevent className="absolute inset-x-0 top-full flex h-[calc(100dvh-4rem)] flex-col overflow-y-auto bg-white px-5 pb-6 pt-2 lg:hidden">
           {nav.map((l) => (
-            <a key={l.href} href={navHref(l.href, base)} onClick={() => setOpen(false)} className="border-b border-line/70 px-1 py-4 font-display text-2xl text-ink">
+            <Link key={l.href} href={navHref(l.href, base)} onClick={() => setOpen(false)} className="border-b border-line/70 px-1 py-4 font-display text-2xl text-ink">
               {l.label}
-            </a>
+            </Link>
           ))}
           <button type="button" onClick={() => (setOpen(false), openEnquiry())} className="mt-auto block w-full rounded-full bg-ink py-4 text-center font-semibold text-white">
             Start my invite

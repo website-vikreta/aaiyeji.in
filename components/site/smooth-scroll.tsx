@@ -23,14 +23,27 @@ export function scrollToTop() {
 /** Lenis inertia scrolling, driven by GSAP's ticker so ScrollTrigger scenes stay in lockstep. */
 export function SmoothScroll() {
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(max-width: 767px)").matches) return;
+    const hashTarget = () =>
+      location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(max-width: 767px)").matches) {
+      const target = hashTarget();
+      if (target) {
+        const raf = requestAnimationFrame(() => target.scrollIntoView());
+        return () => cancelAnimationFrame(raf);
+      }
+      return;
+    }
     const l = new Lenis({ lerp: 0.12, autoRaf: false, anchors: true }); // 0.12: smooth, but follows the wheel closely
     lenis = l;
     l.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => l.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
+    const target = hashTarget();
+    // Lenis cuts off native scroll-behavior: smooth mid-flight when landing on /#section; complete it cleanly.
+    const raf = target ? requestAnimationFrame(() => l.scrollTo(target)) : 0;
     return () => {
+      cancelAnimationFrame(raf);
       gsap.ticker.remove(tick);
       l.destroy();
       lenis = null;

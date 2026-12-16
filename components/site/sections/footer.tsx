@@ -68,16 +68,11 @@ export function Footer({ base = "" }: { base?: string }) {
             <ul className="mt-4 space-y-1">
               {nav.map((l) => (
                 <li key={l.href}>
-                  <a href={navHref(l.href, base)} className={link}>
+                  <Link href={navHref(l.href, base)} className={link}>
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
-              <li>
-                <Link href="/pricing" className={link}>
-                  Pricing &amp; add-ons
-                </Link>
-              </li>
               <li>
                 <Link href="/wedding-invite-wording" className={link}>
                   Invite wording

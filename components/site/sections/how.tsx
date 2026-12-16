@@ -142,7 +142,7 @@ const steps = [
   { visual: <ShareVisual />, time: "24 to 72 hours", title: "Go live and share", body: "Essential in 24 hours, Signature in 48, Royal in 72. One link on WhatsApp." },
 ];
 
-export function HowItWorks() {
+export function HowItWorks({ showHeader = true }: { showHeader?: boolean } = {}) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -177,16 +177,18 @@ export function HowItWorks() {
   );
 
   return (
-    <section ref={root} id="how-it-works" aria-labelledby="how-title" className="bg-lilac/50 py-16 sm:py-32">
+    <section ref={root} id="how-it-works" aria-labelledby={showHeader ? "how-title" : undefined} className={`bg-lilac/50 ${showHeader ? "py-16 sm:py-32" : "py-14 sm:py-20"}`}>
       <div className="mx-auto max-w-6xl px-5">
-        <div className="text-center">
-          <h2 id="how-title" className="font-display text-4xl font-medium tracking-[-0.03em] sm:text-6xl">
-            How it works
-          </h2>
-          <p className="mx-auto mt-4 max-w-md text-ink-soft">From your details to a live invite, with a first look the same day.</p>
-        </div>
+        {showHeader && (
+          <div className="text-center">
+            <h2 id="how-title" className="font-display text-4xl font-medium tracking-[-0.03em] sm:text-6xl">
+              How it works
+            </h2>
+            <p className="mx-auto mt-4 max-w-md text-ink-soft">From your details to a live invite, with a first look the same day.</p>
+          </div>
+        )}
 
-        <ol className="how-grid mt-12 grid gap-6 md:grid-cols-3">
+        <ol className={`how-grid grid gap-6 md:grid-cols-3 ${showHeader ? "mt-12" : ""}`}>
           {steps.map((s, i) => (
             <li key={s.title} className="how-card flex flex-col overflow-hidden rounded-[1.75rem] border border-line bg-white">
               <div aria-hidden="true" className="relative h-[25rem] overflow-hidden bg-cream">
