@@ -19,6 +19,7 @@ export default async function OpengraphImage({ params }: { params: Promise<{ slu
       headline: `${label}: ${d.culture} wedding invitation.`,
       line1: `${d.culture.toUpperCase()} · ${d.lang.toUpperCase()}`,
       line2: "AAIYEJI.IN · OPEN THE LIVE INVITATION",
+      centerSlug: d.slug,
     });
   }
   const legacy = getInvitationDemo(slug);

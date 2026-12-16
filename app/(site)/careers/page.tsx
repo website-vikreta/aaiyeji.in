@@ -16,7 +16,7 @@ import { pageMetadata, graph, webPageNode, breadcrumbNode } from "@/lib/seo";
 const path = "/careers";
 const title = "Careers at Aaiyeji | Open Roles & Internships";
 const description =
-  "Explore careers at Aaiyeji, including a Social Media Growth Intern role in Instagram content, trend research and audience growth. Flexible, remote-friendly internships.";
+  "Open roles and internships across design, growth, content and engineering at Aaiyeji. Flexible, remote-friendly opportunities with our studio.";
 
 export const metadata = pageMetadata({
   title,
