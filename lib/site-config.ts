@@ -32,11 +32,14 @@ export const siteConfig = {
   contactEmail: (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "").trim(),
   instagramUrl: (process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "").trim() || "https://www.instagram.com/aaiyeji.in/",
   instagramHandle: "@aaiyeji.in",
+  youtubeUrl: (process.env.NEXT_PUBLIC_YOUTUBE_URL ?? "").trim() || "https://www.youtube.com/@aaiyeji",
+  youtubeHandle: "@aaiyeji",
 } as const;
 
 export const hasWhatsApp = siteConfig.whatsappNumber.length > 0;
 export const hasEmail = siteConfig.contactEmail.length > 0;
 export const hasInstagram = siteConfig.instagramUrl.length > 0;
+export const hasYoutube = siteConfig.youtubeUrl.length > 0;
 
 /** Build a wa.me link with an optional prefilled message. Returns null when unconfigured. */
 export function whatsappLink(message?: string): string | null {

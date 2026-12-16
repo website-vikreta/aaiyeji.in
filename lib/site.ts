@@ -43,6 +43,7 @@ export function onPick(cb: (field: PickField, value: string) => void) {
 
 export const whatsappDisplay = siteConfig.whatsappDisplay;
 export const instagramUrl = siteConfig.instagramUrl;
+export const youtubeUrl = siteConfig.youtubeUrl;
 
 /** Section links (#x) jump back to the homepage from other pages; page links (/x) stay as they are. */
 export const navHref = (href: string, base = "") => (href.startsWith("#") ? base + href : href);

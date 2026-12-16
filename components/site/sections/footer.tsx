@@ -8,10 +8,10 @@ import Link from "next/link";
 import { HomeLink } from "@/components/site/home-link";
 import { ArrowRight, Mail } from "lucide-react";
 import { AskAI } from "@/components/site/sections/ask-ai";
-import { InstagramIcon, Logo, WhatsAppIcon } from "@/components/site/ui";
+import { InstagramIcon, Logo, WhatsAppIcon, YoutubeIcon } from "@/components/site/ui";
 import { samples as demos } from "@/lib/demos";
 import { landingPages } from "@/lib/landing-pages";
-import { email, instagramUrl, nav, openEnquiry, whatsappDisplay, whatsappHref, navHref } from "@/lib/site";
+import { email, instagramUrl, nav, openEnquiry, whatsappDisplay, whatsappHref, navHref, youtubeUrl } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -38,6 +38,7 @@ export function Footer({ base = "" }: { base?: string }) {
 
   const socials = [
     { label: "Instagram @aaiyeji.in", href: instagramUrl, icon: <InstagramIcon /> },
+    { label: "YouTube @aaiyeji", href: youtubeUrl, icon: <YoutubeIcon /> },
     whatsappDisplay && { label: "WhatsApp", href: whatsappHref(), icon: <WhatsAppIcon /> },
     email && { label: "Email", href: `mailto:${email}`, icon: <Mail className="size-[18px]" strokeWidth={1.9} aria-hidden="true" /> },
   ].filter(Boolean) as { label: string; href: string; icon: React.ReactNode }[];
