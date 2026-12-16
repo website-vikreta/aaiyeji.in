@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -60,48 +60,68 @@ export function Devices({ d }: { d: Demo }) {
 /* eslint-enable @next/next/no-img-element */
 
 /** Filter chips + design cards. With `limit`, shows that many and links to the full /demo page. */
-export function DesignGrid({ limit, initialFilter = "All" }: { limit?: number; initialFilter?: string }) {
+export function DesignGrid({ limit, initialFilter = "All", showFilters = true }: { limit?: number; initialFilter?: string; showFilters?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const [filter, setFilter] = useState(filters.includes(initialFilter) ? initialFilter : "All");
-  const all = demos.filter((d) => matches(d, filter));
-  const list = limit ? all.slice(0, limit) : all;
+  const [step, setStep] = useState(9);
+  const [batches, setBatches] = useState(1);
 
-  // Cards (re)enter whenever the filter changes; only ones not yet seen animate.
+  useEffect(() => {
+    if (limit) return;
+    const mq = matchMedia("(max-width: 767px)");
+    const sync = () => setStep(mq.matches ? 6 : 9);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, [limit]);
+
+  const all = demos.filter((d) => matches(d, filter));
+  const list = limit ? all.slice(0, limit) : all.slice(0, batches * step);
+
+  // Cards (re)enter whenever the filter or visible count changes; only ones not yet seen animate.
   useGSAP(
     () => {
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const cards = gsap.utils.toArray<HTMLElement>(".d-card:not([data-in])");
-      gsap.set(cards, { autoAlpha: 0, y: 60 });
-      ScrollTrigger.batch(cards, {
-        start: "top 92%",
-        once: true,
-        onEnter: (els) => {
-          els.forEach((e) => e.setAttribute("data-in", ""));
-          gsap.to(els, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.09, ease: "expo.out" });
-        },
-      });
+      if (cards.length) {
+        gsap.set(cards, { autoAlpha: 0, y: 60 });
+        ScrollTrigger.batch(cards, {
+          start: "top 92%",
+          once: true,
+          onEnter: (els) => {
+            els.forEach((e) => e.setAttribute("data-in", ""));
+            gsap.to(els, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.09, ease: "expo.out" });
+          },
+        });
+      }
+      ScrollTrigger.refresh();
     },
-    { scope: root, dependencies: [filter] },
+    { scope: root, dependencies: [filter, list.length] },
   );
 
   return (
     <div ref={root}>
-      <div role="group" aria-label="Filter designs" className="flex flex-wrap gap-2">
-        {filters.map((f) => (
-          <button
-            key={f}
-            type="button"
-            aria-pressed={filter === f}
-            onClick={() => setFilter(f)}
-            className={`h-10 rounded-full border px-4 text-sm font-semibold transition-colors duration-300 ${filter === f ? "border-coral bg-coral text-white" : "border-line bg-white text-ink-soft hover:border-ink hover:text-ink"}`}
-          >
-            {f}
-            <span className={`ml-1.5 text-xs ${filter === f ? "text-white/70" : "text-ink-soft/60"}`}>{demos.filter((d) => matches(d, f)).length}</span>
-          </button>
-        ))}
-      </div>
+      {showFilters && (
+        <div role="group" aria-label="Filter designs" className="flex flex-wrap gap-2">
+          {filters.map((f) => (
+            <button
+              key={f}
+              type="button"
+              aria-pressed={filter === f}
+              onClick={() => {
+                setFilter(f);
+                setBatches(1);
+              }}
+              className={`h-10 rounded-full border px-4 text-sm font-semibold transition-colors duration-300 ${filter === f ? "border-coral bg-coral text-white" : "border-line bg-white text-ink-soft hover:border-ink hover:text-ink"}`}
+            >
+              {f}
+              <span className={`ml-1.5 text-xs ${filter === f ? "text-white/70" : "text-ink-soft/60"}`}>{demos.filter((d) => matches(d, f)).length}</span>
+            </button>
+          ))}
+        </div>
+      )}
 
-      <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className={`${showFilters ? "mt-10" : ""} grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3`}>
         {list.map((d, i) => (
           <li key={`${filter}-${d.slug}`} className="d-card group flex flex-col">
             <Link href={`/demo/${d.slug}`} aria-label={`See ${d.kind === "client" ? `${d.couple}'s invitation` : `the ${d.name} design`}`} className={`relative block overflow-hidden rounded-[1.75rem] ${i % 2 ? "bg-cream" : "bg-lilac"}`}>
@@ -126,6 +146,19 @@ export function DesignGrid({ limit, initialFilter = "All" }: { limit?: number; i
           </li>
         ))}
       </ul>
+
+      {!limit && list.length < all.length && (
+        <div className="mt-14 text-center">
+          <button
+            type="button"
+            onClick={() => setBatches((b) => b + 1)}
+            className="group inline-flex h-12 items-center gap-2 rounded-full border border-ink/15 bg-white px-6 text-sm font-semibold text-ink shadow-[0_12px_30px_-18px_rgb(59_26_40/0.4)] transition-colors hover:border-ink"
+          >
+            See more ({all.length - list.length} left)
+            <ArrowRight className="size-4 rotate-90 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
+          </button>
+        </div>
+      )}
 
       {limit && all.length > limit && (
         <div className="mt-14 text-center">

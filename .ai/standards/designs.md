@@ -2,13 +2,13 @@
 
 How to add an invitation design to the design list at `/demo`. Read this before touching `lib/demos.ts` or `public/site/demos/`. Applies to every person and every AI tool.
 
-One entry in `lib/demos.ts` shows up everywhere on its own: the `/demo` grid and its filter chips, its own page at `/demo/<slug>`, the enquiry form's "Design" list, and (demos only) the homepage hero, "How it works" and the footer's "Popular designs". Never hand-edit those places for one design.
+One entry in `lib/demos.ts` shows up everywhere on its own: the `/demo` grid and its filter chips, its own page at `/demo/<slug>`, the enquiry form's "Design" list, homepage `#designs` (`Find your perfect invite`) and `heroDemos` (top featured items in `demos`), and (`samples` / `kind: "demo"` only) "How it works" and the footer's "Popular designs". Never hand-edit those places for one design.
 
 ## What can be listed
 
 - **The invite must be live first.** It is built in the `aaiyeji.in` repo (`standalone/<slug>-wedding`, served at `https://aaiyeji.in/to-<slug>-wedding/`). Open that link and check it loads before adding the entry. No live invite, no card.
 - **Demo** (`kind: "demo"`): a design with made-up names, built to show the style. Any finished, working demo can go in.
-- **Real wedding** (`kind: "client"`): only with the couple's OK. Real weddings sit at the top of the list, before the demos.
+- **Real wedding** (`kind: "client"`): only with the couple's/user's OK. Always add new real weddings at the **very top of `demos` in `lib/demos.ts`** (before any `kind: "demo"` entry) so `/demo`, homepage `#designs`, and the hero fan list real weddings first and all demos below.
 - **Not listed:** half-built designs, copies of another company's design, anything whose link 404s.
 
 ## Where things go
@@ -56,4 +56,4 @@ The price on every design page is Signature ₹1,999 and comes from `lib/pricing
 1. `npx tsc --noEmit` passes.
 2. `/demo` at 390 px and 1280 px: the card shows both screenshots, the badge reads right, the new culture chip (if any) filters correctly.
 3. `/demo/<slug>` opens, "Live demo" opens the live invite, "Choose this" opens the enquiry form with the design picked.
-4. The footer's "Popular designs" and the homepage hero still look right with one more design.
+4. If the new entry is at the top of `demos`, verify the homepage hero (`heroDemos`) and `#designs` grid look right; if it is `kind: "demo"`, check the footer's "Popular designs" too.

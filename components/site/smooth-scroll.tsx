@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { gsap } from "gsap";
@@ -22,16 +23,17 @@ export function scrollToTop() {
 
 /** Lenis inertia scrolling, driven by GSAP's ticker so ScrollTrigger scenes stay in lockstep. */
 export function SmoothScroll() {
+  const pathname = usePathname();
+
   useEffect(() => {
     const hashTarget = () =>
       location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    // Always snap cleanly to top on route entry unless landing on a #section hash (native html smooth-scroll can leave scroll mid-flight when Lenis attaches).
+    if (!location.hash) window.scrollTo({ top: 0, behavior: "instant" });
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(max-width: 767px)").matches) {
       const target = hashTarget();
-      if (target) {
-        const raf = requestAnimationFrame(() => target.scrollIntoView());
-        return () => cancelAnimationFrame(raf);
-      }
-      return;
+      const raf = requestAnimationFrame(() => (target ? target.scrollIntoView() : window.scrollTo({ top: 0, behavior: "instant" })));
+      return () => cancelAnimationFrame(raf);
     }
     const l = new Lenis({ lerp: 0.12, autoRaf: false, anchors: true }); // 0.12: smooth, but follows the wheel closely
     lenis = l;
@@ -41,13 +43,15 @@ export function SmoothScroll() {
     gsap.ticker.lagSmoothing(0);
     const target = hashTarget();
     // Lenis cuts off native scroll-behavior: smooth mid-flight when landing on /#section; complete it cleanly.
-    const raf = target ? requestAnimationFrame(() => l.scrollTo(target)) : 0;
+    const raf = target
+      ? requestAnimationFrame(() => l.scrollTo(target))
+      : requestAnimationFrame(() => l.scrollTo(0, { immediate: true }));
     return () => {
       cancelAnimationFrame(raf);
       gsap.ticker.remove(tick);
       l.destroy();
       lenis = null;
     };
-  }, []);
+  }, [pathname]);
   return null;
 }

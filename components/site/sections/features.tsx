@@ -18,15 +18,15 @@ const blocks = [
     body: "Haldi, mehendi, sangeet, wedding and reception, each with its own time, dress note and venue. Guests tap Directions and Google Maps takes them there.",
     bg: "bg-plum text-white",
     swoosh: "var(--color-coral)",
-    demo: { slug: "swanandi-aarav", name: "Shubh Mangal Storybook", bg: "#fbf3e6", light: false, shot: "/site/features/events.webp" },
+    demo: { slug: "ragi-saurabh", name: "Ragi & Saurabh", href: "/preview/to-ragi-saurabh-wedding", bg: "#f4ede0", light: false, shot: "/site/features/events.webp" },
     float: (
       <div className="flex w-56 gap-3 rounded-2xl bg-white p-3 text-ink shadow-2xl">
         <div className="grid size-14 shrink-0 place-items-center rounded-xl bg-[#e4ead9]">
           <MapPin className="size-6 text-coral" aria-hidden="true" />
         </div>
         <div className="min-w-0 text-left">
-          <p className="text-sm font-semibold">Halad &amp; Devkarya</p>
-          <p className="text-xs text-ink-soft">Sat 13 Feb · 10:30 am</p>
+          <p className="text-sm font-semibold">Mehndi</p>
+          <p className="text-xs text-ink-soft">Fri 15 Jan · 4:00 pm</p>
           <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-coral">
             <Navigation className="size-3" aria-hidden="true" /> Directions
           </p>
@@ -40,13 +40,13 @@ const blocks = [
     body: "Guests reply with a headcount right inside the invite, so you know who's coming before the caterer asks. Royal adds a dashboard and export.",
     bg: "bg-leaf text-white",
     swoosh: "var(--color-marigold)",
-    demo: { slug: "saee-atharva", name: "Paithani & Wada", bg: "#6b1328", light: true, shot: "/site/features/rsvp.webp" },
+    demo: { slug: "ananya-kabir", name: "Midnight Mosaic", bg: "#0f1b33", light: true, shot: "/site/features/rsvp.webp" },
     float: (
       <div className="w-52 rounded-2xl bg-white p-3.5 text-left text-ink shadow-2xl">
         <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-soft">New RSVP</p>
-        <p className="mt-1 font-display text-lg font-semibold">Kulkarni family</p>
+        <p className="mt-1 font-display text-lg font-semibold">Chatterjee family</p>
         <p className="mt-0.5 flex items-center gap-1 text-xs font-semibold text-leaf">
-          <Check className="size-3.5" aria-hidden="true" /> Attending · 2 guests
+          <Check className="size-3.5" aria-hidden="true" /> Attending · 3 guests
         </p>
       </div>
     ),
@@ -57,7 +57,7 @@ const blocks = [
     body: "English plus Marathi, Hindi, Gujarati or Punjabi. We confirm the script and wording with you, so it reads the way your family speaks.",
     bg: "bg-lilac text-ink",
     swoosh: "var(--color-plum)",
-    demo: { slug: "aarya-siddharth", name: "Puneri Royal Scroll", bg: "#2b1336", light: true, shot: "/site/features/lang-mr.webp" },
+    demo: { slug: "vishal-bhakti", name: "Vishal & Bhakti", href: "/to-vishal-bhakti-wedding/en/", bg: "#5e4630", light: true, shot: "/site/features/lang-mr.webp" },
     float: null,
   },
 ];
@@ -181,12 +181,12 @@ export function Features() {
                 {/* eslint-disable-next-line @next/next/no-img-element -- the invite's real Open Graph cover */}
                 <img src={pv.cover} alt={`${pv.couple}'s WhatsApp link preview`} width={1200} height={630} loading="lazy" className="aspect-[1200/630] w-full object-cover" />
                 <div className="px-3 py-2">
-                  <p className="text-[13px] font-semibold leading-snug">{pv.title}</p>
-                  <p className="mt-0.5 line-clamp-2 text-xs text-ink-soft">{pv.description}</p>
+                  <p className="line-clamp-2 min-h-[2.25rem] text-[13px] font-semibold leading-snug">{pv.title}</p>
+                  <p className="mt-0.5 line-clamp-2 min-h-[2rem] text-xs text-ink-soft">{pv.description}</p>
                   <p className="mt-1 text-[11px] text-ink-soft/80">aaiyeji.in</p>
                 </div>
               </div>
-              <p className="px-1.5 pb-0.5 pt-1.5 text-[13px] text-[#027eb5] underline">{pv.path}</p>
+              <p className="truncate px-1.5 pb-0.5 pt-1.5 text-[13px] text-[#027eb5] underline">{pv.path}</p>
               <p className="flex items-center justify-end gap-1 px-1 text-[10px] text-ink-soft">
                 12:45 <CheckCheck className="size-3.5 text-[#53bdeb]" aria-hidden="true" />
               </p>

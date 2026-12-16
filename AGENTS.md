@@ -14,3 +14,7 @@ Read by every AI agent and tool working in this repo (Claude Code, Codex, Cursor
 - A conflict or an out-of-date branch is fixed on the PR's own branch, never on the protected branch.
 - GitHub enforcement: the repo ruleset "No Merge" (PR required, no force push, no deletion) must target these branches. Until it does, this file is the only guard.
 - Tool-specific notes: `.claude/rules/protected-branches.md` (Claude Code).
+
+## Real weddings & `/demo`
+
+Whenever a real client wedding invite is ready (and approved for showcase by the user/couple), list it at the **top** of `demos` in `lib/demos.ts` (`kind: "client"`, above all `kind: "demo"` entries) with its WebP screenshots in `public/site/demos/`. That automatically puts it at the top of `/demo`, homepage `#designs`, and `heroDemos`. Follow `.ai/standards/designs.md` (and `.claude/rules/designs.md`).

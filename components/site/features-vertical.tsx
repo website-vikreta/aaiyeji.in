@@ -78,15 +78,15 @@ export function FeaturesVertical() {
       id: "functions",
       title: "Every function, one link",
       body: "Haldi, mehendi, sangeet, wedding and reception, each with its own time, dress note and venue. Guests tap Directions and Google Maps takes them straight to the gate.",
-      ctaLabel: "Live demo: Shubh Mangal Storybook",
-      ctaHref: demoHref({ slug: "swanandi-aarav" }),
+      ctaLabel: "Live demo: Ragi & Saurabh",
+      ctaHref: demoHref({ slug: "ragi-saurabh", href: "/preview/to-ragi-saurabh-wedding" }),
       backdrop: "bg-[radial-gradient(circle_at_25%_20%,#f4e4e1,transparent_60%),linear-gradient(135deg,#faf5ef,#efe2d2)]",
       visual: (
         <div className="relative flex h-[22rem] items-end justify-center pt-6 sm:h-[25rem]">
           <div className="f-vphone w-[12rem] translate-y-6 sm:w-[13.5rem]">
-            <Phone bg="#fbf3e6" light={false}>
+            <Phone bg="#f4ede0" light={false}>
               {/* eslint-disable-next-line @next/next/no-img-element -- static pre-sized screenshot */}
-              <img src="/site/features/events.webp" alt="Shubh Mangal Storybook ceremony schedule demo" loading="lazy" className="h-full w-full object-cover object-top" />
+              <img src="/site/features/events.webp" alt="Ragi & Saurabh ceremony schedule demo" loading="lazy" className="h-full w-full object-cover object-top" />
             </Phone>
           </div>
           <div className="absolute bottom-6 left-4 z-10 flex w-56 gap-3 rounded-2xl border border-line/60 bg-white p-3.5 text-ink shadow-[0_24px_48px_-16px_rgb(27_20_36/0.28)] sm:left-8">
@@ -94,8 +94,8 @@ export function FeaturesVertical() {
               <MapPin className="size-5 text-coral" aria-hidden="true" />
             </div>
             <div className="min-w-0 text-left">
-              <p className="text-sm font-semibold">Halad &amp; Devkarya</p>
-              <p className="text-xs text-ink-soft">Sat 13 Feb · 10:30 am</p>
+              <p className="text-sm font-semibold">Mehndi</p>
+              <p className="text-xs text-ink-soft">Fri 15 Jan · 4:00 pm</p>
               <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-coral">
                 <Navigation className="size-3" aria-hidden="true" /> Directions
               </p>
@@ -108,22 +108,22 @@ export function FeaturesVertical() {
       id: "rsvp",
       title: "RSVPs without the phone calls",
       body: "Guests reply with a headcount right inside the invite, so you know who is coming before finalising the caterer or hotel rooms. Royal adds a live dashboard and guest export.",
-      ctaLabel: "Live demo: Paithani & Wada",
-      ctaHref: demoHref({ slug: "saee-atharva" }),
+      ctaLabel: "Live demo: Midnight Mosaic",
+      ctaHref: demoHref({ slug: "ananya-kabir" }),
       backdrop: "bg-[radial-gradient(circle_at_75%_20%,#f6e6d0,transparent_60%),linear-gradient(135deg,#f8efe6,#f4e4e1)]",
       visual: (
         <div className="relative flex h-[22rem] items-end justify-center pt-6 sm:h-[25rem]">
           <div className="f-vphone w-[12rem] translate-y-6 sm:w-[13.5rem]">
-            <Phone bg="#6b1328" light>
+            <Phone bg="#0f1b33" light>
               {/* eslint-disable-next-line @next/next/no-img-element -- static pre-sized screenshot */}
-              <img src="/site/features/rsvp.webp" alt="Paithani & Wada RSVP screen demo" loading="lazy" className="h-full w-full object-cover object-top" />
+              <img src="/site/features/rsvp.webp" alt="Midnight Mosaic RSVP screen demo" loading="lazy" className="h-full w-full object-cover object-top" />
             </Phone>
           </div>
           <div className="absolute bottom-6 right-4 z-10 w-52 rounded-2xl border border-line/60 bg-white p-4 text-left text-ink shadow-[0_24px_48px_-16px_rgb(27_20_36/0.28)] sm:right-8">
             <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-soft">New RSVP</p>
-            <p className="mt-1 font-display text-lg font-semibold">Kulkarni family</p>
+            <p className="mt-1 font-display text-lg font-semibold">Chatterjee family</p>
             <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-leaf">
-              <Check className="size-3.5" aria-hidden="true" /> Attending · 2 guests
+              <Check className="size-3.5" aria-hidden="true" /> Attending · 3 guests
             </p>
           </div>
         </div>
@@ -133,19 +133,19 @@ export function FeaturesVertical() {
       id: "languages",
       title: "In the language at home",
       body: "English plus Marathi, Hindi, Gujarati or Punjabi in the same link. Elders read warmly in their own script while friends switch to English — we confirm every word with you first.",
-      ctaLabel: "Live demo: Puneri Royal Scroll",
-      ctaHref: demoHref({ slug: "aarya-siddharth" }),
+      ctaLabel: "Live demo: Vishal & Bhakti",
+      ctaHref: demoHref({ slug: "vishal-bhakti", href: "/to-vishal-bhakti-wedding/en/" }),
       backdrop: "bg-[radial-gradient(circle_at_25%_25%,#e9ddf0,transparent_60%),linear-gradient(135deg,#f9f4ef,#f4e4e1)]",
       visual: (
         <div className="relative flex h-[22rem] items-end justify-center pt-6 sm:h-[25rem]">
           <div className="f-vphone w-[12rem] translate-y-6 sm:w-[13.5rem]">
-            <Phone bg="#2b1336" light>
+            <Phone bg="#5e4630" light>
               {LANGS.map((l) => (
                 // eslint-disable-next-line @next/next/no-img-element -- static pre-sized screenshot
                 <img
                   key={l.id}
                   src={l.shot}
-                  alt={l.id === lang ? `Puneri Royal Scroll live demo in ${l.label}` : ""}
+                  alt={l.id === lang ? `Vishal & Bhakti live invite in ${l.label}` : ""}
                   loading="lazy"
                   className={`absolute inset-0 h-full w-full object-cover object-top transition-[opacity,filter] duration-500 ${
                     l.id === lang ? "opacity-100 blur-0" : "opacity-0 blur-[2px]"

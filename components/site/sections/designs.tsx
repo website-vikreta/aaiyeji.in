@@ -36,7 +36,7 @@ export function Designs({ initialFilter }: { initialFilter?: string } = {}) {
           </h2>
           <p className="max-w-sm text-ink-soft">Every design below is a live invitation you can open right now, on your laptop or your phone. Pick one and we&apos;ll make it yours.</p>
         </div>
-        <DesignGrid limit={6} initialFilter={initialFilter} />
+        <DesignGrid limit={initialFilter ? 6 : 8} initialFilter={initialFilter} showFilters={false} />
       </div>
     </section>
   );

@@ -5,9 +5,9 @@ import { Reveal } from "@/components/site/reveal";
 import { instagramUrl } from "@/lib/site";
 
 const shots = [
-  { slug: "aarohi-arjun", rot: "-rotate-[8deg] translate-y-4" },
-  { slug: "kiara-rohan-jaipur", rot: "z-10 -translate-y-2" },
-  { slug: "meera-karthik", rot: "rotate-[8deg] translate-y-4" },
+  { slug: "khushbu-jitesh", rot: "-rotate-[8deg] translate-y-4" },
+  { slug: "leena-vijay", rot: "z-10 -translate-y-2" },
+  { slug: "chintan-aishwarya", rot: "rotate-[8deg] translate-y-4" },
 ].map((s) => ({ ...s, demo: demos.find((d) => d.slug === s.slug)! }));
 
 export function Instagram() {
