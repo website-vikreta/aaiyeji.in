@@ -34,7 +34,7 @@ export default function CoupleCollage({ date }: { date: string }) {
         <p className="font-script text-[2.6rem] leading-none sm:text-6xl">
           Jitesh <span className="align-middle text-[0.55em] text-[#C32148]">&#10084;&#65038;</span> Khushbu
         </p>
-        <p className="mt-3 text-xs font-medium uppercase tracking-[0.2em] text-[#92774F] sm:text-sm">{date}</p>
+        <p className="mt-3 font-serif text-xs font-semibold uppercase tracking-[0.2em] text-[#92774F] sm:text-sm">{date}</p>
       </figcaption>
     </figure>
   );

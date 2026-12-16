@@ -18,12 +18,16 @@
     <meta name="twitter:title" content="Jitesh & Khushbu - Wedding Invitation" />
     <meta name="twitter:description" content="Join us in celebrating the wedding of Jitesh and Khushbu on Jan 25, 2027" />
     <meta name="twitter:image" content="https://aaiyeji.in/to-khushbu-jitesh-wedding/og-image.jpg" />
-    <!-- fetch the closed curtain before the JavaScript asks for it. Same 3/4 split as OpeningCurtain.tsx -->
-    <link rel="preload" as="image" fetchpriority="high" href="/src/Images/art/open-curtain.webp" media="not all and (min-aspect-ratio: 3/4)">
-    <link rel="preload" as="image" fetchpriority="high" href="/src/Images/art/open-curtain-wide.webp" media="(min-aspect-ratio: 3/4)">
+    <!-- fetch the closed invitation card before the JavaScript asks for it -->
+    <link rel="preload" as="image" fetchpriority="high" href="/src/Images/art/card-left.webp" media="not all and (min-aspect-ratio: 1/1)">
+    <link rel="preload" as="image" fetchpriority="high" href="/src/Images/art/card-right.webp" media="not all and (min-aspect-ratio: 1/1)">
+    <link rel="preload" as="image" fetchpriority="high" href="/src/Images/art/card-wide-left.webp" media="(min-aspect-ratio: 1/1)">
+    <link rel="preload" as="image" fetchpriority="high" href="/src/Images/art/card-wide-right.webp" media="(min-aspect-ratio: 1/1)">
+    <link rel="preload" as="image" href="/src/Images/art/wax-seal.webp">
+    <link rel="preload" as="image" href="/src/Images/art/hero-couple.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
   </head>
   <body>
     <div id="root"></div>

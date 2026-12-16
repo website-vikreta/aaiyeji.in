@@ -1,12 +1,14 @@
 # Jitesh & Khushbu: wedding invitation
 
-Vite + React + Tailwind. Served at `/to-khushbu-jitesh-wedding`.
+Vite + React + Tailwind. Served at `/` and `/to-khushbu-jitesh-wedding` (see `vercel.json`).
 
 ```bash
 npm install
 npm run dev
-npm run build   # writes ../../public/to-khushbu-jitesh-wedding/
+npm run build
+vercel --prod   # deploy
 ```
 
 - Text, dates, venues: `src/App.tsx`.
-- Images here are the web-ready copies; the full-size originals are kept outside the repo.
+- Artwork: originals in `src/Images/art/src/` (prompts in `IMAGE-PROMPTS.md`); run `python3 tools/process-art.py src/Images/art/src src/Images/art` after replacing one.
+- Share preview URL in `index.html` must match the live domain.
