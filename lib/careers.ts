@@ -29,8 +29,7 @@ export const careers: CareerRole[] = [
     type: "Internship",
     duration: "3 months",
     location: "Remote / hybrid",
-    stipend: "₹1,500 / month",
-    stipendInr: 1500,
+    stipend: "Unpaid",
     datePosted: "2026-12-14",
     openings: 2,
     summary:
