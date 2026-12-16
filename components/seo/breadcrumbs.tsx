@@ -4,7 +4,7 @@ import { ChevronRight } from "lucide-react";
 /** Visible breadcrumb trail; pair it with breadcrumbNode() JSON-LD. crumbs: [name, path][]. */
 export function Breadcrumbs({ crumbs }: { crumbs: [string, string][] }) {
   return (
-    <nav aria-label="Breadcrumb" className="flex justify-center">
+    <nav aria-label="Breadcrumb" className="flex justify-start">
       <ol className="flex flex-wrap items-center gap-1.5 text-xs text-ink/55">
         {crumbs.map(([name, href], i) => {
           const last = i === crumbs.length - 1;

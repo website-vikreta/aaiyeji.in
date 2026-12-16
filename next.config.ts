@@ -14,6 +14,9 @@ const twoLanguageInvites = [
   "vishal-bhakti-wedding",
 ];
 
+// Invites with their own generated language pages (index.html, mr/index.html, en/index.html)
+const languageRouteInvites = ["aditya-sayali-wedding"];
+
 // One page that serves both /to-{slug} and the /en link (Next static exports and Vite builds)
 const singlePageInvites = [
   "ananya-kabir-wedding",
@@ -28,6 +31,35 @@ const singlePageInvites = [
   "kiara-rohan-jaipur-wedding",
   "aarya-siddharth-wedding",
   "chintan-aishwarya-wedding",
+  "aarav-ananya-wedding",
+  "vineeta-paresh-wedding",
+  "ira-arjun-wedding",
+  "aaradhya-devansh-wedding",
+  "rohan-ananya-wedding",
+  "aarav-kiara-wedding",
+  "ananya-karthik-wedding",
+  "aarohi-vihaan-wedding",
+  "riya-arjun-wedding",
+  "ananya-devdatta-wedding",
+  "shambhavi-aditya-wedding",
+  "tara-kabir-wedding",
+  "meera-siddharth-kerala-wedding",
+  "diya-rohan-wedding",
+  "kavita-aarav-wedding",
+  "abhishek-kanika-wedding",
+  "kritika-rohan-jaipur-wedding",
+  "kritika-rohan-luxury-wedding",
+  "aarav-tanvi-wedding",
+  "ira-kabir-wedding",
+  "meher-zorawar-wedding",
+  "meera-siddharth-pune-wedding",
+  "tara-kabir-rangmahal-wedding",
+  "ananya-aarav-wedding",
+  "aditya-sanika-wedding",
+  "aarav-meera-rajbagh-wedding",
+  "kabir-ananya-delhi-wedding",
+  "arjun-nila-wedding",
+  "aarav-meera-wedding",
   "khushbu-jitesh-wedding",
 ];
 
@@ -48,6 +80,17 @@ for (const dirName of [
   }
 }
 
+// Static exports share one root <html lang>. Correct the pre-rendered language
+// route files so crawlers and no-JS visitors get the right document language.
+for (const slug of languageRouteInvites) {
+  for (const lang of ["en", "mr"]) {
+    const file = path.join(process.cwd(), "public", `to-${slug}`, lang, "index.html");
+    if (!fs.existsSync(file)) continue;
+    const html = fs.readFileSync(file, "utf8").replace(/<html lang="[^"]*"/, `<html lang="${lang}"`);
+    fs.writeFileSync(file, html);
+  }
+}
+
 const page = (source: string, destination: string) => [
   { source, destination },
   { source: `${source}/`, destination },
@@ -59,6 +102,10 @@ const nextConfig: NextConfig = {
   env: { DEPLOY_CONTEXT: process.env.CONTEXT || process.env.VERCEL_ENV || "" },
   poweredByHeader: false,
   reactStrictMode: true,
+  async headers() {
+    if ((process.env.CONTEXT || process.env.VERCEL_ENV || "") === "production") return [];
+    return [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
+  },
   async redirects() {
     return [
       // the Leena & Vijay invite is back on its first slug (bride first); keep the short-lived /to-vijay-leena-wedding links working.
@@ -72,6 +119,11 @@ const nextConfig: NextConfig = {
       ...twoLanguageInvites.flatMap((slug) => [
         ...page(`/to-${slug}`, `/to-${slug}/index.html`),
         ...page(`/to-${slug}/en`, `/to-${slug}/en/index.html`),
+      ]),
+      ...languageRouteInvites.flatMap((slug) => [
+        ...page(`/to-${slug}`, `/to-${slug}/index.html`),
+        ...page(`/to-${slug}/en`, `/to-${slug}/en/index.html`),
+        ...page(`/to-${slug}/mr`, `/to-${slug}/mr/index.html`),
       ]),
       ...singlePageInvites.flatMap((slug) => [
         ...page(`/to-${slug}`, `/to-${slug}/index.html`),

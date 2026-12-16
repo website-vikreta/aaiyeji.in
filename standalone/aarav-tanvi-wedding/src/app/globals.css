@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --plum: #4a1d5c;
+  --plum-deep: #2a0f3a;
+  --magenta: #b3326e;
+  --gold: #c9a24a;
+  --cream: #fbf1df;
+  --emerald: #1f6b4f;
+  --lavender: #d9c7ea;
+}
+
+html {
+  background-color: var(--plum-deep);
+  color: var(--plum-deep);
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--plum-deep);
+  overflow-x: hidden;
+}
+
+/* Marathi Devanagari line-height >= 1.65 for clean matra rendering */
+.lang-mr {
+  line-height: 1.7;
+}
+
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+.cutout-shadow {
+  filter: drop-shadow(0 14px 24px rgba(42, 15, 58, 0.28));
+}
+
+@keyframes sealFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1.2deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(1.2deg);
+  }
+}
+
+@keyframes floralSway {
+  0%, 100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes coupleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes lanternDrift {
+  0% {
+    transform: translate3d(0, 10vh, 0) rotate(-2deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(18px, -105vh, 0) rotate(2deg);
+    opacity: 0;
+  }
+}
+
+.animate-seal-float {
+  animation: sealFloat 5.2s ease-in-out infinite;
+}
+
+.animate-floral-sway {
+  transform-origin: top center;
+  animation: floralSway 6s ease-in-out infinite;
+}
+
+.animate-couple-float {
+  animation: coupleFloat 5.5s ease-in-out infinite;
+}
+
+.animate-lantern-drift {
+  animation: lanternDrift var(--dur, 18s) linear var(--del, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-seal-float,
+  .animate-floral-sway,
+  .animate-couple-float,
+  .animate-lantern-drift {
+    animation: none !important;
+  }
+}

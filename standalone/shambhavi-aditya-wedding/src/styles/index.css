@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  background-color: #100c0b;
+  color: #f0e7db;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #100c0b;
+  color: #f0e7db;
+  overflow-x: clip;
+  font-family: "Manrope", system-ui, sans-serif;
+}
+
+.burgundy-fabric {
+  background-color: #481016;
+  background-image: linear-gradient(
+      rgba(16, 12, 11, 0.72),
+      rgba(72, 16, 22, 0.85)
+    ),
+    url("/assets/crimson-affair/burgundy-texture.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

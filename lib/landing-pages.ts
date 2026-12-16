@@ -17,6 +17,8 @@ export interface LandingPoint {
 export interface LandingPage {
   slug: string;
   occasionId: Occasion["id"];
+  /** Optional culture filter matching lib/demos.ts (e.g. "Marathi", "Tamil"). */
+  culture?: string;
   /** Short name for breadcrumbs, links and the enquiry form. */
   name: string;
   metaTitle: string;
@@ -38,29 +40,36 @@ export const landingPages: LandingPage[] = [
     slug: "wedding-invitation-website",
     occasionId: "wedding",
     name: "Wedding invitation website",
-    metaTitle: "Wedding Invitation Website | Digital Wedding Invite from ₹999",
+    metaTitle: "Wedding Invitation Website India | Indian Wedding E-Invite from ₹999",
     metaDescription:
-      "Wedding invitation websites for Indian weddings: every function, venue maps, RSVP and your language in one WhatsApp link. From ₹999, ready in 24 to 72 hours.",
+      "Indian wedding e-invites and digital wedding invitation websites: every function from haldi to reception, venue map, save the date and RSVP in one WhatsApp link. From ₹999.",
     keywords: [
       "wedding invitation website",
+      "wedding invite website india",
+      "indian wedding e invite",
+      "whatsapp wedding invite template",
+      "wedding e invite template",
       "digital wedding invitation",
       "online wedding invitation India",
-      "WhatsApp wedding invitation",
-      "wedding e-invite",
-      "lagna patrika online",
-      "shaadi card online",
+      "haldi wedding invite",
+      "indian wedding reception invite",
+      "wedding invite and save the date",
+      "wedding invite service",
+      "pro wedding invite",
+      "pre wedding invite template",
+      "pastel wedding invite",
     ],
     eyebrow: "Wedding invitations",
     h1: "Wedding invitation websites, made to share on WhatsApp.",
-    lead: "Aaiyeji designs personalised wedding invitation websites: one link that opens your welcome, every function from haldi to reception, venue maps, a countdown and RSVP on any phone. Packages start at ₹999 and are delivered in 24 to 72 hours.",
+    lead: "Aaiyeji is a bespoke wedding invite service designing personalised Indian wedding e-invites, pre-wedding save-the-dates and pastel or royal invitation websites: one WhatsApp link with every function from haldi to reception, venue maps, a countdown and RSVP on any phone. Packages start at ₹999 and are delivered in 24 to 72 hours.",
     points: [
       {
         title: "Every function in one link",
-        text: "Haldi, mehendi, sangeet, wedding and reception, each with its own date, time, description and venue (Signature and Royal).",
+        text: "Save the date, haldi, mehendi, sangeet, wedding and reception, each with its own date, time, description and venue (Signature and Royal).",
       },
       {
-        title: "RSVP with guest count",
-        text: "Know who is coming and how many. Royal adds an RSVP dashboard and export for the family.",
+        title: "RSVP and reply card built in",
+        text: "Know who is coming and how many, with no separate reply card needed. Royal adds an RSVP dashboard and export for the family.",
       },
       {
         title: "Your family’s language",
@@ -71,8 +80,8 @@ export const landingPages: LandingPage[] = [
         text: "Royal includes up to 300 guest-family links, each opening with that family’s name.",
       },
       {
-        title: "Venue maps and countdown",
-        text: "Guests tap once for directions, and a live countdown builds up to the big day.",
+        title: "Venue map and countdown",
+        text: "Guests tap once for Google Maps directions to the wedding or reception venue, with a live countdown to the big day.",
       },
       {
         title: "Music only on tap",
@@ -87,10 +96,196 @@ export const landingPages: LandingPage[] = [
       },
       {
         id: "wedding-whatsapp",
-        q: "Can we share the wedding invitation on WhatsApp?",
+        q: "Can we share the wedding e-invite on WhatsApp?",
         a: "Yes. That is what it is made for. You send one link on WhatsApp, it shows a preview card, and guests open the invitation in their phone’s browser with no app or login.",
       },
       ...getFaqs(["functions", "rsvp", "languages", "family-links", "delivery", "live-after"]),
+    ],
+  },
+  {
+    slug: "marathi-wedding-invitation",
+    occasionId: "wedding",
+    culture: "Marathi",
+    name: "Marathi wedding invitation",
+    metaTitle: "Marathi Wedding Invite Template & Lagna Patrika Online | Aaiyeji",
+    metaDescription:
+      "Marathi digital wedding invitation websites and lagna patrika online in Marathi + English: antarpat reveal, kelvan, halad, saptapadi, venue map and WhatsApp link. From ₹999.",
+    keywords: [
+      "marathi wedding invite template",
+      "marathi wedding invitation website",
+      "lagna patrika online",
+      "digital marathi wedding card",
+      "how to invite for wedding in marathi",
+      "marathi e-invite WhatsApp",
+    ],
+    eyebrow: "Marathi weddings",
+    h1: "Marathi wedding invitation websites in Marathi and English.",
+    lead: "Aaiyeji creates personalised Marathi lagna patrika websites built for WhatsApp: an antarpat or envelope reveal, kelvan, halad and muhurta timings, Devanagari typography alongside English, venue map and RSVP. Packages start at ₹999 and are ready in 24 to 72 hours.",
+    points: [
+      {
+        title: "Marathi + English in one link",
+        text: "Switch cleanly between Marathi (Devanagari) and English so elders and friends both read comfortably (Signature and Royal).",
+      },
+      {
+        title: "Antarpat, kelvan and halad rituals",
+        text: "Designs like Paithani & Wada, Shubh Mangal Storybook and Puneri Royal Scroll celebrate Maharashtrian wedding traditions.",
+      },
+      {
+        title: "Venue map for every guest",
+        text: "One-tap Google Maps directions to the wada, mangal karyalaya or lawns, plus ceremony timings.",
+      },
+      {
+        title: "RSVP and family blessings",
+        text: "Collect guest counts and share warm family welcomes, with up to 300 personalised family links on Royal.",
+      },
+    ],
+    faqs: [
+      {
+        id: "marathi-cost",
+        q: "How much does a Marathi digital wedding invitation cost?",
+        a: "Essential is ₹999 (24 hours), Signature is ₹1,999 (48 hours, includes Marathi + English) and Royal is ₹3,999 (72 hours, with up to 300 personalised family links). Final quote and taxes are confirmed before booking.",
+      },
+      {
+        id: "marathi-script",
+        q: "Can our lagna patrika have both Marathi and English pages?",
+        a: "Yes. Signature and Royal include English plus one regional language such as Marathi, so every guest gets a page they can read easily on WhatsApp.",
+      },
+      ...getFaqs(["how-guests-open", "functions", "rsvp", "delivery"]),
+    ],
+  },
+  {
+    slug: "south-indian-wedding-invitation",
+    occasionId: "wedding",
+    culture: "Tamil",
+    name: "South Indian wedding e-invite",
+    metaTitle: "South Indian Wedding E-Invite | Tamil & Telugu Digital Invite from ₹999",
+    metaDescription:
+      "South Indian wedding e-invites and digital kalyanam invitations: temple motifs, kolam dividers, muhurtham timings, venue map and RSVP in one WhatsApp link. From ₹999.",
+    keywords: [
+      "south indian wedding e invite",
+      "tamil wedding invitation online",
+      "south indian wedding invitation website",
+      "kalyanam digital invite",
+      "muhurtham e-invite WhatsApp",
+    ],
+    eyebrow: "South Indian kalyanam",
+    h1: "South Indian wedding e-invites crafted for your muhurtham.",
+    lead: "Aaiyeji designs South Indian digital wedding invitations inspired by Kanjeevaram silk, temple lamps and kolam motifs: every ceremony from vratham and nichayathartham to muhurtham and reception, with venue maps and RSVP in one WhatsApp link. From ₹999.",
+    points: [
+      {
+        title: "Muhurtham and ritual schedules",
+        text: "Show exact auspicious timings for engagement, nalangu, muhurtham and reception in one clear timeline.",
+      },
+      {
+        title: "Kanjeevaram and temple aesthetics",
+        text: "Our Kanjeevaram Kalyanam design pairs haldi gold, kumkum red and temple motifs with effortless mobile reading.",
+      },
+      {
+        title: "One-tap venue directions",
+        text: "Guests open Google Maps directions to the temple or mandapam straight from WhatsApp.",
+      },
+      {
+        title: "RSVP with guest count",
+        text: "Track attendance for each function cleanly without chasing replies over phone calls (Signature and Royal).",
+      },
+    ],
+    faqs: [
+      {
+        id: "south-indian-cost",
+        q: "How much does a South Indian wedding e-invite cost?",
+        a: "Essential is ₹999 (24 hours), Signature is ₹1,999 (48 hours) and Royal is ₹3,999 (72 hours). Final quote and any applicable taxes are confirmed before booking.",
+      },
+      ...getFaqs(["how-guests-open", "functions", "rsvp", "languages", "delivery"]),
+    ],
+  },
+  {
+    slug: "punjabi-wedding-invitation",
+    occasionId: "wedding",
+    culture: "Punjabi",
+    name: "Punjabi wedding invitation",
+    metaTitle: "Punjabi Wedding Invite Template | Anand Karaj & Sangeet E-Invite",
+    metaDescription:
+      "Punjabi wedding e-invites and digital invitation websites for roka, sangeet, jaggo, anand karaj and reception: music on tap, venue maps and RSVP on WhatsApp. From ₹999.",
+    keywords: [
+      "punjabi wedding invite template",
+      "punjabi wedding e invite",
+      "anand karaj digital invitation",
+      "sangeet whatsapp invitation",
+      "punjabi wedding website India",
+    ],
+    eyebrow: "Punjabi weddings",
+    h1: "Punjabi wedding invitation websites full of warmth and music.",
+    lead: "Aaiyeji creates personalised Punjabi digital wedding invitations for every celebration from roka, sangeet and jaggo to anand karaj and reception: venue maps, RSVP, Punjabi + English support and your favourite song on tap. From ₹999, ready in 24 to 72 hours.",
+    points: [
+      {
+        title: "Every celebration, one link",
+        text: "Chooda, jaggo, sangeet, anand karaj and reception each get clear timings, dress notes and venue maps.",
+      },
+      {
+        title: "Bilingual Punjabi + English",
+        text: "Share one WhatsApp link that works in English plus Punjabi for the whole extended family (Signature and Royal).",
+      },
+      {
+        title: "Music that plays on tap",
+        text: "Include your favourite song or dhol instrumental, playing only when a guest taps play.",
+      },
+      {
+        title: "Guest-count RSVP",
+        text: "Know exactly how many guests are attending the sangeet and reception (Signature and Royal).",
+      },
+    ],
+    faqs: [
+      {
+        id: "punjabi-cost",
+        q: "How much does a Punjabi digital wedding invitation cost?",
+        a: "Essential is ₹999 (24 hours), Signature is ₹1,999 (48 hours) and Royal is ₹3,999 (72 hours). Final quote and any applicable taxes are confirmed before booking.",
+      },
+      ...getFaqs(["how-guests-open", "languages", "music", "rsvp", "delivery"]),
+    ],
+  },
+  {
+    slug: "rajasthani-wedding-invitation",
+    occasionId: "wedding",
+    culture: "Rajasthani",
+    name: "Rajasthani wedding invitation",
+    metaTitle: "Royal Rajasthani Wedding E-Invite | Udaipur & Jaipur Digital Invite",
+    metaDescription:
+      "Royal destination and Rajasthani wedding invitation websites: Udaipur & Jaipur palace themes, multi-day itinerary, dress codes, venue maps and RSVP. From ₹999.",
+    keywords: [
+      "rajasthani wedding e invite",
+      "royal wedding invitation website",
+      "destination wedding invitation website India",
+      "jaipur wedding e-invite",
+      "udaipur wedding invitation link",
+    ],
+    eyebrow: "Royal & destination weddings",
+    h1: "Royal wedding invitation websites for palace and destination celebrations.",
+    lead: "Aaiyeji designs royal Rajasthani and destination wedding invitation websites inspired by Jaipur and Udaipur courtyards: multi-day itineraries, attire swatches, travel details, venue maps and RSVP in one WhatsApp link. Packages start at ₹999 and deliver in 24 to 72 hours.",
+    points: [
+      {
+        title: "Multi-day itinerary & attire notes",
+        text: "Guide guests through welcome lunch, mehendi, sangeet, pheras and reception with dress codes and venues.",
+      },
+      {
+        title: "Five signature royal themes",
+        text: "Explore Midnight Mosaic, Royal Heritage, Royal Floral, A Postcard From Jaipur and Indigo & Terracotta.",
+      },
+      {
+        title: "Built for outstation & NRI guests",
+        text: "One browser link works anywhere in the world with Google Maps directions and instant RSVP.",
+      },
+      {
+        title: "Personalised family links",
+        text: "Royal includes up to 300 guest-family links so each family sees their own name on arrival.",
+      },
+    ],
+    faqs: [
+      {
+        id: "rajasthani-cost",
+        q: "How much does a royal destination wedding website cost?",
+        a: "Essential is ₹999 (24 hours), Signature is ₹1,999 (48 hours) and Royal is ₹3,999 (72 hours, with up to 300 personalised family links and an RSVP dashboard). Final quote is confirmed before booking.",
+      },
+      ...getFaqs(["how-guests-open", "functions", "family-links", "rsvp", "delivery"]),
     ],
   },
   {
@@ -148,17 +343,19 @@ export const landingPages: LandingPage[] = [
     keywords: [
       "anniversary invitation online",
       "digital anniversary invitation",
+      "25th wedding anniversary invite wording",
+      "golden wedding anniversary invite",
       "25th anniversary invitation",
       "50th anniversary invitation",
-      "anniversary party e-invite",
+      "e invite for 25th wedding anniversary",
     ],
     eyebrow: "Anniversaries & milestones",
     h1: "Anniversary invitations that feel like the couple.",
-    lead: "Aaiyeji designs anniversary invitation websites for the years worth celebrating: one link with the couple’s story, the evening’s schedule, venue map and RSVP, shared on WhatsApp. Packages start at ₹999 and are delivered in 24 to 72 hours.",
+    lead: "Aaiyeji designs anniversary invitation websites for silver (25th), golden (50th) and milestone celebrations: one WhatsApp link with the couple’s story, wording, evening schedule, venue map and RSVP. Packages start at ₹999 and are delivered in 24 to 72 hours.",
     points: [
       {
         title: "Their story, in their words",
-        text: "A couple story and photo gallery to look back on the years together (Signature and Royal).",
+        text: "A couple story, personal wording and photo gallery to look back on 25, 30 or 50 years together (Signature and Royal).",
       },
       {
         title: "The evening at a glance",
@@ -178,6 +375,11 @@ export const landingPages: LandingPage[] = [
         id: "anniversary-cost",
         q: "How much does an anniversary invitation cost?",
         a: "Anniversary invitations use the standard packages: Essential ₹999, Signature ₹1,999 and Royal ₹3,999. The final quote is confirmed before booking.",
+      },
+      {
+        id: "anniversary-wording",
+        q: "Can you help with 25th or 50th wedding anniversary invite wording?",
+        a: "Yes. Whether children are hosting a surprise silver or golden jubilee for their parents or the couple is inviting guests themselves, we write warm English or regional-language wording into the page.",
       },
       ...getFaqs(["what", "how-guests-open", "music", "delivery"]),
     ],
@@ -358,6 +560,50 @@ export const landingPages: LandingPage[] = [
       ...getFaqs(["how-guests-open", "rsvp", "other-occasions"]),
     ],
   },
+  {
+    slug: "online-wedding-invite-creator",
+    occasionId: "wedding",
+    name: "Online wedding invite creator",
+    metaTitle: "Online Wedding Invite Creator | Design Your Wedding Invite Online from ₹999",
+    metaDescription:
+      "Skip slow DIY apps: design your wedding invite online with Aaiyeji's bespoke studio. Personalised Indian wedding e-invite link with maps, languages and RSVP in 24–72 hours.",
+    keywords: [
+      "online wedding invite creator",
+      "design wedding invite online",
+      "pro wedding invite",
+      "wedding invite service",
+      "best e invite for wedding",
+    ],
+    eyebrow: "Done-for-you invite studio",
+    h1: "Design your wedding invite online without struggling with DIY apps.",
+    lead: "Instead of spending weekends fighting tiny fonts in a generic online wedding invite creator or mobile maker app, pick a handcrafted Aaiyeji design and let our studio build your complete invitation website—with venue maps, regional language support and RSVP—in 24 to 72 hours from ₹999.",
+    points: [
+      {
+        title: "No broken Canva layouts or cropped text",
+        text: "Every wedding website is responsive on iPhone, Android and desktop with clean typography in English plus regional scripts.",
+      },
+      {
+        title: "Every ritual & map pin set up for you",
+        text: "Send us your function list and venues on WhatsApp; we handle schedules, countdowns, dress notes and Google Maps pins.",
+      },
+      {
+        title: "Pro wedding invite polish from ₹999",
+        text: "Clear one-time packages (₹999 Essential, ₹1,999 Signature, ₹3,999 Royal) with revisions included before sharing.",
+      },
+      {
+        title: "Interactive RSVP & family links",
+        text: "Collect guest counts cleanly and welcome up to 300 guest families by name on their own personal link (Royal).",
+      },
+    ],
+    faqs: [
+      {
+        id: "creator-diy",
+        q: "How is Aaiyeji different from a free DIY wedding invite maker app?",
+        a: "DIY invite maker apps leave you cropping images or compressing PDFs manually and rarely support multi-function Indian schedules, Google Maps pins, regional fonts and guest RSVP in one fast mobile webpage. Aaiyeji crafts the complete website for you in 24 to 72 hours starting at ₹999.",
+      },
+      ...getFaqs(["what", "how-guests-open", "functions", "rsvp", "delivery", "revisions"]),
+    ],
+  },
 ];
 
 export function getLandingPage(slug: string): LandingPage | undefined {
@@ -366,6 +612,10 @@ export function getLandingPage(slug: string): LandingPage | undefined {
 
 export function getLandingPageForOccasion(occasionId: string): LandingPage | undefined {
   return landingPages.find((p) => p.occasionId === occasionId);
+}
+
+export function getLandingPageForCulture(culture: string): LandingPage | undefined {
+  return landingPages.find((p) => p.culture?.toLowerCase() === culture.toLowerCase());
 }
 
 export function occasionTitle(page: LandingPage): string {

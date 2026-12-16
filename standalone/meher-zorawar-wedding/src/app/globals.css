@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --color-khaddar: #fffaf0;
+  --color-lassi: #fde6b8;
+  --color-phulkari: #7e1245;
+  --color-phulkari-deep: #4e0929;
+  --color-sarson: #f6c445;
+  --color-marigold: #f4b41a;
+  --color-chooda: #b33a26;
+  --color-bagh: #13523b;
+  --color-jago-teal: #123b5d;
+  --color-jago-deep: #0b263d;
+  --color-terracotta: #8f2919;
+  --color-ink: #241118;
+
+  --font-festive: var(--font-festive-google), Georgia, serif;
+  --font-display: var(--font-display-google), Georgia, serif;
+  --font-editorial: var(--font-editorial-google), Georgia, serif;
+  --font-script: var(--font-script-google), cursive;
+  --font-sans: var(--font-sans-google), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #7e1245;
+  color: #241118;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  background-color: #fffaf0;
+}
+
+/* Clean, Solid, Plain Distinct Punjabi Section Colours (No SVG Background Patterns) */
+.bg-phulkari-silk-magenta {
+  background-color: #7e1245;
+}
+
+.bg-sarson-blockprint {
+  background-color: #f6c445;
+}
+
+.bg-bagh-emerald-gota {
+  background-color: #13523b;
+}
+
+.bg-terracotta-bandhani {
+  background-color: #b33a26;
+}
+
+.bg-peacock-sapphire {
+  background-color: #123b5d;
+}
+
+.bg-paranda-chevron {
+  background-color: #f7d7e3;
+}
+
+.bg-saffron-chunri {
+  background-color: #df6420;
+}
+
+.bg-jago-night {
+  background-color: #3a0c26;
+}
+
+.phulkari-border-strip {
+  height: 10px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #7e1245 0px,
+    #7e1245 24px,
+    #f6c445 24px,
+    #f6c445 48px,
+    #13523b 48px,
+    #13523b 72px,
+    #123b5d 72px,
+    #123b5d 96px
+  );
+}
+
+@keyframes kalireSway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes petalDrop {
+  0% {
+    transform: translateY(-8vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.78;
+  }
+  100% {
+    transform: translateY(105vh) translateX(32px) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+.animate-kalire-sway {
+  transform-origin: top center;
+  animation: kalireSway 4.8s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-petal-drop {
+  animation: petalDrop linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kalire-sway,
+  .animate-marquee,
+  .animate-petal-drop {
+    animation: none !important;
+  }
+}

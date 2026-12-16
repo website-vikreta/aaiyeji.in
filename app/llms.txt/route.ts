@@ -3,6 +3,8 @@ import { packages, addOns, taxNote, deliveryNote } from "@/lib/pricing";
 import { faqs } from "@/lib/faqs";
 import { landingPages } from "@/lib/landing-pages";
 import { clientSites } from "@/lib/demo-library";
+import { guides } from "@/lib/guides";
+import { careers } from "@/lib/careers";
 
 // /llms.txt (llmstxt.org): a plain-text brief for AI assistants. Built from the
 // same data as the pages, so prices and answers never drift from the site.
@@ -44,6 +46,11 @@ export function GET() {
     `- [Pricing](${url("/pricing")}): every package and add-on.`,
     `- [FAQs](${url("/faq")}): how invitations work, delivery, revisions, languages and RSVP.`,
     `- [Demo library](${url("/demo")}): live sample invitations to open and explore.`,
+    `- [Wedding invite wording](${url("/wedding-invite-wording")}): copy-paste WhatsApp & card messages, quotes and email samples for friends, boss, parents, Hindi, Marathi and Tamil.`,
+    `- [Guides](${url("/guides")}): practical Indian wedding e-invite guides.`,
+    ...guides.map((g) => `- [${g.title}](${url(`/guides/${g.slug}`)}): ${g.metaDescription}`),
+    `- [Careers](${url("/careers")}): open roles and internships at Aaiyeji.`,
+    ...careers.map((r) => `- [${r.title}](${url(`/careers/${r.slug}`)}): ${r.type}, ${r.location}, ${r.stipend}. ${r.summary}`),
     "",
     "## Live demo invitations (fictional names, venues and dates)",
     "",

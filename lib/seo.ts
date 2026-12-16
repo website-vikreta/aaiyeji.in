@@ -9,6 +9,7 @@ import type { Metadata } from "next";
 import { siteConfig, hasEmail, hasWhatsApp } from "@/lib/site-config";
 import { packages } from "@/lib/pricing";
 import type { Faq } from "@/lib/faqs";
+import type { CareerRole } from "@/lib/careers";
 
 const SITE = siteConfig.url;
 const abs = (path: string) => `${SITE}${path}`;
@@ -18,11 +19,15 @@ export const WEBSITE_ID = `${SITE}/#website`;
 /** Stable raster logo for Google (needs >= 112px, not an SVG). */
 export const LOGO_PATH = "/brand-assets/aaiyeji-logo-512.png";
 
-const robots: Metadata["robots"] = {
-  index: true,
-  follow: true,
-  googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
-};
+export const isProduction = process.env.DEPLOY_CONTEXT === "production";
+
+export const siteRobots: Metadata["robots"] = isProduction
+  ? {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+    }
+  : { index: false, follow: false };
 
 /**
  * Metadata for one site page. `title` goes through the layout template
@@ -56,7 +61,7 @@ export function pageMetadata({
       description,
     },
     twitter: { card: "summary_large_image", title: fullTitle, description },
-    robots,
+    robots: siteRobots,
   };
 }
 
@@ -190,6 +195,35 @@ export function faqNode(path: string, items: Faq[]): Node {
   };
 }
 
+export function articleNode({
+  path,
+  headline,
+  description,
+  datePublished = "2026-12-15",
+  dateModified = "2026-12-15",
+}: {
+  path: string;
+  headline: string;
+  description: string;
+  datePublished?: string;
+  dateModified?: string;
+}): Node {
+  const url = abs(path);
+  return {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline,
+    description,
+    inLanguage: "en-IN",
+    datePublished,
+    dateModified,
+    image: logoImage(),
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+  };
+}
+
 /** crumbs: [name, path][] starting at Home. */
 export function breadcrumbNode(path: string, crumbs: [string, string][]): Node {
   return {
@@ -201,6 +235,40 @@ export function breadcrumbNode(path: string, crumbs: [string, string][]): Node {
       name,
       item: abs(p),
     })),
+  };
+}
+
+export function jobPostingNode(role: CareerRole): Node {
+  const path = `/careers/${role.slug}`;
+  const description = [
+    role.summary,
+    `Responsibilities: ${role.responsibilities.join("; ")}.`,
+    `Requirements: ${role.requirements.join("; ")}.`,
+  ].join(" ");
+  return {
+    "@type": "JobPosting",
+    "@id": `${abs(path)}#job`,
+    title: role.title,
+    description,
+    datePosted: role.datePosted,
+    employmentType: role.type.toLowerCase().includes("intern") ? "INTERN" : "FULL_TIME",
+    hiringOrganization: { "@id": ORG_ID },
+    jobLocationType: "TELECOMMUTE",
+    applicantLocationRequirements: india,
+    url: abs(path),
+    ...(role.stipendInr
+      ? {
+          baseSalary: {
+            "@type": "MonetaryAmount",
+            currency: "INR",
+            value: {
+              "@type": "QuantitativeValue",
+              value: role.stipendInr,
+              unitText: "MONTH",
+            },
+          },
+        }
+      : {}),
   };
 }
 

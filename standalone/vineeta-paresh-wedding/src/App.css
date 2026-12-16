@@ -1,0 +1,7 @@
+/* App-level layout shell; global design system lives in src/index.css */
+
+main {
+  position: relative;
+  width: 100%;
+  display: block;
+}

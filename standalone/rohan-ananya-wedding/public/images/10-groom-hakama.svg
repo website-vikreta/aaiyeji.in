@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+
+  <defs>
+    <radialGradient id="groomGlow" cx="50%" cy="35%" r="50%">
+      <stop offset="0%" stop-color="#c6a769" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0d0c0b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="1600" fill="#12100f"/>
+  <rect width="1200" height="1600" fill="url(#groomGlow)"/>
+  <rect x="140" y="120" width="920" height="1360" fill="none" stroke="#c6a769" stroke-opacity="0.18" stroke-width="4"/>
+  <!-- Montsuki Hakama Silhouette -->
+  <circle cx="600" cy="390" r="70" fill="#d8cfc2" opacity="0.85"/>
+  <path d="M450 520 Q600 475 750 520 L810 1420 L390 1420 Z" fill="#1d1b1a" stroke="#c6a769" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Hakama Pleats -->
+  <g stroke="#3a3633" stroke-width="3">
+    <line x1="510" y1="860" x2="480" y2="1420"/><line x1="570" y1="860" x2="560" y2="1420"/>
+    <line x1="630" y1="860" x2="640" y2="1420"/><line x1="690" y1="860" x2="720" y2="1420"/>
+  </g>
+  <!-- White Haori Himo Cord & Kamon Crest -->
+  <circle cx="600" cy="640" r="14" fill="#f4efe6"/>
+  <circle cx="515" cy="590" r="18" fill="none" stroke="#f4efe6" stroke-width="2"/>
+  <circle cx="685" cy="590" r="18" fill="none" stroke="#f4efe6" stroke-width="2"/>
+
+</svg>

@@ -93,7 +93,7 @@ export default function PricingPage() {
             </div>
           </Container>
         </section>
-        <Packages />
+        <Packages showPricingLink={false} />
         <PageEnd faqs={{ items: pricingFaqs, title: "Pricing questions, answered.", description: "What is included, what costs extra, and when." }} />
       </main>
       <Footer base="/" />

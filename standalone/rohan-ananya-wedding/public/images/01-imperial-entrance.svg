@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+
+  <defs>
+    <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141115"/>
+      <stop offset="55%" stop-color="#291b1c"/>
+      <stop offset="100%" stop-color="#0d0c0b"/>
+    </linearGradient>
+    <radialGradient id="moon1" cx="50%" cy="32%" r="35%">
+      <stop offset="0%" stop-color="#f4efe6" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#c6a769" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0d0c0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="toriiRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8241e"/>
+      <stop offset="100%" stop-color="#5c100d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky1)"/>
+  <rect width="1600" height="900" fill="url(#moon1)"/>
+  <circle cx="800" cy="270" r="95" fill="#f4efe6" opacity="0.14"/>
+  <!-- Misty Mountains -->
+  <path d="M0 620 Q280 430 560 560 T1120 510 T1600 580 L1600 900 L0 900 Z" fill="#181517"/>
+  <path d="M0 690 Q350 540 720 640 T1320 590 T1600 660 L1600 900 L0 900 Z" fill="#121010"/>
+  <!-- Stone Path -->
+  <polygon points="680,900 920,900 845,620 755,620" fill="#211d1b"/>
+  <line x1="755" y1="620" x2="680" y2="900" stroke="#c6a769" stroke-opacity="0.2" stroke-width="2"/>
+  <line x1="845" y1="620" x2="920" y2="900" stroke="#c6a769" stroke-opacity="0.2" stroke-width="2"/>
+  <!-- Imperial Torii Gate -->
+  <path d="M470 250 Q800 285 1130 250 L1145 275 Q800 310 455 275 Z" fill="url(#toriiRed)"/>
+  <rect x="520" y="315" width="560" height="22" fill="#7a1713"/>
+  <rect x="610" y="280" width="32" height="360" fill="url(#toriiRed)"/>
+  <rect x="958" y="280" width="32" height="360" fill="url(#toriiRed)"/>
+  <rect x="602" y="610" width="48" height="35" fill="#1f1b18"/>
+  <rect x="950" y="610" width="48" height="35" fill="#1f1b18"/>
+  <rect x="786" y="280" width="28" height="45" fill="#1f1b18" stroke="#c6a769" stroke-width="2"/>
+  <!-- Stone Lanterns -->
+  <g fill="#2b2623">
+    <rect x="470" y="590" width="24" height="110"/><rect x="455" y="560" width="54" height="30"/><polygon points="445,560 519,560 482,535"/>
+    <rect x="1106" y="590" width="24" height="110"/><rect x="1091" y="560" width="54" height="30"/><polygon points="1081,560 1155,560 1118,535"/>
+  </g>
+  <circle cx="482" cy="575" r="10" fill="#e8b86d" opacity="0.85"/>
+  <circle cx="1118" cy="575" r="10" fill="#e8b86d" opacity="0.85"/>
+  <!-- Sakura Branches -->
+  <path d="M0 120 Q220 170 430 110" stroke="#2e211c" stroke-width="10" fill="none"/>
+  <path d="M1600 160 Q1360 200 1160 130" stroke="#2e211c" stroke-width="10" fill="none"/>
+  <g fill="#eabec8" opacity="0.55">
+    <circle cx="180" cy="120" r="14"/><circle cx="240" cy="145" r="18"/><circle cx="310" cy="125" r="12"/>
+    <circle cx="1410" cy="160" r="16"/><circle cx="1320" cy="175" r="20"/><circle cx="1230" cy="145" r="14"/>
+  </g>
+
+</svg>

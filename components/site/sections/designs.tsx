@@ -9,7 +9,7 @@ import { DesignGrid } from "@/components/site/design-grid";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-export function Designs() {
+export function Designs({ initialFilter }: { initialFilter?: string } = {}) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -36,7 +36,7 @@ export function Designs() {
           </h2>
           <p className="max-w-sm text-ink-soft">Every design below is a live invitation you can open right now, on your laptop or your phone. Pick one and we&apos;ll make it yours.</p>
         </div>
-        <DesignGrid limit={6} />
+        <DesignGrid limit={6} initialFilter={initialFilter} />
       </div>
     </section>
   );

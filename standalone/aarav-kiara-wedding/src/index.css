@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --royal-bg: #12060b;
+  --velvet-maroon: #260914;
+  --crimson-silk: #8b1538;
+  --haldi-gold: #e5c17b;
+  --marigold: #e88424;
+  --mehendi-green: #268c5e;
+  --rani-rose: #c94a7c;
+  --ivory-cream: #fdf6eb;
+  --soft-blush: #f3dfd3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--royal-bg);
+  color: var(--ivory-cream);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-display {
+  font-family: 'Cinzel', serif;
+}
+
+.font-tech {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-serif-luxury {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.glass-panel {
+  background: linear-gradient(135deg, rgba(38, 9, 20, 0.84), rgba(22, 6, 13, 0.72));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(229, 193, 123, 0.24);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(253, 246, 235, 0.08);
+}
+
+.glass-gold {
+  background: linear-gradient(135deg, rgba(46, 14, 22, 0.88), rgba(32, 16, 10, 0.75));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(229, 193, 123, 0.48);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 32px rgba(229, 193, 123, 0.12);
+}
+
+.holo-border {
+  position: relative;
+}
+
+.holo-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(120deg, rgba(229, 193, 123, 0.72), rgba(232, 132, 36, 0.55), rgba(139, 21, 56, 0.7));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.text-gradient-holo {
+  background: linear-gradient(135deg, #fdf6eb 0%, #f5deb3 38%, #e5c17b 72%, #e88424 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #fff5dc 0%, #e5c17b 55%, #c8913a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #12060b;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(229, 193, 123, 0.3);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 193, 123, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
