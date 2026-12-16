@@ -16,13 +16,20 @@ export function ClickTracker() {
       const label = (el.dataset.track || el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
       if (!label) return;
       const href = el.getAttribute("href") ?? "";
-      track("cta_click", {
+      const ctaType = /^https:\/\/wa\.me\/\d+/.test(href) ? "whatsapp" : href.startsWith("mailto:") ? "email" : href.startsWith("tel:") ? "phone" : el.tagName === "A" ? "link" : "button";
+      const ctaSection = el.closest("dialog") ? "enquiry-dialog" : (el.closest("section[id], header, footer")?.getAttribute("id") ?? el.closest("header, footer")?.tagName.toLowerCase() ?? "");
+      const shared = {
         cta_label: label,
         cta_href: href,
-        cta_type: href.startsWith("https://wa.me") ? "whatsapp" : href.startsWith("mailto:") ? "email" : href.startsWith("tel:") ? "phone" : el.tagName === "A" ? "link" : "button",
-        cta_section: el.closest("dialog") ? "enquiry-dialog" : (el.closest("section[id], header, footer")?.getAttribute("id") ?? el.closest("header, footer")?.tagName.toLowerCase() ?? ""),
+        cta_type: ctaType,
+        cta_section: ctaSection,
         page_path: location.pathname,
-      });
+      };
+      track("cta_click", shared);
+      // Treat direct contact links (WhatsApp, email, phone) as key leads just like form submissions, unless marked data-no-lead (e.g. careers).
+      if ((ctaType === "whatsapp" || ctaType === "email" || ctaType === "phone") && !el.closest("[data-no-lead]")) {
+        track("generate_lead", { form: "direct_cta", method: ctaType, ...shared });
+      }
       // Clarity filters by event name, so also record the label itself.
       window.clarity?.("event", `click: ${label}`);
     };

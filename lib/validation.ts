@@ -9,6 +9,24 @@ export function normalizePhone(value: string): string {
   return value.replace(/\D/g, "");
 }
 
+/** Combine a selected country dial code (e.g. "+91") with a user-entered number cleanly. */
+export function combinePhone(dial: string, local: string): string {
+  const trimmed = local.trim();
+  if (!trimmed) return "";
+  if (trimmed.startsWith("+")) return trimmed;
+
+  // Strip a leading trunk 0 (e.g. 09876543210 -> 9876543210); Italy (+39) keeps leading 0.
+  let cleaned = dial !== "+39" ? trimmed.replace(/^0+/, "") : trimmed;
+  if (!cleaned) cleaned = trimmed;
+
+  // Avoid doubling +91 when autofill inserts 91 + 10-digit Indian mobile.
+  const digits = cleaned.replace(/\D/g, "");
+  if (dial === "+91" && digits.length === 12 && digits.startsWith("91") && /^[6-9]/.test(digits.slice(2))) {
+    cleaned = digits.slice(2);
+  }
+  return `${dial} ${cleaned}`;
+}
+
 /** Accept 10–15 digits (Indian mobile or international format). */
 export function isValidWhatsAppNumber(value: string): boolean {
   const digits = normalizePhone(value);
