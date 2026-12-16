@@ -5,7 +5,7 @@ import { PageEnd } from "@/components/site/sections/page-end";
 import { EnquiryDialog } from "@/components/site/enquiry-dialog";
 import { BackToTop } from "@/components/site/back-to-top";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
-import { Packages } from "@/components/site/sections/packages";
+import { PricingComparison } from "@/components/site/pricing-comparison";
 import { Container } from "@/components/ui/container";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -93,7 +93,7 @@ export default function PricingPage() {
             </div>
           </Container>
         </section>
-        <Packages showPricingLink={false} />
+        <PricingComparison />
         <PageEnd faqs={{ items: pricingFaqs, title: "Pricing questions, answered.", description: "What is included, what costs extra, and when." }} />
       </main>
       <Footer base="/" />

@@ -22,6 +22,57 @@ export type Demo = {
  */
 export const demos: Demo[] = [
   {
+    slug: "khushbu-jitesh",
+    name: "Velvet Curtain",
+    couple: "Jitesh & Khushbu",
+    lang: "English",
+    culture: "Hindi",
+    description: "Deep crimson velvet curtains parted with gold paisley embroidery, opening into the celebration details and ceremony timeline.",
+    features: ["Velvet curtain reveal", "Ceremony schedule", "Venue map"],
+    bg: "#59201c",
+    light: true,
+    kind: "client",
+    href: "/to-khushbu-jitesh-wedding/",
+  },
+  {
+    slug: "leena-vijay",
+    name: "Royal Teak Doors",
+    couple: "Leena & Vijay",
+    lang: "Marathi + English",
+    culture: "Marathi",
+    description: "Carved wooden palace doors crowned with marigold torans and an auspicious swastik emblem, crafted in Marathi and English.",
+    features: ["Carved door reveal", "Marathi + English", "Venue map"],
+    bg: "#87592f",
+    light: true,
+    kind: "client",
+    href: "/to-leena-vijay-wedding/en/",
+  },
+  {
+    slug: "chintan-aishwarya",
+    name: "Lavender Garden Doors",
+    couple: "Chintan & Aishwarya",
+    lang: "Hindi + English",
+    culture: "Gujarati",
+    description: "Carved doors swing open in 3D, silk curtains part onto a rose garden, then a scratch-to-reveal date, pearl-arch event cards, a live countdown, a photo gallery and a WhatsApp RSVP.",
+    features: ["3D door reveal", "Scratch-to-reveal date", "WhatsApp RSVP"],
+    bg: "#e6dcf3",
+    light: false,
+    kind: "demo",
+  },
+  {
+    slug: "dhaval-vaishali",
+    name: "Botanical Fold",
+    couple: "Dhaval & Vaishali",
+    lang: "Hindi + English",
+    culture: "Hindi",
+    description: "Tropical botanicals framing an auspicious Ganesha emblem in golden ink, with bilingual Hindi and English ceremony details for Ankleshwar.",
+    features: ["Botanical seal", "Bilingual Hindi + English", "Venue map"],
+    bg: "#c7c4ac",
+    light: false,
+    kind: "client",
+    href: "/to-dhaval-vaishali-wedding/en/",
+  },
+  {
     slug: "rutika-abhishek",
     name: "The Wedding",
     couple: "Rutika & Abhishek",
@@ -35,16 +86,30 @@ export const demos: Demo[] = [
     href: "/to-rutika-abhishek-wedding/en/",
   },
   {
-    slug: "saee-atharva",
-    name: "Paithani & Wada",
-    couple: "Saee & Atharva",
+    slug: "vishal-bhakti",
+    name: "Ganesh Scroll",
+    couple: "Vishal & Bhakti",
     lang: "Marathi + English",
     culture: "Marathi",
-    description: "A Maharashtrian celebration of paithani silk, kelvan, halad and saptapadi, told through magazine-style spreads and warm family rituals.",
-    features: ["Antarpat reveal", "Ukhane cards", "Pangat menu", "Akshata pass"],
-    bg: "#6b1328",
+    description: "Traditional scroll reveal opened by a golden Ganesha seal, celebrating Satyanarayan Mahapuja and wedding rituals in Marathi and English.",
+    features: ["Scroll reveal", "Satyanarayan puja", "Marathi + English"],
+    bg: "#5e4630",
     light: true,
-    kind: "demo",
+    kind: "client",
+    href: "/to-vishal-bhakti-wedding/en/",
+  },
+  {
+    slug: "ragi-saurabh",
+    name: "Bollywood Premiere",
+    couple: "Ragi & Saurabh",
+    lang: "English",
+    culture: "Gujarati",
+    description: "A golden-wax sealed velvet envelope opening into a Bollywood premiere for a three-day celebration in Rajkot, Gujarat.",
+    features: ["Envelope reveal", "Bollywood acts", "Guest pass"],
+    bg: "#dac9bf",
+    light: false,
+    kind: "client",
+    href: "/preview/to-ragi-saurabh-wedding",
   },
   {
     slug: "ananya-kabir",
@@ -55,6 +120,18 @@ export const demos: Demo[] = [
     description: "A jewel-toned night wedding with lapis star tiles, brass lanterns, geometric motifs and a compass that guides guests through every function.",
     features: ["Lapis star tiles", "Lantern RSVP", "Celebration compass", "Attire swatches"],
     bg: "#0f1b33",
+    light: true,
+    kind: "demo",
+  },
+  {
+    slug: "saee-atharva",
+    name: "Paithani & Wada",
+    couple: "Saee & Atharva",
+    lang: "Marathi + English",
+    culture: "Marathi",
+    description: "A Maharashtrian celebration of paithani silk, kelvan, halad and saptapadi, told through magazine-style spreads and warm family rituals.",
+    features: ["Antarpat reveal", "Ukhane cards", "Pangat menu", "Akshata pass"],
+    bg: "#6b1328",
     light: true,
     kind: "demo",
   },
@@ -140,18 +217,6 @@ export const demos: Demo[] = [
     features: ["Door reveal", "Scroll invitation", "WhatsApp RSVP"],
     bg: "#2b1336",
     light: true,
-    kind: "demo",
-  },
-  {
-    slug: "chintan-aishwarya",
-    name: "Lavender Garden Doors",
-    couple: "Chintan & Aishwarya",
-    lang: "Hindi + English",
-    culture: "Gujarati",
-    description: "Carved doors swing open in 3D, silk curtains part onto a rose garden, then a scratch-to-reveal date, pearl-arch event cards, a live countdown, a photo gallery and a WhatsApp RSVP.",
-    features: ["3D door reveal", "Scratch-to-reveal date", "WhatsApp RSVP"],
-    bg: "#e6dcf3",
-    light: false,
     kind: "demo",
   },
   {
@@ -575,7 +640,10 @@ export const demoHref = (d: { slug: string; href?: string }) => d.href ?? `/to-$
 /** How a design is named in the enquiry form. */
 export const designLabel = (d: Demo) => (d.kind === "client" ? `Like ${d.couple}'s invite` : d.name);
 
-/** Fictional samples only: the hero carousel, footer and "How it works" reel. */
+/** Handpicked 8 featured invitations (6 real client weddings + Chintan & Aishwarya + Ananya & Kabir) shown in the homepage hero. */
+export const heroDemos = demos.slice(0, 8);
+
+/** Fictional samples only: footer and "How it works" reel. */
 export const samples = demos.filter((d) => d.kind === "demo");
 
 /** The real wedding featured on /designs (photos already public on aaiyeji.in/demo). */
@@ -597,6 +665,14 @@ export const featuredClient = {
 
 /** Real WhatsApp link previews (the invites' own Open Graph cover + title), shown with each couple's OK. */
 export const linkPreviews = [
+  {
+    couple: "Leena & Vijay",
+    title: "Leena & Vijay · Wedding Invitation",
+    description: "You are warmly invited to the wedding of Leena & Vijay. 17 January 2027, Aai Sabhagruh, Butibori.",
+    cover: "/to-leena-vijay-wedding/img/og-en.jpg",
+    href: "/to-leena-vijay-wedding/en/",
+    path: "aaiyeji.in/to-leena-vijay-wedding",
+  },
   {
     couple: "Rutika & Abhishek",
     title: "Rutika & Abhishek · 27 December 2026",

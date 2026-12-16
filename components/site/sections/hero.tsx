@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Phone } from "@/components/site/ui";
-import { samples as demos, demoHref } from "@/lib/demos";
+import { heroDemos as demos, demoHref } from "@/lib/demos";
 import { openEnquiry } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);

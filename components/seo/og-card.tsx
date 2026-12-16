@@ -1,6 +1,8 @@
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
+import { demos } from "@/lib/demos";
 
 export const ogSize = { width: 1200, height: 630 };
 
@@ -14,30 +16,39 @@ const gold = "#cfa05a";
 
 const read = (file: string) => readFile(path.join(process.cwd(), "components/seo", file));
 const dataUri = async (file: string, type: string) => `data:${type};base64,${(await read(file)).toString("base64")}`;
+const bgFor = (slug: string) => demos.find((d) => d.slug === slug)?.bg ?? cream;
 
 /**
- * Three fictional sample invites (public/site/demos/<slug>.webp), so the card shows what the product is.
- * The PNGs in og/ are those screenshots resized to the exact size drawn here (phone width minus its 14 px bezel)
- * and cut to 48-64 colours: a plain photo made the card 560 KB, and WhatsApp skips share images over ~300 KB.
- * Keep the card under 300 KB if you change the phones.
+ * Three signature invites in phones on the right side of the card (resized & quantized PNGs in og/
+ * so the rendered 1200x630 PNG stays under WhatsApp's ~300 KB limit).
  */
-const phones = [
-  { file: "og/meera-kabir.png", left: 650, top: 290, width: 190, rotate: -8 },
-  { file: "og/kiara-rohan-jaipur.png", left: 1000, top: 290, width: 190, rotate: 8 },
-  { file: "og/saee-atharva.png", left: 825, top: 150, width: 250, rotate: 0 },
-] as const;
+const DEFAULT_CENTER = "leena-vijay";
+
+const phoneSlots = (centerSlug?: string) => {
+  const safeCenter =
+    centerSlug && existsSync(path.join(process.cwd(), "components/seo/og", `${centerSlug}.png`))
+      ? centerSlug
+      : DEFAULT_CENTER;
+  return [
+    { slug: "khushbu-jitesh", file: "og/khushbu-jitesh.png", left: 650, top: 315, width: 168, rotate: -8 },
+    { slug: "ananya-kabir", file: "og/ananya-kabir.png", left: 990, top: 315, width: 168, rotate: 8 },
+    { slug: safeCenter, file: `og/${safeCenter}.png`, left: 822, top: 175, width: 218, rotate: 0 },
+  ] as const;
+};
 
 /**
  * The Aaiyeji Open Graph card (1200×630 PNG; social crawlers, including WhatsApp, prefer raster).
- * Cream, wine and Bricolage Grotesque like the site, with the logo and three sample invites.
- * Used by / and /demo, /faq, /pricing and the occasion pages. Client and demo invites have their own images.
+ * Cream, wine and Bricolage Grotesque like the site, with the logo and three signature invites.
+ * Used across marketing and /demo/[slug] pages.
  * The Rupee sign is not in the brand font subset, so keep prices out of the card.
  */
 export async function ogCard({
   headline = "A beautiful way to say, you’re invited.",
   line1 = "PERSONALISED DIGITAL INVITATION WEBSITES",
   line2 = "WEDDINGS & LIFE’S SPECIAL CELEBRATIONS",
-}: { headline?: string; line1?: string; line2?: string } = {}) {
+  centerSlug,
+}: { headline?: string; line1?: string; line2?: string; centerSlug?: string } = {}) {
+  const phones = phoneSlots(centerSlug);
   const [display500, display700, body400, body600, mark, ...shots] = await Promise.all([
     read("fonts/Bricolage-500.ttf"),
     read("fonts/Bricolage-700.ttf"),
@@ -64,27 +75,67 @@ export async function ogCard({
         }}
       >
         {/* soft blush glow behind the phones, like the homepage hero */}
-        <div style={{ position: "absolute", left: 640, top: -80, width: 700, height: 700, borderRadius: 999, background: lilac, display: "flex" }} />
+        <div style={{ position: "absolute", left: 625, top: -80, width: 700, height: 700, borderRadius: 999, background: lilac, display: "flex" }} />
 
-        {phones.map((p, i) => (
-          <div
-            key={p.file}
-            style={{
-              position: "absolute",
-              left: p.left,
-              top: p.top,
-              width: p.width,
-              display: "flex",
-              padding: 7,
-              borderRadius: 34,
-              background: "#1d1417",
-              transform: `rotate(${p.rotate}deg)`,
-                          }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element -- next/og renders plain img */}
-            <img src={shots[i] as string} alt="" width={p.width - 14} style={{ width: p.width - 14, borderRadius: 27, objectFit: "cover", objectPosition: "top" }} />
-          </div>
-        ))}
+        {phones.map((p, i) => {
+          const innerW = p.width - 14;
+          const isCenter = p.width > 200;
+          const islandW = isCenter ? 60 : 44;
+          const islandH = isCenter ? 14 : 11;
+          const topPad = isCenter ? 24 : 18;
+          const screenH = isCenter ? 465 : 335;
+          return (
+            <div
+              key={`${p.file}-${p.left}`}
+              style={{
+                position: "absolute",
+                left: p.left,
+                top: p.top,
+                width: p.width,
+                display: "flex",
+                padding: 7,
+                borderRadius: 34,
+                background: "#241a1d",
+                transform: `rotate(${p.rotate}deg)`,
+              }}
+            >
+              <div
+                style={{
+                  position: "relative",
+                  display: "flex",
+                  width: innerW,
+                  height: screenH,
+                  paddingTop: topPad,
+                  borderRadius: 27,
+                  overflow: "hidden",
+                  background: bgFor(p.slug),
+                }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- next/og renders plain img */}
+                <img
+                  src={shots[i] as string}
+                  alt=""
+                  width={innerW}
+                  height={screenH - topPad}
+                  style={{ width: innerW, height: screenH - topPad, objectFit: "cover", objectPosition: "top" }}
+                />
+                {/* Dynamic Island pill matching the site's iPhone frame */}
+                <div
+                  style={{
+                    position: "absolute",
+                    top: 8,
+                    left: Math.round((innerW - islandW) / 2),
+                    width: islandW,
+                    height: islandH,
+                    borderRadius: 999,
+                    background: "#000",
+                    display: "flex",
+                  }}
+                />
+              </div>
+            </div>
+          );
+        })}
 
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", width: 600, height: "100%", paddingLeft: 72 }}>
           <div style={{ display: "flex", alignItems: "center" }}>
