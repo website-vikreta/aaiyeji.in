@@ -140,6 +140,11 @@ export function Footer({ base = "" }: { base?: string }) {
                   </a>
                 </li>
               )}
+              <li>
+                <Link href="/get-in-touch" className={link}>
+                  Get in touch
+                </Link>
+              </li>
             </ul>
             <ul className="mt-5 flex gap-2.5">
               {socials.map((s) => (

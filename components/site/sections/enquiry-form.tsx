@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Calendar as CalendarIcon, Check } from "lucide-react";
+import { PhoneField } from "@/components/site/phone-field";
 import { Calendar } from "@/components/ui/calendar";
 import { packages } from "@/lib/content";
 import { demos, designLabel } from "@/lib/demos";
@@ -78,8 +79,9 @@ const label = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] te
  * Emails the team through /api/enquiry; if that fails, opens WhatsApp (or email) with the details filled in.
  * Rendered twice (contact section + dialog), so ids are prefixed; both copies follow `pick()` prefills.
  * `flat`: no card of its own (the dialog supplies the surface and the scrolling).
+ * `compact`: keeps the quick lead-capture layout (hides Your name, Occasion, and Design while still submitting `occasion` and using Names on the invite as `name`).
  */
-export function EnquiryForm({ idPrefix = "f", id, className = "", occasion = "Wedding", flat = false }: { idPrefix?: string; id?: string; className?: string; occasion?: string; flat?: boolean }) {
+export function EnquiryForm({ idPrefix = "f", id, className = "", occasion = "Wedding", flat = false, compact = false }: { idPrefix?: string; id?: string; className?: string; occasion?: string; flat?: boolean; compact?: boolean }) {
   const [choice, setChoice] = useState<Record<PickField, string>>(blank);
   const [flash, setFlash] = useState<{ field: PickField; n: number } | null>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "whatsapp" | "failed">("idle");
@@ -109,12 +111,12 @@ export function EnquiryForm({ idPrefix = "f", id, className = "", occasion = "We
     const [y, m, day] = str("date").split("-");
     const pkg = packages.find((p) => p.name === choice.package);
     const values: EnquiryValues = {
-      name: str("name"),
+      name: compact ? choice.names.trim() : str("name"),
       whatsapp: str("phone"),
       occasion: str("occasion"),
       eventDate: y ? `${day}/${m}/${y}` : "",
       pkg: pkg?.id ?? "",
-      notes: [choice.names && `Names on the invite: ${choice.names}`, choice.design && `Design: ${choice.design}`, str("message")].filter(Boolean).join("\n"),
+      notes: [!compact && choice.names && `Names on the invite: ${choice.names}`, choice.design && `Design: ${choice.design}`, str("message")].filter(Boolean).join("\n"),
     };
     const errs = validateEnquiry(values);
     const first = Object.values(errs)[0];
@@ -175,37 +177,43 @@ export function EnquiryForm({ idPrefix = "f", id, className = "", occasion = "We
           <label htmlFor={fid("names")} className={label}>
             Names on the invite
           </label>
-          <input key={nam.key} id={fid("names")} value={choice.names} onChange={set("names")} maxLength={60} placeholder="Riya & Arjun" className={`${field} ${nam.cls}`} />
+          <input key={nam.key} id={fid("names")} required={compact} value={choice.names} onChange={set("names")} maxLength={60} placeholder="Riya & Arjun" className={`${field} ${nam.cls}`} />
         </div>
-        <div>
-          <label htmlFor={fid("name")} className={label}>
-            Your name
-          </label>
-          <input id={fid("name")} name="name" required autoComplete="name" placeholder="Riya Sharma" className={field} />
-        </div>
+        {!compact && (
+          <div>
+            <label htmlFor={fid("name")} className={label}>
+              Your name
+            </label>
+            <input id={fid("name")} name="name" required autoComplete="name" placeholder="Riya Sharma" className={field} />
+          </div>
+        )}
         <div>
           <label htmlFor={fid("phone")} className={label}>
             WhatsApp number
           </label>
-          <input id={fid("phone")} name="phone" type="tel" required autoComplete="tel" inputMode="tel" pattern="[+0-9 ()-]{8,}" placeholder="+91 98xxx xxxxx" className={field} />
+          <PhoneField id={fid("phone")} />
         </div>
-        <div>
-          <label htmlFor={fid("occasion")} className={label}>
-            Occasion
-          </label>
-          <select id={fid("occasion")} name="occasion" defaultValue={occasion} className={field}>
-            {occasionOptions.map((o) => (
-              <option key={o}>{o}</option>
-            ))}
-          </select>
-        </div>
+        {compact ? (
+          <input type="hidden" name="occasion" value={occasion} />
+        ) : (
+          <div>
+            <label htmlFor={fid("occasion")} className={label}>
+              Occasion
+            </label>
+            <select id={fid("occasion")} name="occasion" defaultValue={occasion} className={field}>
+              {occasionOptions.map((o) => (
+                <option key={o}>{o}</option>
+              ))}
+            </select>
+          </div>
+        )}
         <div>
           <label htmlFor={fid("date")} className={label}>
             Event date
           </label>
           <DateField id={fid("date")} />
         </div>
-        <div>
+        <div className={compact ? "sm:col-span-2" : undefined}>
           <label htmlFor={fid("package")} className={label}>
             Package <span className="font-normal normal-case tracking-normal text-ink-soft/70">(optional)</span>
           </label>
@@ -218,17 +226,19 @@ export function EnquiryForm({ idPrefix = "f", id, className = "", occasion = "We
             ))}
           </select>
         </div>
-        <div>
-          <label htmlFor={fid("design")} className={label}>
-            Design <span className="font-normal normal-case tracking-normal text-ink-soft/70">(optional)</span>
-          </label>
-          <select key={des.key} id={fid("design")} value={choice.design} onChange={set("design")} className={`${field} ${des.cls}`}>
-            <option value="">Help me choose</option>
-            {demos.map((d) => (
-              <option key={d.slug}>{designLabel(d)}</option>
-            ))}
-          </select>
-        </div>
+        {!compact && (
+          <div>
+            <label htmlFor={fid("design")} className={label}>
+              Design <span className="font-normal normal-case tracking-normal text-ink-soft/70">(optional)</span>
+            </label>
+            <select key={des.key} id={fid("design")} value={choice.design} onChange={set("design")} className={`${field} ${des.cls}`}>
+              <option value="">Help me choose</option>
+              {demos.map((d) => (
+                <option key={d.slug}>{designLabel(d)}</option>
+              ))}
+            </select>
+          </div>
+        )}
         <div className="sm:col-span-2">
           <label htmlFor={fid("message")} className={label}>
             Anything else?
