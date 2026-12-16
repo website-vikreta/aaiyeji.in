@@ -13,7 +13,7 @@ declare global {
 }
 
 export function track(event: string, params: Params = {}) {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || process.env.DEPLOY_CONTEXT !== "production") return;
   const clean = Object.fromEntries(Object.entries(params).filter(([, v]) => v !== undefined));
   if (window.gtag) {
     window.gtag("event", event, clean);
