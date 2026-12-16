@@ -20,6 +20,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     })),
     { url: url("/pricing"), changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/how-it-works"), changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/features"), changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/contact"), changeFrequency: "monthly", priority: 0.8 },
     { url: url("/demo"), changeFrequency: "weekly", priority: 0.8 },
     ...demos.map((d) => ({
       url: url(`/demo/${d.slug}`),

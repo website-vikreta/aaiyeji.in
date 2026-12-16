@@ -6,13 +6,15 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowRight, CheckCheck, ChevronLeft, Pencil, PhoneCall, Users, Video } from "lucide-react";
 import { Phone } from "@/components/site/ui";
-import { samples as demos } from "@/lib/demos";
+import { demos as allDemos, heroDemos } from "@/lib/demos";
 import { openEnquiry } from "@/lib/site";
 import { stepSlide } from "@/lib/step-slide";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const DEMO = "/site/demos/swanandi-aarav.webp";
+const SHARE_DEMO = "/site/demos/swanandi-aarav.webp";
+const FIRST_DEMO = "/site/demos/leena-vijay.webp";
+const reelSlides = heroDemos.slice(0, 7);
 
 /** Big phone rising from the bottom of the card, cropped by it. */
 function CardPhone({ children, bg, light = false }: { children: React.ReactNode; bg: string; light?: boolean }) {
@@ -25,16 +27,16 @@ function CardPhone({ children, bg, light = false }: { children: React.ReactNode;
   );
 }
 
-/** Step 1: every real design sliding past, left to right. Rendered twice so the loop is seamless. */
+/** Step 1: top 7 real & signature designs sliding past, left to right. Rendered twice so the loop is seamless. */
 function TemplatesVisual() {
   return (
     <div className="absolute inset-0 flex items-center overflow-hidden">
       <div className="how-reel flex w-max gap-4 pr-4">
-        {[...demos, ...demos].map((d, i) => (
+        {[...reelSlides, ...reelSlides].map((d, i) => (
           <div key={i} className="w-[13rem] shrink-0 [zoom:0.66]">
             <Phone bg={d.bg} light={d.light}>
               {/* eslint-disable-next-line @next/next/no-img-element -- static screenshot */}
-              <img src={`/site/demos/${d.slug}.webp`} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+              <img src={`/site/demos/${d.slug}.webp`} alt="" loading="eager" className="h-full w-full object-cover object-top" />
             </Phone>
           </div>
         ))}
@@ -43,13 +45,13 @@ function TemplatesVisual() {
   );
 }
 
-/** Step 2: the real demo on a phone, with a name being edited beside it. */
+/** Step 2: Leena & Vijay preview on a phone, with a name being edited beside it. */
 function DemoVisual() {
   return (
     <>
-      <CardPhone bg="#7a1530" light>
+      <CardPhone bg="#87592f" light>
         {/* eslint-disable-next-line @next/next/no-img-element -- static screenshot */}
-        <img src={DEMO} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+        <img src={FIRST_DEMO} alt="" loading="eager" className="h-full w-full object-cover object-top" />
       </CardPhone>
       <span className="how-edit absolute right-[7%] top-14 z-10 inline-flex items-center gap-1 rounded-full bg-ink px-3 py-1.5 text-xs font-semibold text-white shadow-lg">
         <Pencil className="size-3" aria-hidden="true" /> Edit
@@ -57,10 +59,10 @@ function DemoVisual() {
       <div className="how-panel absolute bottom-6 left-[4%] z-10 w-40 rounded-xl bg-white p-3 text-left shadow-[0_20px_40px_-16px_rgb(59_26_40/0.55)]">
         <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-soft">Your changes</p>
         <p className="mt-2 text-[10px] text-ink-soft">Bride&apos;s name</p>
-        <p className="rounded-md bg-cream px-2 py-1 text-xs font-medium">Swanandi</p>
+        <p className="rounded-md bg-cream px-2 py-1 text-xs font-medium">Leena</p>
         <p className="mt-1.5 text-[10px] text-ink-soft">Groom&apos;s name</p>
         <p className="rounded-md border border-coral/50 bg-white px-2 py-1 text-xs font-medium">
-          <span className="how-type inline-block overflow-hidden whitespace-nowrap align-bottom">Aarav</span>
+          <span className="how-type inline-block overflow-hidden whitespace-nowrap align-bottom">Vijay</span>
           <span className="how-caret ml-px inline-block h-3 w-px translate-y-0.5 bg-ink" />
         </p>
       </div>
@@ -108,7 +110,7 @@ function ShareVisual() {
           <div className={`${right} w-[84%] p-1`}>
             <span className="block overflow-hidden rounded-md bg-[#f0f2f5]/80">
               {/* eslint-disable-next-line @next/next/no-img-element -- static screenshot */}
-              <img src={DEMO} alt="" loading="lazy" className="h-12 w-full object-cover object-[50%_30%]" />
+              <img src={SHARE_DEMO} alt="" loading="eager" className="h-12 w-full object-cover object-[50%_30%]" />
               <span className="block px-1.5 py-1">
                 <span className="block text-[9.5px] font-semibold leading-tight">Swanandi &amp; Aarav · Shubh Vivah</span>
                 <span className="mt-0.5 line-clamp-2 block text-[8px] leading-snug text-[#667781]">You are warmly invited to our wedding. Come with your family.</span>
@@ -137,12 +139,12 @@ function ShareVisual() {
 }
 
 const steps = [
-  { visual: <TemplatesVisual />, time: `${demos.length} live designs`, title: "Choose your template", body: "Open the real demos, pick the one you love, and send us your names, dates and venues." },
+  { visual: <TemplatesVisual />, time: `${allDemos.length} live designs`, title: "Choose your template", body: "Open the real demos, pick the one you love, and send us your names, dates and venues." },
   { visual: <DemoVisual />, time: "Within 4 hours", title: "See your first demo", body: "A working preview with your details, on your own phone. Tell us what to change." },
   { visual: <ShareVisual />, time: "24 to 72 hours", title: "Go live and share", body: "Essential in 24 hours, Signature in 48, Royal in 72. One link on WhatsApp." },
 ];
 
-export function HowItWorks() {
+export function HowItWorks({ showHeader = true }: { showHeader?: boolean } = {}) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -177,16 +179,18 @@ export function HowItWorks() {
   );
 
   return (
-    <section ref={root} id="how-it-works" aria-labelledby="how-title" className="bg-lilac/50 py-16 sm:py-32">
+    <section ref={root} id="how-it-works" aria-labelledby={showHeader ? "how-title" : undefined} className={`bg-lilac/50 ${showHeader ? "py-16 sm:py-32" : "py-14 sm:py-20"}`}>
       <div className="mx-auto max-w-6xl px-5">
-        <div className="text-center">
-          <h2 id="how-title" className="font-display text-4xl font-medium tracking-[-0.03em] sm:text-6xl">
-            How it works
-          </h2>
-          <p className="mx-auto mt-4 max-w-md text-ink-soft">From your details to a live invite, with a first look the same day.</p>
-        </div>
+        {showHeader && (
+          <div className="text-center">
+            <h2 id="how-title" className="font-display text-4xl font-medium tracking-[-0.03em] sm:text-6xl">
+              How it works
+            </h2>
+            <p className="mx-auto mt-4 max-w-md text-ink-soft">From your details to a live invite, with a first look the same day.</p>
+          </div>
+        )}
 
-        <ol className="how-grid mt-12 grid gap-6 md:grid-cols-3">
+        <ol className={`how-grid grid gap-6 md:grid-cols-3 ${showHeader ? "mt-12" : ""}`}>
           {steps.map((s, i) => (
             <li key={s.title} className="how-card flex flex-col overflow-hidden rounded-[1.75rem] border border-line bg-white">
               <div aria-hidden="true" className="relative h-[25rem] overflow-hidden bg-cream">
