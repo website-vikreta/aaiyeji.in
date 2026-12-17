@@ -6,19 +6,22 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowRight, ArrowUpRight, Eye } from "lucide-react";
-import { demos, demoHref, designLabel, type Demo } from "@/lib/demos";
+import { demos, demoHref, demoTier, designLabel, type Demo } from "@/lib/demos";
+import { packages } from "@/lib/pricing";
 import { openEnquiry } from "@/lib/site";
 import { Phone } from "@/components/site/ui";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const filters = ["All", ...Array.from(new Set(demos.map((d) => d.culture)))];
-const matches = (d: Demo, f: string) => f === "All" || d.culture === f;
+const filters = ["All", "Signature", "Royal", ...Array.from(new Set(demos.map((d) => d.culture)))];
+const matches = (d: Demo, f: string) =>
+  f === "All" || (f === "Signature" ? demoTier(d) === "signature" : f === "Royal" ? demoTier(d) === "royal" : d.culture === f);
 
-/** Opens the enquiry form with this design preselected. */
+/** Opens the enquiry form with both this design and its matching package tier preselected. */
 export function ChooseDesign({ d, className = "h-10 px-4 text-sm" }: { d: Demo; className?: string }) {
+  const pkg = packages.find((p) => p.id === demoTier(d));
   return (
-    <button type="button" onClick={() => openEnquiry({ design: designLabel(d) })} className={`inline-flex items-center gap-1.5 rounded-full bg-ink font-semibold text-white transition-colors duration-300 hover:bg-coral ${className}`}>
+    <button type="button" onClick={() => openEnquiry({ package: pkg?.name, design: designLabel(d) })} className={`inline-flex items-center gap-1.5 rounded-full bg-ink font-semibold text-white transition-colors duration-300 hover:bg-coral ${className}`}>
       Choose this <ArrowRight className="size-4" aria-hidden="true" />
     </button>
   );
@@ -125,7 +128,16 @@ export function DesignGrid({ limit, initialFilter = "All", showFilters = true }:
         {list.map((d, i) => (
           <li key={`${filter}-${d.slug}`} className="d-card group flex flex-col">
             <Link href={`/demo/${d.slug}`} aria-label={`See ${d.kind === "client" ? `${d.couple}'s invitation` : `the ${d.name} design`}`} className={`relative block overflow-hidden rounded-[1.75rem] ${i % 2 ? "bg-cream" : "bg-lilac"}`}>
-              {/* The whole card opens /demo/<slug>; the eye just says so. */}
+              {/* The whole card opens /demo/<slug>; the tier badge + eye sit in the corners. */}
+              {(() => {
+                const pkg = packages.find((p) => p.id === demoTier(d));
+                const isRoyal = pkg?.id === "royal";
+                return pkg ? (
+                  <span className={`absolute left-3 top-3 z-10 inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide ${isRoyal ? "bg-coral text-white shadow-sm" : "border border-ink/15 bg-white/90 text-ink backdrop-blur-xs"}`}>
+                    {pkg.name} · {pkg.priceLabel}
+                  </span>
+                ) : null;
+              })()}
               <span aria-hidden="true" className="absolute right-2.5 top-2.5 z-10 grid size-9 place-items-center rounded-full border-[1.5px] border-ink text-ink transition-[opacity,border-width] duration-300 hover:border hover:opacity-60 [&:hover_svg]:stroke-[1.25]">
                 <Eye className="size-4 transition-[stroke-width] duration-300" />
               </span>

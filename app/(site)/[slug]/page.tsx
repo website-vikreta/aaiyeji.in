@@ -90,11 +90,11 @@ export default async function LandingPage({ params }: Props) {
               <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-ink/65">
                 <li className="flex items-center gap-1.5">
                   <IndianRupee className="h-4 w-4 text-gold" aria-hidden="true" />
-                  {madeToOrder ? "Made to order, from ₹999" : "From ₹999"}
+                  {madeToOrder ? "Made to order, from ₹1,999" : "From ₹1,999"}
                 </li>
                 <li className="flex items-center gap-1.5">
                   <Clock className="h-4 w-4 text-gold" aria-hidden="true" />
-                  {madeToOrder ? "Timeline confirmed before booking" : "24–72 hour delivery"}
+                  {madeToOrder ? "Timeline confirmed before booking" : "48–72 hour delivery"}
                 </li>
                 <li className="flex items-center gap-1.5">
                   <Smartphone className="h-4 w-4 text-gold" aria-hidden="true" />

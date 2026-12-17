@@ -16,7 +16,7 @@ import { pageMetadata, graph, webPageNode, faqNode, breadcrumbNode } from "@/lib
 const path = "/contact";
 const title = "Contact Aaiyeji | Start Your Digital Invitation on WhatsApp or Email";
 const description =
-  "Send an enquiry for your digital wedding or family invitation website. Tell us your names, dates, functions and preferred design for a clear quote in ₹999–₹3,999.";
+  "Send an enquiry for your digital wedding or family invitation website. Tell us your names, dates, functions and preferred design for a clear quote in ₹1,999–₹3,999.";
 
 export const metadata = pageMetadata({
   title,

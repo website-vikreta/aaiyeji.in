@@ -18,7 +18,7 @@ import { pageMetadata, graph, webPageNode, serviceNode, faqNode } from "@/lib/se
 // Keyword-led for search results; the tagline stays as the on-page headline.
 const title = `${siteConfig.name} | Digital Wedding & Event Invitation Websites`;
 const homeDescription =
-  "Personalised digital invitation websites for weddings and family celebrations: one WhatsApp link with every function, venue maps and RSVP. From ₹999.";
+  "Personalised digital invitation websites for weddings and family celebrations: one WhatsApp link with every function, venue maps and RSVP. From ₹1,999.";
 
 export const metadata = pageMetadata({
   title,

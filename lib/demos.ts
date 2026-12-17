@@ -1,3 +1,5 @@
+import type { PackageId } from "./pricing";
+
 export type Demo = {
   slug: string;
   name: string;
@@ -11,6 +13,8 @@ export type Demo = {
   light: boolean;
   /** "client" = a real wedding we built (only with the couple's OK); "demo" = fictional sample. */
   kind: "client" | "demo";
+  /** Pricing tier this design belongs to (defaults to "signature"). */
+  tier?: PackageId;
   /** Defaults to aaiyeji.in/to-<slug>-wedding/. */
   href?: string;
 };
@@ -32,6 +36,7 @@ export const demos: Demo[] = [
     bg: "#59201c",
     light: true,
     kind: "client",
+    tier: "royal",
     href: "/to-khushbu-jitesh-wedding/",
   },
   {
@@ -58,6 +63,7 @@ export const demos: Demo[] = [
     bg: "#e6dcf3",
     light: false,
     kind: "demo",
+    tier: "royal",
   },
   {
     slug: "dhaval-vaishali",
@@ -639,6 +645,9 @@ export const demoHref = (d: { slug: string; href?: string }) => d.href ?? `/to-$
 
 /** How a design is named in the enquiry form. */
 export const designLabel = (d: Demo) => (d.kind === "client" ? `Like ${d.couple}'s invite` : d.name);
+
+/** Package tier a design is built on ("royal" or "signature"). */
+export const demoTier = (d: Demo): PackageId => d.tier ?? "signature";
 
 /** Handpicked 8 featured invitations (6 real client weddings + Chintan & Aishwarya + Ananya & Kabir) shown in the homepage hero. */
 export const heroDemos = demos.slice(0, 8);

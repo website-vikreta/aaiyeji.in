@@ -29,7 +29,7 @@ export const faqs: Faq[] = [
   {
     id: "functions",
     q: "Can we add multiple wedding functions?",
-    a: "Yes. Signature and Royal include multiple functions (haldi, mehendi, sangeet, wedding and reception), each with its own date, time, description and venue. Essential includes a function schedule for simpler celebrations.",
+    a: "Yes. Both Signature and Royal include multiple functions (haldi, mehendi, sangeet, wedding and reception), each with its own date, time, description and venue.",
   },
   {
     id: "rsvp",
@@ -49,12 +49,12 @@ export const faqs: Faq[] = [
   {
     id: "delivery",
     q: "How long does delivery take?",
-    a: "Essential is delivered in 24 hours, Signature in 48 hours and Royal in 72 hours. Timing begins after all required details and assets are received and confirmed. Same-day rush delivery (₹499) is available only when our capacity allows, we confirm before you book.",
+    a: "Signature is delivered in 48 hours and Royal in 72 hours. Timing begins after all required details and assets are received and confirmed. Same-day rush delivery (₹499) is available only when our capacity allows, we confirm before you book.",
   },
   {
     id: "revisions",
     q: "How many revisions are included?",
-    a: "Essential includes 1 revision round, Signature 2 and Royal 3. If you need another pass, an extra revision round is ₹199 on any package.",
+    a: "Signature includes 2 revision rounds and Royal includes 3. If you need another pass, an extra revision round is ₹199 on either package.",
   },
   {
     id: "music",
@@ -89,6 +89,6 @@ export const featuredFaqs: Faq[] = [
   { id: "rsvp", q: "Can guests RSVP?", a: "Yes. Signature and Royal include RSVP with guest count. Royal adds a dashboard and export so the family can track who is coming." },
   { id: "languages", q: "Can it be in Marathi, Hindi, Gujarati or Punjabi?", a: "Yes. Signature and Royal include English plus one regional language. We confirm the script and wording with you before design." },
   { id: "family-links", q: "Can every family get their own link?", a: "Yes, with Royal. Up to 300 family links are included, each opening with that family's name on the welcome." },
-  { id: "delivery", q: "How long does it take?", a: "24 hours for Essential, 48 for Signature, 72 for Royal, counted from when all your details and photos are confirmed." },
+  { id: "delivery", q: "How long does it take?", a: "48 hours for Signature and 72 hours for Royal, counted from when all your details and photos are confirmed." },
   { id: "other-occasions", q: "Is it only for weddings?", a: "No. Engagement, roka, anniversaries, griha pravesh, godh bharai, naamkaran and milestone birthdays too. Tell us about yours." },
 ];

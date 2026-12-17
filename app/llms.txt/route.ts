@@ -45,7 +45,7 @@ export function GET() {
     `- [Home](${url("/")}): what an Aaiyeji invitation is, live examples, packages and enquiry form.`,
     ...landingPages.map((p) => `- [${p.name}](${url(`/${p.slug}`)}): ${p.metaDescription}`),
     `- [Pricing](${url("/pricing")}): every package and add-on.`,
-    `- [How it works](${url("/how-it-works")}): step-by-step process from WhatsApp enquiry to a live invite in 24 to 72 hours.`,
+    `- [How it works](${url("/how-it-works")}): step-by-step process from WhatsApp enquiry to a live invite in 48 to 72 hours.`,
     `- [Features](${url("/features")}): ceremony schedules, venue maps, RSVP, regional languages, music on tap and rich WhatsApp previews.`,
     `- [Contact](${url("/contact")}): send an enquiry or message Aaiyeji directly on WhatsApp or email.`,
     `- [FAQs](${url("/faq")}): how invitations work, delivery, revisions, languages and RSVP.`,

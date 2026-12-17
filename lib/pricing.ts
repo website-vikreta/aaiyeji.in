@@ -4,7 +4,7 @@
  * Do not invent discounts, guarantees or tax claims.
  */
 
-export type PackageId = "essential" | "signature" | "royal";
+export type PackageId = "signature" | "royal";
 
 export interface AaiyejiPackage {
   id: PackageId;
@@ -12,30 +12,13 @@ export interface AaiyejiPackage {
   price: number;
   priceLabel: string;
   tagline: string;
-  deliveryHours: 24 | 48 | 72;
+  deliveryHours: 48 | 72;
   revisions: number;
   featured?: boolean;
   features: string[];
 }
 
 export const packages: AaiyejiPackage[] = [
-  {
-    id: "essential",
-    name: "Essential",
-    price: 999,
-    priceLabel: "₹999",
-    tagline: "A beautiful start, ready in a day.",
-    deliveryHours: 24,
-    revisions: 1,
-    features: [
-      "Choice of ready-made designs",
-      "Names, date, venue & map link",
-      "Function schedule and countdown",
-      "WhatsApp preview card",
-      "Brand subdomain link",
-      "24-hour delivery · 1 revision",
-    ],
-  },
   {
     id: "signature",
     name: "Signature",
@@ -46,12 +29,15 @@ export const packages: AaiyejiPackage[] = [
     revisions: 2,
     featured: true,
     features: [
-      "Everything in Essential",
       "Custom design on your chosen theme",
+      "Invitation video",
+      "Invitation card",
       "Haldi, mehendi, sangeet, wedding & reception",
+      "Venue maps, countdown & WhatsApp preview card",
       "RSVP with guest count",
       "Story, photo gallery and tap-to-play music",
       "English plus one regional language",
+      "Brand subdomain link",
       "48-hour delivery · 2 revisions",
     ],
   },

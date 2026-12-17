@@ -16,9 +16,9 @@ import { occasions } from "@/lib/occasions";
 import { pageMetadata, graph, webPageNode, serviceNode, faqNode, breadcrumbNode } from "@/lib/seo";
 
 const path = "/pricing";
-const title = "Digital Invitation Price in India | Packages from ₹999";
+const title = "Digital Invitation Price in India | Packages from ₹1,999";
 const description =
-  "Aaiyeji invitation website prices: Essential ₹999 (24 hours), Signature ₹1,999 (48 hours) and Royal ₹3,999 (72 hours). See what each package includes and every add-on.";
+  "Aaiyeji invitation website prices: Signature ₹1,999 (48 hours) and Royal ₹3,999 (72 hours). See what each package includes and every add-on.";
 
 export const metadata = pageMetadata({
   title,
