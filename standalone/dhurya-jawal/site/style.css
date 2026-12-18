@@ -1,5 +1,6 @@
 @font-face { font-family: Laila; src: url(fonts/Laila-SemiBold.woff2); font-weight: 600; font-display: swap; }
 @font-face { font-family: Laila; src: url(fonts/Laila-Bold.woff2); font-weight: 700; font-display: swap; }
+@font-face { font-family: Naam; src: url(fonts/Naam-SemiBold.woff2); font-weight: 600; font-display: swap; }
 @font-face { font-family: Naam; src: url(fonts/Naam-Bold.woff2); font-weight: 700; font-display: swap; }
 :root { --maroon: #7d0f1f; --deep: #6b0320; --navy: #1f2f6b; --gold: #d9982f; --cream: #fbeed3; --paper: #fffdf8; --teal: #0f6d70; --pink: #c2406b; --rust: #a3460f; }
 * { box-sizing: border-box; margin: 0; }
