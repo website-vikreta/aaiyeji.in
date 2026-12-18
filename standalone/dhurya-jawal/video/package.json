@@ -1,0 +1,1 @@
+{"name":"dhurya-jawal-video","private":true,"type":"module","scripts":{"build":"node build.mjs"},"dependencies":{"esbuild":"^0.28.2","harfbuzzjs":"^1.6.4","three":"^0.187.0"}}

@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- चि. धुर्य, जावळाचा सोहळा: the 35 s invitation film in the website's look. It uses site/style.css, site/scenes.js and site/img.
+     Render: node tools/render-video.mjs video/reel.html 35 music/bansuri.wav 0 --scale=1.333334 --fps=60 --crf=15 -->
+<html lang="mr"><meta charset="utf-8"><base href="../site/">
+<link rel="stylesheet" href="style.css">
+<style>
+* { transition: none !important; }
+body { background: #1d120c; height: 1920px; overflow: hidden; width: 1080px; }
+#cam { height: 1920px; left: 0; position: absolute; top: 0; transform-origin: 540px 960px; width: 1080px; will-change: transform; }
+#world { left: 0; position: absolute; top: 0; width: 1080px; }
+#world > section { left: 0; overflow: hidden; padding: 0; position: absolute; top: calc(var(--y) * 1px); width: 1080px; }
+#world > .scene { --h: 1920px !important; --ov: 330px !important; background: none; height: 2250px; margin: 0; }
+.scene::before { display: none; }
+.night { --bg: url(img/night.webp); }
+.rise .stage > img:not(.dhurya), .rise .stage > canvas { -webkit-mask-image: linear-gradient(rgb(0 0 0 / calc(1 - var(--m))), rgb(0 0 0 / calc(1 - .67 * var(--m))) 115px, rgb(0 0 0 / calc(1 - .2 * var(--m))) 250px, #000 330px) !important; }
+.night .sky { top: 24%; }
+.cradle { animation-duration: 4.8s; }
+#album { background: linear-gradient(#d9954500, #e2a65799 150px, #f0c683 330px, #f6d9a3 560px); height: 5900px; }
+#album figure { left: 150px; position: absolute; width: 780px; padding: 22px; border-radius: 18px; box-shadow: 0 34px 60px #6b350f55; transform: rotate(-2.2deg); } #album figure:nth-child(even) { transform: rotate(2.2deg); }
+#album figure img { border-width: 6px; border-radius: 6px; object-fit: cover; height: 800px; } #album figcaption { font-size: 54px; margin-top: 18px; padding: 22px 10px 14px; }
+#album figure::before { height: 140px; left: -44px; top: -46px; width: 140px; } #album figure::after { height: 104px; left: 62px; top: -50px; width: 104px; }
+#day { background: linear-gradient(#f6d9a300, #f6d9a3cc 190px, #fbeed3 420px, #fbeed3 1500px, #f6d9a3); height: 2250px; }
+#day .rangoli { left: 0; margin: 0; top: 330px; width: 1080px; opacity: .3; } #day > * { left: 0; position: absolute; width: 100%; }
+#day h2 { font-size: 78px; top: 285px; } #day .date { gap: 40px; margin: 0; max-width: none; top: 430px; } #day .date img { width: 200px; } #day .date .num { width: 430px; }
+#day .month { font-size: 72px; top: 820px; } 
+#day .card { border-width: 8px; border-radius: 36px; left: 110px; outline-offset: -24px; outline-width: 3px; padding: 46px 30px 40px; width: 860px; line-height: 1.45; font-size: 40px; } #day .card b { font: 400 76px/1.3 Yatra, serif; } #day .card h3 { font-size: 46px; }
+#end { background: linear-gradient(#f6d9a300, #eab76599 130px, #cf7a35 330px, #a03425 560px, #7d0f1f 800px, #4c0216); color: #ffe9bd; height: 1920px; } #end > * { left: 0; position: absolute; width: 100%; }
+#end .wide { border-width: 16px; border-radius: 36px; box-shadow: 0 40px 80px #2a000a88; height: 640px; left: 70px; margin: 0; max-width: none; object-fit: cover; top: 330px; width: 940px; }
+#end h2 { color: #ffdc94; font-size: 82px; left: 60px; line-height: 1.32; top: 1030px; width: 960px; } #end .ask { color: #ffe9bd; font-size: 42px; line-height: 1.45; margin: 0; max-width: none; top: 1275px; } #end .hosts { display: block; font-size: 44px; line-height: 1.5; top: 1445px; color: #ffe9bd; } #end .hosts small { color: #ffb95e; display: block; font-size: 38px; }
+#end .tel { font-size: 46px; font-weight: 700; top: 1635px; letter-spacing: .02em; } #end .tag { font-size: 28px; opacity: .85; top: 1765px; }
+#petals { height: 1920px; width: 1080px; }
+</style>
+<body>
+<div id="cam"><div id="world">
+<section class="scene night" style="--y:0"><div class="stage">
+  <img src="img/night.webp"><img class="cradle" src="img/cradle.webp">
+  <div class="lamps"><i style="--x:50%;--y:80.8%"></i><i style="--x:29.6%;--y:82.4%"></i><i style="--x:70.5%;--y:82.4%"></i><i style="--x:26.2%;--y:90.8%"></i><i style="--x:73.4%;--y:90.8%"></i><i style="--x:50%;--y:92.8%"></i></div>
+  <div class="sky"><p data-at="1">॥ श्री गजानन प्रसन्न ॥</p><h1><span data-at="1.7">चि. धुर्यच्या</span><br><span data-at="2.15">जावळाचे</span><br><span data-at="2.6">निमंत्रण</span></h1></div>
+</div></section>
+
+<section class="scene room rise" style="--y:1920"><div class="stage">
+  <canvas data-art="room-tall"></canvas><img src="img/room-tall.webp"><img class="dhurya" src="img/room-tall-dhurya.webp">
+  <div class="title" data-at="5.6"><p>सस्नेह निमंत्रण</p><h2 data-write="6">जावळाचा<br>सोहळा</h2></div>
+</div></section>
+
+<section id="album" style="--y:3840">
+  <figure style="top:430px"><img src="img/bonnet.webp"><figcaption>इवलेसे डोळे</figcaption></figure>
+  <figure style="top:1610px"><img src="img/crawl.webp"><figcaption>पहिली धावपळ</figcaption></figure>
+  <figure style="top:2790px"><img src="img/clap.webp"><figcaption>टाळ्या!</figcaption></figure>
+  <figure style="top:3970px"><img src="img/curls.webp"><figcaption>आणि हे कुरळे जावळ!</figcaption></figure>
+</section>
+
+<section class="scene evening rise" style="--y:9300"><div class="stage">
+  <canvas data-art="evening-tall"></canvas><img src="img/evening-tall.webp"><img class="dhurya" src="img/evening-tall-dhurya.webp">
+  <div class="plate" data-at="13.1"><h2 data-write="14.4">चि. धुर्य</h2><p data-at="15.3">सौ. प्रियंका व पवन<br>शैलेंद्र पाटील<br>यांचे चिरंजीव</p></div>
+</div></section>
+
+<section class="scene hero rise" style="--y:11220"><div class="stage">
+  <canvas data-art="hero-tall"></canvas><img src="img/hero-tall.webp">
+  <div class="words">
+    <p data-at="20.2">आमच्याकडे गजानन कृपेने<br>आमचा नातू</p><p class="name-line" data-at="20.7">चि. धुर्य</p><p data-at="21.1">याचा</p><p class="big-line" data-at="21.4">जावळाचा सोहळा</p>
+    <p data-at="21.9">माघ शु. ॥६॥, शुक्रवार</p><p class="day" data-at="22.3">१२ फेब्रुवारी २०२७</p><p data-at="22.8"><b>अग्रसेन भवन, रावेर</b></p>
+  </div>
+  <div class="walk peacock"><img src="img/peacock.webp"></div><div class="walk calf"><img src="img/calf.webp"></div>
+</div></section>
+
+<section id="day" style="--y:13140">
+  <div class="rangoli"></div>
+  <h2 data-at="27.6">सोहळ्याचा दिवस</h2>
+  <div class="date" data-at="27.9"><img src="img/samai.webp"><img class="num" src="img/date.webp"><img src="img/samai.webp"></div>
+  <p class="month" data-at="28.2">शुक्रवार, फेब्रुवारी २०२७</p>
+  <div class="card" style="top:980px" data-at="28.5"><h3>स्थळ</h3><b>अग्रसेन भवन, रावेर</b></div>
+  <div class="card" style="top:1330px" data-at="28.85"><h3>स्नेहभोजन</h3><b>सकाळी ११ ते दुपारी २</b></div>
+</section>
+
+<section id="end" style="--y:15060">
+  <img class="wide" src="img/farm.webp">
+  <h2 data-at="32.1">आपली उपस्थिती हीच<br>धुर्यसाठी प्रेमाचा आशीर्वाद</h2>
+  <p class="ask" data-at="32.35">आपण सहकुटुंब सहपरिवार उपस्थित राहावे,<br>ही नम्र विनंती.</p>
+  <p class="hosts" data-at="32.6"><small>आपले आगमनाभिलाषी</small>सौ. पुष्पलता वाणी, गोपाल गणपती वाणी</p>
+  <p class="tel" data-at="32.95">83294 84178 &nbsp;·&nbsp; 99228 50645</p>
+  <p class="tag" data-at="33.2">Designed with ♥ by aaiyeji.in</p>
+</section>
+</div></div>
+<canvas id="petals" width="1440" height="2560"></canvas>
+<script>
+// camera: [second, y in the world, zoom]. A smooth curve runs through the points, so it never stops dead.
+const CAM = [[0, 130, 1.2], [3.1, 4, 1.0], [4.7, 16, 1.02], [6.1, 1912, 1.0], [8.2, 1928, 1.045], [9.25, 3800, 1], [9.95, 3836, 1.02], [10.5, 4984, 1], [11.2, 5018, 1.02], [11.75, 6164, 1], [12.45, 6198, 1.02], [13, 7344, 1], [13.75, 7380, 1.02], [15, 9290, 1], [18.9, 9312, 1.05], [20.2, 11212, 1], [27, 11228, 1.03], [28.2, 13130, 1], [31.1, 13150, 1.02], [32.3, 15054, 1], [35, 15060, 1.03]];
+const slopes = (k) => { const n = CAM.length, d = [], m = Array(n).fill(0); for (let i = 0; i < n - 1; i++) d[i] = (CAM[i + 1][k] - CAM[i][k]) / (CAM[i + 1][0] - CAM[i][0]);
+  for (let i = 1; i < n - 1; i++) if (d[i - 1] * d[i] > 0) { const a = CAM[i][0] - CAM[i - 1][0], b = CAM[i + 1][0] - CAM[i][0]; m[i] = 3 * (a + b) / ((2 * b + a) / d[i - 1] + (b + 2 * a) / d[i]); } return m; };
+const M = [0, slopes(1), slopes(2)];
+const at = (t, k) => { let i = CAM.findIndex((c, j) => j && t <= c[0]) - 1; if (i < 0) return CAM.at(-1)[k]; const [a, b] = [CAM[i], CAM[i + 1]], h = b[0] - a[0], u = (t - a[0]) / h, u2 = u * u, u3 = u2 * u;
+  return (2 * u3 - 3 * u2 + 1) * a[k] + (u3 - 2 * u2 + u) * h * M[k][i] + (3 * u2 - 2 * u3) * b[k] + (u3 - u2) * h * M[k][i + 1]; };
+const clamp = (v) => Math.min(1, Math.max(0, v)), out = (v) => 1 - (1 - clamp(v)) ** 3, io = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
+const $ = (q) => [...document.querySelectorAll(q)], rnd = (i, k) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
+const px = $('#petals')[0].getContext('2d'), tint = ['#f57c0a', '#ffb01f', '#d8304e', '#ff951c']; px.scale(1440 / 1080, 1440 / 1080);
+const petals = (t) => { px.clearRect(0, 0, 1080, 1920);
+  for (let i = 0; i < 20; i++) { const side = i % 5 ? (i % 2 ? rnd(i, 1) * 250 : 830 + rnd(i, 1) * 250) : rnd(i, 1) * 1080, y = (rnd(i, 2) * 2100 + t * (95 + rnd(i, 3) * 110)) % 2100 - 60, a = rnd(i, 4) * 6 + t * (0.5 + rnd(i, 5)), s = 15 + rnd(i, 6) * 15;
+    px.save(); px.translate(side + Math.sin(a * 0.8) * 46, y); px.rotate(a); px.scale(1, 0.35 + 0.65 * Math.abs(Math.cos(a * 1.3))); px.globalAlpha = 0.85 * clamp(t / 1.5) * clamp(32.4 - t); px.fillStyle = tint[i % 4]; px.beginPath(); px.moveTo(0, -s); px.bezierCurveTo(s, -s * .5, s * .7, s, 0, s); px.bezierCurveTo(-s * .7, s, -s, -s * .5, 0, -s); px.fill(); px.restore(); } };
+const walk = (el, t, from, secs, beat, dist) => { const p = clamp((t - from) / secs), go = io(p), step = p < 1 ? Math.abs(Math.sin((t - from) * Math.PI / beat)) : 0, calm = p < 1 ? 0 : Math.sin((t - from - secs) * 1.5);
+  el.style.transform = `translateX(${(1 - go) * dist}px)`; el.firstElementChild.style.transform = `translateY(${-9 * step}px) rotate(${p < 1 ? Math.sin((t - from) * Math.PI / beat) * 1.1 : calm * 0.8}deg)`; el.firstElementChild.style.animation = 'none'; };
+window.renderAt = async (t) => {
+  const y = at(t, 1), s = at(t, 2); $('#cam')[0].style.transform = `scale(${s})`; $('#world')[0].style.transform = `translate3d(0, ${-y}px, 0)`;
+  for (const e of $('#world > section')) { const top = +e.style.getPropertyValue('--y'); e.style.visibility = top < y + 2100 && top + e.offsetHeight > y - 180 ? '' : 'hidden'; e.style.setProperty('--m', io((top - y - 8) / 260)); }   // the soft top edge closes as the scene arrives
+  for (const e of $('[data-at]')) { const p = out((t - e.dataset.at) / 0.9); e.style.opacity = p; if (e.tagName === 'SPAN') e.style.display = 'inline-block'; e.style.transform = `translateY(${(1 - p) * 34}px)`; }
+  for (const e of $('[data-write]')) e.style.clipPath = `inset(-20% ${100 - 105 * io((t - e.dataset.write) / 1.5)}% -20% -5%)`;
+  for (const c of $('canvas[data-art]')) c.drawAt?.(t);
+  walk($('.peacock')[0], t, 20.3, 3.9, 0.55, -760); walk($('.calf')[0], t, 21.2, 3.6, 0.62, 620); petals(t);
+  $('#cam')[0].style.opacity = io(t / 0.7);
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); return 'ok';
+};
+</script>
+<script src="scenes.js"></script>
+</html>
