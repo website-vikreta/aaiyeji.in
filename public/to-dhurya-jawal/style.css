@@ -121,7 +121,7 @@ figure img { width: 100%; } figcaption { color: #0f6d70; font: 700 26px/1.3 Lail
 .family { --bg: linear-gradient(#ffe9ae, #ffdc8c); color: #5a2410; }
 .wide { border: 12px solid #fff; box-shadow: 0 1px 2px #5a2c1426, 0 12px 24px #5a2c1433; margin-bottom: 28px; max-width: min(100%, 720px); }
 .hall { background: url(img/frame.svg) center / 100% 100%; filter: drop-shadow(0 12px 16px #8a5a1240); margin: 0 auto; max-width: 620px; padding: 46px 22px 46px; } .crown { margin: 0 auto 20px; width: 92px; } @media (max-width: 759px) { .hall { margin-inline: -14px; } } .hall .title { margin-bottom: 10px; } .hall .title h2 { font-size: clamp(27px, 7.6vw, 42px); }
-.elder { font-size: 21px; font-weight: 700; margin-top: 18px; }
+.elder { font-size: clamp(12.5px, 3.75vw, 19px); font-weight: 700; margin-top: 18px; }
 .names { display: grid; gap: 0 clamp(8px, 3.5vw, 20px); grid-template-columns: auto auto; justify-content: center; margin-top: 8px; text-align: left; } .names ul { list-style: none; padding: 0; } .names li { font-size: clamp(12.5px, 3.75vw, 19px); line-height: 2; white-space: nowrap; }
 .names li::before { color: var(--gold); content: "❖ "; font-size: .7em; } .plea { color: var(--maroon); font-weight: 700; margin: 24px auto 0; text-wrap: balance; max-width: 24em; }
 footer { --bg: linear-gradient(#0f6d70, #0a3d4c); color: #fdf0d2; text-align: center; } footer.land { padding: 190px 22px calc(22px + env(safe-area-inset-bottom)); } footer.land::before { background-blend-mode: soft-light, normal; }
