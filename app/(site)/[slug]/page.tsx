@@ -18,6 +18,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { landingPages, getLandingPage } from "@/lib/landing-pages";
 import { occasions } from "@/lib/occasions";
 import { pageMetadata, graph, webPageNode, serviceNode, faqNode, breadcrumbNode } from "@/lib/seo";
+import { signaturePrice } from "@/lib/pricing";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -90,7 +91,7 @@ export default async function LandingPage({ params }: Props) {
               <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-ink/65">
                 <li className="flex items-center gap-1.5">
                   <IndianRupee className="h-4 w-4 text-gold" aria-hidden="true" />
-                  {madeToOrder ? "Made to order, from ₹1,999" : "From ₹1,999"}
+                  {madeToOrder ? `Made to order, from ${signaturePrice}` : `From ${signaturePrice}`}
                 </li>
                 <li className="flex items-center gap-1.5">
                   <Clock className="h-4 w-4 text-gold" aria-hidden="true" />

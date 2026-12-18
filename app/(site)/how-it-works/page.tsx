@@ -11,13 +11,13 @@ import { Container } from "@/components/ui/container";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getFaqs } from "@/lib/faqs";
-import { deliveryNote, packages } from "@/lib/pricing";
+import { deliveryNote, packages, signaturePrice } from "@/lib/pricing";
 import { pageMetadata, graph, webPageNode, serviceNode, faqNode, breadcrumbNode } from "@/lib/seo";
 
 const path = "/how-it-works";
 const title = "How Aaiyeji Works | Get Your Digital Wedding Invite in 48–72 Hours";
 const description =
-  "Pick a handcrafted wedding invite design, share your details on WhatsApp, review your personalised draft the same day and share one link everywhere. From ₹1,999.";
+  `Pick a handcrafted wedding invite design, share your details on WhatsApp, review your personalised draft the same day and share one link everywhere. From ${signaturePrice}.`;
 
 export const metadata = pageMetadata({
   title,

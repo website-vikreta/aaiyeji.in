@@ -11,7 +11,7 @@ import { Nav } from "@/components/site/sections/nav";
 import { Reels } from "@/components/site/sections/reels";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { featuredFaqs as faqs } from "@/lib/faqs";
-import { packages } from "@/lib/pricing";
+import { packages, signaturePrice } from "@/lib/pricing";
 import { faqNode, graph, pageMetadata, serviceNode, webPageNode } from "@/lib/seo";
 import { email, whatsappHref } from "@/lib/site";
 import { hasEmail, hasWhatsApp } from "@/lib/site-config";
@@ -19,7 +19,7 @@ import { hasEmail, hasWhatsApp } from "@/lib/site-config";
 const path = "/get-in-touch";
 const title = "Get in Touch with Aaiyeji | Digital Wedding Invitation Enquiry";
 const description =
-  "Share a few quick details for your digital wedding or family invitation website and get ideas and a clear quote on WhatsApp from ₹1,999.";
+  `Share a few quick details for your digital wedding or family invitation website and get ideas and a clear quote on WhatsApp from ${signaturePrice}.`;
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -34,7 +34,7 @@ export const metadata: Metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-const startingPrice = packages[0]?.priceLabel ?? "₹1,999";
+const startingPrice = signaturePrice;
 const fastestHours = packages[0]?.deliveryHours ?? 48;
 
 export default function GetInTouchPage() {

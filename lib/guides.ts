@@ -1,4 +1,5 @@
 import { getFaqs, type Faq } from "@/lib/faqs";
+import { signaturePrice, royalPrice } from "@/lib/pricing";
 
 export interface GuideSection {
   heading: string;
@@ -70,7 +71,7 @@ export const guides: Guide[] = [
     ],
     relatedLinks: [
       { label: "Copy WhatsApp invite messages", href: "/wedding-invite-wording" },
-      { label: "Wedding invitation websites (from ₹1,999)", href: "/wedding-invitation-website" },
+      { label: `Wedding invitation websites (from ${signaturePrice})`, href: "/wedding-invitation-website" },
       { label: "Open live wedding demos", href: "/demo" },
     ],
     faqs: [
@@ -101,7 +102,7 @@ export const guides: Guide[] = [
       "wedding e invite website",
     ],
     eyebrow: "Format comparison",
-    lead: "Video e-invites look festive for 30 seconds, and free Canva PDFs work for a quick save the date, but neither gives guests clickable Google Maps, live schedule updates, regional language toggles or an RSVP form. A digital wedding website combines beauty with everyday utility from ₹1,999.",
+    lead: `Video e-invites look festive for 30 seconds, and free Canva PDFs work for a quick save the date, but neither gives guests clickable Google Maps, live schedule updates, regional language toggles or an RSVP form. A digital wedding website combines beauty with everyday utility from ${signaturePrice}.`,
     readTime: "4 min read",
     sections: [
       {
@@ -120,7 +121,7 @@ export const guides: Guide[] = [
           "Built-in RSVP with guest count so families do not chase replies.",
           "English plus a regional language toggle (Marathi, Hindi, Gujarati, Punjabi).",
           "Music that plays only when the guest taps play, never loud autoplay.",
-          "Ready in 48 to 72 hours starting at ₹1,999, designed for you by a studio.",
+          `Ready in 48 to 72 hours starting at ${signaturePrice}, designed for you by a studio.`,
         ],
       },
     ],
@@ -133,7 +134,7 @@ export const guides: Guide[] = [
       {
         id: "vs-cost",
         q: "Is a wedding invitation website much costlier than a video invite?",
-        a: "No. Custom video invites in India commonly cost ₹1,500 to ₹5,000, while Aaiyeji offers multi-function Signature websites at ₹1,999 and bespoke Royal websites with up to 300 personal family links at ₹3,999.",
+        a: `No. Custom video invites in India commonly cost ₹1,500 to ₹5,000, while Aaiyeji offers multi-function Signature websites at ${signaturePrice} and bespoke Royal websites with up to 300 personal family links at ${royalPrice}.`,
       },
       ...getFaqs(["what", "delivery", "revisions"]),
     ],
@@ -264,7 +265,7 @@ export const guides: Guide[] = [
     relatedLinks: [
       { label: "See handcrafted wedding designs", href: "/demo" },
       { label: "Front page & cover ideas", href: "/guides/wedding-invite-front-page-cover-and-ideas" },
-      { label: "Design your invite online (from ₹1,999)", href: "/online-wedding-invite-creator" },
+      { label: `Design your invite online (from ${signaturePrice})`, href: "/online-wedding-invite-creator" },
     ],
     faqs: [
       {
@@ -365,7 +366,7 @@ export const guides: Guide[] = [
     relatedLinks: [
       { label: "Open interactive front-page demos", href: "/demo" },
       { label: "Wedding invite logo & monogram ideas", href: "/guides/wedding-invite-logo-and-monogram-ideas" },
-      { label: "Compare packages (from ₹1,999)", href: "/pricing" },
+      { label: `Compare packages (from ${signaturePrice})`, href: "/pricing" },
     ],
     faqs: [
       ...getFaqs(["what", "family-links", "music"]),
@@ -404,7 +405,7 @@ export const guides: Guide[] = [
     relatedLinks: [
       { label: "Website vs Video vs Canva PDF", href: "/guides/digital-wedding-website-vs-video-invite" },
       { label: "Explore live demos", href: "/demo" },
-      { label: "Wedding invitation websites (from ₹1,999)", href: "/wedding-invitation-website" },
+      { label: `Wedding invitation websites (from ${signaturePrice})`, href: "/wedding-invitation-website" },
     ],
     faqs: [
       ...getFaqs(["what", "rsvp", "delivery"]),
@@ -489,7 +490,7 @@ export const guides: Guide[] = [
     relatedLinks: [
       { label: "Browse all 11+ cultural demo styles", href: "/demo" },
       { label: "Wedding invite symbols & Ganesh Ji", href: "/guides/indian-wedding-invite-symbols-and-ganesh-ji" },
-      { label: "Start your invitation (from ₹1,999)", href: "/wedding-invitation-website" },
+      { label: `Start your invitation (from ${signaturePrice})`, href: "/wedding-invitation-website" },
     ],
     faqs: [
       ...getFaqs(["languages", "other-occasions", "delivery"]),

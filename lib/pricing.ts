@@ -98,3 +98,7 @@ export const deliveryNote =
 export function getPackage(id: string): AaiyejiPackage | undefined {
   return packages.find((p) => p.id === id);
 }
+
+/** Price labels for copy on other pages, so a price change here updates the whole site. */
+export const signaturePrice = getPackage("signature")!.priceLabel;
+export const royalPrice = getPackage("royal")!.priceLabel;

@@ -10,15 +10,15 @@ import { Container } from "@/components/ui/container";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getFaqs, type Faq } from "@/lib/faqs";
-import { packages, taxNote } from "@/lib/pricing";
+import { packages, taxNote, signaturePrice, royalPrice } from "@/lib/pricing";
 import { landingPages } from "@/lib/landing-pages";
 import { occasions } from "@/lib/occasions";
 import { pageMetadata, graph, webPageNode, serviceNode, faqNode, breadcrumbNode } from "@/lib/seo";
 
 const path = "/pricing";
-const title = "Digital Invitation Price in India | Packages from ₹1,999";
+const title = `Digital Invitation Price in India | Packages from ${signaturePrice}`;
 const description =
-  "Aaiyeji invitation website prices: Signature ₹1,999 (48 hours) and Royal ₹3,999 (72 hours). See what each package includes and every add-on.";
+  `Aaiyeji invitation website prices: Signature ${signaturePrice} (48 hours) and Royal ${royalPrice} (72 hours). See what each package includes and every add-on.`;
 
 export const metadata = pageMetadata({
   title,

@@ -13,6 +13,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { WordingExplorer } from "@/components/site/wording-explorer";
 import { wordingFaqs } from "@/lib/wording";
 import { pageMetadata, graph, webPageNode, articleNode, faqNode, breadcrumbNode } from "@/lib/seo";
+import { signaturePrice } from "@/lib/pricing";
 
 const path = "/wedding-invite-wording";
 const title = "Wedding Invite Message, Quotes & Wording for WhatsApp (Friends, Boss, Hindi, Marathi, Tamil)";
@@ -83,7 +84,7 @@ export default function WeddingInviteWordingPage() {
                 <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                   <ButtonLink href="/demo">Explore live invite designs</ButtonLink>
                   <ButtonLink href="/wedding-invitation-website" variant="outline">
-                    Wedding website packages (₹1,999)
+                    Wedding website packages ({signaturePrice})
                   </ButtonLink>
                 </div>
               </div>
@@ -101,7 +102,7 @@ export default function WeddingInviteWordingPage() {
                       Sending this on WhatsApp? Turn [Your Aaiyeji Link] into a real page.
                     </h2>
                     <p className="mt-3 text-sm leading-relaxed text-ink-soft sm:text-base">
-                      Instead of sending 4 separate images and typing venue directions in chat, share one personalised website with haldi-to-reception timings, Google Maps, music on tap and RSVP. Ready in 48 to 72 hours from ₹1,999.
+                      Instead of sending 4 separate images and typing venue directions in chat, share one personalised website with haldi-to-reception timings, Google Maps, music on tap and RSVP. Ready in 48 to 72 hours from {signaturePrice}.
                     </p>
                   </div>
                   <div className="flex shrink-0 flex-wrap gap-3">

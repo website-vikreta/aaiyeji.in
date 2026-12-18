@@ -13,7 +13,7 @@ import { track } from "@/lib/analytics";
 export const occasionOptions = ["Wedding", "Engagement", "Haldi / Mehendi / Sangeet", "Housewarming", "Naming ceremony", "Birthday", "Other"];
 
 const field = "h-12 w-full rounded-xl border border-line bg-white px-4 text-base text-ink sm:text-[15px] outline-none transition-[border-color,box-shadow] placeholder:text-ink-soft/70 focus:border-ink focus:shadow-[0_0_0_4px_rgb(59_26_40/0.07)]";
-// Every enquiry starts on Signature (₹1,999), the package our designs are built on; people can still change it.
+// Every enquiry starts on Signature, the package our designs are built on; people can still change it.
 const DEFAULT_PACKAGE = packages.find((p) => p.featured)?.name ?? "";
 const blank = { names: "", package: DEFAULT_PACKAGE, design: "" };
 
