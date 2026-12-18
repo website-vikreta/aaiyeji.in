@@ -37,6 +37,19 @@ One entry in `lib/careers.ts` updates everything automatically: the `/careers` l
 | `openings` | Positive integer (`1`, `2`, ...). | `2` |
 | `isNew` / `isUrgent` | Controls the `"New"` and `"Hiring urgently"` badges and filter chips. | `true` / `true` |
 
+## New role checklist (summary for AI agents)
+
+Adding one `CareerRole` to `careers` in `lib/careers.ts` is the whole job. It creates, with no other file touched:
+
+- `/careers/<slug>`: the role page, its `JobPosting` JSON-LD, sitemap entry and `/llms.txt` line.
+- `/careers/<slug>/opengraph-image`: the WhatsApp/LinkedIn share card (`components/seo/og-card.tsx`, same look as every Aaiyeji card).
+  - Big headline = `title`. Keep it to about 28 characters so it fits on two lines.
+  - Small line = `TYPE · DURATION · LOCATION`, uppercased from the role fields.
+  - Never put `₹` in any card text: the card font has no `₹` sign.
+- Link preview text = `"<title> (<location>) | Careers · Aaiyeji"` plus `summary`, type, duration and stipend.
+
+Then: ask for any role term the user did not give (stipend, duration, location, openings, type), make the hiring poster (`.ai/standards/hiring-posters.md`), run the checks below, and open the card URL to look at it before the PR.
+
 ## Closing a role
 
 Remove the closed role from `careers` in `lib/careers.ts`. Keep `careers` as `[]` if no roles are open — `/careers` and the empty state handle zero roles cleanly, and `app/api/careers/route.ts` rejects submissions for removed slugs.
