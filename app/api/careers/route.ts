@@ -47,8 +47,10 @@ export async function POST(req: Request) {
     return typeof value === "string" ? value.trim().slice(0, max) : "";
   };
 
-  // Honeypot: people never see this field. Pretend success so bots move on.
-  if (str("aaiyeji_hp_9f2", 200)) return NextResponse.json({ success: true });
+  // Honeypot: hidden from people, but in-app browsers (Instagram) can autofill it, and dropping
+  // the mail lost a real applicant. So never drop: flag it in the email. The PDF check stops bots.
+  const flag = str("aaiyeji_hp_9f2", 200) ? "[Check: hidden spam field was filled] " : "";
+  if (flag) console.warn("[careers] honeypot filled, sending with a flag");
 
   if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY || !PRIVATE_KEY || !TO_EMAIL) {
     console.error("[careers] EmailJS / ENQUIRY_TO_EMAIL env is not configured");
@@ -90,6 +92,7 @@ export async function POST(req: Request) {
   const digits = normalizePhone(phone);
   // Shared enquiry EmailJS template only displays `notes`, so keep email + resume link visible there too.
   const sharedNotes = [
+    flag || null,
     `Email: ${email}`,
     `Resume (${fileName}): ${resumeUrl}`,
     notes ? `Notes: ${notes}` : null,
@@ -97,7 +100,7 @@ export async function POST(req: Request) {
     .filter(Boolean)
     .join(" | ");
   const message = [
-    `New application: ${role.title}`,
+    `${flag}New application: ${role.title}`,
     "",
     `Name: ${name}`,
     `Email: ${email}`,
