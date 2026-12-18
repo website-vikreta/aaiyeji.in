@@ -37,7 +37,7 @@ const stage = document.querySelector('.stage'), who = document.querySelector('.w
 says.forEach((s) => { let i = 0; [...s.children].forEach((e) => (e.tagName === 'H1' ? [...e.children] : [e]).forEach((x) => x.style.setProperty('--i', i++))); });
 // first screen: shown in one piece as soon as paper, feathers and letters are here
 const pic = (src) => { const i = new Image(); i.src = src; return i.decode().catch(() => {}); };
-const lit = Promise.race([Promise.all([pic('img/paper-light.webp'), ...[...document.querySelectorAll('.feather')].map((i) => i.decode().catch(() => {})), document.fonts.load('700 20px Laila', 'धु')]), new Promise((r) => setTimeout(r, 4000))]).then(() => root.classList.add('lit'));
+const lit = Promise.race([Promise.all([pic('img/paper-light.webp'), ...[...document.querySelectorAll('.feather')].map((i) => i.decode().catch(() => {})), document.fonts.load('700 20px Laila', 'धु'), document.fonts.load('700 20px Naam', 'चि. धुर्य')]), new Promise((r) => setTimeout(r, 4000))]).then(() => root.classList.add('lit'));
 // only then Kanha and his dust, then flowers and bells: on a slow phone they must not hold up the first screen
 const late = (i) => { i.src = i.dataset.src; return i.decode().catch(() => {}); };
 const ready = lit.then(() => late($('baby'))).then(() => { const draw = calm ? null : birth($('dust'), $('baby')); draw?.(0); return draw; });
