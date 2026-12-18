@@ -141,7 +141,7 @@ function ShareVisual() {
 const steps = [
   { visual: <TemplatesVisual />, time: `${allDemos.length} live designs`, title: "Choose your template", body: "Open the real demos, pick the one you love, and send us your names, dates and venues." },
   { visual: <DemoVisual />, time: "Within 4 hours", title: "See your first demo", body: "A working preview with your details, on your own phone. Tell us what to change." },
-  { visual: <ShareVisual />, time: "24 to 72 hours", title: "Go live and share", body: "Essential in 24 hours, Signature in 48, Royal in 72. One link on WhatsApp." },
+  { visual: <ShareVisual />, time: "48 to 72 hours", title: "Go live and share", body: "Signature in 48 hours, Royal in 72. One link on WhatsApp." },
 ];
 
 export function HowItWorks({ showHeader = true }: { showHeader?: boolean } = {}) {

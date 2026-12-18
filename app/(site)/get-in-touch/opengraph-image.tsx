@@ -1,2 +1,2 @@
-// Child pages set their own Open Graph data, which drops the parent's image; reuse the brand card.
-export { default, alt, size, contentType } from "../opengraph-image";
+// Same card as /contact: both pages are for getting in touch.
+export { default, alt, size, contentType } from "../contact/opengraph-image";

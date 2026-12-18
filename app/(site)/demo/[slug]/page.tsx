@@ -11,15 +11,14 @@ import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { ChooseDesign, Devices } from "@/components/site/design-grid";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
-import { demos, demoHref } from "@/lib/demos";
+import { demos, demoHref, demoTier } from "@/lib/demos";
 import { packages } from "@/lib/pricing";
 import { getLandingPageForCulture } from "@/lib/landing-pages";
 import { pageMetadata, graph, webPageNode, serviceNode, breadcrumbNode } from "@/lib/seo";
 import { invitationDemos, getInvitationDemo } from "@/lib/invitation-demos";
 import { InvitationPage } from "@/components/invitation/invitation-page";
 
-// Every design in the gallery is built on the Signature package.
-const signature = packages.find((p) => p.id === "signature")!;
+const pkgForDemo = (d: (typeof demos)[number]) => packages.find((p) => p.id === demoTier(d)) ?? packages[0];
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -47,9 +46,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   const label = d.kind === "client" ? d.couple : d.name;
   const title = `${label}: ${d.culture} Digital Wedding Invite (${d.lang})`;
+  const pkg = pkgForDemo(d);
   return pageMetadata({
     title,
-    description: `${d.description} Available in ${d.lang} from ${signature.priceLabel}, ready in ${signature.deliveryHours} hours on WhatsApp.`,
+    description: `${d.description} Available in ${d.lang} from ${pkg.priceLabel}, ready in ${pkg.deliveryHours} hours on WhatsApp.`,
     path: `/demo/${d.slug}`,
     keywords: [
       `${d.culture.toLowerCase()} wedding invitation`,
@@ -72,6 +72,7 @@ export default async function DesignPage({ params }: Props) {
   }
   const client = d.kind === "client";
   const label = client ? d.couple : d.name;
+  const pkg = pkgForDemo(d);
   const path = `/demo/${d.slug}`;
   const crumbs: [string, string][] = [
     ["Home", "/"],
@@ -124,7 +125,7 @@ export default async function DesignPage({ params }: Props) {
               </ul>
 
               <p className="mt-8 text-sm text-ink-soft">
-                {signature.name} · <span className="font-display text-2xl font-semibold text-ink">{signature.priceLabel}</span> · ready in {signature.deliveryHours} hours
+                {pkg.name} · <span className="font-display text-2xl font-semibold text-ink">{pkg.priceLabel}</span> · ready in {pkg.deliveryHours} hours
                 {client && " · made to look like this one, with your names"}
               </p>
 

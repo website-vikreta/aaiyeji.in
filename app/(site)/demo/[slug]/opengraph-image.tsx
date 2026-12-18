@@ -1,5 +1,6 @@
 import { ogCard, ogSize } from "@/components/seo/og-card";
-import { demos } from "@/lib/demos";
+import { demos, demoTier } from "@/lib/demos";
+import { getPackage } from "@/lib/pricing";
 import { getInvitationDemo, invitationDemos } from "@/lib/invitation-demos";
 
 export const alt = "Aaiyeji wedding invitation design";
@@ -17,7 +18,7 @@ export default async function OpengraphImage({ params }: { params: Promise<{ slu
     const label = d.kind === "client" ? d.couple : d.name;
     return ogCard({
       headline: `${label}: ${d.culture} wedding invitation.`,
-      line1: `${d.culture.toUpperCase()} · ${d.lang.toUpperCase()}`,
+      line1: `${getPackage(demoTier(d))?.name.toUpperCase() ?? ""} · ${d.culture.toUpperCase()} · ${d.lang.toUpperCase()}`,
       line2: "AAIYEJI.IN · OPEN THE LIVE INVITATION",
       centerSlug: d.slug,
     });

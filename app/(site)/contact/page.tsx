@@ -12,11 +12,12 @@ import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { featuredFaqs as faqs } from "@/lib/faqs";
 import { pageMetadata, graph, webPageNode, faqNode, breadcrumbNode } from "@/lib/seo";
+import { signaturePrice, royalPrice } from "@/lib/pricing";
 
 const path = "/contact";
 const title = "Contact Aaiyeji | Start Your Digital Invitation on WhatsApp or Email";
 const description =
-  "Send an enquiry for your digital wedding or family invitation website. Tell us your names, dates, functions and preferred design for a clear quote in ₹999–₹3,999.";
+  `Send an enquiry for your digital wedding or family invitation website. Tell us your names, dates, functions and preferred design for a clear quote in ${signaturePrice}–${royalPrice}.`;
 
 export const metadata = pageMetadata({
   title,
