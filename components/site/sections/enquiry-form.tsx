@@ -5,7 +5,7 @@ import { ArrowRight, Calendar as CalendarIcon, Check } from "lucide-react";
 import { PhoneField } from "@/components/site/phone-field";
 import { Calendar } from "@/components/ui/calendar";
 import { packages } from "@/lib/content";
-import { demos, designLabel } from "@/lib/demos";
+import { demos, demoTier, designLabel } from "@/lib/demos";
 import { email, onPick, whatsappHref, type PickField } from "@/lib/site";
 import { validateEnquiry, buildEnquiryMessage, type EnquiryValues } from "@/lib/validation";
 import { track } from "@/lib/analytics";
@@ -13,9 +13,24 @@ import { track } from "@/lib/analytics";
 export const occasionOptions = ["Wedding", "Engagement", "Haldi / Mehendi / Sangeet", "Housewarming", "Naming ceremony", "Birthday", "Other"];
 
 const field = "h-12 w-full rounded-xl border border-line bg-white px-4 text-base text-ink sm:text-[15px] outline-none transition-[border-color,box-shadow] placeholder:text-ink-soft/70 focus:border-ink focus:shadow-[0_0_0_4px_rgb(59_26_40/0.07)]";
-// Every enquiry starts on Signature (₹1,999), the package our designs are built on; people can still change it.
+// Every enquiry starts on Signature, the package our designs are built on; people can still change it.
 const DEFAULT_PACKAGE = packages.find((p) => p.featured)?.name ?? "";
 const blank = { names: "", package: DEFAULT_PACKAGE, design: "" };
+
+function applyPick(prev: Record<PickField, string>, fieldName: PickField, value: string): Record<PickField, string> {
+  if (fieldName === "package") {
+    const nextPkg = packages.find((p) => p.name === value);
+    const chosenDemo = prev.design ? demos.find((d) => designLabel(d) === prev.design) : undefined;
+    const keepDesign = !nextPkg || !chosenDemo || demoTier(chosenDemo) === nextPkg.id;
+    return { ...prev, package: value, design: keepDesign ? prev.design : "" };
+  }
+  if (fieldName === "design" && value) {
+    const chosenDemo = demos.find((d) => designLabel(d) === value);
+    const matchingPkg = chosenDemo ? packages.find((p) => p.id === demoTier(chosenDemo)) : undefined;
+    return { ...prev, design: value, package: matchingPkg ? matchingPkg.name : prev.package };
+  }
+  return { ...prev, [fieldName]: value };
+}
 
 /**
  * Event date: our own calendar instead of the browser's. Still submits `date` as yyyy-mm-dd (built from the local
@@ -92,7 +107,7 @@ export function EnquiryForm({ idPrefix = "f", id, className = "", occasion = "We
   useEffect(
     () =>
       onPick((f, value) => {
-        setChoice((c) => ({ ...c, [f]: value }));
+        setChoice((c) => applyPick(c, f, value));
         setFlash((p) => ({ field: f, n: (p?.n ?? 0) + 1 }));
         setStatus("idle");
       }),
@@ -100,7 +115,9 @@ export function EnquiryForm({ idPrefix = "f", id, className = "", occasion = "We
   );
 
   const flashOf = (f: PickField) => (flash?.field === f ? { key: `${f}-${flash.n}`, cls: "animate-[prefilled_1.4s_ease-out]" } : { key: f, cls: "" });
-  const set = (f: PickField) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setChoice((c) => ({ ...c, [f]: e.target.value }));
+  const set = (f: PickField) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setChoice((c) => applyPick(c, f, e.target.value));
+  const selectedPkg = packages.find((p) => p.name === choice.package);
+  const tierDemos = (tier: (typeof packages)[number]["id"]) => demos.filter((d) => demoTier(d) === tier);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -233,9 +250,19 @@ export function EnquiryForm({ idPrefix = "f", id, className = "", occasion = "We
             </label>
             <select key={des.key} id={fid("design")} value={choice.design} onChange={set("design")} className={`${field} ${des.cls}`}>
               <option value="">Help me choose</option>
-              {demos.map((d) => (
-                <option key={d.slug}>{designLabel(d)}</option>
-              ))}
+              {selectedPkg ? (
+                tierDemos(selectedPkg.id).map((d) => (
+                  <option key={d.slug}>{designLabel(d)}</option>
+                ))
+              ) : (
+                packages.map((p) => (
+                  <optgroup key={p.id} label={`${p.name} · ${p.price}`}>
+                    {tierDemos(p.id).map((d) => (
+                      <option key={d.slug}>{designLabel(d)}</option>
+                    ))}
+                  </optgroup>
+                ))
+              )}
             </select>
           </div>
         )}

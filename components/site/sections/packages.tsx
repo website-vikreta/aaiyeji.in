@@ -12,11 +12,10 @@ import { pick } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-// Overlapping, offset stack like a fanned set of service cards.
+// Two overlapping, offset cards like a fanned pair of service cards.
 const looks = [
-  { card: "bg-lilac md:mr-[18%]", tilt: -2 },
-  { card: "bg-white border border-line md:mx-[9%] md:-mt-10", tilt: 1.5 },
-  { card: "bg-coral text-white md:ml-[18%] md:-mt-10", tilt: -1.5 },
+  { card: "bg-white border border-line md:mr-[10%]", tilt: -1.5 },
+  { card: "bg-coral text-white md:ml-[10%] md:-mt-8", tilt: 1.5 },
 ];
 
 export function Packages({ showPricingLink = true }: { showPricingLink?: boolean } = {}) {
@@ -29,7 +28,7 @@ export function Packages({ showPricingLink = true }: { showPricingLink?: boolean
         gsap.utils.toArray<HTMLElement>(".p-card").forEach((card, i) => {
           gsap.from(card, {
             y: 120,
-            x: i === 1 ? 0 : i === 0 ? -60 : 60,
+            x: i === 0 ? -50 : 50,
             rotation: looks[i].tilt * 4,
             autoAlpha: 0,
             ease: "none",
@@ -61,7 +60,7 @@ export function Packages({ showPricingLink = true }: { showPricingLink?: boolean
       <div className="mt-12 space-y-6 md:space-y-0">
         {packages.map((p, i) => {
           const look = looks[i];
-          const dark = i === 2;
+          const dark = i === 1;
           return (
             <article key={p.name} className={`p-card relative rounded-[1.75rem] p-7 shadow-[0_30px_60px_-40px_rgb(27_20_36/0.5)] sm:p-10 [rotate:calc(var(--tilt)*0.35)] md:[rotate:var(--tilt)] ${look.card}`} style={{ "--tilt": `${look.tilt}deg`, zIndex: i + 1 } as React.CSSProperties}>
               {p.featured && (

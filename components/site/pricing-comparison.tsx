@@ -9,7 +9,7 @@ type Cell = boolean | string;
 
 interface CompareRow {
   label: string;
-  values: [Cell, Cell, Cell]; // Essential, Signature, Royal
+  values: [Cell, Cell]; // Signature, Royal
 }
 
 // Focused strictly on what differs across plans; shared basics live in one line below the heading.
@@ -17,39 +17,33 @@ const compareRows: CompareRow[] = [
   {
     label: "Look & artwork",
     values: [
-      "Pick a ready design",
       "Tailored to your theme",
       "Tailored theme + AI-assisted couple illustration",
     ],
   },
   {
-    label: "Functions covered",
-    values: [
-      "Function schedule & countdown",
-      "All functions (haldi to reception)",
-      "All functions (haldi to reception)",
-    ],
+    label: "Invitation video & invitation card",
+    values: [true, true],
   },
   {
-    label: "Couple story, photos & music",
-    values: [false, true, true],
+    label: "Design collection",
+    values: ["Signature collection", "Royal collection"],
+  },
+  {
+    label: "Functions, story, photos & music",
+    values: [true, true],
   },
   {
     label: "Languages",
-    values: [
-      "English only",
-      "English + 1 regional language",
-      "English + 1 regional language",
-    ],
+    values: ["English + 1 regional language", "English + 1 regional language"],
   },
   {
     label: "RSVPs & tracking",
-    values: [false, "RSVP form with guest count", "RSVP form + dashboard & export"],
+    values: ["RSVP form with guest count", "RSVP form + dashboard & export"],
   },
   {
     label: "Welcome for each guest family",
     values: [
-      "Same link for everyone",
       "Same link for everyone",
       'Up to 300 personal links ("Dear Sharma Parivar")',
     ],
@@ -58,13 +52,12 @@ const compareRows: CompareRow[] = [
     label: "Web address",
     values: [
       "Brand subdomain link",
-      "Brand subdomain link",
       "Subdomain or custom domain (domain extra)",
     ],
   },
   {
     label: "Revisions & turnaround",
-    values: ["1 revision · 24 hr", "2 revisions · 48 hr", "3 revisions · 72 hr"],
+    values: ["2 revisions · 48 hr", "3 revisions · 72 hr"],
   },
 ];
 
@@ -93,8 +86,8 @@ function CellValue({ value, featured = false }: { value: Cell; featured?: boolea
 export function PricingComparison() {
   return (
     <section className="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:pb-24 sm:pt-16">
-      {/* 3-column vertical pricing cards; center Signature card stands taller/larger on desktop */}
-      <div className="grid items-center gap-6 md:grid-cols-3 md:gap-7">
+      {/* 2-column vertical pricing cards */}
+      <div className="mx-auto grid max-w-4xl items-center gap-6 md:grid-cols-2 md:gap-8">
         {packages.map((p) => {
           const featured = Boolean(p.featured);
           return (
@@ -167,22 +160,22 @@ export function PricingComparison() {
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-display text-3xl font-medium tracking-[-0.03em] text-ink sm:text-5xl">Compare plans</h2>
           <p className="mt-3 text-sm leading-relaxed text-ink-soft sm:text-base">
-            Only what actually changes from one tier to the next. Names, date, venue maps, countdown, WhatsApp preview card and 60 days live after the wedding come with all three.
+            Only what actually changes from Signature to Royal. Names, date, venue maps, countdown, WhatsApp preview card and 60 days live after the wedding come with both plans.
           </p>
         </div>
 
         <div className="mt-10 overflow-x-auto rounded-[1.75rem] border border-line bg-white shadow-[0_24px_50px_-38px_rgb(27_20_36/0.35)]">
-          <table className="w-full min-w-[640px] border-collapse text-left">
+          <table className="w-full min-w-[540px] border-collapse text-left">
             <thead>
               <tr className="border-b border-line bg-cream/70">
-                <th scope="col" className="w-[34%] px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-ink-soft">
+                <th scope="col" className="w-[44%] px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-ink-soft">
                   What changes
                 </th>
                 {packages.map((p) => (
                   <th
                     key={p.id}
                     scope="col"
-                    className={`w-[22%] px-4 py-4 text-center font-display text-lg font-semibold ${
+                    className={`w-[28%] px-4 py-4 text-center font-display text-lg font-semibold ${
                       p.featured ? "bg-coral/[0.06] text-coral" : "text-ink"
                     }`}
                   >
