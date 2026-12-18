@@ -2,6 +2,8 @@
 
 Applies to every person and every AI tool changing tracking on the Aaiyeji site.
 
+Key events count **submitted forms only**: the enquiry form and the career form. Clicks are never key events.
+
 All events go through `track()` in `lib/analytics.ts`, which sends them to GA4 (through GTM's gtag) and Microsoft Clarity, on the production deploy only. Send **one event per action**: never fire a second event name for the same action, or GA4 counts it twice.
 
 ## Events
@@ -9,8 +11,8 @@ All events go through `track()` in `lib/analytics.ts`, which sends them to GA4 (
 | Event | Fired when | Where | GA4 key event |
 |---|---|---|---|
 | `generate_lead` | Enquiry form submitted: emailed (`method: "email"`) or handed off to WhatsApp/mail (`method: "whatsapp"` / `"mailto"`) | `components/site/sections/enquiry-form.tsx` | Yes, once per event |
-| `contact_click` | Click on a direct WhatsApp, email or phone link | `components/analytics/click-tracker.tsx` | Yes, once per session |
-| `career_apply` | Career application sent | `components/site/careers/career-apply-form.tsx` | No: hiring is kept apart from sales leads |
+| `contact_click` | Click on a direct WhatsApp, email or phone link | `components/analytics/click-tracker.tsx` | No: a click is not a submitted form |
+| `career_apply` | Career application sent | `components/site/careers/career-apply-form.tsx` | Yes, once per event |
 | `cta_click` | Any button or link click | `components/analytics/click-tracker.tsx` | No |
 
 Not leads: links inside `[data-no-lead]` (careers page contact buttons), elements inside `[data-no-track]`, `wa.me/?text=` share links (no number), wedding invite pages and RSVPs.
@@ -26,7 +28,8 @@ Not leads: links inside `[data-no-lead]` (careers page contact buttons), element
 
 ## GA4 settings (property for aaiyeji.in)
 
-- Admin → Key events: `generate_lead` (once per event) and `contact_click` (once per session). `qualify_lead` unmarked.
+- Admin → Key events: `generate_lead` and `career_apply`, both once per event. `qualify_lead` and `contact_click` unmarked.
+- To tell client leads from job applications, split key events by **Event name** in reports.
 - Admin → Custom definitions, event scope: `form`, `method`, `cta_label`, `page_path`.
 - GTM must not send these events a second time through its own GA4 event tags.
 
