@@ -26,10 +26,9 @@ export function ClickTracker() {
         page_path: location.pathname,
       };
       track("cta_click", shared);
-      // Direct contact links (WhatsApp, email, phone) are their own key event, apart from form leads, unless marked data-no-lead (e.g. careers).
-      if ((ctaType === "whatsapp" || ctaType === "email" || ctaType === "phone") && !el.closest("[data-no-lead]")) {
-        track("contact_click", { method: ctaType, ...shared });
-      }
+      // Direct contact links get their own event (same names as websitevikreta.com), unless marked data-no-lead (e.g. careers).
+      const contactEvent = ({ whatsapp: "whatsapp_click", phone: "call_click", email: "email_click" } as Record<string, string>)[ctaType];
+      if (contactEvent && !el.closest("[data-no-lead]")) track(contactEvent, { method: ctaType, ...shared });
       // Clarity filters by event name, so also record the label itself.
       window.clarity?.("event", `click: ${label}`);
     };

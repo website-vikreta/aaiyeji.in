@@ -133,7 +133,7 @@ export function EnquiryForm({ idPrefix = "f", id, className = "", occasion = "We
       });
       if (res.ok) {
         // The lead, for GA4 + Clarity. Never the name or number: only what was asked for and which SEO page drove it.
-        track("generate_lead", {
+        track("contact_form_submit", {
           form: "enquiry",
           method: "email",
           occasion: values.occasion,
@@ -153,7 +153,7 @@ export function EnquiryForm({ idPrefix = "f", id, className = "", occasion = "We
     const wa = whatsappHref(text);
     const href = wa.startsWith("http") ? wa : email ? `mailto:${email}?subject=${encodeURIComponent("Invitation enquiry")}&body=${encodeURIComponent(text)}` : null;
     if (href) {
-      track("generate_lead", {
+      track("contact_form_submit", {
         form: "enquiry",
         method: href.startsWith("http") ? "whatsapp" : "mailto",
         occasion: values.occasion,
