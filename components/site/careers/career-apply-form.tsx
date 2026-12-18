@@ -89,7 +89,7 @@ export function CareerApplyForm({ role }: { role: CareerRole }) {
         setStatus("failed");
         return;
       }
-      track("career_apply", { method: "email", role: role.slug, page_path: location.pathname });
+      track("job_application_submit", { method: "email", role: role.slug, page_path: location.pathname });
       setFirstName(String(data.get("name") ?? "").trim().split(/\s+/)[0] ?? "");
       setSubmittedEmail(String(data.get("email") ?? "").trim());
       form.reset();
