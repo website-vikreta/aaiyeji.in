@@ -26,9 +26,9 @@ export function ClickTracker() {
         page_path: location.pathname,
       };
       track("cta_click", shared);
-      // Treat direct contact links (WhatsApp, email, phone) as key leads just like form submissions, unless marked data-no-lead (e.g. careers).
+      // Direct contact links (WhatsApp, email, phone) are their own key event, apart from form leads, unless marked data-no-lead (e.g. careers).
       if ((ctaType === "whatsapp" || ctaType === "email" || ctaType === "phone") && !el.closest("[data-no-lead]")) {
-        track("generate_lead", { form: "direct_cta", method: ctaType, ...shared });
+        track("contact_click", { method: ctaType, ...shared });
       }
       // Clarity filters by event name, so also record the label itself.
       window.clarity?.("event", `click: ${label}`);

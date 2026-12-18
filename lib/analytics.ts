@@ -15,12 +15,11 @@ declare global {
 export function track(event: string, params: Params = {}) {
   if (typeof window === "undefined" || process.env.DEPLOY_CONTEXT !== "production") return;
   const clean = Object.fromEntries(Object.entries(params).filter(([, v]) => v !== undefined));
-  // Flush leads via sendBeacon so clicks opening WhatsApp/email/tel links never drop in a 5s batch window.
-  const payload = event === "generate_lead" ? { transport_type: "beacon", ...clean } : clean;
+  // Flush key events via sendBeacon so clicks opening WhatsApp/email/tel links never drop in a 5s batch window.
+  // One event per action: key events are set up in GA4, see .ai/standards/analytics.md.
+  const payload = event === "generate_lead" || event === "contact_click" ? { transport_type: "beacon", ...clean } : clean;
   if (window.gtag) {
     window.gtag("event", event, payload);
-    // G-PJRY3ZSJ9L marks qualify_lead as a GA4 key event, so record leads there too.
-    if (event === "generate_lead") window.gtag("event", "qualify_lead", payload);
   } else {
     window.dataLayer?.push({ event, ...payload });
   }
