@@ -11,6 +11,7 @@ export function whatsappHref(message = "Hi Aaiyeji! I'd like an invitation websi
 
 export const nav = [
   { label: "Designs", href: "/demo" },
+  { label: "Case studies", href: "/case-studies" },
   { label: "Pricing", href: "/pricing" },
   { label: "How it works", href: "/how-it-works" },
   { label: "Features", href: "/features" },
