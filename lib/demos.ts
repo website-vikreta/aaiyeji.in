@@ -26,7 +26,7 @@ export type Demo = {
  */
 export const demos: Demo[] = [
   {
-    slug: "sakshi-ajinkya",
+    slug: "ajinkya-sakshi",
     name: "Kailash Blessings",
     couple: "Ajinkya & Sakshi",
     lang: "Marathi + English",
@@ -36,7 +36,7 @@ export const demos: Demo[] = [
     bg: "#fdf6ec",
     light: false,
     kind: "client",
-    href: "/to-sakshi-ajinkya-wedding/en/",
+    href: "/to-ajinkya-sakshi-wedding/en/",
   },
   {
     slug: "khushbu-jitesh",

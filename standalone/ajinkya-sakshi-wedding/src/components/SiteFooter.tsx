@@ -9,8 +9,8 @@ const BASE = import.meta.env.BASE_URL;
 /**
  * Minimal, understated editorial footer at the very bottom of the invitation:
  * - "Designed with ♥ by aaiyeji.in" linking to https://aaiyeji.in/
- * - "Read it in English" (/to-sakshi-ajinkya-wedding/en) on Marathi page
- * - "Read it in मराठी" (/to-sakshi-ajinkya-wedding/) on English page
+ * - "Read it in English" (/to-ajinkya-sakshi-wedding/en) on Marathi page
+ * - "Read it in मराठी" (/to-ajinkya-sakshi-wedding/) on English page
  */
 export function SiteFooter({ lang }: SiteFooterProps) {
   return (

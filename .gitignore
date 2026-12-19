@@ -40,7 +40,7 @@ graphify-out/
 # generated /en aliases for single-page invites (see next.config.ts)
 /public/to-*/en/index.html
 !/public/to-aditya-sayali-wedding/en/index.html
-!/public/to-sakshi-ajinkya-wedding/en/index.html
+!/public/to-ajinkya-sakshi-wedding/en/index.html
 /public/preview/to-*/en/index.html
 
 # standalone invite apps (built output is committed in public/)
