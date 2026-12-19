@@ -12,7 +12,7 @@ const twoLanguageInvites = [
   "dhaval-vaishali-wedding",
   "leena-vijay-wedding",
   "vishal-bhakti-wedding",
-  "sakshi-ajinkya-wedding",
+  "ajinkya-sakshi-wedding",
 ];
 
 // Invites with their own generated language pages (index.html, mr/index.html, en/index.html)

@@ -64,16 +64,16 @@ export function FamilyInvite({ lang }: FamilyInviteProps) {
 
           {/* Properly Structured Responsive Inner Safe Area */}
           <div className="relative z-10 flex w-full flex-col items-center justify-center gap-3.5 px-10 py-14 text-center sm:px-12 sm:py-16">
-            {/* FIRST BLOCK: Bride & Darekar Family */}
+            {/* FIRST BLOCK: Groom & Ranaware Family */}
             <div className="flex flex-col items-center">
               <p className="font-display text-[20px] font-medium leading-snug text-[#403A36] sm:text-[22px]">
-                {WEDDING_DATA.familyInvite.brideFull[lang]}
+                {WEDDING_DATA.familyInvite.groomFull[lang]}
               </p>
               <p className="mt-1 text-[11px] leading-snug text-[#786E66]">
-                {WEDDING_DATA.familyInvite.brideParents[lang]}
+                {WEDDING_DATA.familyInvite.groomParents[lang]}
               </p>
               <p className="mt-0.5 text-[10px] font-medium tracking-[0.18em] text-[#B99A62] uppercase">
-                {WEDDING_DATA.familyInvite.brideFamily[lang]}
+                {WEDDING_DATA.familyInvite.groomFamily[lang]}
               </p>
             </div>
 
@@ -95,16 +95,16 @@ export function FamilyInvite({ lang }: FamilyInviteProps) {
               <span className="h-[1px] w-8 bg-[#B99A62]/45" />
             </div>
 
-            {/* SECOND BLOCK: Groom & Ranaware Family */}
+            {/* SECOND BLOCK: Bride & Darekar Family */}
             <div className="flex flex-col items-center">
               <p className="font-display text-[20px] font-medium leading-snug text-[#403A36] sm:text-[22px]">
-                {WEDDING_DATA.familyInvite.groomFull[lang]}
+                {WEDDING_DATA.familyInvite.brideFull[lang]}
               </p>
               <p className="mt-1 text-[11px] leading-snug text-[#786E66]">
-                {WEDDING_DATA.familyInvite.groomParents[lang]}
+                {WEDDING_DATA.familyInvite.brideParents[lang]}
               </p>
               <p className="mt-0.5 text-[10px] font-medium tracking-[0.18em] text-[#B99A62] uppercase">
-                {WEDDING_DATA.familyInvite.groomFamily[lang]}
+                {WEDDING_DATA.familyInvite.brideFamily[lang]}
               </p>
             </div>
           </div>
