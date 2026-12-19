@@ -16,9 +16,6 @@ type Status = "idle" | "sending" | "sent" | "failed";
 type Field = "name" | "email" | "phone" | "resume";
 type Errors = Partial<Record<Field, string>>;
 
-// Odd name so browser autofill never fills it. Bots do, and get a silent "success".
-const HONEYPOT_FIELD = "aaiyeji_hp_9f2";
-
 function validate(data: FormData): Errors {
   const get = (key: string) => String(data.get(key) ?? "").trim();
   const errors: Errors = {};
@@ -230,15 +227,6 @@ export function CareerApplyForm({ role }: { role: CareerRole }) {
             className={`${field} h-auto resize-none py-3`}
           />
         </div>
-
-        <input
-          type="text"
-          name={HONEYPOT_FIELD}
-          tabIndex={-1}
-          autoComplete="off"
-          aria-hidden="true"
-          className="absolute -left-[9999px] h-px w-px opacity-0"
-        />
         <input type="hidden" name="role" value={role.slug} />
 
         {formError && (
