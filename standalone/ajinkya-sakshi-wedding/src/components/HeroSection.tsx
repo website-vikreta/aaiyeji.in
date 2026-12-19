@@ -91,15 +91,15 @@ export function HeroSection({ lang, isRevealed }: HeroSectionProps) {
         >
           {lang === 'mr' ? (
             <>
-              {WEDDING_DATA.hero.brideFirst.mr}{' '}
+              {WEDDING_DATA.hero.groomFirst.mr}{' '}
               <span className="text-[32px] italic text-[#B99A62]">आणि</span>{' '}
-              {WEDDING_DATA.hero.groomFirst.mr}
+              {WEDDING_DATA.hero.brideFirst.mr}
             </>
           ) : (
             <>
-              {WEDDING_DATA.hero.brideFirst.en}{' '}
+              {WEDDING_DATA.hero.groomFirst.en}{' '}
               <span className="italic text-[#B99A62]">&amp;</span>{' '}
-              {WEDDING_DATA.hero.groomFirst.en}
+              {WEDDING_DATA.hero.brideFirst.en}
             </>
           )}
         </motion.h1>

@@ -69,15 +69,15 @@ export function IntroGate({ lang, onOpen }: IntroGateProps) {
           <h1 className="font-display mt-3 text-[38px] font-normal leading-tight tracking-[0.01em] text-[#143A6B]">
             {lang === 'mr' ? (
               <>
-                {WEDDING_DATA.hero.brideFirst.mr}{' '}
+                {WEDDING_DATA.hero.groomFirst.mr}{' '}
                 <span className="text-[26px] italic text-[#B99A62]">आणि</span>{' '}
-                {WEDDING_DATA.hero.groomFirst.mr}
+                {WEDDING_DATA.hero.brideFirst.mr}
               </>
             ) : (
               <>
-                {WEDDING_DATA.hero.brideFirst.en}{' '}
+                {WEDDING_DATA.hero.groomFirst.en}{' '}
                 <span className="italic text-[#B99A62]">&amp;</span>{' '}
-                {WEDDING_DATA.hero.groomFirst.en}
+                {WEDDING_DATA.hero.brideFirst.en}
               </>
             )}
           </h1>

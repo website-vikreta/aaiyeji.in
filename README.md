@@ -57,7 +57,7 @@ cards were added in the demo-library expansion, each with its own
 samples remain available under `/demo/`.
 
 Two-language invites (Rutika & Abhishek, Abhishek & Rutika, Dhaval & Vaishali,
-Leena & Vijay, Vishal & Bhakti, Sakshi & Ajinkya) have separate `/to-{slug}` and `/to-{slug}/en`
+Leena & Vijay, Vishal & Bhakti, Ajinkya & Sakshi) have separate `/to-{slug}` and `/to-{slug}/en`
 pages, and Aditya & Sayali also exposes `/to-{slug}/mr`; the single-page ones
 serve the same page at both `/to-{slug}` and `/to-{slug}/en`.
 
@@ -112,11 +112,11 @@ serve the same page at both `/to-{slug}` and `/to-{slug}/en`.
 | `/to-aarav-meera-wedding` | Doli & Palace — Aarav & Meera |
 | `/preview/to-ragi-saurabh-wedding` | Bollywood Premiere — Ragi & Saurabh |
 | `/to-khushbu-jitesh-wedding` | Royal Curtain — Jitesh & Khushbu |
-| `/to-sakshi-ajinkya-wedding` | Kailash Blessings — Sakshi & Ajinkya (Marathi + English at `/en`) |
+| `/to-ajinkya-sakshi-wedding` | Kailash Blessings — Ajinkya & Sakshi (Marathi + English at `/en`) |
 
 | App type | Invites | Edit | Build |
 | -------- | ------- | ---- | ----- |
-| Vite (React or plain JS) | 27 | `index.html`/`src/` and `public/` (vishal-bhakti and sakshi-ajinkya also have `en/index.html`) | `npm install && npm run build` (writes `public/to-{slug}`) |
+| Vite (React or plain JS) | 27 | `index.html`/`src/` and `public/` (vishal-bhakti and ajinkya-sakshi also have `en/index.html`) | `npm install && npm run build` (writes `public/to-{slug}`) |
 | Next static export | 22 | `src/` or `app/` | `npm install && npm run build`, then copy `out/` to `public/to-{slug}/` (ragi-saurabh copies itself to `public/preview/`) |
 | Plain static | 1 | `index.html`, `script.js`, `style.css` | copy into `public/to-aarya-siddharth-wedding/` |
 | **Total** | **50** | | |

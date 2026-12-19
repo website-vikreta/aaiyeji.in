@@ -72,7 +72,7 @@ function RoyalOvalPortrait({
  * - Clearly visible thicker antique-gold outer arch border (#B99A62)
  * - Second crisp champagne-gold inner outline (#DFC48C)
  * - Warm ivory photo mat (#FDF6EC)
- * - Top apex ornament: Lotus for Bride (Sakshi), Crescent Moon for Groom (Ajinkya)
+ * - Top apex ornament: Crescent Moon for Groom (Ajinkya), Lotus for Bride (Sakshi)
  * - Delicate floral engravings at upper arch shoulders & ornamental base finial
  */
 function RoyalArchPortrait({
