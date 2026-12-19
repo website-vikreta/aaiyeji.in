@@ -38,8 +38,7 @@ export const WEDDING_DATA = {
   weddingTargetISO: '2026-12-30T15:30:00+05:30',
 
   audio: {
-    /** Set to asset('assets/audio/ambient-flute.mp3') once a licensed MP3 is placed in public/assets/audio/. */
-    src: '',
+    src: asset('assets/audio/mangal-rang.mp3'),
   },
 
   illustrations: {
@@ -337,12 +336,12 @@ export const WEDDING_DATA = {
     switchToMarathi: 'मराठीत वाचा',
     switchToEnglish: 'English',
     audioMuteLabel: {
-      en: 'Mute ambient flute',
-      mr: 'संगीत बंद करा',
+      en: 'Pause Mangal Rang background music',
+      mr: 'मंगल रंग संगीत बंद करा',
     },
     audioPlayLabel: {
-      en: 'Play ambient flute',
-      mr: 'संगीत सुरू करा',
+      en: 'Play Mangal Rang background music',
+      mr: 'मंगल रंग संगीत सुरू करा',
     },
   },
 } as const;

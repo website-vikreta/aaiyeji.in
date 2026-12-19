@@ -40,11 +40,15 @@ export default function App() {
     const params = new URLSearchParams(window.location.search);
     return params.get('skipIntro') === '1';
   });
-  const [audioAvailable, setAudioAvailable] = useState(false);
+  const [audioAvailable, setAudioAvailable] = useState<boolean>(() =>
+    Boolean(WEDDING_DATA.audio.src)
+  );
   const [isPlaying, setIsPlaying] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const fadeIntervalRef = useRef<number | null>(null);
+  const userPausedRef = useRef(false);
+  const gateOpenedRef = useRef(gateOpen);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -57,88 +61,126 @@ export default function App() {
     document.documentElement.lang = lang === 'mr' ? 'mr' : 'en';
   }, [lang]);
 
+  const clearFadeInterval = useCallback(() => {
+    if (fadeIntervalRef.current !== null) {
+      window.clearInterval(fadeIntervalRef.current);
+      fadeIntervalRef.current = null;
+    }
+  }, []);
+
+  /**
+   * Initialize a single HTMLAudioElement instance once (never autoplays).
+   * Native play/pause/error listeners keep React state strictly synced
+   * with actual playback state and prevent duplicate audio instances.
+   */
+  const getOrCreateAudio = useCallback((): HTMLAudioElement | null => {
+    if (!WEDDING_DATA.audio.src) return null;
+    if (audioRef.current) return audioRef.current;
+
+    const audio = new Audio(WEDDING_DATA.audio.src);
+    audio.loop = true;
+    audio.preload = 'metadata';
+    audio.volume = 0.45;
+    audioRef.current = audio;
+    return audio;
+  }, []);
+
   useEffect(() => {
-    if (!WEDDING_DATA.audio.src) return;
-    let active = true;
-    fetch(WEDDING_DATA.audio.src, { method: 'HEAD' })
-      .then((res) => {
-        if (!active) return;
-        const contentType = res.headers.get('content-type') || '';
-        if (res.ok && contentType.includes('audio')) {
-          const audio = new Audio(WEDDING_DATA.audio.src);
-          audio.loop = true;
-          audio.volume = 0;
-          audioRef.current = audio;
-          setAudioAvailable(true);
-        }
-      })
-      .catch(() => {
-        // Audio file not yet present; stay gracefully hidden
-      });
+    const audio = getOrCreateAudio();
+    if (!audio) return;
+
+    const handlePlay = () => setIsPlaying(true);
+    const handlePause = () => setIsPlaying(false);
+    const handleError = () => {
+      clearFadeInterval();
+      setIsPlaying(false);
+      setAudioAvailable(false);
+    };
+
+    audio.addEventListener('play', handlePlay);
+    audio.addEventListener('pause', handlePause);
+    audio.addEventListener('error', handleError);
 
     return () => {
-      active = false;
-      if (fadeIntervalRef.current) {
-        window.clearInterval(fadeIntervalRef.current);
-      }
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current = null;
-      }
+      clearFadeInterval();
+      audio.removeEventListener('play', handlePlay);
+      audio.removeEventListener('pause', handlePause);
+      audio.removeEventListener('error', handleError);
+      audio.pause();
+      audioRef.current = null;
     };
-  }, []);
+  }, [getOrCreateAudio, clearFadeInterval]);
 
-  const fadeInAudio = useCallback(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (fadeIntervalRef.current) {
-      window.clearInterval(fadeIntervalRef.current);
-    }
-    audio.volume = 0;
-    audio
-      .play()
-      .then(() => {
-        setIsPlaying(true);
-        const target = 0.35;
-        const steps = 40;
-        const stepMs = 2000 / steps;
-        let current = 0;
-        fadeIntervalRef.current = window.setInterval(() => {
-          current += 1;
-          if (!audioRef.current) return;
-          audioRef.current.volume = Math.min(target, (current / steps) * target);
-          if (current >= steps && fadeIntervalRef.current) {
-            window.clearInterval(fadeIntervalRef.current);
-            fadeIntervalRef.current = null;
-          }
-        }, stepMs);
-      })
-      .catch(() => {
-        setIsPlaying(false);
-      });
-  }, []);
+  const startOrResumeAudio = useCallback(
+    (smoothFade: boolean) => {
+      const audio = getOrCreateAudio();
+      if (!audio) return;
+
+      clearFadeInterval();
+
+      const targetVolume = 0.45;
+      if (smoothFade) {
+        audio.volume = 0.06;
+      } else {
+        audio.volume = targetVolume;
+      }
+
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            setIsPlaying(true);
+            if (!smoothFade) return;
+            const steps = 28;
+            const stepMs = 1400 / steps;
+            let current = 0;
+            fadeIntervalRef.current = window.setInterval(() => {
+              current += 1;
+              if (!audioRef.current || audioRef.current.paused) {
+                clearFadeInterval();
+                return;
+              }
+              audioRef.current.volume = Math.min(
+                targetVolume,
+                0.06 + (current / steps) * (targetVolume - 0.06)
+              );
+              if (current >= steps) {
+                clearFadeInterval();
+              }
+            }, stepMs);
+          })
+          .catch(() => {
+            clearFadeInterval();
+            setIsPlaying(false);
+          });
+      }
+    },
+    [getOrCreateAudio, clearFadeInterval]
+  );
 
   const handleOpenInvitation = useCallback(() => {
+    if (gateOpenedRef.current) return;
+    gateOpenedRef.current = true;
     setGateOpen(true);
-    if (audioAvailable) {
-      fadeInAudio();
+    if (audioAvailable && !userPausedRef.current) {
+      startOrResumeAudio(true);
     }
-  }, [audioAvailable, fadeInAudio]);
+  }, [audioAvailable, startOrResumeAudio]);
 
   const handleToggleAudio = useCallback(() => {
-    const audio = audioRef.current;
+    const audio = getOrCreateAudio();
     if (!audio) return;
-    if (isPlaying) {
-      if (fadeIntervalRef.current) {
-        window.clearInterval(fadeIntervalRef.current);
-        fadeIntervalRef.current = null;
-      }
+
+    if (!audio.paused) {
+      clearFadeInterval();
+      userPausedRef.current = true;
       audio.pause();
       setIsPlaying(false);
     } else {
-      fadeInAudio();
+      userPausedRef.current = false;
+      startOrResumeAudio(false);
     }
-  }, [isPlaying, fadeInAudio]);
+  }, [getOrCreateAudio, clearFadeInterval, startOrResumeAudio]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -226,9 +268,10 @@ export default function App() {
           <SiteFooter lang={lang} />
         </main>
 
-        {/* Minimal Ambient Audio Dock (No Language Toggle Button) */}
+        {/* Royal Mahadev–Parvati Floating Music Control */}
         <FloatingDock
           lang={lang}
+          visible={gateOpen}
           audioAvailable={audioAvailable}
           isPlaying={isPlaying}
           onToggleAudio={handleToggleAudio}
