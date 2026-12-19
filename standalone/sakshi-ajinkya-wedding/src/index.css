@@ -130,10 +130,33 @@
   animation-iteration-count: infinite;
 }
 
-/* Equalizer bar pulse for ambient flute audio */
+/* Subtle golden sound-wave ripple for Mahadev–Parvati music toggle (ON state) */
+@keyframes gold-wave {
+  0% {
+    transform: scale(0.98);
+    opacity: 0.45;
+  }
+  70% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+.animate-gold-wave-1 {
+  animation: gold-wave 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.animate-gold-wave-2 {
+  animation: gold-wave 2.6s cubic-bezier(0.22, 1, 0.36, 1) 1.3s infinite;
+}
+
+/* Delicate golden sound-wave bars inside active music toggle */
 @keyframes eq-bar {
   0%, 100% {
-    transform: scaleY(0.35);
+    transform: scaleY(0.32);
   }
   50% {
     transform: scaleY(1);
@@ -141,17 +164,19 @@
 }
 
 .animate-eq-1 {
-  animation: eq-bar 0.9s ease-in-out infinite;
+  animation: eq-bar 1.1s ease-in-out infinite;
 }
 .animate-eq-2 {
-  animation: eq-bar 0.75s ease-in-out 0.2s infinite;
+  animation: eq-bar 0.9s ease-in-out 0.22s infinite;
 }
 .animate-eq-3 {
-  animation: eq-bar 1.05s ease-in-out 0.1s infinite;
+  animation: eq-bar 1.2s ease-in-out 0.12s infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-star-twinkle,
+  .animate-gold-wave-1,
+  .animate-gold-wave-2,
   .animate-eq-1,
   .animate-eq-2,
   .animate-eq-3 {
