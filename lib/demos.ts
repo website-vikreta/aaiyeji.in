@@ -26,6 +26,19 @@ export type Demo = {
  */
 export const demos: Demo[] = [
   {
+    slug: "sakshi-ajinkya",
+    name: "Kailash Blessings",
+    couple: "Sakshi & Ajinkya",
+    lang: "Marathi + English",
+    culture: "Marathi",
+    description: "Hand-painted Mahadev and Parvati watercolours on warm ivory stationery: lotus cover, temple hero, scratch-to-reveal date, three celebration plaques and an arched wedding album.",
+    features: ["Watercolor cover", "Scratch-to-reveal date", "Marathi + English", "Calendar export"],
+    bg: "#fdf6ec",
+    light: false,
+    kind: "client",
+    href: "/to-sakshi-ajinkya-wedding/en/",
+  },
+  {
     slug: "khushbu-jitesh",
     name: "Velvet Curtain",
     couple: "Jitesh & Khushbu",
