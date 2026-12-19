@@ -29,7 +29,7 @@ function requestOrigin(req: Request): string {
 }
 
 /**
- * POST /api/careers (multipart): role, name, email, phone, notes, resume (PDF), plus a hidden honeypot.
+ * POST /api/careers (multipart): role, name, email, phone, notes, resume (PDF).
  * Checks every field again, stores the PDF in Netlify Blobs, then emails the application
  * with a download link through the same EmailJS template as the enquiry form
  * (its "To Email" must be {{to_email}}).
@@ -46,11 +46,6 @@ export async function POST(req: Request) {
     const value = form.get(key);
     return typeof value === "string" ? value.trim().slice(0, max) : "";
   };
-
-  // Honeypot: hidden from people, but in-app browsers (Instagram) can autofill it, and dropping
-  // the mail lost a real applicant. So never drop: flag it in the email. The PDF check stops bots.
-  const flag = str("aaiyeji_hp_9f2", 200) ? "[Check: hidden spam field was filled] " : "";
-  if (flag) console.warn("[careers] honeypot filled, sending with a flag");
 
   if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY || !PRIVATE_KEY || !TO_EMAIL) {
     console.error("[careers] EmailJS / ENQUIRY_TO_EMAIL env is not configured");
@@ -92,7 +87,6 @@ export async function POST(req: Request) {
   const digits = normalizePhone(phone);
   // Shared enquiry EmailJS template only displays `notes`, so keep email + resume link visible there too.
   const sharedNotes = [
-    flag || null,
     `Email: ${email}`,
     `Resume (${fileName}): ${resumeUrl}`,
     notes ? `Notes: ${notes}` : null,
@@ -100,7 +94,7 @@ export async function POST(req: Request) {
     .filter(Boolean)
     .join(" | ");
   const message = [
-    `${flag}New application: ${role.title}`,
+    `New application: ${role.title}`,
     "",
     `Name: ${name}`,
     `Email: ${email}`,

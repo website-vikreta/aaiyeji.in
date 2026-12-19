@@ -146,7 +146,7 @@ export function EnquiryForm({ idPrefix = "f", id, className = "", occasion = "We
       const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, website: str("website") }),
+        body: JSON.stringify(values),
       });
       if (res.ok) {
         // The lead, for GA4 + Clarity. Never the name or number: only what was asked for and which SEO page drove it.
@@ -287,8 +287,6 @@ export function EnquiryForm({ idPrefix = "f", id, className = "", occasion = "We
         </div>
       )}
 
-      {/* Honeypot: hidden from people, bots fill it and the API ignores them. */}
-      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px opacity-0" />
       <button type="submit" disabled={status === "sending"} className="group mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink text-sm font-semibold text-white transition-colors duration-300 hover:bg-coral active:scale-[0.98] disabled:opacity-70">
         {status === "sending" ? "Sending…" : "Send my enquiry"}
         <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
