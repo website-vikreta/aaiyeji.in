@@ -17,7 +17,7 @@ const MAX_LEN = 2000;
 const bad = (status: number, error: string) => NextResponse.json({ success: false, error }, { status });
 
 /**
- * POST /api/enquiry — body: EnquiryValues (+ `website` honeypot).
+ * POST /api/enquiry — body: EnquiryValues.
  * Re-validates on the server, then emails the enquiry via EmailJS with the private key.
  * The EmailJS template's "To Email" must be {{to_email}}.
  */
@@ -28,9 +28,6 @@ export async function POST(req: Request) {
   } catch {
     return bad(400, "Invalid request");
   }
-
-  // Honeypot: real visitors never see or fill this. Pretend success so bots move on.
-  if (typeof raw.website === "string" && raw.website.trim()) return NextResponse.json({ success: true });
 
   if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY || !PRIVATE_KEY || !TO_EMAIL) {
     console.error("[enquiry] EmailJS / ENQUIRY_TO_EMAIL env is not configured");
