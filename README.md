@@ -57,7 +57,7 @@ cards were added in the demo-library expansion, each with its own
 samples remain available under `/demo/`.
 
 Two-language invites (Rutika & Abhishek, Abhishek & Rutika, Dhaval & Vaishali,
-Leena & Vijay, Vishal & Bhakti, Sakshi & Ajinkya) have separate `/to-{slug}` and `/to-{slug}/en`
+Leena & Vijay, Vishal & Bhakti, Ajinkya & Sakshi) have separate `/to-{slug}` and `/to-{slug}/en`
 pages, and Aditya & Sayali also exposes `/to-{slug}/mr`; the single-page ones
 serve the same page at both `/to-{slug}` and `/to-{slug}/en`.
 
@@ -112,7 +112,7 @@ serve the same page at both `/to-{slug}` and `/to-{slug}/en`.
 | `/to-aarav-meera-wedding` | Doli & Palace — Aarav & Meera |
 | `/preview/to-ragi-saurabh-wedding` | Bollywood Premiere — Ragi & Saurabh |
 | `/to-khushbu-jitesh-wedding` | Royal Curtain — Jitesh & Khushbu |
-| `/to-sakshi-ajinkya-wedding` | Kailash Blessings — Sakshi & Ajinkya (Marathi + English at `/en`) |
+| `/to-sakshi-ajinkya-wedding` | Kailash Blessings — Ajinkya & Sakshi (Marathi + English at `/en`) |
 
 | App type | Invites | Edit | Build |
 | -------- | ------- | ---- | ----- |

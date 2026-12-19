@@ -28,7 +28,7 @@ export const demos: Demo[] = [
   {
     slug: "sakshi-ajinkya",
     name: "Kailash Blessings",
-    couple: "Sakshi & Ajinkya",
+    couple: "Ajinkya & Sakshi",
     lang: "Marathi + English",
     culture: "Marathi",
     description: "Hand-painted Mahadev and Parvati watercolours on warm ivory stationery: lotus cover, temple hero, scratch-to-reveal date, three celebration plaques and an arched wedding album.",

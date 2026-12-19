@@ -72,13 +72,13 @@ export const WEDDING_DATA = {
   },
 
   hero: {
-    brideFirst: {
-      en: 'Sakshi',
-      mr: 'साक्षी',
-    },
     groomFirst: {
       en: 'Ajinkya',
       mr: 'अजिंक्य',
+    },
+    brideFirst: {
+      en: 'Sakshi',
+      mr: 'साक्षी',
     },
     subtitle: {
       en: 'A Celebration of Love & Blessings',
@@ -97,23 +97,11 @@ export const WEDDING_DATA = {
     },
     heading: {
       en: 'Our Families',
-      mr: 'दरेकर व रणवरे परिवार',
+      mr: 'रणवरे व दरेकर परिवार',
     },
     blessing: {
       en: 'By the grace of Mahadev & Parvati, we warmly invite you to celebrate the union of',
       mr: 'महादेव व पार्वतीच्या आशीर्वादाने, या मंगल सोहळ्यास आपली स्नेहपूर्ण उपस्थिती प्रार्थनीय आहे',
-    },
-    brideFull: {
-      en: 'Sakshi Suresh Darekar',
-      mr: 'चि. सौ. कां. साक्षी सुरेश दरेकर',
-    },
-    brideParents: {
-      en: 'Daughter of Smt. & Shri Suresh Darekar',
-      mr: 'श्री. सुरेश दरेकर यांची सुकन्या',
-    },
-    brideFamily: {
-      en: 'Darekar Family',
-      mr: 'दरेकर परिवार',
     },
     groomFull: {
       en: 'Ajinkya Tanaji Ranaware',
@@ -126,6 +114,18 @@ export const WEDDING_DATA = {
     groomFamily: {
       en: 'Ranaware Family',
       mr: 'रणवरे परिवार',
+    },
+    brideFull: {
+      en: 'Sakshi Suresh Darekar',
+      mr: 'चि. सौ. कां. साक्षी सुरेश दरेकर',
+    },
+    brideParents: {
+      en: 'Daughter of Smt. & Shri Suresh Darekar',
+      mr: 'श्री. सुरेश दरेकर यांची सुकन्या',
+    },
+    brideFamily: {
+      en: 'Darekar Family',
+      mr: 'दरेकर परिवार',
     },
   },
 
@@ -142,17 +142,9 @@ export const WEDDING_DATA = {
       {
         id: 'couple-1',
         src: asset('assets/photos/couple-1.webp'),
-        alt: { en: 'Sakshi and Ajinkya together', mr: 'साक्षी आणि अजिंक्य एकत्र' },
-        caption: { en: 'Sakshi & Ajinkya', mr: 'साक्षी व अजिंक्य' },
+        alt: { en: 'Ajinkya and Sakshi together', mr: 'अजिंक्य आणि साक्षी एकत्र' },
+        caption: { en: 'Ajinkya & Sakshi', mr: 'अजिंक्य व साक्षी' },
         silhouette: 'oval',
-      },
-      {
-        id: 'couple-2',
-        src: asset('assets/photos/couple-2.webp'),
-        alt: { en: 'Sakshi in red silk saree', mr: 'साक्षी लाल रेशमी साडीत' },
-        caption: { en: 'The Bride · Sakshi', mr: 'वधू · साक्षी' },
-        silhouette: 'arch',
-        apexMotif: 'lotus',
       },
       {
         id: 'couple-3',
@@ -161,6 +153,14 @@ export const WEDDING_DATA = {
         caption: { en: 'The Groom · Ajinkya', mr: 'वर · अजिंक्य' },
         silhouette: 'arch',
         apexMotif: 'crescent',
+      },
+      {
+        id: 'couple-2',
+        src: asset('assets/photos/couple-2.webp'),
+        alt: { en: 'Sakshi in red silk saree', mr: 'साक्षी लाल रेशमी साडीत' },
+        caption: { en: 'The Bride · Sakshi', mr: 'वधू · साक्षी' },
+        silhouette: 'arch',
+        apexMotif: 'lotus',
       },
     ] as GalleryPhoto[],
   },
@@ -313,16 +313,16 @@ export const WEDDING_DATA = {
       mr: 'महादेव आणि पार्वतीच्या आशीर्वादाने आमचा हा सहजीवनाचा प्रवास सदैव मंगलमय होवो.',
     },
     couple: {
-      en: 'Sakshi & Ajinkya',
-      mr: 'साक्षी आणि अजिंक्य',
+      en: 'Ajinkya & Sakshi',
+      mr: 'अजिंक्य आणि साक्षी',
     },
     awaitPresence: {
       en: 'With Love, We Await Your Presence',
       mr: 'आपल्या स्नेहपूर्ण उपस्थितीची प्रतीक्षा',
     },
     families: {
-      en: 'Darekar & Ranaware Families',
-      mr: 'दरेकर व रणवरे परिवार',
+      en: 'Ranaware & Darekar Families',
+      mr: 'रणवरे व दरेकर परिवार',
     },
     creditPrefix: {
       en: 'Crafted by',
@@ -347,8 +347,9 @@ export const WEDDING_DATA = {
 } as const;
 
 export function buildGoogleCalendarUrl(event: WeddingEvent, lang: Language): string {
+  const couple = lang === 'mr' ? 'अजिंक्य आणि साक्षी' : 'Ajinkya & Sakshi';
   const title = encodeURIComponent(
-    `${event.title[lang]} — Sakshi & Ajinkya`
+    `${event.title[lang]} — ${couple}`
   );
   const details = encodeURIComponent(
     `Venue: ${event.venueName}, ${event.venueAddress}\nMap: ${event.mapsUrl}`
