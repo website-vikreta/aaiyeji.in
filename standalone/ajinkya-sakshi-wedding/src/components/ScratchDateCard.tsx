@@ -47,15 +47,15 @@ export function ScratchDateCard({ lang }: ScratchDateCardProps) {
     ctx.fillStyle = 'rgba(20, 58, 107, 0.85)';
     ctx.font =
       lang === 'mr'
-        ? '500 13.5px "Noto Serif Devanagari", serif'
+        ? '500 12.5px "DM Sans", sans-serif'
         : '500 11px "DM Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(
-      WEDDING_DATA.scratchCard.foilLabel[lang].toUpperCase(),
-      CARD_W / 2,
-      CARD_H / 2
-    );
+    const label =
+      lang === 'mr'
+        ? WEDDING_DATA.scratchCard.foilLabel.mr
+        : WEDDING_DATA.scratchCard.foilLabel.en.toUpperCase();
+    ctx.fillText(label, CARD_W / 2, CARD_H / 2);
   }, [lang]);
 
   useEffect(() => {
@@ -243,6 +243,7 @@ export function ScratchDateCard({ lang }: ScratchDateCardProps) {
             <button
               type="button"
               onClick={() => setRevealed(true)}
+              style={{ fontFamily: 'var(--font-sans-en)' }}
               className="cursor-pointer text-[10.5px] tracking-[0.14em] text-[#786E66] underline decoration-[#B99A62]/50 underline-offset-4 transition-colors hover:text-[#143A6B]"
             >
               {WEDDING_DATA.scratchCard.fallbackAction[lang]}
