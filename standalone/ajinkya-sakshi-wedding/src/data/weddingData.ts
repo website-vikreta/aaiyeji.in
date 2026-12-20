@@ -172,7 +172,7 @@ export const WEDDING_DATA = {
     },
     foilLabel: {
       en: 'Scratch to Reveal',
-      mr: 'येथे घासा',
+      mr: 'Scratch here',
     },
     revealedDate: {
       en: '30 · 12 · 2026',
@@ -184,7 +184,7 @@ export const WEDDING_DATA = {
     },
     fallbackAction: {
       en: 'Tap to reveal',
-      mr: 'पाहण्यासाठी टॅप करा',
+      mr: 'Tap to reveal',
     },
   },
 
@@ -224,18 +224,18 @@ export const WEDDING_DATA = {
         indexLabel: '01 / 03',
         title: { en: 'Haldi', mr: 'हळद' },
         date: { en: 'Tuesday, 29 December 2026', mr: 'मंगळवार, २९ डिसेंबर २०२६' },
-        time: { en: '5:30 PM', mr: 'सायंकाळी ५:३० वाजता' },
+        time: { en: '4:30 PM', mr: 'सायंकाळी ४:३० वाजता' },
         venueNameDisplay: {
-          en: "Muktai's Imperial Banquets and Lawns",
-          mr: 'मुक्ताईज इम्पिरियल बँक्वेट्स अँड लॉन्स',
+          en: "Muktai Imperial Banquets and Lawns",
+          mr: 'मुक्ताई इम्पिरियल बँक्वेट्स अँड लॉन्स',
         },
         venueAddressDisplay: {
           en: 'ISKON Temple Rd, Malgunde Nagar, Baramati, Maharashtra.',
           mr: 'इस्कॉन मंदिर रोड, मालगुंडे नगर, बारामती, महाराष्ट्र.',
         },
-        calendarStart: '20261229T173000',
+        calendarStart: '20261229T163000',
         calendarEnd: '20261229T200000',
-        venueName: "Muktai's Imperial Banquets and Lawns",
+        venueName: "Muktai Imperial Banquets and Lawns",
         venueAddress: 'ISKON Temple Rd, Malgunde Nagar, Baramati, Maharashtra',
         mapsUrl: 'https://maps.app.goo.gl/xpuEE4YyJpTBmBY58',
       },
@@ -246,8 +246,8 @@ export const WEDDING_DATA = {
         date: { en: 'Tuesday, 29 December 2026', mr: 'मंगळवार, २९ डिसेंबर २०२६' },
         time: { en: '8:00 PM', mr: 'रात्री ८:०० वाजता' },
         venueNameDisplay: {
-          en: "Muktai's Imperial Banquets and Lawns",
-          mr: 'मुक्ताईज इम्पिरियल बँक्वेट्स अँड लॉन्स',
+          en: "Muktai Imperial Banquets and Lawns",
+          mr: 'मुक्ताई इम्पिरियल बँक्वेट्स अँड लॉन्स',
         },
         venueAddressDisplay: {
           en: 'ISKON Temple Rd, Malgunde Nagar, Baramati, Maharashtra.',
@@ -255,7 +255,7 @@ export const WEDDING_DATA = {
         },
         calendarStart: '20261229T200000',
         calendarEnd: '20261229T233000',
-        venueName: "Muktai's Imperial Banquets and Lawns",
+        venueName: "Muktai Imperial Banquets and Lawns",
         venueAddress: 'ISKON Temple Rd, Malgunde Nagar, Baramati, Maharashtra',
         mapsUrl: 'https://maps.app.goo.gl/xpuEE4YyJpTBmBY58',
       },
@@ -266,8 +266,8 @@ export const WEDDING_DATA = {
         date: { en: 'Wednesday, 30 December 2026', mr: 'बुधवार, ३० डिसेंबर २०२६' },
         time: { en: '3:30 PM', mr: 'दुपारी ३:३० वाजता' },
         venueNameDisplay: {
-          en: "Muktai's Imperial Banquets and Lawns",
-          mr: 'मुक्ताईज इम्पिरियल बँक्वेट्स अँड लॉन्स',
+          en: "Muktai Imperial Banquets and Lawns",
+          mr: 'मुक्ताई इम्पिरियल बँक्वेट्स अँड लॉन्स',
         },
         venueAddressDisplay: {
           en: 'ISKON Temple Rd, Malgunde Nagar, Baramati, Maharashtra.',
@@ -275,7 +275,7 @@ export const WEDDING_DATA = {
         },
         calendarStart: '20261230T153000',
         calendarEnd: '20261230T193000',
-        venueName: "Muktai's Imperial Banquets and Lawns",
+        venueName: "Muktai Imperial Banquets and Lawns",
         venueAddress: 'ISKON Temple Rd, Malgunde Nagar, Baramati, Maharashtra',
         mapsUrl: 'https://maps.app.goo.gl/JJqFVUFVEQp4fSFN9?g_st=ac',
       },
@@ -288,8 +288,8 @@ export const WEDDING_DATA = {
       mr: 'विवाह स्थळ',
     },
     name: {
-      en: "Muktai's Imperial Banquets and Lawns",
-      mr: 'मुक्ताईज इम्पिरियल बँक्वेट्स अँड लॉन्स',
+      en: "Muktai Imperial Banquets and Lawns",
+      mr: 'मुक्ताई इम्पिरियल बँक्वेट्स अँड लॉन्स',
     },
     addressLine1: {
       en: 'ISKON Temple Rd, Malgunde Nagar,',
