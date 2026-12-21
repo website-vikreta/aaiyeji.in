@@ -7,12 +7,13 @@ import { isValidWhatsAppNumber, normalizePhone } from "@/lib/validation";
 export const runtime = "nodejs";
 
 // Server-only (no NEXT_PUBLIC_), so the private key never reaches the browser.
-const SERVICE_ID = process.env.EMAILJS_SERVICE_ID ?? "";
-const TEMPLATE_ID = process.env.EMAILJS_CAREERS_TEMPLATE_ID || process.env.EMAILJS_TEMPLATE_ID || "";
+// Dedicated EmailJS service, template, and inbox for careers (mirrors websitevikreta-fork).
+const SERVICE_ID = process.env.EMAILJS_CAREERS_SERVICE_ID ?? "";
+const TEMPLATE_ID = process.env.EMAILJS_CAREERS_TEMPLATE_ID ?? "";
 const PUBLIC_KEY = process.env.EMAILJS_PUBLIC_KEY ?? "";
 const PRIVATE_KEY = process.env.EMAILJS_PRIVATE_KEY ?? "";
-// Applications can go to their own inbox (CAREERS_TO_EMAIL); unset = same inbox as enquiries.
-const TO_EMAIL = (process.env.CAREERS_TO_EMAIL || process.env.ENQUIRY_TO_EMAIL || "").trim();
+const TO_EMAIL = (process.env.CAREERS_TO_EMAIL ?? "").trim();
+const CC_EMAIL = (process.env.CAREERS_CC_EMAIL ?? "").trim();
 // Optional: copy every application to a Google Sheet through a Make.com webhook. Empty URL = off.
 const SHEET_WEBHOOK_URL = (process.env.MAKE_CAREERS_WEBHOOK_URL ?? "").trim();
 const SHEET_WEBHOOK_KEY = (process.env.MAKE_CAREERS_API_KEY ?? "").trim();
@@ -51,8 +52,8 @@ async function sendToSheet(row: Record<string, string>) {
 /**
  * POST /api/careers (multipart): role, name, email, phone, notes, resume (PDF).
  * Checks every field again, stores the PDF in Netlify Blobs, then emails the application
- * with a download link through the same EmailJS template as the enquiry form
- * (its "To Email" must be {{to_email}}).
+ * with a download link through its own dedicated EmailJS template and inbox
+ * (To Email: {{to_email}}, Reply To: {{reply_to}}, optional Cc: {{cc_email}}).
  */
 export async function POST(req: Request) {
   let form: FormData;
@@ -68,7 +69,7 @@ export async function POST(req: Request) {
   };
 
   if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY || !PRIVATE_KEY || !TO_EMAIL) {
-    console.error("[careers] EmailJS / CAREERS_TO_EMAIL / ENQUIRY_TO_EMAIL env is not configured");
+    console.error("[careers] EMAILJS_CAREERS_* / EmailJS / CAREERS_TO_EMAIL env is not configured");
     return bad(503, "Applications are unavailable right now");
   }
 
@@ -94,34 +95,18 @@ export async function POST(req: Request) {
   if (new TextDecoder().decode(data.slice(0, 5)) !== "%PDF-") return bad(400, pdfError);
 
   const fileName = resume.name.replace(/[^\w.\- ]+/g, "").slice(0, 120) || "resume.pdf";
+  const origin = requestOrigin(req);
   let resumeId: string;
   let resumeUrl: string;
   try {
     resumeId = await saveResume(data, fileName);
-    resumeUrl = `${requestOrigin(req)}/api/careers/resume/${resumeId}`;
+    resumeUrl = `${origin}/api/careers/resume/${resumeId}`;
   } catch (err) {
     console.error("[careers] resume upload failed:", err);
     return bad(502, "Could not upload your resume");
   }
 
   const digits = normalizePhone(phone);
-  // Shared enquiry EmailJS template only displays `notes`, so keep email + resume link visible there too.
-  const sharedNotes = [
-    `Email: ${email}`,
-    `Resume (${fileName}): ${resumeUrl}`,
-    notes ? `Notes: ${notes}` : null,
-  ]
-    .filter(Boolean)
-    .join(" | ");
-  const message = [
-    `New application: ${role.title}`,
-    "",
-    `Name: ${name}`,
-    `Email: ${email}`,
-    `Phone: ${phone || "Not given"}`,
-    `Resume (PDF): ${resumeUrl}`,
-    `Notes: ${notes || "None"}`,
-  ].join("\n");
 
   try {
     const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
@@ -134,23 +119,20 @@ export async function POST(req: Request) {
         accessToken: PRIVATE_KEY,
         template_params: {
           to_email: TO_EMAIL,
+          ...(CC_EMAIL ? { cc_email: CC_EMAIL } : {}),
           to_name: "Aaiyeji",
-          name,
-          email,
           reply_to: email,
-          mobile: phone || "Not given",
-          whatsapp: phone || "Not given",
+          candidate_name: name,
+          candidate_email: email,
+          candidate_phone: phone || "Not provided",
           // wa.me needs a country code; assume India for bare 10-digit numbers.
           wa_number: digits ? (digits.length === 10 ? `91${digits}` : digits) : "",
-          occasion: `Job application: ${role.title}`,
-          event_date: "Not applicable",
-          package: "Careers",
-          service: role.title,
-          notes: sharedNotes,
-          applicant_notes: notes || "None",
-          resume: resumeUrl,
+          job_title: role.title,
+          job_type: role.type,
+          job_url: `${origin}/careers/${role.slug}`,
+          resume_url: resumeUrl,
           resume_name: fileName,
-          message,
+          notes: notes || "Not provided",
         },
       }),
     });
