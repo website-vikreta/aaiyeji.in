@@ -9,9 +9,12 @@ import {
   CalendarHeart,
   Check,
   CheckCheck,
+  Film,
   Languages,
+  MailOpen,
   MapPin,
   Navigation,
+  Play,
   UsersRound,
 } from "lucide-react";
 import { Phone, WhatsAppIcon } from "@/components/site/ui";
@@ -37,9 +40,21 @@ interface ShowcaseItem {
 /** Smooth alternating vertical feature cards for /features (keeps homepage bento untouched). */
 export function FeaturesVertical() {
   const root = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [lang, setLang] = useState<"en" | "mr">("en");
   const [shot, setShot] = useState(0);
+  const [videoPlaying, setVideoPlaying] = useState(false);
   const pv = linkPreviews[shot];
+
+  function startVideo() {
+    setVideoPlaying(true);
+    const v = videoRef.current;
+    if (!v) return;
+    if (!v.getAttribute("src")) {
+      v.src = "/site/features/invite-video.mp4";
+    }
+    void v.play().catch(() => {});
+  }
 
   useEffect(() => {
     const t = setTimeout(() => setShot((n) => (n + 1) % linkPreviews.length), 4500);
@@ -223,9 +238,76 @@ export function FeaturesVertical() {
         </div>
       ),
     },
+    {
+      id: "video",
+      title: "An invitation video, ready to share",
+      body: "A vertical video reel crafted in the same theme as your website, sized for WhatsApp Status, Instagram and family groups. Included with both Signature and Royal.",
+      ctaLabel: "Live demo: Jitesh & Khushbu",
+      ctaHref: demoHref({ slug: "khushbu-jitesh", href: "/to-khushbu-jitesh-wedding/" }),
+      backdrop: "bg-[radial-gradient(circle_at_25%_25%,#f4e4e1,transparent_60%),linear-gradient(135deg,#fbf5ee,#efe2d2)]",
+      visual: (
+        <div className="relative flex h-[26rem] items-center justify-center px-5 py-6 sm:h-[27rem]">
+          <div className="f-vphone w-[10.75rem] sm:w-[11.25rem]">
+            <Phone bg="#fdf6ec" light={false}>
+              <div className="relative h-full w-full">
+                <video
+                  ref={videoRef}
+                  poster="/site/features/invite-video-poster.webp"
+                  preload="none"
+                  playsInline
+                  muted
+                  loop
+                  controls={videoPlaying}
+                  aria-label="Jitesh & Khushbu wedding invitation video preview"
+                  className="h-full w-full object-cover"
+                />
+                {!videoPlaying && (
+                  <button
+                    type="button"
+                    onClick={startVideo}
+                    aria-label="Play invitation video preview"
+                    className="group absolute inset-0 flex items-center justify-center bg-ink/5 transition-colors hover:bg-ink/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+                  >
+                    <span className="mt-10 grid size-12 place-items-center rounded-full bg-white/95 text-coral shadow-[0_12px_30px_-8px_rgb(27_20_36/0.45)] transition-transform duration-200 group-hover:scale-105">
+                      <Play className="ml-0.5 size-5 fill-current" aria-hidden="true" />
+                    </span>
+                  </button>
+                )}
+              </div>
+            </Phone>
+          </div>
+          <div className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-line/60 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink shadow-[0_18px_40px_-14px_rgb(27_20_36/0.25)] sm:bottom-5 sm:left-auto sm:right-6 sm:translate-x-0">
+            9:16 vertical · WhatsApp &amp; Reels
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "card",
+      title: "A matching invitation card",
+      body: "A clean, high-resolution invitation card styled to match your website — ready to save on your phone, send on WhatsApp or print for elders. Included with both Signature and Royal.",
+      ctaLabel: "Live demo: Chintan & Aishwarya",
+      ctaHref: demoHref({ slug: "chintan-aishwarya" }),
+      backdrop: "bg-[radial-gradient(circle_at_75%_25%,#e9ddf0,transparent_60%),linear-gradient(135deg,#f8f4fb,#efe7dd)]",
+      visual: (
+        <div className="flex h-[22rem] items-center justify-center p-6 sm:h-[26rem] sm:p-10">
+          <div className="w-full max-w-[23rem] overflow-hidden rounded-2xl border border-line/70 bg-white p-1.5 shadow-[0_28px_56px_-22px_rgb(27_20_36/0.35)]">
+            {/* eslint-disable-next-line @next/next/no-img-element -- static pre-sized WebP card */}
+            <img
+              src="/to-chintan-aishwarya-wedding/img/card.webp"
+              alt="Chintan & Aishwarya matching wedding invitation card"
+              width={1200}
+              height={900}
+              loading="lazy"
+              className="aspect-[4/3] h-auto w-full rounded-xl object-cover"
+            />
+          </div>
+        </div>
+      ),
+    },
   ];
 
-  const icons = [CalendarHeart, UsersRound, Languages, WhatsAppIcon] as const;
+  const icons = [CalendarHeart, UsersRound, Languages, WhatsAppIcon, Film, MailOpen] as const;
 
   return (
     <section ref={root} id="features" className="mx-auto max-w-6xl px-5 pb-16 pt-8 sm:pb-24 sm:pt-12">
