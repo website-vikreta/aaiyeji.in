@@ -90,56 +90,48 @@ export function FeaturesVertical() {
 
   const items: ShowcaseItem[] = [
     {
-      id: "functions",
-      title: "Every function, one link",
-      body: "Haldi, mehendi, sangeet, wedding and reception, each with its own time, dress note and venue. Guests tap Directions and Google Maps takes them straight to the gate.",
-      ctaLabel: "Live demo: Ragi & Saurabh",
-      ctaHref: demoHref({ slug: "ragi-saurabh", href: "/preview/to-ragi-saurabh-wedding" }),
-      backdrop: "bg-[radial-gradient(circle_at_25%_20%,#f4e4e1,transparent_60%),linear-gradient(135deg,#faf5ef,#efe2d2)]",
+      id: "whatsapp",
+      title: "Your cover, in every chat",
+      body: "Share the link and it opens as a proper card with your photo, your names and your date — not a bare blue link or a heavy PDF in the family WhatsApp group.",
+      ctaLabel: `See ${pv.couple}'s invite`,
+      ctaHref: pv.href,
+      backdrop: "bg-[radial-gradient(circle_at_75%_25%,#f4e4e1,transparent_60%),linear-gradient(135deg,#faf5ef,#efe7dd)]",
       visual: (
-        <div className="relative flex h-[22rem] items-end justify-center pt-6 sm:h-[25rem]">
-          <div className="f-vphone w-[12rem] translate-y-6 sm:w-[13.5rem]">
-            <Phone bg="#f4ede0" light={false}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- static pre-sized screenshot */}
-              <img src="/site/features/events.webp" alt="Ragi & Saurabh ceremony schedule demo" loading="lazy" className="h-full w-full object-cover object-top" />
-            </Phone>
-          </div>
-          <div className="absolute bottom-6 left-4 z-10 flex w-56 gap-3 rounded-2xl border border-line/60 bg-white p-3.5 text-ink shadow-[0_24px_48px_-16px_rgb(27_20_36/0.28)] sm:left-8">
-            <div className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#e4ead9]">
-              <MapPin className="size-5 text-coral" aria-hidden="true" />
-            </div>
-            <div className="min-w-0 text-left">
-              <p className="text-sm font-semibold">Mehndi</p>
-              <p className="text-xs text-ink-soft">Fri 15 Jan · 4:00 pm</p>
-              <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-coral">
-                <Navigation className="size-3" aria-hidden="true" /> Directions
+        <div className="flex h-[24rem] items-center justify-center p-5 sm:h-[25rem] sm:p-7">
+          <div className="w-full max-w-[21rem] rounded-[1.5rem] border border-line/60 bg-[#efe7dd] p-3 text-ink shadow-[0_24px_50px_-20px_rgb(27_20_36/0.35)] sm:p-4">
+            <p className="w-fit rounded-xl rounded-tl-sm bg-white px-3 py-1.5 text-[13px] shadow-sm">Is the wedding date fixed? 👀</p>
+            <div
+              key={pv.couple}
+              className="ml-auto mt-2.5 w-[88%] animate-[fadeUp_0.6s_cubic-bezier(0.22,1,0.36,1)] rounded-xl rounded-tr-sm bg-[#d9fdd3] p-1.5 shadow-sm motion-reduce:animate-none"
+            >
+              <div className="overflow-hidden rounded-lg bg-[#f6fbf4]">
+                {/* eslint-disable-next-line @next/next/no-img-element -- the invite's real Open Graph cover */}
+                <img src={pv.cover} alt={`${pv.couple}'s WhatsApp link preview`} width={1200} height={630} loading="lazy" className="aspect-[1200/630] w-full object-cover" />
+                <div className="px-3 py-2">
+                  <p className="line-clamp-2 min-h-[2.25rem] text-[13px] font-semibold leading-snug">{pv.title}</p>
+                  <p className="mt-0.5 line-clamp-2 min-h-[2rem] text-xs text-ink-soft">{pv.description}</p>
+                  <p className="mt-1 text-[11px] text-ink-soft/80">aaiyeji.in</p>
+                </div>
+              </div>
+              <p className="truncate px-1.5 pb-0.5 pt-1.5 text-[13px] text-[#016694] underline">{pv.path}</p>
+              <p className="flex items-center justify-end gap-1 px-1 text-[10px] text-ink-soft">
+                12:45 <CheckCheck className="size-3.5 text-[#53bdeb]" aria-hidden="true" />
               </p>
             </div>
-          </div>
-        </div>
-      ),
-    },
-    {
-      id: "rsvp",
-      title: "RSVPs without the phone calls",
-      body: "Guests reply with a headcount right inside the invite, so you know who is coming before finalising the caterer or hotel rooms. Royal adds a live dashboard and guest export.",
-      ctaLabel: "Live demo: Midnight Mosaic",
-      ctaHref: demoHref({ slug: "ananya-kabir" }),
-      backdrop: "bg-[radial-gradient(circle_at_75%_20%,#f6e6d0,transparent_60%),linear-gradient(135deg,#f8efe6,#f4e4e1)]",
-      visual: (
-        <div className="relative flex h-[22rem] items-end justify-center pt-6 sm:h-[25rem]">
-          <div className="f-vphone w-[12rem] translate-y-6 sm:w-[13.5rem]">
-            <Phone bg="#0f1b33" light>
-              {/* eslint-disable-next-line @next/next/no-img-element -- static pre-sized screenshot */}
-              <img src="/site/features/rsvp.webp" alt="Midnight Mosaic RSVP screen demo" loading="lazy" className="h-full w-full object-cover object-top" />
-            </Phone>
-          </div>
-          <div className="absolute bottom-6 right-4 z-10 w-52 rounded-2xl border border-line/60 bg-white p-4 text-left text-ink shadow-[0_24px_48px_-16px_rgb(27_20_36/0.28)] sm:right-8">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-soft">New RSVP</p>
-            <p className="mt-1 font-display text-lg font-semibold">Chatterjee family</p>
-            <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-leaf">
-              <Check className="size-3.5" aria-hidden="true" /> Attending · 3 guests
-            </p>
+            <div className="mt-1 flex justify-center">
+              {linkPreviews.map((l, j) => (
+                <button
+                  key={l.couple}
+                  type="button"
+                  aria-label={`Show ${l.couple}'s preview`}
+                  aria-pressed={j === shot}
+                  onClick={() => setShot(j)}
+                  className="grid h-8 min-w-6 place-items-center px-2"
+                >
+                  <span className={`block h-1.5 rounded-full transition-all duration-300 ${j === shot ? "w-5 bg-coral" : "w-1.5 bg-ink/25"}`} />
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       ),
@@ -187,53 +179,6 @@ export function FeaturesVertical() {
                 {l.label}
               </button>
             ))}
-          </div>
-        </div>
-      ),
-    },
-    {
-      id: "whatsapp",
-      title: "Your cover, in every chat",
-      body: "Share the link and it opens as a proper card with your photo, your names and your date — not a bare blue link or a heavy PDF in the family WhatsApp group.",
-      ctaLabel: `See ${pv.couple}'s invite`,
-      ctaHref: pv.href,
-      backdrop: "bg-[radial-gradient(circle_at_75%_25%,#f4e4e1,transparent_60%),linear-gradient(135deg,#faf5ef,#efe7dd)]",
-      visual: (
-        <div className="flex h-[24rem] items-center justify-center p-5 sm:h-[25rem] sm:p-7">
-          <div className="w-full max-w-[21rem] rounded-[1.5rem] border border-line/60 bg-[#efe7dd] p-3 text-ink shadow-[0_24px_50px_-20px_rgb(27_20_36/0.35)] sm:p-4">
-            <p className="w-fit rounded-xl rounded-tl-sm bg-white px-3 py-1.5 text-[13px] shadow-sm">Is the wedding date fixed? 👀</p>
-            <div
-              key={pv.couple}
-              className="ml-auto mt-2.5 w-[88%] animate-[fadeUp_0.6s_cubic-bezier(0.22,1,0.36,1)] rounded-xl rounded-tr-sm bg-[#d9fdd3] p-1.5 shadow-sm motion-reduce:animate-none"
-            >
-              <div className="overflow-hidden rounded-lg bg-[#f6fbf4]">
-                {/* eslint-disable-next-line @next/next/no-img-element -- the invite's real Open Graph cover */}
-                <img src={pv.cover} alt={`${pv.couple}'s WhatsApp link preview`} width={1200} height={630} loading="lazy" className="aspect-[1200/630] w-full object-cover" />
-                <div className="px-3 py-2">
-                  <p className="line-clamp-2 min-h-[2.25rem] text-[13px] font-semibold leading-snug">{pv.title}</p>
-                  <p className="mt-0.5 line-clamp-2 min-h-[2rem] text-xs text-ink-soft">{pv.description}</p>
-                  <p className="mt-1 text-[11px] text-ink-soft/80">aaiyeji.in</p>
-                </div>
-              </div>
-              <p className="truncate px-1.5 pb-0.5 pt-1.5 text-[13px] text-[#016694] underline">{pv.path}</p>
-              <p className="flex items-center justify-end gap-1 px-1 text-[10px] text-ink-soft">
-                12:45 <CheckCheck className="size-3.5 text-[#53bdeb]" aria-hidden="true" />
-              </p>
-            </div>
-            <div className="mt-1 flex justify-center">
-              {linkPreviews.map((l, j) => (
-                <button
-                  key={l.couple}
-                  type="button"
-                  aria-label={`Show ${l.couple}'s preview`}
-                  aria-pressed={j === shot}
-                  onClick={() => setShot(j)}
-                  className="grid h-8 min-w-6 place-items-center px-2"
-                >
-                  <span className={`block h-1.5 rounded-full transition-all duration-300 ${j === shot ? "w-5 bg-coral" : "w-1.5 bg-ink/25"}`} />
-                </button>
-              ))}
-            </div>
           </div>
         </div>
       ),
@@ -305,9 +250,64 @@ export function FeaturesVertical() {
         </div>
       ),
     },
+    {
+      id: "functions",
+      title: "Every function, one link",
+      body: "Haldi, mehendi, sangeet, wedding and reception, each with its own time, dress note and venue. Guests tap Directions and Google Maps takes them straight to the gate.",
+      ctaLabel: "Live demo: Ragi & Saurabh",
+      ctaHref: demoHref({ slug: "ragi-saurabh", href: "/preview/to-ragi-saurabh-wedding" }),
+      backdrop: "bg-[radial-gradient(circle_at_25%_20%,#f4e4e1,transparent_60%),linear-gradient(135deg,#faf5ef,#efe2d2)]",
+      visual: (
+        <div className="relative flex h-[22rem] items-end justify-center pt-6 sm:h-[25rem]">
+          <div className="f-vphone w-[12rem] translate-y-6 sm:w-[13.5rem]">
+            <Phone bg="#f4ede0" light={false}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- static pre-sized screenshot */}
+              <img src="/site/features/events.webp" alt="Ragi & Saurabh ceremony schedule demo" loading="lazy" className="h-full w-full object-cover object-top" />
+            </Phone>
+          </div>
+          <div className="absolute bottom-6 left-4 z-10 flex w-56 gap-3 rounded-2xl border border-line/60 bg-white p-3.5 text-ink shadow-[0_24px_48px_-16px_rgb(27_20_36/0.28)] sm:left-8">
+            <div className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#e4ead9]">
+              <MapPin className="size-5 text-coral" aria-hidden="true" />
+            </div>
+            <div className="min-w-0 text-left">
+              <p className="text-sm font-semibold">Mehndi</p>
+              <p className="text-xs text-ink-soft">Fri 15 Jan · 4:00 pm</p>
+              <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-coral">
+                <Navigation className="size-3" aria-hidden="true" /> Directions
+              </p>
+            </div>
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "rsvp",
+      title: "RSVPs without the phone calls",
+      body: "Guests reply with a headcount right inside the invite, so you know who is coming before finalising the caterer or hotel rooms. Royal adds a live dashboard and guest export.",
+      ctaLabel: "Live demo: Midnight Mosaic",
+      ctaHref: demoHref({ slug: "ananya-kabir" }),
+      backdrop: "bg-[radial-gradient(circle_at_75%_20%,#f6e6d0,transparent_60%),linear-gradient(135deg,#f8efe6,#f4e4e1)]",
+      visual: (
+        <div className="relative flex h-[22rem] items-end justify-center pt-6 sm:h-[25rem]">
+          <div className="f-vphone w-[12rem] translate-y-6 sm:w-[13.5rem]">
+            <Phone bg="#0f1b33" light>
+              {/* eslint-disable-next-line @next/next/no-img-element -- static pre-sized screenshot */}
+              <img src="/site/features/rsvp.webp" alt="Midnight Mosaic RSVP screen demo" loading="lazy" className="h-full w-full object-cover object-top" />
+            </Phone>
+          </div>
+          <div className="absolute bottom-6 right-4 z-10 w-52 rounded-2xl border border-line/60 bg-white p-4 text-left text-ink shadow-[0_24px_48px_-16px_rgb(27_20_36/0.28)] sm:right-8">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-soft">New RSVP</p>
+            <p className="mt-1 font-display text-lg font-semibold">Chatterjee family</p>
+            <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-leaf">
+              <Check className="size-3.5" aria-hidden="true" /> Attending · 3 guests
+            </p>
+          </div>
+        </div>
+      ),
+    },
   ];
 
-  const icons = [CalendarHeart, UsersRound, Languages, WhatsAppIcon, Film, MailOpen] as const;
+  const icons = [WhatsAppIcon, Languages, Film, MailOpen, CalendarHeart, UsersRound] as const;
 
   return (
     <section ref={root} id="features" className="mx-auto max-w-6xl px-5 pb-16 pt-8 sm:pb-24 sm:pt-12">
