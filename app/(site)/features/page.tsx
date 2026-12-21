@@ -14,7 +14,7 @@ import { pageMetadata, graph, webPageNode, serviceNode, faqNode, breadcrumbNode 
 const path = "/features";
 const title = "Digital Wedding Invite Features | Maps, RSVP, Regional Languages & Music";
 const description =
-  "Explore Aaiyeji invitation website features: multi-function schedules, Google Maps directions, guest-count RSVP, English + regional language toggle, music on tap and rich WhatsApp previews.";
+  "Explore Aaiyeji invitation website features: multi-function schedules, Google Maps directions, guest-count RSVP, English + regional language toggle, music on tap, WhatsApp previews, plus a matching invitation video and card.";
 
 export const metadata = pageMetadata({
   title,
@@ -25,11 +25,12 @@ export const metadata = pageMetadata({
     "wedding invitation with RSVP and Google Maps",
     "bilingual Indian wedding website",
     "WhatsApp wedding invite link preview",
+    "wedding invitation video and card",
   ],
   absoluteTitle: true,
 });
 
-const faqs = getFaqs(["functions", "rsvp", "languages", "music", "family-links", "how-guests-open"]);
+const faqs = getFaqs(["functions", "rsvp", "languages", "music", "invitation-video", "invitation-card", "family-links", "how-guests-open"]);
 
 const crumbs: [string, string][] = [
   ["Home", "/"],
@@ -65,7 +66,7 @@ export default function FeaturesPage() {
             </Container>
           </section>
           <FeaturesVertical />
-          <PageEnd faqs={{ items: faqs, title: "Feature questions, answered.", description: "Languages, RSVP tracking, maps and music." }} />
+          <PageEnd faqs={{ items: faqs, title: "Feature questions, answered.", description: "Languages, RSVP tracking, maps, music, video and card." }} />
         </main>
         <Footer base="/" />
         <EnquiryDialog />

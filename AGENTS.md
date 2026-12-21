@@ -17,4 +17,10 @@ Read by every AI agent and tool working in this repo (Claude Code, Codex, Cursor
 
 ## Real weddings & `/demo`
 
-Whenever a real client wedding invite is ready (and approved for showcase by the user/couple), list it at the **top** of `demos` in `lib/demos.ts` (`kind: "client"`, above all `kind: "demo"` entries) with its WebP screenshots in `public/site/demos/`. That automatically puts it at the top of `/demo`, homepage `#designs`, and `heroDemos`. Follow `.ai/standards/designs.md` (and `.claude/rules/designs.md`).
+Whenever a real client wedding invite is ready (and approved for showcase by the user/couple), append it at the **end of the client entries** in `lib/demos.ts` (`kind: "client"`, right after the last existing client wedding, before the `kind: "demo"` entries). Keep **Jitesh & Khushbu (`khushbu-jitesh`) first** so it stays the opening card in `heroDemos`, homepage `#designs` (`Find your perfect invite`), and `/demo`. Follow `.ai/standards/designs.md` (and `.claude/rules/designs.md`).
+
+## No em dashes in copy (all agents and tools)
+
+Never use em dashes (`—`) in user-facing copy, page metadata (titles, descriptions), headings, FAQs, or card text. For better readability and SEO, use natural punctuation instead: a comma, period, colon, middle dot (`·`), or pipe (`|`).
+
+- Tool-specific notes: `.claude/rules/copy.md` (Claude Code).
