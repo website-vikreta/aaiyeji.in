@@ -12,6 +12,8 @@ const TEMPLATE_ID = process.env.EMAILJS_CAREERS_TEMPLATE_ID || process.env.EMAIL
 const PUBLIC_KEY = process.env.EMAILJS_PUBLIC_KEY ?? "";
 const PRIVATE_KEY = process.env.EMAILJS_PRIVATE_KEY ?? "";
 const TO_EMAIL = (process.env.ENQUIRY_TO_EMAIL ?? "").trim();
+// Copy of every application to the hiring contact. The EmailJS template's "Cc" field must be {{cc_email}}.
+const CC_EMAIL = "pritimondal2414@gmail.com";
 
 const bad = (status: number, error: string) => NextResponse.json({ success: false, error }, { status });
 const pdfError = "Please attach your resume as a PDF.";
@@ -114,6 +116,7 @@ export async function POST(req: Request) {
         accessToken: PRIVATE_KEY,
         template_params: {
           to_email: TO_EMAIL,
+          cc_email: CC_EMAIL,
           to_name: "Aaiyeji",
           name,
           email,
