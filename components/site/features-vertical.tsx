@@ -8,7 +8,9 @@ import {
   ArrowUpRight,
   Check,
   CheckCheck,
+  Lock,
   MapPin,
+  MoreVertical,
   Navigation,
   Play,
   Volume2,
@@ -34,47 +36,59 @@ interface ShowcaseItem {
   visual: React.ReactNode;
 }
 
-/** Smooth alternating vertical feature cards for /features (keeps homepage bento untouched). */
-export function FeaturesVertical() {
-  const root = useRef<HTMLElement>(null);
+/** Auto-plays a muted video inside a Phone mockup when scrolled into view, resets sound off on leave/reload. */
+function PhoneVideoPreview({
+  src,
+  poster,
+  label,
+  bg,
+  browserUrl,
+  clickHref,
+  overlay,
+}: {
+  src: string;
+  poster: string;
+  label: string;
+  bg: string;
+  browserUrl?: string;
+  clickHref?: string;
+  overlay: React.ReactNode;
+}) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const videoCardRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   const userPausedRef = useRef(false);
-  const [lang, setLang] = useState<"en" | "hi">("en");
-  const [shot, setShot] = useState(0);
-  const [videoPlaying, setVideoPlaying] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
-  const pv = linkPreviews[shot];
 
-  function ensureVideoSrc(v: HTMLVideoElement) {
-    if (!v.getAttribute("src")) v.src = "/site/features/invite-video.mp4";
-  }
+  const ensureSrc = (v: HTMLVideoElement) => {
+    if (!v.getAttribute("src")) v.src = src;
+  };
 
-  function startVideo(fromUser = false) {
+  const start = (fromUser = false) => {
     const v = videoRef.current;
     if (!v) return;
     if (fromUser) userPausedRef.current = false;
-    ensureVideoSrc(v);
+    ensureSrc(v);
     if (fromUser) v.muted = !soundOn;
     void v
       .play()
-      .then(() => setVideoPlaying(true))
-      .catch(() => setVideoPlaying(false));
-  }
+      .then(() => setPlaying(true))
+      .catch(() => setPlaying(false));
+  };
 
-  function toggleVideoPlayback() {
+  const togglePlayback = () => {
     const v = videoRef.current;
     if (!v) return;
     if (v.paused) {
-      startVideo(true);
+      start(true);
     } else {
       userPausedRef.current = true;
       v.pause();
-      setVideoPlaying(false);
+      setPlaying(false);
     }
-  }
+  };
 
-  function toggleSound(e: React.MouseEvent) {
+  const toggleSound = (e: React.MouseEvent) => {
     e.stopPropagation();
     const v = videoRef.current;
     if (!v) return;
@@ -83,15 +97,14 @@ export function FeaturesVertical() {
     v.muted = !next;
     if (next) {
       userPausedRef.current = false;
-      ensureVideoSrc(v);
+      ensureSrc(v);
       void v
         .play()
-        .then(() => setVideoPlaying(true))
-        .catch(() => setVideoPlaying(false));
+        .then(() => setPlaying(true))
+        .catch(() => setPlaying(false));
     }
-  }
+  };
 
-  // Auto-play muted when the video section enters view; pause and mute on scroll out, tab switch, leave or reload.
   useEffect(() => {
     const stopAll = (resetPause = false) => {
       const v = videoRef.current;
@@ -100,11 +113,11 @@ export function FeaturesVertical() {
         v.pause();
       }
       setSoundOn(false);
-      setVideoPlaying(false);
+      setPlaying(false);
       if (resetPause) userPausedRef.current = false;
     };
 
-    const el = videoCardRef.current;
+    const el = cardRef.current;
     const observer =
       el && typeof IntersectionObserver !== "undefined"
         ? new IntersectionObserver(
@@ -112,13 +125,13 @@ export function FeaturesVertical() {
               if (entry.isIntersecting) {
                 const v = videoRef.current;
                 if (v && !userPausedRef.current) {
-                  ensureVideoSrc(v);
+                  ensureSrc(v);
                   v.muted = true;
                   setSoundOn(false);
                   void v
                     .play()
-                    .then(() => setVideoPlaying(true))
-                    .catch(() => setVideoPlaying(false));
+                    .then(() => setPlaying(true))
+                    .catch(() => setPlaying(false));
                 }
               } else {
                 stopAll(true);
@@ -141,7 +154,88 @@ export function FeaturesVertical() {
       window.removeEventListener("pagehide", onPageHide);
       stopAll(true);
     };
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [src]);
+
+  const videoEl = (
+    <video
+      ref={videoRef}
+      poster={poster}
+      preload="none"
+      playsInline
+      muted={!soundOn}
+      loop
+      onClick={clickHref ? undefined : togglePlayback}
+      aria-label={label}
+      className="h-full w-full cursor-pointer object-cover object-top"
+    />
+  );
+
+  return (
+    <div ref={cardRef} className="relative flex h-[22rem] items-end justify-center pt-6 sm:h-[25rem]">
+      <div className="f-vphone w-[12rem] translate-y-6 sm:w-[13.5rem]">
+        <Phone bg={bg} light={false}>
+          <div className="flex h-full w-full flex-col">
+            {browserUrl && (
+              <div className="flex shrink-0 items-center gap-1 border-b border-black/10 bg-[#f1f3f4] px-2 py-1 text-[8px] text-[#3c4043]">
+                <div className="flex min-w-0 flex-1 items-center gap-1 rounded-full bg-white px-2 py-0.5 shadow-[0_1px_1px_rgb(0_0_0/0.06)]">
+                  <Lock className="size-2 shrink-0 text-[#5f6368]" aria-hidden="true" />
+                  <span className="truncate font-medium">{browserUrl}</span>
+                </div>
+                <span aria-hidden="true" className="grid size-3.5 shrink-0 place-items-center rounded-[3px] border border-[#5f6368] text-[7px] font-bold leading-none text-[#5f6368]">
+                  1
+                </span>
+                <MoreVertical className="size-2.5 shrink-0 text-[#5f6368]" aria-hidden="true" />
+              </div>
+            )}
+            <div className="relative min-h-0 flex-1">
+              {clickHref ? (
+                <a href={clickHref} aria-label={`Open live demos from ${label}`} className="block h-full w-full">
+                  {videoEl}
+                </a>
+              ) : (
+                videoEl
+              )}
+              {!playing && !clickHref && (
+                <button
+                  type="button"
+                  onClick={() => start(true)}
+                  aria-label={`Play ${label}`}
+                  className="group absolute inset-0 z-10 flex items-center justify-center bg-ink/5 pt-[18%] transition-colors hover:bg-ink/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+                >
+                  <span className="grid size-11 place-items-center rounded-full bg-white/95 text-coral shadow-[0_12px_30px_-8px_rgb(27_20_36/0.45)] transition-transform duration-200 group-hover:scale-105">
+                    <Play className="ml-0.5 size-4 fill-current" aria-hidden="true" />
+                  </span>
+                </button>
+              )}
+            </div>
+          </div>
+        </Phone>
+      </div>
+      <button
+        type="button"
+        onClick={toggleSound}
+        aria-label={soundOn ? "Turn video music off" : "Turn video music on"}
+        aria-pressed={soundOn}
+        className={`absolute bottom-3 left-[calc(50%+3.5rem)] z-20 grid size-6 place-items-center rounded-full border shadow-sm backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral sm:bottom-3.5 sm:left-[calc(50%+4.2rem)] ${
+          soundOn
+            ? "border-coral bg-coral text-white"
+            : "border-line/70 bg-white/95 text-ink hover:bg-white"
+        }`}
+      >
+        {soundOn ? <Volume2 className="size-3" aria-hidden="true" /> : <VolumeX className="size-3" aria-hidden="true" />}
+      </button>
+      {overlay}
+    </div>
+  );
+}
+
+/** Smooth alternating vertical feature cards for /features (keeps homepage bento untouched). */
+export function FeaturesVertical() {
+  const root = useRef<HTMLElement>(null);
+  const [lang, setLang] = useState<"en" | "hi">("en");
+  const [shot, setShot] = useState(0);
+  const pv = linkPreviews[shot];
 
   useEffect(() => {
     const t = setTimeout(() => setShot((n) => (n + 1) % linkPreviews.length), 4500);
@@ -278,53 +372,17 @@ export function FeaturesVertical() {
       ctaHref: demoHref({ slug: "vishal-bhakti", href: "/to-vishal-bhakti-wedding/en/" }),
       backdrop: "bg-[radial-gradient(circle_at_25%_25%,#f4e4e1,transparent_60%),linear-gradient(135deg,#fbf5ee,#efe2d2)]",
       visual: (
-        <div ref={videoCardRef} className="relative flex h-[22rem] items-end justify-center pt-6 sm:h-[25rem]">
-          <div className="f-vphone w-[12rem] translate-y-6 sm:w-[13.5rem]">
-            <Phone bg="#f4e4d0" light={false}>
-              <div className="relative h-full w-full">
-                <video
-                  ref={videoRef}
-                  poster="/site/features/invite-video-poster.webp"
-                  preload="none"
-                  playsInline
-                  muted={!soundOn}
-                  loop
-                  onClick={toggleVideoPlayback}
-                  aria-label="Vishal & Bhakti wedding invitation video preview"
-                  className="h-full w-full cursor-pointer object-cover"
-                />
-                {!videoPlaying && (
-                  <button
-                    type="button"
-                    onClick={() => startVideo(true)}
-                    aria-label="Play invitation video preview"
-                    className="group absolute inset-0 z-10 flex items-center justify-center bg-ink/5 pt-[18%] transition-colors hover:bg-ink/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
-                  >
-                    <span className="grid size-11 place-items-center rounded-full bg-white/95 text-coral shadow-[0_12px_30px_-8px_rgb(27_20_36/0.45)] transition-transform duration-200 group-hover:scale-105">
-                      <Play className="ml-0.5 size-4 fill-current" aria-hidden="true" />
-                    </span>
-                  </button>
-                )}
-              </div>
-            </Phone>
-          </div>
-          <button
-            type="button"
-            onClick={toggleSound}
-            aria-label={soundOn ? "Turn video music off" : "Turn video music on"}
-            aria-pressed={soundOn}
-            className={`absolute bottom-3 left-[calc(50%+3.5rem)] z-20 grid size-6 place-items-center rounded-full border shadow-sm backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral sm:bottom-3.5 sm:left-[calc(50%+4.2rem)] ${
-              soundOn
-                ? "border-coral bg-coral text-white"
-                : "border-line/70 bg-white/95 text-ink hover:bg-white"
-            }`}
-          >
-            {soundOn ? <Volume2 className="size-3" aria-hidden="true" /> : <VolumeX className="size-3" aria-hidden="true" />}
-          </button>
-          <div className="absolute bottom-6 left-4 z-10 whitespace-nowrap rounded-full border border-line/60 bg-white px-3 py-1 text-[11px] font-semibold text-ink shadow-[0_18px_40px_-14px_rgb(27_20_36/0.25)] sm:left-8 sm:px-3.5 sm:py-1.5 sm:text-xs">
-            9:16 vertical · WhatsApp &amp; Reels
-          </div>
-        </div>
+        <PhoneVideoPreview
+          src="/site/features/invite-video.mp4"
+          poster="/site/features/invite-video-poster.webp"
+          label="Vishal & Bhakti wedding invitation video preview"
+          bg="#f4e4d0"
+          overlay={
+            <div className="absolute bottom-6 left-4 z-10 whitespace-nowrap rounded-full border border-line/60 bg-white px-3 py-1 text-[11px] font-semibold text-ink shadow-[0_18px_40px_-14px_rgb(27_20_36/0.25)] sm:left-8 sm:px-3.5 sm:py-1.5 sm:text-xs">
+              9:16 vertical · WhatsApp &amp; Reels
+            </div>
+          }
+        />
       ),
     },
     {
@@ -354,30 +412,32 @@ export function FeaturesVertical() {
       id: "functions",
       title: "Every function, one link",
       body: "Haldi, mehendi, sangeet, wedding and reception, each with its own time, dress note and venue. Guests tap Directions and Google Maps takes them straight to the gate.",
-      ctaLabel: "Live demo: Ragi & Saurabh",
-      ctaHref: demoHref({ slug: "ragi-saurabh", href: "/preview/to-ragi-saurabh-wedding" }),
+      ctaLabel: "Live demo: Jitesh & Khushbu",
+      ctaHref: demoHref({ slug: "khushbu-jitesh", href: "/to-khushbu-jitesh-wedding/" }),
       backdrop: "bg-[radial-gradient(circle_at_25%_20%,#f4e4e1,transparent_60%),linear-gradient(135deg,#faf5ef,#efe2d2)]",
       visual: (
-        <div className="relative flex h-[22rem] items-end justify-center pt-6 sm:h-[25rem]">
-          <div className="f-vphone w-[12rem] translate-y-6 sm:w-[13.5rem]">
-            <Phone bg="#f4ede0" light={false}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- static pre-sized screenshot */}
-              <img src="/site/features/events.webp" alt="Ragi & Saurabh ceremony schedule demo" loading="lazy" className="h-full w-full object-cover object-top" />
-            </Phone>
-          </div>
-          <div className="absolute bottom-6 left-4 z-10 flex w-56 gap-3 rounded-2xl border border-line/60 bg-white p-3.5 text-ink shadow-[0_24px_48px_-16px_rgb(27_20_36/0.28)] sm:left-8">
-            <div className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#e4ead9]">
-              <MapPin className="size-5 text-coral" aria-hidden="true" />
+        <PhoneVideoPreview
+          src="/site/features/site-demo-video.mp4"
+          poster="/site/features/site-demo-poster.webp"
+          label="Jitesh & Khushbu wedding website preview"
+          bg="#fdf6ec"
+          browserUrl="aaiyeji.in/to-khushbu-jitesh-wedding"
+          clickHref="/demo"
+          overlay={
+            <div className="absolute bottom-6 left-4 z-10 flex w-56 gap-3 rounded-2xl border border-line/60 bg-white p-3.5 text-ink shadow-[0_24px_48px_-16px_rgb(27_20_36/0.28)] sm:left-8">
+              <div className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#e4ead9]">
+                <MapPin className="size-5 text-coral" aria-hidden="true" />
+              </div>
+              <div className="min-w-0 text-left">
+                <p className="text-sm font-semibold">Mehndi</p>
+                <p className="text-xs text-ink-soft">Fri 15 Jan · 4:00 pm</p>
+                <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-coral">
+                  <Navigation className="size-3" aria-hidden="true" /> Directions
+                </p>
+              </div>
             </div>
-            <div className="min-w-0 text-left">
-              <p className="text-sm font-semibold">Mehndi</p>
-              <p className="text-xs text-ink-soft">Fri 15 Jan · 4:00 pm</p>
-              <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-coral">
-                <Navigation className="size-3" aria-hidden="true" /> Directions
-              </p>
-            </div>
-          </div>
-        </div>
+          }
+        />
       ),
     },
     {
