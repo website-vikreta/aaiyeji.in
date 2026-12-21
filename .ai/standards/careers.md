@@ -56,7 +56,7 @@ Remove the closed role from `careers` in `lib/careers.ts`. Keep `careers` as `[]
 
 ## Exporting applicants (for shortlisting)
 
-Applications arrive by email at the company inbox, which most of the team cannot open. **EmailJS history is the source of truth:** every send keeps its full `template_params` (name, email, phone, notes and the resume link). Resume PDFs live in Netlify Blobs and open publicly at their `https://aaiyeji.in/api/careers/resume/<uuid>` link, so the export never needs Gmail.
+Applications arrive by email at the company inbox (via a dedicated EmailJS template configured with `EMAILJS_CAREERS_SERVICE_ID` and `EMAILJS_CAREERS_TEMPLATE_ID`), which most of the team cannot open. **EmailJS history is the source of truth:** every send keeps its full `template_params` (name, email, phone, notes and the resume link). Resume PDFs live in Netlify Blobs and open publicly at their `https://aaiyeji.in/api/careers/resume/<uuid>` link, so the export never needs Gmail.
 
 1. **Get the JSON:** open `dashboard.emailjs.com/admin/history` → DevTools → **Network** → **Fetch/XHR** → tick **Disable cache** → reload. Open the `history/?user_id=…` request → **Response** → copy it into `~/Downloads/emailjs-history-1.json`. If `is_last_page` is `false`, open the next page in the dashboard and save each page to its own file. Copy the response only, never "Copy as cURL" (it carries the login cookie).
 2. **Run:** `python3 scripts/export-applicants.py ~/Downloads/emailjs-history-*.json --exclude <team emails>`. Pass the team's own emails to `--exclude` and keep them out of the repo.
