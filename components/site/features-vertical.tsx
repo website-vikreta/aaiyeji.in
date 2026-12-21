@@ -9,9 +9,7 @@ import {
   Check,
   CheckCheck,
   Lock,
-  MapPin,
   MoreVertical,
-  Navigation,
   Play,
   Volume2,
   VolumeX,
@@ -52,7 +50,7 @@ function PhoneVideoPreview({
   bg: string;
   browserUrl?: string;
   clickHref?: string;
-  overlay: React.ReactNode;
+  overlay?: React.ReactNode;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -423,20 +421,6 @@ export function FeaturesVertical() {
           bg="#f1f3f4"
           browserUrl="aaiyeji.in/to-khushbu-jitesh-wedding"
           clickHref="/demo"
-          overlay={
-            <div className="absolute bottom-6 left-4 z-10 flex w-56 gap-3 rounded-2xl border border-line/60 bg-white p-3.5 text-ink shadow-[0_24px_48px_-16px_rgb(27_20_36/0.28)] sm:left-8">
-              <div className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#e4ead9]">
-                <MapPin className="size-5 text-coral" aria-hidden="true" />
-              </div>
-              <div className="min-w-0 text-left">
-                <p className="text-sm font-semibold">Mehndi</p>
-                <p className="text-xs text-ink-soft">Fri 15 Jan · 4:00 pm</p>
-                <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-coral">
-                  <Navigation className="size-3" aria-hidden="true" /> Directions
-                </p>
-              </div>
-            </div>
-          }
         />
       ),
     },
