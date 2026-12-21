@@ -26,19 +26,6 @@ export type Demo = {
  */
 export const demos: Demo[] = [
   {
-    slug: "ajinkya-sakshi",
-    name: "Kailash Blessings",
-    couple: "Ajinkya & Sakshi",
-    lang: "Marathi + English",
-    culture: "Marathi",
-    description: "Hand-painted Mahadev and Parvati watercolours on warm ivory stationery: lotus cover, temple hero, scratch-to-reveal date, three celebration plaques and an arched wedding album.",
-    features: ["Watercolor cover", "Scratch-to-reveal date", "Marathi + English", "Calendar export"],
-    bg: "#fdf6ec",
-    light: false,
-    kind: "client",
-    href: "/to-ajinkya-sakshi-wedding/en/",
-  },
-  {
     slug: "khushbu-jitesh",
     name: "Velvet Curtain",
     couple: "Jitesh & Khushbu",
@@ -129,6 +116,19 @@ export const demos: Demo[] = [
     light: false,
     kind: "client",
     href: "/preview/to-ragi-saurabh-wedding",
+  },
+  {
+    slug: "ajinkya-sakshi",
+    name: "Kailash Blessings",
+    couple: "Ajinkya & Sakshi",
+    lang: "Marathi + English",
+    culture: "Marathi",
+    description: "Hand-painted Mahadev and Parvati watercolours on warm ivory stationery: lotus cover, temple hero, scratch-to-reveal date, three celebration plaques and an arched wedding album.",
+    features: ["Watercolor cover", "Scratch-to-reveal date", "Marathi + English", "Calendar export"],
+    bg: "#fdf6ec",
+    light: false,
+    kind: "client",
+    href: "/to-ajinkya-sakshi-wedding/en/",
   },
   {
     slug: "ananya-kabir",
@@ -662,7 +662,7 @@ export const designLabel = (d: Demo) => (d.kind === "client" ? `Like ${d.couple}
 /** Package tier a design is built on ("royal" or "signature"). */
 export const demoTier = (d: Demo): PackageId => d.tier ?? "signature";
 
-/** Handpicked 8 featured invitations (6 real client weddings + Chintan & Aishwarya + Ananya & Kabir) shown in the homepage hero. */
+/** Featured 8 invitations (Jitesh & Khushbu first, then remaining clients + Chintan & Aishwarya) shown in the homepage hero and #designs. */
 export const heroDemos = demos.slice(0, 8);
 
 /** Fictional samples only: footer and "How it works" reel. */
