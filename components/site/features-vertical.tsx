@@ -278,7 +278,7 @@ export function FeaturesVertical() {
       ctaHref: demoHref({ slug: "vishal-bhakti", href: "/to-vishal-bhakti-wedding/en/" }),
       backdrop: "bg-[radial-gradient(circle_at_25%_25%,#f4e4e1,transparent_60%),linear-gradient(135deg,#fbf5ee,#efe2d2)]",
       visual: (
-        <div ref={videoCardRef} className="relative flex h-[31rem] items-center justify-center px-5 py-6 sm:h-[33.5rem]">
+        <div ref={videoCardRef} className="relative flex h-[24rem] items-start justify-center px-5 pt-4 sm:h-[25rem] sm:pt-5">
           <div className="f-vphone w-[13.5rem] sm:w-[14.5rem]">
             <Phone bg="#f4e4d0" light={false}>
               <div className="relative h-full w-full">
@@ -293,25 +293,12 @@ export function FeaturesVertical() {
                   aria-label="Vishal & Bhakti wedding invitation video preview"
                   className="h-full w-full cursor-pointer object-cover"
                 />
-                <button
-                  type="button"
-                  onClick={toggleSound}
-                  aria-label={soundOn ? "Turn video music off" : "Turn video music on"}
-                  aria-pressed={soundOn}
-                  className={`absolute bottom-2.5 right-2.5 z-20 grid size-6 place-items-center rounded-full border shadow-sm backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
-                    soundOn
-                      ? "border-coral bg-coral text-white"
-                      : "border-line/70 bg-white/90 text-ink hover:bg-white"
-                  }`}
-                >
-                  {soundOn ? <Volume2 className="size-3" aria-hidden="true" /> : <VolumeX className="size-3" aria-hidden="true" />}
-                </button>
                 {!videoPlaying && (
                   <button
                     type="button"
                     onClick={() => startVideo(true)}
                     aria-label="Play invitation video preview"
-                    className="group absolute inset-0 z-10 flex items-end justify-center bg-ink/5 pb-[20%] transition-colors hover:bg-ink/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+                    className="group absolute inset-0 z-10 flex items-center justify-center bg-ink/5 pt-[18%] transition-colors hover:bg-ink/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
                   >
                     <span className="grid size-11 place-items-center rounded-full bg-white/95 text-coral shadow-[0_12px_30px_-8px_rgb(27_20_36/0.45)] transition-transform duration-200 group-hover:scale-105">
                       <Play className="ml-0.5 size-4 fill-current" aria-hidden="true" />
@@ -321,7 +308,20 @@ export function FeaturesVertical() {
               </div>
             </Phone>
           </div>
-          <div className="absolute bottom-4 left-4 z-10 whitespace-nowrap rounded-full border border-line/60 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink shadow-[0_18px_40px_-14px_rgb(27_20_36/0.25)] sm:bottom-5 sm:left-6">
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-label={soundOn ? "Turn video music off" : "Turn video music on"}
+            aria-pressed={soundOn}
+            className={`absolute bottom-3 left-[calc(50%+4.1rem)] z-20 grid size-6 place-items-center rounded-full border shadow-sm backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral sm:bottom-3.5 sm:left-[calc(50%+4.6rem)] ${
+              soundOn
+                ? "border-coral bg-coral text-white"
+                : "border-line/70 bg-white/95 text-ink hover:bg-white"
+            }`}
+          >
+            {soundOn ? <Volume2 className="size-3" aria-hidden="true" /> : <VolumeX className="size-3" aria-hidden="true" />}
+          </button>
+          <div className="absolute bottom-4 left-4 z-10 whitespace-nowrap rounded-full border border-line/60 bg-white px-3 py-1 text-[11px] font-semibold text-ink shadow-[0_18px_40px_-14px_rgb(27_20_36/0.25)] sm:bottom-5 sm:left-6 sm:px-3.5 sm:py-1.5 sm:text-xs">
             9:16 vertical · WhatsApp &amp; Reels
           </div>
         </div>
