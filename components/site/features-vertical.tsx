@@ -278,7 +278,7 @@ export function FeaturesVertical() {
       ctaHref: demoHref({ slug: "vishal-bhakti", href: "/to-vishal-bhakti-wedding/en/" }),
       backdrop: "bg-[radial-gradient(circle_at_25%_25%,#f4e4e1,transparent_60%),linear-gradient(135deg,#fbf5ee,#efe2d2)]",
       visual: (
-        <div ref={videoCardRef} className="relative flex h-[24rem] items-start justify-center px-5 pt-4 sm:h-[25rem] sm:pt-5">
+        <div ref={videoCardRef} className="relative flex h-[24rem] items-start justify-center px-5 pt-0 sm:h-[25rem] sm:pt-0">
           <div className="f-vphone w-[13.5rem] sm:w-[14.5rem]">
             <Phone bg="#f4e4d0" light={false}>
               <div className="relative h-full w-full">
