@@ -64,6 +64,7 @@ const singlePageInvites = [
   "khushbu-jitesh-wedding",
   "dhurya-jawal",
   "raghav-dhani-wedding",
+  "sakshi-nikhil-wedding",
 ];
 
 // Netlify serves /public straight from its CDN and can skip Next rewrites that
