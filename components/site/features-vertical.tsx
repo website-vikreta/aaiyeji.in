@@ -335,8 +335,8 @@ export function FeaturesVertical() {
       ctaHref: "/to-dhurya-jawal/",
       backdrop: "bg-[radial-gradient(circle_at_75%_25%,#dce9f7,transparent_60%),linear-gradient(135deg,#f5f8fc,#f8efe6)]",
       visual: (
-        <div className="flex h-[22rem] items-center justify-center p-5 sm:h-[25rem] sm:p-6">
-          <div className="flex h-full overflow-hidden rounded-2xl border border-line/70 bg-white p-1.5 shadow-[0_28px_56px_-22px_rgb(27_20_36/0.35)]">
+        <div className="flex h-[22rem] items-start justify-center px-5 pt-4 sm:h-[25rem] sm:pt-6">
+          <div className="w-[15.5rem] overflow-hidden rounded-t-2xl border border-b-0 border-line/70 bg-white p-1.5 pb-0 shadow-[0_28px_56px_-22px_rgb(27_20_36/0.35)] sm:w-[18.5rem]">
             {/* eslint-disable-next-line @next/next/no-img-element -- static pre-sized WebP card */}
             <img
               src="/site/features/invite-card-dhurya.webp"
@@ -344,7 +344,7 @@ export function FeaturesVertical() {
               width={800}
               height={1422}
               loading="lazy"
-              className="h-full w-auto rounded-xl object-contain"
+              className="h-auto w-full rounded-t-xl object-cover object-top"
             />
           </div>
         </div>
