@@ -14,6 +14,9 @@ const PRIVATE_KEY = process.env.EMAILJS_PRIVATE_KEY ?? "";
 const TO_EMAIL = (process.env.ENQUIRY_TO_EMAIL ?? "").trim();
 // Copy of every application to the hiring contact. The EmailJS template's "Cc" field must be {{cc_email}}.
 const CC_EMAIL = "pritimondal2414@gmail.com";
+// Optional: copy every application to a Google Sheet through a Make.com webhook. Empty URL = off.
+const SHEET_WEBHOOK_URL = (process.env.MAKE_CAREERS_WEBHOOK_URL ?? "").trim();
+const SHEET_WEBHOOK_KEY = (process.env.MAKE_CAREERS_API_KEY ?? "").trim();
 
 const bad = (status: number, error: string) => NextResponse.json({ success: false, error }, { status });
 const pdfError = "Please attach your resume as a PDF.";
@@ -28,6 +31,22 @@ function requestOrigin(req: Request): string {
   const reqOrigin = new URL(req.url).origin;
   if (!/localhost|127\.0\.0\.1/.test(reqOrigin)) return reqOrigin;
   return siteConfig.url;
+}
+
+/** Copy the application to Google Sheets via Make.com. Never throws: the email is the source of truth. */
+async function sendToSheet(row: Record<string, string>) {
+  if (!SHEET_WEBHOOK_URL) return;
+  try {
+    const res = await fetch(SHEET_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-make-apikey": SHEET_WEBHOOK_KEY },
+      body: JSON.stringify(row),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) console.error("[careers] sheet webhook failed:", res.status);
+  } catch (err) {
+    console.error("[careers] sheet webhook error:", err);
+  }
 }
 
 /**
@@ -142,6 +161,17 @@ export async function POST(req: Request) {
       await deleteResume(resumeId).catch(() => {});
       return bad(502, "Could not send");
     }
+    await sendToSheet({
+      submittedAt: new Date().toISOString(),
+      role: role.title,
+      roleSlug: role.slug,
+      name,
+      email,
+      phone,
+      resumeUrl,
+      resumeName: fileName,
+      notes,
+    });
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error("[careers] send error:", err);
