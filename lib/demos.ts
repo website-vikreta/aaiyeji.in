@@ -711,4 +711,12 @@ export const linkPreviews = [
     href: "/to-dhaval-vaishali-wedding/en/",
     path: "aaiyeji.in/to-dhaval-vaishali-wedding",
   },
+  {
+    couple: "Chintan & Aishwarya",
+    title: "Chintan & Aishwarya · Lavender Garden Doors — Aaiyeji demo",
+    description: "Carved doors that swing open in 3D, silk curtains that part onto a rose garden, a scratch-to-reveal date, event cards, a live countdown and a WhatsApp RSVP, in Hindi and English.",
+    cover: "/to-chintan-aishwarya-wedding/img/og-en.jpg",
+    href: "/to-chintan-aishwarya-wedding/",
+    path: "aaiyeji.in/to-chintan-aishwarya-wedding",
+  },
 ];
