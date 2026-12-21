@@ -177,7 +177,7 @@ function PhoneVideoPreview({
         <Phone bg={bg} light={false}>
           <div className="flex h-full w-full flex-col">
             {browserUrl && (
-              <div className="flex shrink-0 items-center gap-1 border-b border-black/10 bg-[#f1f3f4] px-2 py-1 text-[8px] text-[#3c4043]">
+              <div className="-mt-[4cqw] flex shrink-0 items-center gap-1 border-b border-black/10 bg-[#f1f3f4] px-2 pb-1 pt-0.5 text-[8px] text-[#3c4043]">
                 <div className="flex min-w-0 flex-1 items-center gap-1 rounded-full bg-white px-2 py-0.5 shadow-[0_1px_1px_rgb(0_0_0/0.06)]">
                   <Lock className="size-2 shrink-0 text-[#5f6368]" aria-hidden="true" />
                   <span className="truncate font-medium">{browserUrl}</span>
@@ -420,7 +420,7 @@ export function FeaturesVertical() {
           src="/site/features/site-demo-video.mp4"
           poster="/site/features/site-demo-poster.webp"
           label="Jitesh & Khushbu wedding website preview"
-          bg="#fdf6ec"
+          bg="#f1f3f4"
           browserUrl="aaiyeji.in/to-khushbu-jitesh-wedding"
           clickHref="/demo"
           overlay={
