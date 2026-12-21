@@ -20,22 +20,36 @@ def applicants(rows, exclude):
     seen = {}
     for row in rows:
         p = json.loads(row["template_params"])
-        resume = p.get("resume")
-        if not str(p.get("occasion", "")).startswith("Job application:"):
+        # Dedicated careers template uses job_title / resume_url / candidate_*;
+        # older rows sent via the shared enquiry template used occasion / resume.
+        if "job_title" in p:
+            role = str(p["job_title"]).strip()
+            resume = p.get("resume_url")
+            name = p.get("candidate_name", "")
+            email = p.get("candidate_email", "").strip()
+            phone = p.get("candidate_phone", "")
+            raw_notes = p.get("notes")
+        elif str(p.get("occasion", "")).startswith("Job application:"):
+            role = p["occasion"].split(":", 1)[1].strip()
+            resume = p.get("resume")
+            name = p.get("name", "")
+            email = p.get("email", "").strip()
+            phone = p.get("mobile", "")
+            raw_notes = p.get("applicant_notes")
+        else:
             continue  # invitation enquiries and the old pre-Blobs careers flow
         if not isinstance(resume, str) or not resume.startswith("https://aaiyeji.in/"):
             continue  # localhost / deploy-preview tests
-        email = p.get("email", "").strip()
-        if email.lower() in exclude or email.endswith("@example.com") or TEST_NAME.search(p.get("name", "")):
+        if email.lower() in exclude or email.endswith("@example.com") or TEST_NAME.search(name):
             continue
         ist = datetime.strptime(row["created_at"][:19], "%Y-%m-%dT%H:%M:%S") + timedelta(hours=5, minutes=30)
         a = {
             "Applied (IST)": ist.strftime("%Y-%m-%d %H:%M"),
-            "Role": p["occasion"].split(":", 1)[1].strip(),
-            "Name": p.get("name", "").strip(),
+            "Role": role,
+            "Name": name.strip(),
             "Email": email,
-            "Phone": p.get("mobile", ""),
-            "Notes": "" if p.get("applicant_notes") in (None, "None") else " ".join(p["applicant_notes"].split()),
+            "Phone": phone,
+            "Notes": "" if raw_notes in (None, "None", "Not provided") else " ".join(str(raw_notes).split()),
             "Resume link": resume,
             "Status": "New",
             "Owner": "",
@@ -48,14 +62,17 @@ def applicants(rows, exclude):
 
 def wa(phone):
     d = re.sub(r"\D", "", phone)
+    if not d:
+        return ""
     return d if len(d) > 10 else "91" + d
 
 
 def table_html(rows):
     e = lambda s: html.escape(s)
+    phone_cell = lambda p: f'<a href="https://wa.me/{wa(p)}">{e(p)}</a>' if wa(p) else e(p)
     trs = "".join(
         f"<tr><td>{i}</td><td><b>{e(r['Name'])}</b><br><small>{e(r['Role'])}<br>{e(r['Applied (IST)'])}</small></td>"
-        f"<td><a href=\"https://wa.me/{wa(r['Phone'])}\">{e(r['Phone'])}</a></td>"
+        f"<td>{phone_cell(r['Phone'])}</td>"
         f"<td><a href=\"mailto:{e(r['Email'])}\">{e(r['Email'])}</a></td><td><small>{e(r['Notes'])}</small></td>"
         f"<td><a class=btn href=\"{e(r['Resume link'])}\">Open resume</a></td><td></td></tr>"
         for i, r in enumerate(rows, 1)
