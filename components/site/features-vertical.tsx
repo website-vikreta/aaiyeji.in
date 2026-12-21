@@ -331,20 +331,20 @@ export function FeaturesVertical() {
       id: "card",
       title: "A matching invitation card",
       body: "A clean, high-resolution invitation card styled to match your website, ready to save on your phone, send on WhatsApp or print for elders. Included with both Signature and Royal.",
-      ctaLabel: "Live demo: Chintan & Aishwarya",
-      ctaHref: demoHref({ slug: "chintan-aishwarya" }),
-      backdrop: "bg-[radial-gradient(circle_at_75%_25%,#e9ddf0,transparent_60%),linear-gradient(135deg,#f8f4fb,#efe7dd)]",
+      ctaLabel: "Live demo: Dhurya Jawal",
+      ctaHref: "/to-dhurya-jawal/",
+      backdrop: "bg-[radial-gradient(circle_at_75%_25%,#dce9f7,transparent_60%),linear-gradient(135deg,#f5f8fc,#f8efe6)]",
       visual: (
-        <div className="flex h-[22rem] items-center justify-center p-6 sm:h-[26rem] sm:p-10">
-          <div className="w-full max-w-[23rem] overflow-hidden rounded-2xl border border-line/70 bg-white p-1.5 shadow-[0_28px_56px_-22px_rgb(27_20_36/0.35)]">
+        <div className="flex h-[22rem] items-center justify-center p-5 sm:h-[25rem] sm:p-6">
+          <div className="flex h-full overflow-hidden rounded-2xl border border-line/70 bg-white p-1.5 shadow-[0_28px_56px_-22px_rgb(27_20_36/0.35)]">
             {/* eslint-disable-next-line @next/next/no-img-element -- static pre-sized WebP card */}
             <img
-              src="/to-chintan-aishwarya-wedding/img/card.webp"
-              alt="Chintan & Aishwarya matching wedding invitation card"
-              width={1200}
-              height={900}
+              src="/site/features/invite-card-dhurya.webp"
+              alt="Dhurya Jawal matching Marathi invitation card"
+              width={800}
+              height={1422}
               loading="lazy"
-              className="aspect-[4/3] h-auto w-full rounded-xl object-cover"
+              className="h-full w-auto rounded-xl object-contain"
             />
           </div>
         </div>
