@@ -23,8 +23,8 @@ import { demoHref, linkPreviews } from "@/lib/demos";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const LANGS = [
-  { id: "en", label: "English", shot: "/site/features/lang-en.webp", cls: "" },
-  { id: "mr", label: "मराठी", shot: "/site/features/lang-mr.webp", cls: "font-deva" },
+  { id: "en", label: "English", shot: "/site/features/lang-chintan-en.webp", cls: "" },
+  { id: "hi", label: "हिंदी", shot: "/site/features/lang-chintan-hi.webp", cls: "font-deva" },
 ] as const;
 
 interface ShowcaseItem {
@@ -41,7 +41,7 @@ interface ShowcaseItem {
 export function FeaturesVertical() {
   const root = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [lang, setLang] = useState<"en" | "mr">("en");
+  const [lang, setLang] = useState<"en" | "hi">("en");
   const [shot, setShot] = useState(0);
   const [videoPlaying, setVideoPlaying] = useState(false);
   const pv = linkPreviews[shot];
@@ -140,19 +140,19 @@ export function FeaturesVertical() {
       id: "languages",
       title: "In the language at home",
       body: "English plus Marathi, Hindi, Gujarati or Punjabi in the same link. Elders read warmly in their own script while friends switch to English. We confirm every word with you first.",
-      ctaLabel: "Live demo: Vishal & Bhakti",
-      ctaHref: demoHref({ slug: "vishal-bhakti", href: "/to-vishal-bhakti-wedding/en/" }),
+      ctaLabel: "Live demo: Chintan & Aishwarya",
+      ctaHref: demoHref({ slug: "chintan-aishwarya" }),
       backdrop: "bg-[radial-gradient(circle_at_25%_25%,#e9ddf0,transparent_60%),linear-gradient(135deg,#f9f4ef,#f4e4e1)]",
       visual: (
         <div className="relative flex h-[22rem] items-end justify-center pt-6 sm:h-[25rem]">
           <div className="f-vphone w-[12rem] translate-y-6 sm:w-[13.5rem]">
-            <Phone bg="#5e4630" light>
+            <Phone bg="#e6dcf3" light={false}>
               {LANGS.map((l) => (
                 // eslint-disable-next-line @next/next/no-img-element -- static pre-sized screenshot
                 <img
                   key={l.id}
                   src={l.shot}
-                  alt={l.id === lang ? `Vishal & Bhakti live invite in ${l.label}` : ""}
+                  alt={l.id === lang ? `Chintan & Aishwarya live invite in ${l.label}` : ""}
                   loading="lazy"
                   className={`absolute inset-0 h-full w-full object-cover object-top transition-[opacity,filter] duration-500 ${
                     l.id === lang ? "opacity-100 blur-0" : "opacity-0 blur-[2px]"
