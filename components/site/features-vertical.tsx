@@ -92,7 +92,7 @@ export function FeaturesVertical() {
     {
       id: "whatsapp",
       title: "Your cover, in every chat",
-      body: "Share the link and it opens as a proper card with your photo, your names and your date — not a bare blue link or a heavy PDF in the family WhatsApp group.",
+      body: "Share the link and it opens as a proper card with your photo, your names and your date, not a bare blue link or a heavy PDF in the family WhatsApp group.",
       ctaLabel: `See ${pv.couple}'s invite`,
       ctaHref: pv.href,
       backdrop: "bg-[radial-gradient(circle_at_75%_25%,#f4e4e1,transparent_60%),linear-gradient(135deg,#faf5ef,#efe7dd)]",
@@ -139,7 +139,7 @@ export function FeaturesVertical() {
     {
       id: "languages",
       title: "In the language at home",
-      body: "English plus Marathi, Hindi, Gujarati or Punjabi in the same link. Elders read warmly in their own script while friends switch to English — we confirm every word with you first.",
+      body: "English plus Marathi, Hindi, Gujarati or Punjabi in the same link. Elders read warmly in their own script while friends switch to English. We confirm every word with you first.",
       ctaLabel: "Live demo: Vishal & Bhakti",
       ctaHref: demoHref({ slug: "vishal-bhakti", href: "/to-vishal-bhakti-wedding/en/" }),
       backdrop: "bg-[radial-gradient(circle_at_25%_25%,#e9ddf0,transparent_60%),linear-gradient(135deg,#f9f4ef,#f4e4e1)]",
@@ -230,7 +230,7 @@ export function FeaturesVertical() {
     {
       id: "card",
       title: "A matching invitation card",
-      body: "A clean, high-resolution invitation card styled to match your website — ready to save on your phone, send on WhatsApp or print for elders. Included with both Signature and Royal.",
+      body: "A clean, high-resolution invitation card styled to match your website, ready to save on your phone, send on WhatsApp or print for elders. Included with both Signature and Royal.",
       ctaLabel: "Live demo: Chintan & Aishwarya",
       ctaHref: demoHref({ slug: "chintan-aishwarya" }),
       backdrop: "bg-[radial-gradient(circle_at_75%_25%,#e9ddf0,transparent_60%),linear-gradient(135deg,#f8f4fb,#efe7dd)]",
