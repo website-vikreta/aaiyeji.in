@@ -11,9 +11,8 @@ const SERVICE_ID = process.env.EMAILJS_SERVICE_ID ?? "";
 const TEMPLATE_ID = process.env.EMAILJS_CAREERS_TEMPLATE_ID || process.env.EMAILJS_TEMPLATE_ID || "";
 const PUBLIC_KEY = process.env.EMAILJS_PUBLIC_KEY ?? "";
 const PRIVATE_KEY = process.env.EMAILJS_PRIVATE_KEY ?? "";
-const TO_EMAIL = (process.env.ENQUIRY_TO_EMAIL ?? "").trim();
-// Copy of every application to the hiring contact. The EmailJS template's "Cc" field must be {{cc_email}}.
-const CC_EMAIL = "pritimondal2414@gmail.com";
+// Applications can go to their own inbox (CAREERS_TO_EMAIL); unset = same inbox as enquiries.
+const TO_EMAIL = (process.env.CAREERS_TO_EMAIL || process.env.ENQUIRY_TO_EMAIL || "").trim();
 // Optional: copy every application to a Google Sheet through a Make.com webhook. Empty URL = off.
 const SHEET_WEBHOOK_URL = (process.env.MAKE_CAREERS_WEBHOOK_URL ?? "").trim();
 const SHEET_WEBHOOK_KEY = (process.env.MAKE_CAREERS_API_KEY ?? "").trim();
@@ -69,7 +68,7 @@ export async function POST(req: Request) {
   };
 
   if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY || !PRIVATE_KEY || !TO_EMAIL) {
-    console.error("[careers] EmailJS / ENQUIRY_TO_EMAIL env is not configured");
+    console.error("[careers] EmailJS / CAREERS_TO_EMAIL / ENQUIRY_TO_EMAIL env is not configured");
     return bad(503, "Applications are unavailable right now");
   }
 
@@ -135,7 +134,6 @@ export async function POST(req: Request) {
         accessToken: PRIVATE_KEY,
         template_params: {
           to_email: TO_EMAIL,
-          cc_email: CC_EMAIL,
           to_name: "Aaiyeji",
           name,
           email,
