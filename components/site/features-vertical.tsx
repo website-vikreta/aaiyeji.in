@@ -278,8 +278,8 @@ export function FeaturesVertical() {
       ctaHref: demoHref({ slug: "vishal-bhakti", href: "/to-vishal-bhakti-wedding/en/" }),
       backdrop: "bg-[radial-gradient(circle_at_25%_25%,#f4e4e1,transparent_60%),linear-gradient(135deg,#fbf5ee,#efe2d2)]",
       visual: (
-        <div ref={videoCardRef} className="relative flex h-[24rem] items-start justify-center px-5 pt-0 sm:h-[25rem] sm:pt-0">
-          <div className="f-vphone w-[13.5rem] sm:w-[14.5rem]">
+        <div ref={videoCardRef} className="relative flex h-[22rem] items-end justify-center pt-6 sm:h-[25rem]">
+          <div className="f-vphone w-[12rem] translate-y-6 sm:w-[13.5rem]">
             <Phone bg="#f4e4d0" light={false}>
               <div className="relative h-full w-full">
                 <video
@@ -313,7 +313,7 @@ export function FeaturesVertical() {
             onClick={toggleSound}
             aria-label={soundOn ? "Turn video music off" : "Turn video music on"}
             aria-pressed={soundOn}
-            className={`absolute bottom-3 left-[calc(50%+4.1rem)] z-20 grid size-6 place-items-center rounded-full border shadow-sm backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral sm:bottom-3.5 sm:left-[calc(50%+4.6rem)] ${
+            className={`absolute bottom-3 left-[calc(50%+3.5rem)] z-20 grid size-6 place-items-center rounded-full border shadow-sm backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral sm:bottom-3.5 sm:left-[calc(50%+4.2rem)] ${
               soundOn
                 ? "border-coral bg-coral text-white"
                 : "border-line/70 bg-white/95 text-ink hover:bg-white"
@@ -321,7 +321,7 @@ export function FeaturesVertical() {
           >
             {soundOn ? <Volume2 className="size-3" aria-hidden="true" /> : <VolumeX className="size-3" aria-hidden="true" />}
           </button>
-          <div className="absolute bottom-4 left-4 z-10 whitespace-nowrap rounded-full border border-line/60 bg-white px-3 py-1 text-[11px] font-semibold text-ink shadow-[0_18px_40px_-14px_rgb(27_20_36/0.25)] sm:bottom-5 sm:left-6 sm:px-3.5 sm:py-1.5 sm:text-xs">
+          <div className="absolute bottom-6 left-4 z-10 whitespace-nowrap rounded-full border border-line/60 bg-white px-3 py-1 text-[11px] font-semibold text-ink shadow-[0_18px_40px_-14px_rgb(27_20_36/0.25)] sm:left-8 sm:px-3.5 sm:py-1.5 sm:text-xs">
             9:16 vertical · WhatsApp &amp; Reels
           </div>
         </div>
