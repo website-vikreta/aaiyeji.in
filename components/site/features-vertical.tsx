@@ -38,6 +38,8 @@ interface ShowcaseItem {
 export function FeaturesVertical() {
   const root = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const videoCardRef = useRef<HTMLDivElement>(null);
+  const userPausedRef = useRef(false);
   const [lang, setLang] = useState<"en" | "hi">("en");
   const [shot, setShot] = useState(0);
   const [videoPlaying, setVideoPlaying] = useState(false);
@@ -48,21 +50,25 @@ export function FeaturesVertical() {
     if (!v.getAttribute("src")) v.src = "/site/features/invite-video.mp4";
   }
 
-  function startVideo() {
+  function startVideo(fromUser = false) {
     const v = videoRef.current;
     if (!v) return;
+    if (fromUser) userPausedRef.current = false;
     ensureVideoSrc(v);
-    v.muted = !soundOn;
-    setVideoPlaying(true);
-    void v.play().catch(() => {});
+    if (fromUser) v.muted = !soundOn;
+    void v
+      .play()
+      .then(() => setVideoPlaying(true))
+      .catch(() => setVideoPlaying(false));
   }
 
   function toggleVideoPlayback() {
     const v = videoRef.current;
     if (!v) return;
     if (v.paused) {
-      startVideo();
+      startVideo(true);
     } else {
+      userPausedRef.current = true;
       v.pause();
       setVideoPlaying(false);
     }
@@ -76,15 +82,18 @@ export function FeaturesVertical() {
     setSoundOn(next);
     v.muted = !next;
     if (next) {
+      userPausedRef.current = false;
       ensureVideoSrc(v);
-      setVideoPlaying(true);
-      void v.play().catch(() => {});
+      void v
+        .play()
+        .then(() => setVideoPlaying(true))
+        .catch(() => setVideoPlaying(false));
     }
   }
 
-  // Always turn music off and pause on tab switch, navigation away, pagehide or unmount.
+  // Auto-play muted when the video section enters view; pause and mute on scroll out, tab switch, leave or reload.
   useEffect(() => {
-    const stopAll = () => {
+    const stopAll = (resetPause = false) => {
       const v = videoRef.current;
       if (v) {
         v.muted = true;
@@ -92,16 +101,45 @@ export function FeaturesVertical() {
       }
       setSoundOn(false);
       setVideoPlaying(false);
+      if (resetPause) userPausedRef.current = false;
     };
+
+    const el = videoCardRef.current;
+    const observer =
+      el && typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            ([entry]) => {
+              if (entry.isIntersecting) {
+                const v = videoRef.current;
+                if (v && !userPausedRef.current) {
+                  ensureVideoSrc(v);
+                  v.muted = true;
+                  setSoundOn(false);
+                  void v
+                    .play()
+                    .then(() => setVideoPlaying(true))
+                    .catch(() => setVideoPlaying(false));
+                }
+              } else {
+                stopAll(true);
+              }
+            },
+            { threshold: 0.35 },
+          )
+        : null;
+    if (observer && el) observer.observe(el);
+
     const onVisibility = () => {
       if (document.hidden) stopAll();
     };
+    const onPageHide = () => stopAll(true);
     document.addEventListener("visibilitychange", onVisibility);
-    window.addEventListener("pagehide", stopAll);
+    window.addEventListener("pagehide", onPageHide);
     return () => {
+      observer?.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
-      window.removeEventListener("pagehide", stopAll);
-      stopAll();
+      window.removeEventListener("pagehide", onPageHide);
+      stopAll(true);
     };
   }, []);
 
@@ -240,8 +278,8 @@ export function FeaturesVertical() {
       ctaHref: demoHref({ slug: "vishal-bhakti", href: "/to-vishal-bhakti-wedding/en/" }),
       backdrop: "bg-[radial-gradient(circle_at_25%_25%,#f4e4e1,transparent_60%),linear-gradient(135deg,#fbf5ee,#efe2d2)]",
       visual: (
-        <div className="relative flex h-[26rem] items-center justify-center px-5 py-6 sm:h-[27rem]">
-          <div className="f-vphone w-[10.75rem] sm:w-[11.25rem]">
+        <div ref={videoCardRef} className="relative flex h-[28.5rem] items-center justify-center px-5 py-6 sm:h-[31rem]">
+          <div className="f-vphone w-[12.25rem] sm:w-[13.25rem]">
             <Phone bg="#f4e4d0" light={false}>
               <div className="relative h-full w-full">
                 <video
@@ -260,20 +298,20 @@ export function FeaturesVertical() {
                   onClick={toggleSound}
                   aria-label={soundOn ? "Turn video music off" : "Turn video music on"}
                   aria-pressed={soundOn}
-                  className={`absolute right-2 top-8 z-20 grid size-7 place-items-center rounded-full border shadow-sm backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
+                  className={`absolute bottom-2.5 right-2.5 z-20 grid size-6 place-items-center rounded-full border shadow-sm backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
                     soundOn
                       ? "border-coral bg-coral text-white"
                       : "border-line/70 bg-white/90 text-ink hover:bg-white"
                   }`}
                 >
-                  {soundOn ? <Volume2 className="size-3.5" aria-hidden="true" /> : <VolumeX className="size-3.5" aria-hidden="true" />}
+                  {soundOn ? <Volume2 className="size-3" aria-hidden="true" /> : <VolumeX className="size-3" aria-hidden="true" />}
                 </button>
                 {!videoPlaying && (
                   <button
                     type="button"
-                    onClick={startVideo}
+                    onClick={() => startVideo(true)}
                     aria-label="Play invitation video preview"
-                    className="group absolute inset-0 z-10 flex items-end justify-center bg-ink/5 pb-[18%] transition-colors hover:bg-ink/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+                    className="group absolute inset-0 z-10 flex items-end justify-center bg-ink/5 pb-[20%] transition-colors hover:bg-ink/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
                   >
                     <span className="grid size-11 place-items-center rounded-full bg-white/95 text-coral shadow-[0_12px_30px_-8px_rgb(27_20_36/0.45)] transition-transform duration-200 group-hover:scale-105">
                       <Play className="ml-0.5 size-4 fill-current" aria-hidden="true" />
@@ -283,7 +321,7 @@ export function FeaturesVertical() {
               </div>
             </Phone>
           </div>
-          <div className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-line/60 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink shadow-[0_18px_40px_-14px_rgb(27_20_36/0.25)] sm:bottom-5 sm:left-auto sm:right-6 sm:translate-x-0">
+          <div className="absolute bottom-4 left-4 z-10 whitespace-nowrap rounded-full border border-line/60 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink shadow-[0_18px_40px_-14px_rgb(27_20_36/0.25)] sm:bottom-5 sm:left-6">
             9:16 vertical · WhatsApp &amp; Reels
           </div>
         </div>
