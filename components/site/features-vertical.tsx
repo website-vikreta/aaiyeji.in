@@ -435,15 +435,15 @@ export function FeaturesVertical() {
       id: "rsvp",
       title: "RSVPs without the phone calls",
       body: "Guests reply with a headcount right inside the invite, so you know who is coming before finalising the caterer or hotel rooms. Royal adds a live dashboard and guest export.",
-      ctaLabel: "Live demo: Midnight Mosaic",
-      ctaHref: demoHref({ slug: "ananya-kabir" }),
-      backdrop: "bg-[radial-gradient(circle_at_75%_20%,#f6e6d0,transparent_60%),linear-gradient(135deg,#f8efe6,#f4e4e1)]",
+      ctaLabel: "Live demo: Chintan & Aishwarya",
+      ctaHref: demoHref({ slug: "chintan-aishwarya" }),
+      backdrop: "bg-[radial-gradient(circle_at_75%_20%,#e9ddf0,transparent_60%),linear-gradient(135deg,#f8f4fb,#f4e4e1)]",
       visual: (
         <div className="relative flex h-[22rem] items-end justify-center pt-6 sm:h-[25rem]">
           <div className="f-vphone w-[12rem] translate-y-6 sm:w-[13.5rem]">
-            <Phone bg="#0f1b33" light>
+            <Phone bg="#f3edf8" light={false}>
               {/* eslint-disable-next-line @next/next/no-img-element -- static pre-sized screenshot */}
-              <img src="/site/features/rsvp.webp" alt="Midnight Mosaic RSVP screen demo" loading="lazy" className="h-full w-full object-cover object-top" />
+              <img src="/site/features/rsvp-chintan-hi.webp" alt="Chintan & Aishwarya Hindi RSVP form demo" loading="lazy" className="h-full w-full object-cover object-top" />
             </Phone>
           </div>
           <div className="absolute bottom-6 right-4 z-10 w-52 rounded-2xl border border-line/60 bg-white p-4 text-left text-ink shadow-[0_24px_48px_-16px_rgb(27_20_36/0.28)] sm:right-8">
