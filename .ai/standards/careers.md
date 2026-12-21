@@ -73,6 +73,16 @@ Rules for every export:
 - **Keep it inside the team.** The file holds applicants' phone numbers and emails, so share only in the team group or a restricted Google Sheet. Never commit exports or EmailJS JSON to the repo.
 - **Don't spend EmailJS sends on tests.** The free plan allows 200 sends a month, and the careers form shares that quota with invitation enquiries.
 
+## Applications to a Google Sheet via Make.com (planned, not built yet)
+
+The step-by-step guide is [careers-make-google-sheet.pdf](careers-make-google-sheet.pdf) (same folder). Summary for whoever builds it:
+
+- Flow: careers form → `/api/careers` → Make.com custom webhook → Google Sheet row. Make provides the webhook URL; the website posts to it. Never call `/api/careers` from Make.
+- Code: `app/api/careers/route.ts` reads `MAKE_CAREERS_WEBHOOK_URL` and `MAKE_CAREERS_API_KEY`, adds `sendToSheet()` and calls it after the EmailJS send succeeds. It never throws (5 s timeout) because the email stays the source of truth. Document both variables, empty, in `.env.example`. The guide has the exact snippets.
+- Sheet columns: Submitted At, Role, Name, Email, Phone, Resume, Notes, Status (filled by the team).
+- Never put the key in chat or git. Add the two variables on the hosting, redeploy, then submit one test application and check the email, the row and the resume link.
+- Keep the Sheet private: anyone with a resume link can open the PDF.
+
 ## Before you push
 
 1. `npm run typecheck`, `npm run lint` and `npm run build` pass.
