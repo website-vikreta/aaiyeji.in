@@ -42,6 +42,7 @@ function PhoneVideoPreview({
   bg,
   browserUrl,
   clickHref,
+  playbackRate = 1,
   overlay,
 }: {
   src: string;
@@ -50,6 +51,7 @@ function PhoneVideoPreview({
   bg: string;
   browserUrl?: string;
   clickHref?: string;
+  playbackRate?: number;
   overlay?: React.ReactNode;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -60,6 +62,7 @@ function PhoneVideoPreview({
 
   const ensureSrc = (v: HTMLVideoElement) => {
     if (!v.getAttribute("src")) v.src = src;
+    v.playbackRate = playbackRate;
   };
 
   const start = (fromUser = false) => {
@@ -164,6 +167,9 @@ function PhoneVideoPreview({
       muted={!soundOn}
       loop
       onClick={clickHref ? undefined : togglePlayback}
+      onLoadedMetadata={(e) => {
+        e.currentTarget.playbackRate = playbackRate;
+      }}
       aria-label={label}
       className="h-full w-full cursor-pointer object-cover object-top"
     />
@@ -421,6 +427,7 @@ export function FeaturesVertical() {
           bg="#f1f3f4"
           browserUrl="aaiyeji.in/to-khushbu-jitesh-wedding"
           clickHref="/demo"
+          playbackRate={1.5}
         />
       ),
     },
