@@ -6,18 +6,15 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import {
   ArrowUpRight,
-  CalendarHeart,
   Check,
   CheckCheck,
-  Film,
-  Languages,
-  MailOpen,
   MapPin,
   Navigation,
   Play,
-  UsersRound,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
-import { Phone, WhatsAppIcon } from "@/components/site/ui";
+import { Phone } from "@/components/site/ui";
 import { demoHref, linkPreviews } from "@/lib/demos";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -44,17 +41,69 @@ export function FeaturesVertical() {
   const [lang, setLang] = useState<"en" | "hi">("en");
   const [shot, setShot] = useState(0);
   const [videoPlaying, setVideoPlaying] = useState(false);
+  const [soundOn, setSoundOn] = useState(false);
   const pv = linkPreviews[shot];
 
+  function ensureVideoSrc(v: HTMLVideoElement) {
+    if (!v.getAttribute("src")) v.src = "/site/features/invite-video.mp4";
+  }
+
   function startVideo() {
-    setVideoPlaying(true);
     const v = videoRef.current;
     if (!v) return;
-    if (!v.getAttribute("src")) {
-      v.src = "/site/features/invite-video.mp4";
-    }
+    ensureVideoSrc(v);
+    v.muted = !soundOn;
+    setVideoPlaying(true);
     void v.play().catch(() => {});
   }
+
+  function toggleVideoPlayback() {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      startVideo();
+    } else {
+      v.pause();
+      setVideoPlaying(false);
+    }
+  }
+
+  function toggleSound(e: React.MouseEvent) {
+    e.stopPropagation();
+    const v = videoRef.current;
+    if (!v) return;
+    const next = !soundOn;
+    setSoundOn(next);
+    v.muted = !next;
+    if (next) {
+      ensureVideoSrc(v);
+      setVideoPlaying(true);
+      void v.play().catch(() => {});
+    }
+  }
+
+  // Always turn music off and pause on tab switch, navigation away, pagehide or unmount.
+  useEffect(() => {
+    const stopAll = () => {
+      const v = videoRef.current;
+      if (v) {
+        v.muted = true;
+        v.pause();
+      }
+      setSoundOn(false);
+      setVideoPlaying(false);
+    };
+    const onVisibility = () => {
+      if (document.hidden) stopAll();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", stopAll);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", stopAll);
+      stopAll();
+    };
+  }, []);
 
   useEffect(() => {
     const t = setTimeout(() => setShot((n) => (n + 1) % linkPreviews.length), 4500);
@@ -187,34 +236,47 @@ export function FeaturesVertical() {
       id: "video",
       title: "An invitation video, ready to share",
       body: "A vertical video reel crafted in the same theme as your website, sized for WhatsApp Status, Instagram and family groups. Included with both Signature and Royal.",
-      ctaLabel: "Live demo: Jitesh & Khushbu",
-      ctaHref: demoHref({ slug: "khushbu-jitesh", href: "/to-khushbu-jitesh-wedding/" }),
+      ctaLabel: "Live demo: Vishal & Bhakti",
+      ctaHref: demoHref({ slug: "vishal-bhakti", href: "/to-vishal-bhakti-wedding/en/" }),
       backdrop: "bg-[radial-gradient(circle_at_25%_25%,#f4e4e1,transparent_60%),linear-gradient(135deg,#fbf5ee,#efe2d2)]",
       visual: (
         <div className="relative flex h-[26rem] items-center justify-center px-5 py-6 sm:h-[27rem]">
           <div className="f-vphone w-[10.75rem] sm:w-[11.25rem]">
-            <Phone bg="#fdf6ec" light={false}>
+            <Phone bg="#f4e4d0" light={false}>
               <div className="relative h-full w-full">
                 <video
                   ref={videoRef}
                   poster="/site/features/invite-video-poster.webp"
                   preload="none"
                   playsInline
-                  muted
+                  muted={!soundOn}
                   loop
-                  controls={videoPlaying}
-                  aria-label="Jitesh & Khushbu wedding invitation video preview"
-                  className="h-full w-full object-cover"
+                  onClick={toggleVideoPlayback}
+                  aria-label="Vishal & Bhakti wedding invitation video preview"
+                  className="h-full w-full cursor-pointer object-cover"
                 />
+                <button
+                  type="button"
+                  onClick={toggleSound}
+                  aria-label={soundOn ? "Turn video music off" : "Turn video music on"}
+                  aria-pressed={soundOn}
+                  className={`absolute right-2 top-8 z-20 grid size-7 place-items-center rounded-full border shadow-sm backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
+                    soundOn
+                      ? "border-coral bg-coral text-white"
+                      : "border-line/70 bg-white/90 text-ink hover:bg-white"
+                  }`}
+                >
+                  {soundOn ? <Volume2 className="size-3.5" aria-hidden="true" /> : <VolumeX className="size-3.5" aria-hidden="true" />}
+                </button>
                 {!videoPlaying && (
                   <button
                     type="button"
                     onClick={startVideo}
                     aria-label="Play invitation video preview"
-                    className="group absolute inset-0 flex items-center justify-center bg-ink/5 transition-colors hover:bg-ink/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+                    className="group absolute inset-0 z-10 flex items-end justify-center bg-ink/5 pb-[18%] transition-colors hover:bg-ink/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
                   >
-                    <span className="mt-10 grid size-12 place-items-center rounded-full bg-white/95 text-coral shadow-[0_12px_30px_-8px_rgb(27_20_36/0.45)] transition-transform duration-200 group-hover:scale-105">
-                      <Play className="ml-0.5 size-5 fill-current" aria-hidden="true" />
+                    <span className="grid size-11 place-items-center rounded-full bg-white/95 text-coral shadow-[0_12px_30px_-8px_rgb(27_20_36/0.45)] transition-transform duration-200 group-hover:scale-105">
+                      <Play className="ml-0.5 size-4 fill-current" aria-hidden="true" />
                     </span>
                   </button>
                 )}
@@ -307,13 +369,10 @@ export function FeaturesVertical() {
     },
   ];
 
-  const icons = [WhatsAppIcon, Languages, Film, MailOpen, CalendarHeart, UsersRound] as const;
-
   return (
     <section ref={root} id="features" className="mx-auto max-w-6xl px-5 pb-16 pt-8 sm:pb-24 sm:pt-12">
       <div className="space-y-8">
         {items.map((item, idx) => {
-          const Icon = icons[idx];
           const textFirst = idx % 2 === 1;
           return (
             <article
@@ -325,8 +384,7 @@ export function FeaturesVertical() {
               </div>
 
               <div className={`flex flex-col justify-center p-8 sm:p-10 lg:p-14 ${textFirst ? "lg:order-first" : ""}`}>
-                <Icon className="size-6 text-coral" strokeWidth={1.7} aria-hidden="true" />
-                <h2 className="mt-4 font-display text-3xl font-medium leading-[1.08] tracking-[-0.02em] text-ink sm:text-4xl">
+                <h2 className="font-display text-3xl font-medium leading-[1.08] tracking-[-0.02em] text-ink sm:text-4xl">
                   {item.title}
                 </h2>
                 <p className="mt-4 max-w-md text-[15px] leading-relaxed text-ink-soft sm:text-base">{item.body}</p>
