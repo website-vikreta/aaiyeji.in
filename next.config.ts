@@ -133,6 +133,7 @@ const nextConfig: NextConfig = {
         ...page(`/to-${slug}`, `/to-${slug}/index.html`),
         ...page(`/to-${slug}/en`, `/to-${slug}/index.html`),
       ]),
+      ...page("/to-sakshi-nikhil-wedding/hi", "/to-sakshi-nikhil-wedding/index.html"),
       // Private preview (Next static export with basePath /preview/to-ragi-saurabh-wedding)
       ...page("/preview/to-ragi-saurabh-wedding", "/preview/to-ragi-saurabh-wedding/index.html"),
       ...page("/preview/to-ragi-saurabh-wedding/en", "/preview/to-ragi-saurabh-wedding/index.html"),

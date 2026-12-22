@@ -1,5 +1,3 @@
-const ASSET_BASE = '/to-sakshi-nikhil-wedding';
-
 export const WEDDING_DATA = {
   bride: {
     firstName: 'Sakshi',
@@ -32,28 +30,28 @@ export const WEDDING_DATA = {
     fullEn: 'Gwalior, Madhya Pradesh, India',
     fullHi: 'ग्वालियर, मध्य प्रदेश, भारत',
   },
-  heroImage: `${ASSET_BASE}/assets/backgrounds/gwalior-fort-hero.jpg`,
-  heritageImage: `${ASSET_BASE}/assets/backgrounds/man-mandir-palace.jpg`,
-  doorwayImage: `${ASSET_BASE}/assets/backgrounds/man-mandir-doorway.jpg`,
-  jaaliImage: `${ASSET_BASE}/assets/backgrounds/man-mandir-jaali.jpg`,
-  courtyardImage: `${ASSET_BASE}/assets/backgrounds/royal-courtyard-wedding.jpg`,
-  coupleHeroPhoto: `${ASSET_BASE}/assets/couple/couple-01.jpg`,
+  heroImage: '/assets/backgrounds/gwalior-fort-hero.jpg',
+  heritageImage: '/assets/backgrounds/man-mandir-palace.jpg',
+  doorwayImage: '/assets/backgrounds/man-mandir-doorway.jpg',
+  jaaliImage: '/assets/backgrounds/man-mandir-jaali.jpg',
+  courtyardImage: '/assets/backgrounds/royal-courtyard-wedding.jpg',
+  coupleHeroPhoto: '/assets/couple/sakshi-nikhil-couple.webp',
   gallery: {
     couple: [
       {
-        src: `${ASSET_BASE}/assets/couple/couple-01.jpg`,
+        src: '/assets/couple/sakshi-nikhil-couple.webp',
         alt: 'Sakshi Jain & Nikhil Jain',
       },
     ],
     bride: [
       {
-        src: `${ASSET_BASE}/assets/bride/bride-01.jpg`,
+        src: '/assets/bride/sakshi-jain-bride.webp',
         alt: 'Sakshi Jain — The Bride',
       },
     ],
     groom: [
       {
-        src: `${ASSET_BASE}/assets/groom/groom-01.jpg`,
+        src: '/assets/groom/nikhil-jain-groom.webp',
         alt: 'Nikhil Jain — The Groom',
       },
     ],
