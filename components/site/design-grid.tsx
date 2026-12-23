@@ -134,7 +134,7 @@ export function DesignGrid({ limit, initialFilter = "All", showFilters = true }:
                 const isRoyal = pkg?.id === "royal";
                 return pkg ? (
                   <span className={`absolute left-3 top-3 z-10 inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide ${isRoyal ? "bg-coral text-white shadow-sm" : "border border-ink/15 bg-white/90 text-ink backdrop-blur-xs"}`}>
-                    {pkg.name} · {pkg.priceLabel}
+                    {pkg.name}
                   </span>
                 ) : null;
               })()}
