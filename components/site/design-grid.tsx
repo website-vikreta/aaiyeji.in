@@ -13,9 +13,9 @@ import { Phone } from "@/components/site/ui";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const filters = ["All", "Signature", "Royal", ...Array.from(new Set(demos.map((d) => d.culture)))];
+const filters = ["All", ...Array.from(new Set(demos.map((d) => d.culture)))];
 const matches = (d: Demo, f: string) =>
-  f === "All" || (f === "Signature" ? demoTier(d) === "signature" : f === "Royal" ? demoTier(d) === "royal" : d.culture === f);
+  f === "All" || d.culture === f;
 
 /** Opens the enquiry form with both this design and its matching package tier preselected. */
 export function ChooseDesign({ d, className = "h-10 px-4 text-sm" }: { d: Demo; className?: string }) {
@@ -29,14 +29,15 @@ export function ChooseDesign({ d, className = "h-10 px-4 text-sm" }: { d: Demo; 
 
 /* eslint-disable @next/next/no-img-element -- static, pre-sized screenshots */
 /** Mobile: just the phone view, big and centred. sm and up: laptop with the phone resting in front of it. */
-export function Devices({ d }: { d: Demo }) {
+export function Devices({ d, eager = false }: { d: Demo; eager?: boolean }) {
+  const load = eager ? "eager" : "lazy";
   const label = `${d.kind === "client" ? d.couple : d.name}: ${d.culture} digital wedding invitation (${d.lang})`;
   return (
     <>
       <div className="px-[18%] pb-8 pt-14 sm:hidden">
         <div className="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5">
           <Phone bg={d.bg} light={d.light}>
-            <img src={`/site/demos/${d.slug}.webp`} alt={label} loading="lazy" className="h-full w-full object-cover object-top" />
+            <img src={`/site/demos/${d.slug}.webp`} alt={label} width={600} height={1070} loading={load} decoding="async" className="h-full w-full object-cover object-top" />
           </Phone>
         </div>
       </div>
@@ -44,7 +45,7 @@ export function Devices({ d }: { d: Demo }) {
       <div className="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5">
         <div className="mx-auto w-[88%] rounded-t-[0.9rem] bg-[#1d1417] p-[2.2%] pb-[3%] shadow-[0_30px_50px_-30px_rgb(59_26_40/0.7)]">
           <div className="aspect-[16/10] overflow-hidden rounded-[0.3rem] bg-black">
-            <img src={`/site/demos/${d.slug}-desktop.webp`} alt={label} loading="lazy" className="h-full w-full object-cover object-top" />
+            <img src={`/site/demos/${d.slug}-desktop.webp`} alt={label} width={1200} height={750} loading={load} decoding="async" className="h-full w-full object-cover object-top" />
           </div>
         </div>
         <div className="relative h-[0.65rem] rounded-b-[0.8rem] bg-gradient-to-b from-[#e2dcd8] to-[#a79e9b] shadow-[0_14px_20px_-12px_rgb(59_26_40/0.6)]">
@@ -53,7 +54,7 @@ export function Devices({ d }: { d: Demo }) {
       </div>
       <div className="absolute bottom-[3%] right-[5%] w-[21%] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-3 group-hover:-rotate-3">
         <Phone bg={d.bg} light={d.light}>
-          <img src={`/site/demos/${d.slug}.webp`} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+          <img src={`/site/demos/${d.slug}.webp`} alt="" width={600} height={1070} loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
         </Phone>
       </div>
     </div>
@@ -128,20 +129,11 @@ export function DesignGrid({ limit, initialFilter = "All", showFilters = true }:
         {list.map((d, i) => (
           <li key={`${filter}-${d.slug}`} className="d-card group flex flex-col">
             <Link href={`/demo/${d.slug}`} aria-label={`See ${d.kind === "client" ? `${d.couple}'s invitation` : `the ${d.name} design`}`} className={`relative block overflow-hidden rounded-[1.75rem] ${i % 2 ? "bg-cream" : "bg-lilac"}`}>
-              {/* The whole card opens /demo/<slug>; the tier badge + eye sit in the corners. */}
-              {(() => {
-                const pkg = packages.find((p) => p.id === demoTier(d));
-                const isRoyal = pkg?.id === "royal";
-                return pkg ? (
-                  <span className={`absolute left-3 top-3 z-10 inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide ${isRoyal ? "bg-coral text-white shadow-sm" : "border border-ink/15 bg-white/90 text-ink backdrop-blur-xs"}`}>
-                    {pkg.name} · {pkg.priceLabel}
-                  </span>
-                ) : null;
-              })()}
+              {/* The whole card opens /demo/<slug>; the eye sits in the corner. */}
               <span aria-hidden="true" className="absolute right-2.5 top-2.5 z-10 grid size-9 place-items-center rounded-full border-[1.5px] border-ink text-ink transition-[opacity,border-width] duration-300 hover:border hover:opacity-60 [&:hover_svg]:stroke-[1.25]">
                 <Eye className="size-4 transition-[stroke-width] duration-300" />
               </span>
-              <Devices d={d} />
+              <Devices d={d} eager={i < 3} />
             </Link>
             <div className="mt-5">
               <h3 className="truncate font-display text-xl font-medium tracking-[-0.01em]">
