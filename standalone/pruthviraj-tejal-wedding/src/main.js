@@ -74,7 +74,7 @@ let art = ART, drawT = 0;
 const makeEdgeShadow = (flip) => {
   const c = document.createElement('canvas'); c.width = 22; c.height = 1;
   const x = c.getContext('2d'), sg = x.createLinearGradient(flip ? 0 : 22, 0, flip ? 22 : 0, 0);
-  sg.addColorStop(0, 'rgba(68,45,86,0.22)'); sg.addColorStop(1, 'rgba(68,45,86,0)');
+  sg.addColorStop(0, 'rgba(74,21,32,0.22)'); sg.addColorStop(1, 'rgba(74,21,32,0)');
   x.fillStyle = sg; x.fillRect(0, 0, 22, 1); return c;
 };
 const edgeL = makeEdgeShadow(false), edgeR = makeEdgeShadow(true);
@@ -106,7 +106,7 @@ function drawDrape(t) {
       const sx = ((side ? half : 0) - ox) / s, sw = half / s, dw = half * keep, dx = side ? W - dw : 0;
       g.drawImage(cimg, sx, sy, sw, sh, dx, y, dw, rh + 0.8);
       if (p > 0) {
-        g.fillStyle = `rgba(68,45,86,${0.12 * p * (1 - keep)})`; g.fillRect(dx, y, dw, rh);
+        g.fillStyle = `rgba(74,21,32,${0.12 * p * (1 - keep)})`; g.fillRect(dx, y, dw, rh);
         g.globalAlpha = p * (1 - 0.35 * p);
         g.drawImage(side ? edgeR : edgeL, side ? dx : dx + dw - 22, y, 22, rh);
         g.globalAlpha = 1;
@@ -173,7 +173,7 @@ const heart = $('#heart'), cv = $('#scratch'), ctx = cv.getContext('2d');
 function paintCover() {
   const r = window.devicePixelRatio || 1, w = heart.clientWidth, h = heart.clientHeight;
   cv.width = w * r; cv.height = h * r; ctx.scale(r, r);
-  const g = ctx.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#a99eb5'); g.addColorStop(0.5, '#9386a0'); g.addColorStop(1, '#a69ab2');
+  const g = ctx.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#d28a63'); g.addColorStop(0.5, '#b8495e'); g.addColorStop(1, '#d9a15a');
   ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
   for (let i = 0; i < Math.round(w * h / 120); i++) { ctx.fillStyle = `rgba(255,250,230,${Math.random() * 0.7})`; ctx.beginPath(); ctx.arc(Math.random() * w, Math.random() * h, Math.random() * 1.3, 0, 7); ctx.fill(); }
   ctx.strokeStyle = 'rgba(255,252,240,0.9)'; ctx.lineWidth = 1.2;          // a few four-point sparkles
@@ -201,7 +201,7 @@ function cleared() {        // sample a grid of pixels: share that is already tr
 }
 function reveal() {
   revealed = true; heart.classList.add('done'); $('#saveDate').hidden = false;
-  const cols = ['#d5b7f3', '#e9c46a', '#fff', '#b5a6c3', '#e5d3f7'];
+  const cols = ['#f29f05', '#e9c46a', '#fff', '#c2185b', '#f6b8a0'];
   heart.insertAdjacentHTML('beforeend', Array.from({ length: 28 }, (_, i) => {
     const a = (i / 28) * Math.PI * 2, d = 90 + Math.random() * 90;
     return `<i class="burst" style="--c:${cols[i % 5]};--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d}px;--r:${Math.random() * 540}deg"></i>`;
