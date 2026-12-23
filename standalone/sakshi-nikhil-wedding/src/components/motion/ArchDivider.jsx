@@ -8,10 +8,10 @@ export default function ArchDivider({ variant = 'gold', className = '' }) {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="arch-divider__svg"
-        initial={{ opacity: 0, scaleX: 0.75 }}
+        initial={{ opacity: 0, scaleX: 0.8 }}
         whileInView={{ opacity: 1, scaleX: 1 }}
-        viewport={{ once: true, amount: 0.5 }}
-        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+        viewport={{ once: true, amount: 0.08 }}
+        transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
       >
         <path
           d="M0 14H142M218 14H360"

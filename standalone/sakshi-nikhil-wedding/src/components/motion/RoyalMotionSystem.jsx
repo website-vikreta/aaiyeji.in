@@ -35,7 +35,7 @@ export function RoyalMonogramSeal({ size = 'md', className = '', mount = false, 
     <motion.div
       className={`rm-monogram rm-monogram--${size} ${className}`}
       {...trigger}
-      transition={{ duration: 0.72, delay, ease: ROYAL_EASE }}
+      transition={{ duration: 0.66, delay, ease: ROYAL_EASE }}
     >
       <img
         src={ROYAL_ASSETS.monogram}
@@ -71,7 +71,7 @@ export function ArchPortalReveal({ children, className = '', delay = 0 }) {
             opacity: 1,
             clipPath: 'inset(0% 0% 0% 0% round 0% 0% 0% 0%)',
             y: 0,
-            transition: { duration: 0.88, delay, ease: ROYAL_EASE },
+            transition: { duration: 0.74, delay, ease: ROYAL_EASE },
           },
         }}
       >
@@ -107,7 +107,7 @@ export function MaskedArtReveal({ children, className = '', delay = 0, direction
             opacity: 1,
             clipPath: 'inset(0% 0% 0% 0%)',
             scale: 1,
-            transition: { duration: 0.84, delay, ease: ROYAL_EASE },
+            transition: { duration: 0.72, delay, ease: ROYAL_EASE },
           },
         }}
       >
@@ -126,7 +126,7 @@ export function HeroStageReveal({ children, className = '', delay = 0 }) {
       className={className}
       initial={{ opacity: 0, clipPath: 'inset(8% 3% 0% 3% round 40% 40% 0% 0%)', scale: 1.02 }}
       animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 0% 0% 0% 0%)', scale: 1 }}
-      transition={{ duration: 0.78, delay, ease: ROYAL_EASE }}
+      transition={{ duration: 0.7, delay, ease: ROYAL_EASE }}
     >
       {children}
     </motion.div>
@@ -151,7 +151,7 @@ export function EditorialTitleReveal({ children, className = '', delay = 0 }) {
           visible: {
             y: '0%',
             opacity: 1,
-            transition: { duration: 0.74, delay, ease: ROYAL_EASE },
+            transition: { duration: 0.64, delay, ease: ROYAL_EASE },
           },
         }}
       >
@@ -168,7 +168,7 @@ export function StationeryReveal({ children, className = '', delay = 0.06 }) {
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={ROYAL_VIEWPORT}
-      transition={{ duration: 0.68, delay, ease: ROYAL_EASE }}
+      transition={{ duration: 0.62, delay, ease: ROYAL_EASE }}
     >
       {children}
     </motion.div>
@@ -416,7 +416,7 @@ export function FloralCanopyReveal({ children, className = '' }) {
             opacity: 1,
             clipPath: 'inset(0% 0% 0% 0%)',
             y: 0,
-            transition: { duration: 0.92, ease: ROYAL_EASE },
+            transition: { duration: 0.78, ease: ROYAL_EASE },
           },
         }}
       >
@@ -446,30 +446,38 @@ export function RoyalTasselDrop({ side = 'left', className = '' }) {
   return (
     <div className={`rm-tassel-cluster rm-tassel-cluster--${side} ${className}`} aria-hidden="true">
       {strings.map((s) => (
-        <motion.svg
+        <motion.div
           key={s.x}
-          viewBox="0 0 22 140"
-          className="rm-tassel-strand"
-          style={{ height: `${s.h}px`, transformOrigin: 'top center' }}
+          style={{ transformOrigin: 'top center' }}
           initial={{ opacity: 0, scaleY: 0.7 }}
           whileInView={{ opacity: 1, scaleY: 1 }}
           viewport={ROYAL_VIEWPORT}
-          animate={{ rotate: [-1.0, 1.0, -1.0] }}
           transition={{
-            opacity: { duration: 0.65, delay: 0.25 + s.d * 0.15 },
-            scaleY: { duration: 0.8, delay: 0.25 + s.d * 0.15, ease: ROYAL_EASE },
-            rotate: { duration: s.dur, delay: s.d, repeat: Infinity, ease: 'easeInOut' },
+            duration: 0.72,
+            delay: 0.25 + s.d * 0.15,
+            ease: ROYAL_EASE,
           }}
-          fill="none"
         >
-          <line x1="11" y1="0" x2="11" y2="108" stroke="#B99A58" strokeWidth="1.2" strokeDasharray="3 4" />
-          <circle cx="11" cy="24" r="3" fill="#FFF8EC" stroke="#D8C398" strokeWidth="0.6" />
-          <circle cx="11" cy="48" r="3.4" fill="#FFF8EC" stroke="#D8C398" strokeWidth="0.6" />
-          <circle cx="11" cy="72" r="3.2" fill="#FFF8EC" stroke="#D8C398" strokeWidth="0.6" />
-          <circle cx="11" cy="96" r="4.8" fill={s.color} />
-          <path d="M7 110 C7 104, 15 104, 15 110 L17 118 L5 118 Z" fill="#C9A24B" />
-          <circle cx="11" cy="120" r="2" fill="#8C6520" />
-        </motion.svg>
+          <svg
+            viewBox="0 0 22 140"
+            className="rm-tassel-strand"
+            style={{
+              height: `${s.h}px`,
+              transformOrigin: 'top center',
+              animationDuration: `${s.dur}s`,
+              animationDelay: `${s.d}s`,
+            }}
+            fill="none"
+          >
+            <line x1="11" y1="0" x2="11" y2="108" stroke="#B99A58" strokeWidth="1.2" strokeDasharray="3 4" />
+            <circle cx="11" cy="24" r="3" fill="#FFF8EC" stroke="#D8C398" strokeWidth="0.6" />
+            <circle cx="11" cy="48" r="3.4" fill="#FFF8EC" stroke="#D8C398" strokeWidth="0.6" />
+            <circle cx="11" cy="72" r="3.2" fill="#FFF8EC" stroke="#D8C398" strokeWidth="0.6" />
+            <circle cx="11" cy="96" r="4.8" fill={s.color} />
+            <path d="M7 110 C7 104, 15 104, 15 110 L17 118 L5 118 Z" fill="#C9A24B" />
+            <circle cx="11" cy="120" r="2" fill="#8C6520" />
+          </svg>
+        </motion.div>
       ))}
     </div>
   );
@@ -485,7 +493,7 @@ export function RoyalPlacard({ children, variant = 'ivory', className = '', dela
       initial={{ opacity: 0, y: 12, scale: 0.99 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={ROYAL_VIEWPORT}
-      transition={{ duration: 0.68, delay, ease: ROYAL_EASE }}
+      transition={{ duration: 0.62, delay, ease: ROYAL_EASE }}
     >
       <span className="vi-placard__inset" aria-hidden="true" />
       <RoyalCornerFlourish corner="tl" className="vi-placard__corner" />

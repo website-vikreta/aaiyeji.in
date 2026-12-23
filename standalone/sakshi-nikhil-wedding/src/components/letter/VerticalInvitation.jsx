@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CalendarPlus, Clock, Compass, MapPin, X } from 'lucide-react';
 import { WEDDING_DATA } from '../../data/weddingData';
@@ -22,6 +22,7 @@ import {
   StationeryReveal,
 } from '../motion/RoyalMotionSystem';
 import RSVPForm from '../RSVPForm';
+import WeddingDateReveal from '../motion/WeddingDateReveal';
 
 /**
  * Subtle cusped jharokha filigree crest crowning portrait frames
@@ -51,6 +52,43 @@ function JharokhaFrameSvg({ className = '' }) {
 }
 
 /**
+ * Subtle atmospheric henna mandala peeking softly from Mehendi background edges
+ */
+function MehendiHennaMandala({ className = '' }) {
+  return (
+    <svg viewBox="0 0 220 220" fill="none" className={className} aria-hidden="true">
+      <circle cx="110" cy="110" r="96" stroke="currentColor" strokeWidth="1" strokeDasharray="3 5" />
+      <circle cx="110" cy="110" r="78" stroke="currentColor" strokeWidth="1.2" />
+      <circle cx="110" cy="110" r="56" stroke="currentColor" strokeWidth="0.9" />
+      <circle cx="110" cy="110" r="30" stroke="currentColor" strokeWidth="1.1" />
+      <circle cx="110" cy="110" r="10" fill="currentColor" fillOpacity="0.22" />
+      {Array.from({ length: 12 }, (_, i) => (
+        <g key={i} transform={`rotate(${i * 30} 110 110)`}>
+          <path
+            d="M110 32 C122 44, 122 64, 110 78 C98 64, 98 44, 110 32 Z"
+            stroke="currentColor"
+            strokeWidth="1.05"
+            fill="currentColor"
+            fillOpacity="0.06"
+          />
+          <path
+            d="M110 14 C116 20, 116 27, 110 32 C104 27, 104 20, 110 14 Z"
+            stroke="currentColor"
+            strokeWidth="0.9"
+          />
+          <circle cx="110" cy="48" r="2.1" fill="currentColor" fillOpacity="0.45" />
+          <path
+            d="M110 80 Q116 88 110 98 Q104 88 110 80 Z"
+            stroke="currentColor"
+            strokeWidth="0.85"
+          />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/**
  * Subtle henna lotus botanical emblem for Mehendi accent
  */
 function HennaCornerMotif({ className = '' }) {
@@ -65,15 +103,29 @@ function HennaCornerMotif({ className = '' }) {
   );
 }
 
-export default function VerticalInvitation({ t, language = 'en' }) {
+const EVENTS_BY_ID = Object.fromEntries(WEDDING_DATA.events.map((e) => [e.id, e]));
+const MEHENDI_EVENT = EVENTS_BY_ID.mehendi;
+const SANGEET_EVENT = EVENTS_BY_ID.sangeet;
+const HALDI_EVENT = EVENTS_BY_ID.haldi;
+const WEDDING_EVENT = EVENTS_BY_ID.wedding;
+
+export default function VerticalInvitation({ t, language = 'hi' }) {
   const [lightbox, setLightbox] = useState(null);
+  const closeLightbox = useCallback(() => setLightbox(null), []);
   const isHi = language === 'hi';
 
-  const eventsById = Object.fromEntries(WEDDING_DATA.events.map((e) => [e.id, e]));
-  const mehendi = eventsById.mehendi;
-  const sangeet = eventsById.sangeet;
-  const haldi = eventsById.haldi;
-  const wedding = eventsById.wedding;
+  // Compute separate language route URLs cleanly for both standalone (`/`, `/en`)
+  // and subpath hosting (`/to-sakshi-nikhil-wedding`, `/to-sakshi-nikhil-wedding/en`)
+  const { hiHref, enHref } = useMemo(() => {
+    const currentPath = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') : '';
+    const basePath = currentPath.replace(/\/(en|hi)$/, '') || '';
+    return { hiHref: basePath || '/', enHref: `${basePath}/en` };
+  }, []);
+
+  const mehendi = MEHENDI_EVENT;
+  const sangeet = SANGEET_EVENT;
+  const haldi = HALDI_EVENT;
+  const wedding = WEDDING_EVENT;
 
   // Exact localized helper fields while keeping approved client data verbatim
   const copy = {
@@ -94,7 +146,7 @@ export default function VerticalInvitation({ t, language = 'en' }) {
     familiesHeading: isHi ? 'दो परिवार, एक बंधन' : 'Two Families, One Union',
     brideFamLabel: isHi ? 'वधू पक्ष' : "Bride's Family",
     groomFamLabel: isHi ? 'वर पक्ष' : "Groom's Family",
-    ceremony1: isHi ? 'समारोह I · मेंहदी और पुष्प' : 'Ceremony I · Henna & Florals',
+    ceremony1: isHi ? 'समारोह I · मेहंदी और पुष्प' : 'Ceremony I · Henna & Florals',
     ceremony2: isHi ? 'समारोह II · संगीत और नृत्य' : 'Ceremony II · Music & Dance',
     ceremony3: isHi ? 'समारोह III · प्रातः कालीन उत्सव' : 'Ceremony III · Morning Courtyard',
     ceremony4: isHi ? 'समारोह IV · पावन परिणय' : 'Ceremony IV · The Sacred Union',
@@ -159,9 +211,12 @@ export default function VerticalInvitation({ t, language = 'en' }) {
         <section id="vi-hero" className="vi-section vi-hero">
           <div className="vi-hero__atmos" aria-hidden="true">
             <img
-              src={`${import.meta.env.BASE_URL}assets/backgrounds/gwalior-fort-hero.jpg`}
+              src={`${import.meta.env.BASE_URL}assets/backgrounds/gwalior-fort-hero.webp`}
               alt=""
               className="vi-hero__atmos-img"
+              width="1080"
+              height="514"
+              decoding="async"
             />
             <div className="vi-hero__atmos-tint" />
             <div className="vi-hero__sunbeam" />
@@ -169,13 +224,31 @@ export default function VerticalInvitation({ t, language = 'en' }) {
           <div className="vi-stone-grain" aria-hidden="true" />
 
           <div className="vi-container vi-center vi-rel vi-hero__inner">
-            <RoyalMonogramSeal size="hero" mount delay={0.04} />
+            <motion.div
+              className="rm-jain-symbol"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.64, delay: 0.12, ease: ROYAL_EASE }}
+            >
+              <img
+                src={ROYAL_ASSETS.jainSymbol}
+                alt={
+                  isHi
+                    ? 'जैन प्रतीक — परस्परोपग्रहो जीवानाम'
+                    : 'Jain Symbol — Parasparopagraho Jivanam'
+                }
+                className="rm-jain-symbol__img"
+                width="384"
+                height="618"
+                decoding="async"
+              />
+            </motion.div>
 
             <motion.p
               className="vi-eyebrow vi-hero__eyebrow"
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.1, ease: ROYAL_EASE }}
+              transition={{ duration: 0.52, delay: 0.18, ease: ROYAL_EASE }}
             >
               {copy.eyebrowHero}
             </motion.p>
@@ -184,26 +257,27 @@ export default function VerticalInvitation({ t, language = 'en' }) {
               className="vi-hero__names"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.72, delay: 0.16, ease: ROYAL_EASE }}
+              transition={{ duration: 0.64, delay: 0.24, ease: ROYAL_EASE }}
             >
               <span>{copy.coupleDisplayA}</span>
               <em aria-hidden="true">&amp;</em>
               <span>{copy.coupleDisplayB}</span>
             </motion.h1>
 
+            {/* Signature Antique-Gold Scratch-to-Reveal Wedding Date Plaque */}
+            <WeddingDateReveal dateText={copy.dateDisplay} language={language} />
+
             <motion.p
-              className="vi-hero__date"
+              className="vi-hero__location"
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.58, delay: 0.24, ease: ROYAL_EASE }}
+              transition={{ duration: 0.54, delay: 0.3, ease: ROYAL_EASE }}
             >
-              <span>{copy.dateDisplay}</span>
-              <span className="vi-dot-sep" aria-hidden="true">·</span>
-              <span>{copy.locDisplay}</span>
+              {copy.locDisplay}
             </motion.p>
 
             {/* Primary Emotional Centerpiece: Real Photograph of Sakshi & Nikhil Together */}
-            <HeroStageReveal className="vi-hero-portrait-wrap" delay={0.2}>
+            <HeroStageReveal className="vi-hero-portrait-wrap" delay={0.28}>
               <button
                 type="button"
                 className="vi-hero-portrait"
@@ -244,9 +318,10 @@ export default function VerticalInvitation({ t, language = 'en' }) {
                 src={ROYAL_ASSETS.manMandirFacade}
                 alt="Man Mandir Palace facade in Gwalior with turquoise tile inlays"
                 className="vi-mandir-img"
-                width="1600"
-                height="800"
-                loading="eager"
+                width="1200"
+                height="600"
+                loading="lazy"
+                decoding="async"
               />
             </ArchPortalReveal>
           </div>
@@ -280,7 +355,10 @@ export default function VerticalInvitation({ t, language = 'en' }) {
                         src={photo.src}
                         alt={photo.name}
                         style={{ objectPosition: photo.objectPosition }}
+                        width="880"
+                        height="1131"
                         loading="lazy"
+                        decoding="async"
                       />
                       <span className="vi-jharokha-frame__sheen" aria-hidden="true" />
                     </div>
@@ -320,9 +398,10 @@ export default function VerticalInvitation({ t, language = 'en' }) {
                   src={ROYAL_ASSETS.palaceArches}
                   alt="Carved sandstone palace arches and octagonal jharokhas"
                   className="vi-colonnade-img"
-                  width="1600"
-                  height="800"
+                  width="1000"
+                  height="500"
                   loading="lazy"
+                  decoding="async"
                 />
               </ArchPortalReveal>
 
@@ -370,6 +449,17 @@ export default function VerticalInvitation({ t, language = 'en' }) {
             ================================================================ */}
         <section id="vi-mehendi" className="vi-section vi-mehendi">
           <div className="vi-mehendi__trellis" aria-hidden="true" />
+          <motion.div
+            className="vi-mehendi__henna-bg"
+            aria-hidden="true"
+            initial={{ opacity: 0, scale: 0.96 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 1.0, ease: ROYAL_EASE }}
+          >
+            <MehendiHennaMandala className="vi-mehendi__mandala vi-mehendi__mandala--l" />
+            <MehendiHennaMandala className="vi-mehendi__mandala vi-mehendi__mandala--r" />
+          </motion.div>
           <div className="vi-stone-grain" aria-hidden="true" />
           <HennaCornerMotif className="vi-henna-motif vi-henna-motif--bl" />
           <HennaCornerMotif className="vi-henna-motif vi-henna-motif--br" />
@@ -383,9 +473,10 @@ export default function VerticalInvitation({ t, language = 'en' }) {
                 src={ROYAL_ASSETS.marigoldGarlands}
                 alt=""
                 className="vi-toran-full__img"
-                width="1600"
-                height="533"
+                width="1120"
+                height="373"
                 loading="lazy"
+                decoding="async"
               />
             </FloralCanopyReveal>
           </div>
@@ -464,9 +555,10 @@ export default function VerticalInvitation({ t, language = 'en' }) {
                   src={ROYAL_ASSETS.folkMusicians}
                   alt="Rajasthani folk musicians performing with dholak, shehnai, harmonium and sarangi"
                   className="vi-sangeet-musicians"
-                  width="1500"
-                  height="750"
-                  loading="eager"
+                  width="1000"
+                  height="500"
+                  loading="lazy"
+                  decoding="async"
                 />
               </MaskedArtReveal>
               <div className="vi-sangeet-floor" aria-hidden="true">
@@ -525,9 +617,10 @@ export default function VerticalInvitation({ t, language = 'en' }) {
                   src={ROYAL_ASSETS.ghoomarDancers}
                   alt="Rajasthani Ghoomar dancers in royal maroon, mustard and emerald attire"
                   className="vi-sangeet-dancers"
-                  width="1500"
-                  height="750"
-                  loading="eager"
+                  width="1000"
+                  height="500"
+                  loading="lazy"
+                  decoding="async"
                 />
               </MaskedArtReveal>
               <div className="vi-sangeet-floor" aria-hidden="true">
@@ -561,9 +654,10 @@ export default function VerticalInvitation({ t, language = 'en' }) {
                   src={ROYAL_ASSETS.royalCourtyard}
                   alt="Sunlit royal palace courtyard with bougainvillea, marigold garlands and brass lotus urli"
                   className="vi-courtyard-img"
-                  width="1600"
-                  height="800"
+                  width="1120"
+                  height="560"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="vi-attire-dais vi-attire-dais--warm" aria-hidden="true" />
@@ -623,7 +717,7 @@ export default function VerticalInvitation({ t, language = 'en' }) {
             ================================================================ */}
         <section id="vi-wedding" className="vi-section vi-wedding">
           <div className="vi-wedding__door-ghost" aria-hidden="true">
-            <img src={ROYAL_ASSETS.palaceDoors} alt="" loading="lazy" />
+            <img src={ROYAL_ASSETS.palaceDoors} alt="" width="1000" height="666" loading="lazy" decoding="async" />
           </div>
           <div className="vi-wedding__glow" aria-hidden="true" />
           <div className="vi-wedding__arch-halo" aria-hidden="true" />
@@ -646,9 +740,10 @@ export default function VerticalInvitation({ t, language = 'en' }) {
                   src={ROYAL_ASSETS.weddingMandap}
                   alt="Grand royal sandstone wedding mandap draped in crimson silk, jasmine garlands and golden lanterns"
                   className="vi-mandap-img"
-                  width="1500"
-                  height="1000"
+                  width="1120"
+                  height="747"
                   loading="lazy"
+                  decoding="async"
                 />
               </DepthParallax>
               <div className="vi-stage-dais" aria-hidden="true" />
@@ -714,9 +809,10 @@ export default function VerticalInvitation({ t, language = 'en' }) {
               <img
                 src={ROYAL_ASSETS.brassDiyaLantern}
                 alt="Traditional brass standing diya flanked by glowing crimson-glass lanterns and rose petals"
-                width="1500"
-                height="750"
-                loading="eager"
+                width="900"
+                height="450"
+                loading="lazy"
+                decoding="async"
               />
             </StationeryReveal>
 
@@ -737,9 +833,10 @@ export default function VerticalInvitation({ t, language = 'en' }) {
               src={ROYAL_ASSETS.gwaliorFortNight}
               alt=""
               className="vi-finale__fort-img"
-              width="1600"
-              height="800"
+              width="1380"
+              height="690"
               loading="lazy"
+              decoding="async"
             />
             <div className="vi-finale__fort-fade" />
           </div>
@@ -765,43 +862,27 @@ export default function VerticalInvitation({ t, language = 'en' }) {
               {copy.dateDisplay} · {copy.locDisplay}
             </p>
 
-            {/* Two Separate Links — NOT a toggle control */}
+            {/* Two Separate Links — Hindi (default base route) & English (/en), NOT a toggle */}
             <nav className="vi-footer-royal__langs" aria-label="Invitation languages">
-              <a href="/to-sakshi-nikhil-wedding" className={language === 'en' ? 'is-current' : ''}>
-                English
+              <a href={hiHref} className={language === 'hi' ? 'is-current' : ''}>
+                हिन्दी
               </a>
               <span aria-hidden="true">·</span>
-              <a href="/to-sakshi-nikhil-wedding/hi" className={language === 'hi' ? 'is-current' : ''}>
-                हिन्दी
+              <a href={enHref} className={language === 'en' ? 'is-current' : ''}>
+                English
               </a>
             </nav>
 
             <p className="vi-footer-royal__credit" data-brand="aaiyeji">
-              {isHi ? (
-                <>
-                  <a
-                    href="https://aaiyeji.in"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="vi-footer-royal__link"
-                  >
-                    Aaiyeji.in
-                  </a>{' '}
-                  द्वारा स्नेहपूर्वक निर्मित
-                </>
-              ) : (
-                <>
-                  Made with love by{' '}
-                  <a
-                    href="https://aaiyeji.in"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="vi-footer-royal__link"
-                  >
-                    Aaiyeji.in
-                  </a>
-                </>
-              )}
+              Made with love by{' '}
+              <a
+                href="https://aaiyeji.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="vi-footer-royal__link"
+              >
+                Aaiyeji.in
+              </a>
             </p>
           </footer>
         </section>
@@ -817,12 +898,12 @@ export default function VerticalInvitation({ t, language = 'en' }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setLightbox(null)}
+            onClick={closeLightbox}
           >
             <button
               type="button"
               className="vi-lightbox__close"
-              onClick={() => setLightbox(null)}
+              onClick={closeLightbox}
               aria-label="Close photo preview"
             >
               <X size={20} />
