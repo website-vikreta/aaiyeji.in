@@ -1,1 +1,4 @@
 node_modules/
+# source art (Gemini originals, videos, rejected rounds) stays local; only the processing script is tracked
+art-src/*
+!art-src/prep.py

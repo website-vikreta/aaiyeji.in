@@ -1,384 +1,334 @@
 :root{
   /* Keep the phone-width layout on every screen, capped at 480px. */
   --w:min(100vw,480px);
-  --iw:max(var(--w),calc(100dvh * 704 / 1520));   /* artwork size when it covers the screen */
-  --ih:max(100dvh,calc(var(--w) * 1520 / 704));
+  /* gate art (756x1344) covering the screen: size and vertical offset */
+  --iw:max(var(--w),calc(100dvh * 756 / 1344));
+  --ih:max(100dvh,calc(var(--w) * 1344 / 756));
   --oy:calc((100dvh - var(--ih)) / 2);
-  --doors:url(/img/doors.webp);--tied:url(/img/curtain-tied.webp);--valance:url(/img/valance.webp);--garden:url(/img/garden.webp?v=purple-pillars);
   /* frames: --fw is the card width, --k scales its text. Phone: k=1. Desktop block below raises both together. */
-  --k:1;--fw:min(calc(var(--w) - 34px),440px);
-  --val-h:15%;--drape-out:15%;--bfly:url(/img/butterfly.webp);
-  --sage:#d4ae8c;--sage-d:#bb5e6e;--blush:#f6e7d9;--blush-d:#e8d0bb;--rosegold:#d4ae8d;--ink:#6b2d38;
+  --k:1;--fw:min(calc(var(--w) - 30px),440px);
+  --sky:#d0c1b9;--burg:#6e1f2e;--gold:#c9a24a;--cobalt:#6e1f2e;--deep:#4e1420;--lightb:#e3c98a;--turq:#c9a24a;--paper:#f8f2e8;--ink:#4e1420;--soft:#6b5442;
 }
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-body{background:#2b2a24;color:var(--ink);font:400 18px/1.6 'Cormorant Garamond','Tiro Devanagari Hindi',serif;-webkit-font-smoothing:antialiased}
+body{background:var(--sky);color:var(--ink);font:400 18px/1.6 'Cormorant Garamond','Tiro Devanagari Hindi',serif;-webkit-font-smoothing:antialiased}
 body.locked{overflow:hidden;height:100dvh}
 :lang(hi){font-family:'Tiro Devanagari Hindi','Cormorant Garamond',serif}
-.stage{width:var(--w);margin:0 auto;position:relative;overflow:hidden;background:var(--blush)}
-@media (min-width:481px){body{background:#f6e7d9}}
+.stage{width:var(--w);margin:0 auto;position:relative;z-index:1;overflow:clip;background:linear-gradient(var(--paper) var(--cut,100%),transparent calc(var(--cut,100%) + 220px),transparent calc(var(--end,100%) - 220px),var(--paper) var(--end,100%))}
+@media (min-width:481px){body{background:#efe4d4}}
 
-/* ---------- hero: garden + tied-back curtain frame + names ---------- */
-.hero{position:relative;height:100dvh;min-height:640px;overflow:hidden;text-align:center;
-  /* the same embossed paper continues behind the hero, tile-aligned to its bottom edge, so the fade below is seamless */
-  background:#f6eadf url(/img/paper.webp) 0 100%/640px auto repeat}
-/* garden and drapes dissolve into the paper instead of ending in a hard line */
-.hero .garden,.hero .tied{-webkit-mask:linear-gradient(#000 0,#000 70%,rgba(0,0,0,.55) 84%,transparent 100%);mask:linear-gradient(#000 0,#000 70%,rgba(0,0,0,.55) 84%,transparent 100%)}
-.garden{position:absolute;inset:0;transform:scale(1.12);transform-origin:50% 70%;
-  background:var(--garden) center/cover,
-    linear-gradient(#f7ebe0 0,#f4e3d5 55%,#e3cbb6 72%,#d7b597 100%)}
-body.parted .garden{transform:scale(1);transition:transform 7s cubic-bezier(.2,.6,.2,1)}
-.hero .tied{position:absolute;inset:0;pointer-events:none}
-/* each drape is pushed outward (no stretching) so the drapes frame the names like a stage */
-.hero .tied::before,.hero .tied::after{content:'';position:absolute;inset:0;background:var(--tied) center/cover}
-.hero .tied::before{clip-path:inset(0 50% 0 0);transform:translateX(calc(-1 * var(--drape-out)))}
-.hero .tied::after{clip-path:inset(0 0 0 50%);transform:translateX(var(--drape-out))}
-.valance{position:absolute;left:0;right:0;top:0;height:var(--val-h);pointer-events:none;background:var(--valance) center top/100% 100% no-repeat}
-.hero-t{position:absolute;left:0;right:0;top:16%;padding:0 16%;z-index:2}
-.together{font-style:italic;font-size:17px;opacity:0;transition:opacity 1.2s ease}
-.names{font:400 clamp(50px,14vw,72px)/1.2 'Great Vibes',cursive;color:var(--ink);margin:18px 0}
-:lang(hi) .names{font-family:'Tiro Devanagari Hindi',serif;font-size:clamp(44px,13vw,62px);line-height:1.3}
+/* ---------- hero: moonlit chhatri + names over the sky ---------- */
+.hero{position:relative;z-index:1;height:100dvh;min-height:600px;overflow:hidden;text-align:center;background:var(--paper)}
+/* art fits the width. It is placed so the palace roofline (41% down the art) lands at 47% of the screen, but never
+   higher than flush with the bottom; the art's top edge (warm left, cool right) is continued above it */
+.garden{position:absolute;inset:0;transform:scale(1.06);transform-origin:50% 55%;will-change:transform;
+  background:url(/img/garden.webp) center max(max(100dvh,600px) * .47 - var(--w) * 1344 / 756 * .41, max(100dvh,600px) - var(--w) * 1344 / 756)/100% auto no-repeat,
+    linear-gradient(90deg,#bdb7b0,#d0c1b9 50%,#dccbbd);
+  -webkit-mask:linear-gradient(#000 0,#000 88%,transparent 100%);mask:linear-gradient(#000 0,#000 88%,transparent 100%)}
+body.opening .garden{transform:scale(1);transition:transform 4.2s cubic-bezier(.25,.6,.25,1) .4s}
+/* names live in the sky above the palace: burgundy serif italic, gold ampersand, then the date (as in the reference) */
+.hero-t{position:absolute;left:0;right:0;top:7%;padding:0 10%;z-index:2;color:var(--burg);text-shadow:0 0 14px rgba(251,231,198,.9),0 0 3px rgba(251,231,198,.8)}
+.together{font-style:italic;font-size:16px;opacity:0;transition:opacity 1.2s ease;color:#7a3b3b}
+:lang(hi) .together{font-style:normal;font-size:15px}
+.names{font:italic 500 clamp(50px,15vw,70px)/1.02 'Cormorant Garamond',serif;color:var(--burg);margin:8px 0 4px}
+:lang(hi) .names{font:400 clamp(34px,10vw,48px)/1.3 'Tiro Devanagari Hindi',serif;letter-spacing:.01em}
 .names .w{display:block;
   -webkit-mask:linear-gradient(90deg,#000 42%,transparent 58%) 100% 0/250% 100% no-repeat;
           mask:linear-gradient(90deg,#000 42%,transparent 58%) 100% 0/250% 100% no-repeat}
-.names .amp{font-size:.45em;line-height:1.4}
-.married{font-size:13px;letter-spacing:.3em;text-transform:uppercase;opacity:0;transition:opacity 1.2s ease}
-:lang(hi) .married{letter-spacing:.04em;font-size:16px}
+.names .amp{font:italic 500 .5em/1.3 'Cormorant Garamond',serif;color:var(--gold)}
+.married{font-size:11px;letter-spacing:.32em;text-transform:uppercase;opacity:0;transition:opacity 1.2s ease;color:#7a3b3b}
+:lang(hi) .married{letter-spacing:.02em;font-size:14px}
+.hdate{margin-top:10px;font:500 17px/1.3 'Cormorant Garamond',serif;letter-spacing:.08em;color:var(--burg);opacity:0;transition:opacity 1.2s ease}
+:lang(hi) .hdate{font:400 15px/1.4 'Tiro Devanagari Hindi',serif;letter-spacing:0}
+body.go .hdate{opacity:1;transition-delay:4.2s}
 /* names write themselves: a soft-edged mask wipes each line left to right */
 body.go .together{opacity:1}
 body.go .names .w{-webkit-mask-position:0 0;mask-position:0 0;transition:-webkit-mask-position 1.5s ease-in-out,mask-position 1.5s ease-in-out}
-body.go .names .w:nth-child(1){transition-delay:.7s}
-body.go .names .w:nth-child(2){transition-delay:2s;transition-duration:.6s}
-body.go .names .w:nth-child(3){transition-delay:2.4s}
-body.go .married{opacity:1;transition-delay:3.2s}
-.petals{position:absolute;inset:0;pointer-events:none;z-index:3}
-.petals i{position:absolute;top:-20px;width:11px;height:14px;border-radius:70% 0 70% 0;background:radial-gradient(circle at 30% 30%,#fff7f0,#e9ccb3);opacity:.85;animation:fall linear infinite}
-@keyframes fall{to{transform:translate(var(--dx),110dvh) rotate(540deg)}}
+body.go .names .w:nth-child(1){transition-delay:.6s}
+body.go .names .w:nth-child(2){transition-delay:1.9s;transition-duration:.6s}
+body.go .names .w:nth-child(3){transition-delay:2.3s}
+body.go .married{opacity:1;transition-delay:3.8s}
+/* rose petals drift down over the garden, each swaying at its own pace (transform only) */
+.petals{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petals i{position:absolute;top:-24px;width:var(--s);height:calc(var(--s) * 1.25);border-radius:70% 0 70% 0;background:#a3263a;opacity:.85;
+  will-change:transform;animation:fall var(--t) linear infinite}
+.petals i:nth-child(3n){background:#c24a5c}.petals i:nth-child(4n){background:#e9b7b0}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--dx),55dvh) rotate(200deg)}100%{transform:translate(0,110dvh) rotate(420deg)}}
 
-/* ---------- intro ---------- */
-#intro{position:fixed;z-index:100;top:0;bottom:0;left:50%;width:var(--w);transform:translateX(-50%);overflow:hidden}
+/* ---------- intro: doors swing inward + camera flight through the marble passage ---------- */
+#intro{position:fixed;z-index:100;top:0;bottom:0;left:50%;width:var(--w);transform:translateX(-50%);overflow:hidden;cursor:pointer;background:var(--paper)}
 #intro.done{visibility:hidden}
-
-/* curtain: drawn on a canvas row by row (app.js) so it gathers into tie-backs like real fabric */
-.curtain{position:absolute;inset:0;transform:translateZ(0)}
-#drape{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s ease;will-change:opacity}
-body.tied #drape{opacity:0}
-.curtain .valance{z-index:2}
-
-/* doors: two leaves on outer hinges, real 3D */
-.doors{position:absolute;inset:0;z-index:3;perspective:1300px;perspective-origin:50% 50%;transition:opacity .5s ease 1.75s}
-.leaf{position:absolute;top:0;bottom:0;width:50%;z-index:1;will-change:transform;transform-style:preserve-3d;backface-visibility:hidden;
-  transition:transform 1.7s cubic-bezier(.45,.02,.2,1) .45s}
-/* the door is a slab, not paper: thick inner edge, top and bottom faces and a back, all behind the front face */
-.leaf{--th:calc(var(--w) * .09)}
-.edge,.back,.cap{position:absolute;pointer-events:none}
-.edge{top:0;bottom:0;width:var(--th);background:linear-gradient(90deg,#a24555,#c37380 30%,#d6b293 48%,#e6cbb4 52%,#c37380 70%,#a24555)}
-.leaf.l .edge{right:0;transform-origin:100% 50%;transform:rotateY(-90deg)}
-.leaf.r .edge{left:0;transform-origin:0 50%;transform:rotateY(90deg)}
-.cap{left:0;right:0;height:var(--th);background:linear-gradient(#b85868,#cda27c 50%,#ad4a5a)}
-.cap.top{top:0;transform-origin:50% 0;transform:rotateX(-90deg)}
-.cap.bot{bottom:0;transform-origin:50% 100%;transform:rotateX(90deg)}
-.back{inset:0;transform:translateZ(calc(-1 * var(--th))) rotateY(180deg);backface-visibility:hidden;
-  background:linear-gradient(90deg,#ab4959,#be6675 30%,#b85868);box-shadow:inset 0 0 0 10px #b55262,inset 0 0 0 12px #c37380}
-/* light runs from the centre up and down the seam, flashes, then pours through the opening gap */
-.seamlight{position:absolute;left:50%;top:0;bottom:0;width:5px;margin-left:-2.5px;transform:scaleY(0);opacity:0;border-radius:5px;pointer-events:none;z-index:2;
-  background:linear-gradient(transparent,#fffaf0 8%,#fff 50%,#fffaf0 92%,transparent);
-  box-shadow:0 0 12px 5px #fff6e4,0 0 40px 16px rgba(255,226,170,0.9),0 0 110px 40px rgba(255,205,140,0.55),0 0 200px 70px rgba(255,195,130,0.3)}
-.seamlight::after{content:'';position:absolute;left:50%;top:50%;width:160px;height:160px;margin:-80px;border-radius:50%;
-  background:radial-gradient(closest-side,#fff 0,rgba(255,246,220,0.95) 25%,rgba(255,214,150,0.5) 55%,transparent);animation:inherit;animation-name:flash}
-body.opening .seamlight{animation:seam 1.7s cubic-bezier(.3,0,.2,1) forwards}
-@keyframes flash{0%{opacity:0;transform:scale(.2)}20%{opacity:1;transform:scale(1.1)}60%{opacity:.6}100%{opacity:0;transform:scale(1.6)}}
-.gaplight{position:absolute;left:50%;top:0;bottom:0;width:70%;transform:translateX(-50%) scaleX(0);opacity:0;pointer-events:none;
-  background:radial-gradient(closest-side,#fffdf6 0,rgba(255,240,205,0.95) 30%,rgba(255,214,160,0.55) 60%,transparent)}
-body.opening .gaplight{animation:gap 1.9s cubic-bezier(.3,0,.2,1) .4s forwards}
-@keyframes gap{25%{opacity:1}60%{opacity:1;transform:translateX(-50%) scaleX(1)}100%{opacity:0;transform:translateX(-50%) scaleX(1.4)}}
-@keyframes seam{0%{opacity:0;transform:scaleY(0)}10%{opacity:1}35%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1) scaleX(10);opacity:0}}
-.leaf.l{left:0;transform-origin:0 50%;
-  background:var(--doors) calc(var(--w)/2 - var(--iw)/2) var(--oy)/var(--iw) var(--ih) no-repeat,
-    linear-gradient(90deg,var(--sage-d),var(--sage) 12%,#dcbda2 60%,var(--sage) 96%,var(--rosegold) 99%)}
-.leaf.r{right:0;transform-origin:100% 50%;
-  background:var(--doors) calc(0px - var(--iw)/2) var(--oy)/var(--iw) var(--ih) no-repeat,
-    linear-gradient(270deg,var(--sage-d),var(--sage) 12%,#dcbda2 60%,var(--sage) 96%,var(--rosegold) 99%)}
-.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,35,25,0),rgba(40,35,25,0.55));opacity:0;transition:opacity 1.5s ease .45s}
-.leaf.r .shade{background:linear-gradient(270deg,rgba(40,35,25,0),rgba(40,35,25,0.55))}
-.medal{position:absolute;left:50%;top:50%;width:min(46%,21dvh);aspect-ratio:1/1.05;transform:translate(-50%,-50%);display:grid;place-items:center;transition:opacity .4s ease}
-.medal span{font:500 12px/1.4 'Cormorant Garamond','Tiro Devanagari Hindi',serif;letter-spacing:.3em;text-transform:uppercase;color:#b44e5f;animation:breath 2.6s ease-in-out infinite}
-:lang(hi) .medal span{letter-spacing:.05em;font-size:15px}
-.doors:not(.art) .medal{background:radial-gradient(closest-side,#f9ede2 80%,#e6cfba 81%,#f9ede2 84%,transparent 85%)}
+body.opening #intro{animation:fadeout .12s linear 3.95s forwards;cursor:default;background:none}
+@keyframes fadeout{to{opacity:0}}
+/* the camera. Real dolly = parallax: the near layer (doors + outer frame) grows faster than the far passage,
+   both toward the same vanishing point in the inner arch */
+.cam,.near{position:absolute;inset:0;transform-origin:50% calc(var(--oy) + var(--ih) * .575);will-change:transform;backface-visibility:hidden}
+body.opening .cam{animation:cam 3.7s .25s forwards}
+body.opening .near{animation:near 3.7s .25s forwards}
+@keyframes cam{
+  0%{transform:scale(1);animation-timing-function:cubic-bezier(.4,0,.6,1)}
+  52%{transform:scale(1.1);animation-timing-function:cubic-bezier(.55,0,.7,1)}
+  100%{transform:scale(6.8)}}
+@keyframes near{
+  0%{transform:scale(1);animation-timing-function:cubic-bezier(.4,0,.6,1)}
+  52%{transform:scale(1.04);animation-timing-function:cubic-bezier(.55,0,.7,1)}
+  100%{transform:scale(1.6)}}
+.inner,.outer{position:absolute;inset:0;background:center/var(--iw) var(--ih) no-repeat}
+.inner{background-image:url(/img/gate-inner.webp)}
+.outer{background-image:url(/img/gate-outer.webp);z-index:3;pointer-events:none}
+.doors{position:absolute;inset:0;z-index:2;perspective:620px;perspective-origin:50% calc(var(--oy) + var(--ih) * .6)}
+/* each leaf shows its half of the door art and is a solid slab: its inner edge is a real 3D face.
+   The leaves hang on hinges at the jambs (art x 124 and 632 of 756) and swing INTO the passage, away from you,
+   so you walk in through them. On tap: a tiny unlatch, a breath, then a heavy swing */
+.leaf{position:absolute;top:0;bottom:0;width:50%;will-change:transform;transform-style:preserve-3d;--th:calc(var(--w) * .07)}
+.leaf.l{left:0;transform-origin:calc(var(--w)/2 - var(--iw)/2 + var(--iw) * 124 / 756) 50%;background:url(/img/doors.webp) calc(var(--w)/2 - var(--iw)/2) var(--oy)/var(--iw) var(--ih) no-repeat}
+.leaf.r{right:0;transform-origin:calc(var(--iw) * 254 / 756) 50%;background:url(/img/doors.webp) calc(0px - var(--iw)/2) var(--oy)/var(--iw) var(--ih) no-repeat}
+.leaf::before{content:'';position:absolute;top:calc(var(--oy) + var(--ih) * .19);bottom:calc(100% - var(--oy) - var(--ih) * .914);width:var(--th);background:#b8923f;box-shadow:inset 1px 0 #8c6a24,inset -1px 0 #e3c57c}
+.leaf.l::before{right:0;transform-origin:100% 50%;transform:rotateY(-90deg)}
+.leaf.r::before{left:0;transform-origin:0 50%;transform:rotateY(90deg)}
+body.opening .leaf.l{animation:swingL 2.3s .15s forwards}
+body.opening .leaf.r{animation:swingR 2.3s .15s forwards}
+@keyframes swingL{
+  0%{transform:rotateY(0);animation-timing-function:cubic-bezier(.3,0,.3,1)}
+  9%,15%{transform:rotateY(3deg);animation-timing-function:cubic-bezier(.55,0,.25,1)}
+  100%{transform:rotateY(86deg)}}
+@keyframes swingR{
+  0%{transform:rotateY(0);animation-timing-function:cubic-bezier(.3,0,.3,1)}
+  9%,15%{transform:rotateY(-3deg);animation-timing-function:cubic-bezier(.55,0,.25,1)}
+  100%{transform:rotateY(-86deg)}}
+/* a thin line of warm light runs down the seam the moment the doors unlatch */
+.seamlight{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;transform:scaleY(0);opacity:0;border-radius:4px;pointer-events:none;z-index:1;
+  background:linear-gradient(transparent,#fffaf0 10%,#fff 50%,#fffaf0 90%,transparent);
+  box-shadow:0 0 6px 2px #fff6e4,0 0 18px 5px rgba(255,226,170,.55)}
+body.opening .seamlight{animation:seam 1.3s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes seam{0%{opacity:0;transform:scaleY(0)}15%{opacity:1}40%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+/* "tap to open": a small ivory plaque near the bottom of the doors */
+.medal{position:absolute;left:50%;bottom:calc(8% + env(safe-area-inset-bottom));transform:translateX(-50%);transition:opacity .25s ease;pointer-events:none;z-index:4;
+  padding:9px 20px;border-radius:99px;background:rgba(248,242,232,.92);border:1px solid var(--gold);box-shadow:0 6px 16px rgba(80,50,10,.25);white-space:nowrap}
+.medal span{font:600 10.5px/1 'Cormorant Garamond',serif;letter-spacing:.32em;text-transform:uppercase;color:var(--burg);animation:breath 2.8s ease-in-out infinite}
+:lang(hi) .medal span{font:400 13px/1 'Tiro Devanagari Hindi',serif;letter-spacing:.04em}
 @keyframes breath{50%{opacity:.5}}
 body.opening .medal{opacity:0}
-body.opening .leaf.l{transform:rotateY(-72deg)}
-body.opening .leaf.r{transform:rotateY(72deg)}
-body.opening .shade{opacity:1}
-body.opening .doors{opacity:0}
-body.opening body.parted 
 
-/* ---------- phase 2: sections ---------- */
-.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:99px;background:rgba(255,250,248,.75);backdrop-filter:blur(4px);border:1px solid rgba(210,171,136,0.35);font:600 10px/1 'Cormorant Garamond',serif;letter-spacing:.28em;text-transform:uppercase;color:#b85868;text-decoration:none}
-.pill i{width:7px;height:7px;border:solid #c37280;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-2px);animation:bob 1.8s ease-in-out infinite}
-@keyframes bob{50%{transform:rotate(45deg) translate(2px,0)}}
-.scroll-pill{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);z-index:4;opacity:0;transition:opacity 1s ease 4.6s;padding:10px;display:block}
-.scroll-pill i{display:block;width:14px;height:14px;border:solid #b34c5d;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);animation:drop 1.8s ease-in-out infinite;filter:drop-shadow(0 1px 2px rgba(255,255,255,.8))}
-@keyframes drop{50%{transform:translateY(6px) rotate(45deg);opacity:.55}}
+/* ---------- sections ---------- */
+.scroll-pill{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);z-index:4;opacity:0;transition:opacity 1s ease 4.4s;
+  display:flex;flex-direction:column;align-items:center;padding:6px 14px;text-decoration:none}
+/* label stays for screen readers only: on screen it is just three chevrons that light up one after another, top to bottom */
+.scroll-pill span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.scroll-pill i{width:14px;height:14px;margin-top:-5px;border:solid var(--burg);border-width:0 2.5px 2.5px 0;border-radius:1px;transform:rotate(45deg);
+  filter:drop-shadow(0 0 3px rgba(251,243,228,.95));opacity:.2;animation:chev 1.6s ease-in-out infinite}
+.scroll-pill i:nth-of-type(2){animation-delay:.2s}
+.scroll-pill i:nth-of-type(3){animation-delay:.4s}
+@keyframes chev{0%,100%{opacity:.2;translate:0 -3px}40%{opacity:1;translate:0 0}}
 body.go .scroll-pill{opacity:1}
 body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s ease}
-.paper{position:relative;padding:70px 0 0;background:#f6eadf url(/img/paper.webp) 0 0/640px auto repeat}
-.sec{position:relative;padding:70px 22px 64px;text-align:center}
-.sec+.sec::before{content:'';position:absolute;top:0;left:20%;right:20%;height:1px;background:linear-gradient(90deg,transparent,#e4ccb7,transparent)}
-.eyebrow{font:600 11px/1.4 'Cormorant Garamond',serif;letter-spacing:.32em;text-transform:uppercase;color:#c47481}
-:lang(hi) .eyebrow{letter-spacing:.06em;font-size:14px;font-family:'Tiro Devanagari Hindi',serif}
+.paper{position:relative;z-index:1;padding:60px 0 0;text-shadow:0 0 10px #fbf5ec,0 0 4px #fbf5ec,0 0 1px #fbf5ec}
+/* page-bg film as the website's own background behind the mirror (moments) section only: copies stacked over that
+   stretch, scrolling with the page (only the ones on screen play). .stage's paper fades out over 220px at --cut and
+   back in at --end, and the film fades at both ends, so it rises and settles softly */
+.bgtiles{position:absolute;left:0;right:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--paper);
+  -webkit-mask-image:linear-gradient(transparent,#000 220px,#000 calc(100% - 220px),transparent);mask-image:linear-gradient(transparent,#000 220px,#000 calc(100% - 220px),transparent)}
+.bgtiles video{display:block;width:100%;aspect-ratio:var(--ar);object-fit:cover;opacity:.5}
+/* eyebrow = italic line above, .h = spaced serif capitals (as in the reel) */
+.eyebrow{font:italic 400 18px/1.4 'Cormorant Garamond',serif;color:var(--soft)}
+:lang(hi) .eyebrow{font:400 16px/1.5 'Tiro Devanagari Hindi',serif}
 .script{font-family:'Great Vibes',cursive;font-weight:400;color:var(--ink)}
 :lang(hi) .script{font-family:'Tiro Devanagari Hindi',serif}
-.h{font-size:clamp(40px,11vw,54px);line-height:1.15;margin:4px 0 6px}
-:lang(hi) .h{font-size:clamp(30px,8vw,40px);line-height:1.4}
-.lead{font-size:17px;line-height:1.55;color:#a14454}
-.small{font-size:15px;color:#b85969}
+.h{font:600 clamp(22px,6.6vw,28px)/1.25 'Cormorant Garamond',serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin:4px 0 2px}
+:lang(hi) .h{font:400 clamp(26px,7.4vw,32px)/1.4 'Tiro Devanagari Hindi',serif;letter-spacing:0;text-transform:none}
+.lead{font-size:17px;line-height:1.55;color:var(--soft);font-style:italic}
+:lang(hi) .lead{font-style:normal}
+.small{font-size:15px;color:var(--soft)}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-/* pearl-arch cards on embossed paper. The card art is sliced (border-image): the scalloped arch and the
-   rounded base keep their drawn shape, only the straight pearl sides repeat. Sizes are fractions of --fw (the card width) */
-.frame{position:relative;display:block;text-align:center;width:var(--fw);margin:0 auto 92px;
-  padding:calc(var(--fw) * .2089) calc(var(--fw) * .132) calc(var(--fw) * .2309)}
+/* jharokha cards: the frame art (845x1184) is sliced with border-image. Top 390 (arch + bells), sides 84, bottom 150.
+   Border widths are the same fractions of --fw, so the art never stretches out of shape */
+/* ---------- 1. invitation card: paper art sliced so its foil corners never stretch ---------- */
+.inv{position:relative;z-index:1;padding:calc(var(--fw) * .2) 0 calc(var(--fw) * .18)}
+/* gilded frame (card-frame.webp 664x935, opening 88/89/94/92 px): corners keep their roses, plain runs stretch */
+.gframe{position:relative;width:var(--fw);margin:0 auto;--g:calc(var(--fw) / 664);border:solid transparent;
+  border-width:calc(var(--g) * 92) calc(var(--g) * 89) calc(var(--g) * 94) calc(var(--g) * 88);
+  border-image:url(/img/card-frame.webp) 92 89 94 88 fill / 1 / 0 stretch;filter:drop-shadow(0 12px 18px rgba(110,31,46,.18));--pw:calc(var(--fw) * 487 / 664)}
+.g-crest,.g-drop{position:absolute;left:50%;width:calc(var(--g) * 372);translate:-50% 0;background:center/100% 100% no-repeat}
+.g-crest{top:calc(var(--g) * -202);height:calc(var(--g) * 185);background-image:url(/img/frame-crest.webp)}
+.g-drop{bottom:calc(var(--g) * -179);height:calc(var(--g) * 155);background-image:url(/img/frame-drop.webp)}
+.inv-card{position:relative;width:var(--pw);min-height:calc(var(--pw) * 1.52);margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(var(--pw) * .17) calc(var(--pw) * .14) calc(var(--pw) * .24);color:#5b4636;text-wrap:balance}
+.inv-card::before{content:'';position:absolute;inset:0;z-index:-1;border:solid transparent;border-width:calc(var(--pw) * 280 / 832);
+  border-image:url(/img/inv-card.webp) 280 fill / 1 / 0 stretch}
+.inv-card{isolation:isolate}
+.inv-card>*{margin:0;max-width:100%}
+.gan{width:calc(var(--pw) * .13);aspect-ratio:488/690;background:url(/img/ganesh.webp) center/contain no-repeat;margin-bottom:calc(var(--pw) * 4 / 322)}
+.inv .shri{font:400 calc(var(--pw) * 13 / 322)/1.4 'Tiro Devanagari Hindi',serif;color:var(--burg)}
+.inv .shlok{white-space:pre-line;font:400 calc(var(--pw) * 10.5 / 322)/1.6 'Tiro Devanagari Hindi',serif;color:#8c6a24;margin:calc(var(--pw) * 3 / 322) 0 calc(var(--pw) * 8 / 322)}
+.inv .lead{font:italic 400 calc(var(--pw) * 13.5 / 322)/1.45 'Cormorant Garamond',serif;color:#5b4636}
+:lang(hi) .inv .lead{font:400 calc(var(--pw) * 12.5 / 322)/1.6 'Tiro Devanagari Hindi',serif}
+.inv .nm{font:italic 500 calc(var(--pw) * 34 / 322)/1.05 'Cormorant Garamond',serif;color:var(--burg);margin-top:calc(var(--pw) * 10 / 322)}
+:lang(hi) .inv .nm{font:400 calc(var(--pw) * 26 / 322)/1.3 'Tiro Devanagari Hindi',serif}
+.inv .par{white-space:pre-line;font:400 calc(var(--pw) * 12.5 / 322)/1.45 'Cormorant Garamond',serif;color:#5b4636}
+:lang(hi) .inv .par{font:400 calc(var(--pw) * 11.5 / 322)/1.6 'Tiro Devanagari Hindi',serif}
+.inv .amp2{font:italic 400 calc(var(--pw) * 22 / 322)/1 'Cormorant Garamond',serif;color:var(--gold);margin-top:calc(var(--pw) * 6 / 322)}
+.inv .date{font:600 calc(var(--pw) * 12 / 322)/1.4 'Cormorant Garamond',serif;letter-spacing:.14em;text-transform:uppercase;color:var(--burg);margin-top:calc(var(--pw) * 12 / 322)}
+:lang(hi) .inv .date{font:400 calc(var(--pw) * 14 / 322)/1.4 'Tiro Devanagari Hindi',serif;letter-spacing:0;text-transform:none}
+.inv .small{font:italic 400 calc(var(--pw) * 12.5 / 322)/1.4 'Cormorant Garamond',serif;color:#5b4636;margin-top:calc(var(--pw) * 2 / 322)}
+:lang(hi) .inv .small{font:400 calc(var(--pw) * 11.5 / 322)/1.5 'Tiro Devanagari Hindi',serif}
+.frame{position:relative;display:block;text-align:center;width:var(--fw);margin:0 auto 56px;
+  padding:calc(var(--fw) * .12) calc(var(--fw) * .1) calc(var(--fw) * .12)}
 .frame::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;box-sizing:border-box;border-style:solid;
-  border-width:calc(var(--fw) * .349) calc(var(--fw) * .0519);
-  border-image:url(/img/card-arch.webp) 350 52 fill / 1 / 0 stretch round;filter:drop-shadow(0 10px 18px rgba(182,84,100,0.14))}
+  border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-7px;border-radius:4px;background:#fbf6ec;
+  box-shadow:0 10px 24px rgba(110,31,46,.1)}
 .frame>*{position:relative;z-index:1}
-.orn{height:16px;margin:14px auto;width:70%;background:linear-gradient(90deg,transparent,#dfc0a4,transparent) center/100% 1px no-repeat;position:relative}
-.orn::after{content:'';position:absolute;left:50%;top:50%;width:7px;height:7px;background:#dfc0a4;transform:translate(-50%,-50%) rotate(45deg)}
-/* ganesh */
-/* gold foil catches the light: a soft diagonal sheen drifts across the paper */
-.paper::before{content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;
-  background:linear-gradient(115deg,transparent 35%,rgba(255,236,190,0.55) 47%,rgba(255,250,235,0.8) 50%,rgba(255,236,190,0.55) 53%,transparent 65%) 0 0/300% 100% no-repeat;
-  animation:sheen 9s ease-in-out infinite}
-@keyframes sheen{0%{background-position:100% 0}60%,100%{background-position:0 0}}
-@media (prefers-reduced-motion:reduce){.paper::before{animation:none;opacity:0}}
-/* pearl jhoomars hanging from the top of the paper, each at its own length and pace */
-.jhoomars{position:absolute;left:0;right:0;top:-70px;height:520px;overflow:hidden;pointer-events:none;z-index:3;-webkit-mask:linear-gradient(transparent,#000 90px);mask:linear-gradient(transparent,#000 90px)}
-.jhoomars img{position:absolute;left:var(--x);top:var(--y);width:16%;max-width:78px;height:auto;scale:1 1.28;transform-origin:50% 0;transform-origin:50% 0;animation:sway var(--d) ease-in-out infinite alternate;filter:drop-shadow(0 8px 8px rgba(173,73,90,0.18))}
-/* rose sprays over the hero->paper blend (right one mirrored) */
-.spray{position:absolute;top:-150px;width:52%;max-width:330px;z-index:2;pointer-events:none;opacity:.95}
-.spray.l{left:-4%}.spray.r{right:-4%;transform:scaleX(-1)}
-/* the frame is cusped top AND bottom; a mirrored crest hangs from the bottom point */
-.crest-b{position:absolute!important;z-index:2!important;left:50%;bottom:calc(var(--fw) * -.044);width:calc(var(--fw) * .191);aspect-ratio:561/262;transform:translateX(-50%);pointer-events:none;background:url(/img/crest-sm-b.webp) center/contain no-repeat}
-/* rose crest on the peak of every arch card */
-.frame::after{content:'';position:absolute;z-index:2;left:50%;top:calc(var(--fw) * -.044);width:calc(var(--fw) * .191);aspect-ratio:561/262;transform:translateX(-50%);pointer-events:none;
-  background:url(/img/crest-sm.webp) center/contain no-repeat;filter:drop-shadow(0 4px 5px rgba(173,73,90,0.18))}
-@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-.ganesh{display:block;width:calc(var(--fw) * .191);margin:0 auto 4px}
-.shri{color:#c86f7e;font-size:calc(17px * var(--k))}
-.shlok{white-space:pre-line;font:calc(13px * var(--k))/1.7 'Tiro Devanagari Hindi',serif;color:#be6574;margin:calc(6px * var(--k)) 0 calc(14px * var(--k))}
-.nm{font-size:calc(46px * var(--k));line-height:1.1;margin-top:calc(4px * var(--k))}
-:lang(hi) .nm{font-size:calc(34px * var(--k))}
-.par{white-space:pre-line;font-size:calc(13.5px * var(--k));color:#bb606f}
-.amp2{font-size:calc(30px * var(--k));margin:calc(4px * var(--k)) 0}
-.date{font-size:calc(16px * var(--k));letter-spacing:.06em;margin-top:calc(4px * var(--k))}
+/* lotus crest on the peak of every card, and the same crest flipped under its bottom point */
+/* section divider: thin cobalt lines with a small lotus and two diamonds */
+.orn{height:22px;width:70%;margin:12px auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 22'%3E%3Cg fill='none' stroke='%23c9a24a' stroke-width='1'%3E%3Cpath d='M0 11h100M160 11h100'/%3E%3C/g%3E%3Cg fill='%23c9a24a'%3E%3Cpath d='M108 11l4 -4 4 4 -4 4z'/%3E%3Cpath d='M144 11l4 -4 4 4 -4 4z'/%3E%3Cpath d='M130 3c4 4 4 9 0 15c-4-6-4-11 0-15z'/%3E%3Cpath d='M130 18c-6-2-9-6-9-9c4 0 7 3 9 9zM130 18c6-2 9-6 9-9c-4 0-7 3-9 9z' fill='%23e3c98a'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.orn.lt{filter:brightness(0) invert(1);width:56%}
+/* invitation card */
+.shri{color:var(--cobalt);font-size:calc(16px * var(--k))}
+.shlok{white-space:pre-line;font:calc(13px * var(--k))/1.7 'Tiro Devanagari Hindi',serif;color:var(--deep);margin:calc(4px * var(--k)) 0 calc(12px * var(--k))}
+.nm{font-size:calc(44px * var(--k));line-height:1.1;margin-top:calc(4px * var(--k))}
+:lang(hi) .nm{font-size:calc(32px * var(--k))}
+.par{white-space:pre-line;font-size:calc(13.5px * var(--k));color:var(--soft)}
+.amp2{font-size:calc(28px * var(--k));margin:calc(2px * var(--k)) 0}
+.date{font-size:calc(15px * var(--k));letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-top:calc(4px * var(--k))}
+:lang(hi) .date{letter-spacing:0;text-transform:none}
+.shubh{font-size:calc(32px * var(--k));line-height:1.2}
+:lang(hi) .shubh{font-size:calc(24px * var(--k))}
+#ganesh [data-k=venue]{font-style:italic}
 /* scratch heart */
 .reveal{position:relative;text-align:center;padding:10px 18px 80px}
-/* section heading that sits on the paper, outside the frames */
-.sec-head{text-align:center;padding:0 18px 54px}
-.heart{position:relative;touch-action:none;width:min(86vw,380px);aspect-ratio:270/248;margin:18px auto 14px;filter:drop-shadow(0 16px 26px rgba(157,67,82,0.28))}
+.sec-head{text-align:center;padding:0 18px 40px}
+.heart{position:relative;touch-action:none;width:min(80vw,360px);aspect-ratio:270/248;margin:18px auto 14px;filter:drop-shadow(0 16px 26px rgba(110,31,46,.28))}
 .heart-in,.heart canvas{position:absolute;inset:0;clip-path:url(#heartClip)}
 .heart-line{position:absolute;inset:-1.2%;width:102.4%;height:102.4%;pointer-events:none;overflow:visible}
-.heart-line path{fill:none;stroke:#d9b27a;stroke-width:2.2;vector-effect:non-scaling-stroke}
-.heart-in{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:26px;background:linear-gradient(#fffaf8,#fbefe4);color:var(--ink)}
-.heart-in span{font:600 11px/1.4 'Cormorant Garamond',serif;letter-spacing:.3em;text-transform:uppercase;color:#c16e7c}
-.heart-in b{font:500 clamp(64px,22vw,96px)/1 'Cormorant Garamond',serif}
-.heart-in em{font-style:normal;font-size:clamp(34px,11vw,46px);line-height:1.1}
+.heart-line path{fill:none;stroke:var(--cobalt);stroke-width:2;vector-effect:non-scaling-stroke}
+.heart-in{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:26px;background:#fff;color:var(--ink)}
+.heart-in span{font:600 11px/1.4 'Cormorant Garamond',serif;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+.heart-in b{font:500 clamp(60px,20vw,90px)/1 'Cormorant Garamond',serif}
+.heart-in em{font-style:normal;font-size:clamp(32px,10vw,44px);line-height:1.1;color:var(--cobalt)}
 .heart canvas{width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .9s ease}
 .heart.done canvas{opacity:0;pointer-events:none}
 .heart.done{touch-action:pan-y}
 .burst{position:absolute;left:50%;top:45%;width:10px;height:12px;border-radius:70% 0 70% 0;background:var(--c);pointer-events:none;animation:burst 1.4s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
-/* events */
-.ev{margin-top:0}
-.ev .fn{display:block;width:72%;height:auto;margin:0 auto 6px}
-.ev h3{font:400 calc(44px * var(--k))/1.1 'Great Vibes',cursive;color:var(--ink)}
-:lang(hi) .ev h3{font:400 calc(32px * var(--k))/1.4 'Tiro Devanagari Hindi',serif}
-.ev .when{font-size:calc(15px * var(--k));margin:calc(6px * var(--k)) 0 calc(2px * var(--k))}.ev .place{font-weight:600;margin-top:calc(10px * var(--k));font-size:calc(18px * var(--k))}
-.ev dl{margin-top:calc(12px * var(--k))}.ev dt{font:600 calc(10px * var(--k))/1.6 'Cormorant Garamond',serif;letter-spacing:.28em;text-transform:uppercase;color:#ca9d75}:lang(hi) .ev dt{letter-spacing:.05em;font-size:calc(13px * var(--k))}
-.ev dd{margin:0;font-size:calc(15px * var(--k))}
-/* countdown: pearl panel + gold cusped-arch tiles (all code) */
-.forever{text-align:center;padding:0 16px 100px}
-.cd-panel{position:relative;max-width:440px;aspect-ratio:1200/575;margin:26px auto 0;display:flex;align-items:center;
-  padding:0 7.5%;background:url(/img/timer-frame.webp) center/100% 100% no-repeat;filter:drop-shadow(0 12px 20px rgba(182,84,100,0.14))}
-.cd-panel .tiles{width:100%}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:4.5%;margin-top:2%}
-.tiles div{position:relative;aspect-ratio:100/132;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:22%}
-.arch-t{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 4px 5px rgba(150,120,70,0.2))}
-.arch-t .o{fill:#fffaf3;stroke:#c9a865;stroke-width:5;stroke-linejoin:round}
-.arch-t .i{fill:none;stroke:#dcc08a;stroke-width:1.4}
-.tiles b{position:relative;font:500 clamp(24px,7.4vw,32px)/1.05 'Cormorant Garamond',serif;color:var(--ink);font-variant-numeric:tabular-nums}
-.tiles span{position:relative;font:600 clamp(7px,2.1vw,9px)/1.4 'Cormorant Garamond',serif;letter-spacing:.18em;text-transform:uppercase;color:#c16e7c}
-:lang(hi) .tiles span{letter-spacing:0;font-size:12px}
-.until{margin-top:20px;font-style:italic;font-size:18px;color:#b85969}
-/* our moments: photos slide behind a fixed jewelled frame */
+/* events: name, divider, arch-topped picture, then When | Where */
+.ev{position:relative;width:var(--w);margin:0 auto 28px;--c:calc(var(--w) / 896);text-align:center;
+  padding:calc(var(--c) * 214) calc(var(--c) * 206) calc(var(--c) * 330) calc(var(--c) * 301);
+  transform:translateX(70%);opacity:0;transition:transform 1.6s cubic-bezier(.16,.8,.3,1),opacity .6s ease}
+.ev::before{content:'';position:absolute;inset:0;z-index:-1;border:solid transparent;
+  border-width:calc(var(--c) * 500) calc(var(--c) * 194) calc(var(--c) * 480) calc(var(--c) * 289);
+  border-image:url(/img/carriage.webp) 500 194 480 289 fill / 1 / 0 stretch;filter:drop-shadow(0 12px 14px rgba(78,20,32,.16))}
+.ev{isolation:isolate}
+/* every other card: horse leads from the right, so the carriage drives in from the left */
+.ev.flip{padding-left:calc(var(--c) * 206);padding-right:calc(var(--c) * 301);transform:translateX(-70%)}
+.ev.flip::before{transform:scaleX(-1)}
+.ev.in{transform:none;opacity:1}
+.ev h3{font:400 calc(var(--c) * 76)/1.05 'Great Vibes',cursive;color:var(--ink);padding:0 6%;text-wrap:balance}
+:lang(hi) .ev h3{padding:0 14%}
+:lang(hi) .ev h3{font:400 calc(var(--c) * 58)/1.3 'Tiro Devanagari Hindi',serif}
+.ev .orn{width:80%;margin:4px auto 8px}
+.ev .fn{display:block;width:62%;height:calc(var(--c) * 190);object-fit:contain;margin:0 auto 6px;filter:drop-shadow(0 4px 6px rgba(78,20,32,.18))}
+.ev-date{font:600 calc(var(--c) * 34)/1.4 'Cormorant Garamond','Tiro Devanagari Hindi',serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+:lang(hi) .ev-date{letter-spacing:.02em;font-size:calc(var(--c) * 40)}
+.ev-day{margin-top:2px;font:italic 400 calc(var(--c) * 38)/1.4 'Cormorant Garamond','Tiro Devanagari Hindi',serif;color:var(--soft)}
+.ev-place{margin-top:6px;font-size:calc(var(--c) * 30);line-height:1.35;color:var(--ink)}
+.ev-venue{margin-top:10px;font-size:16px;line-height:1.4;color:var(--soft)}.ev-venue b{display:block;font-size:19px;font-weight:600;color:var(--ink)}
+/* countdown: four gold rings on an ivory band */
+.forever{text-align:center;padding:0 12px 90px}
+.cd-panel{position:relative;max-width:440px;margin:0 auto;padding:14px 10px;background:rgba(251,246,236,.72);
+  border-block:6px double var(--cobalt);box-shadow:0 10px 22px rgba(110,31,46,.12)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:3%}
+.tiles div{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;
+  border:3px solid var(--cobalt);box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px var(--lightb),0 0 0 3px #fff,0 0 0 5px var(--turq)}
+.tiles b{font:500 clamp(22px,7vw,30px)/1 'Cormorant Garamond',serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.tiles span{font:600 clamp(7px,2vw,9px)/1.6 'Cormorant Garamond',serif;letter-spacing:.16em;text-transform:uppercase;color:var(--cobalt)}
+:lang(hi) .tiles span{letter-spacing:0;font-size:11px}
+.until{margin-top:18px;font-style:italic;font-size:18px;color:var(--soft)}
+/* our moments */
 .moments{text-align:center;padding:0 16px 90px}
-.gallery{position:relative;width:min(84vw,380px);aspect-ratio:765/1031;margin:0 auto;touch-action:pan-y}
-.slides{position:absolute;left:16.2%;right:16.2%;top:16.1%;bottom:16.2%;overflow:hidden;border-radius:4px;background:#f2e7de}
+.gallery{position:relative;width:min(78vw,360px);aspect-ratio:3/4;margin:0 auto;touch-action:pan-y}
+.slides{position:absolute;inset:0;overflow:hidden;border-radius:18px;background:#fbf6ec;border:1px solid var(--gold);
+  box-shadow:0 16px 30px rgba(78,20,32,.18),inset 0 0 0 7px #fbf6ec,inset 0 0 0 8px var(--gold)}
+.moments:not(.has-photos) .nav,.moments:not(.has-photos) .dots,.moments:not(.has-photos) .caption{display:none}
+/* our story: mirror.webp 832x1248, glass (oval) at x 216..656, y 150..943; the text sits in the glass, the frame on top */
+.story{text-align:center;padding:0 0 70px}
+.mirror-box{position:relative;width:min(100vw,460px);aspect-ratio:832/1248;margin:0 auto}
+.mirror{position:absolute;inset:0;z-index:1;pointer-events:none;background:url(/img/mirror.webp) center/100% 100% no-repeat;filter:drop-shadow(0 14px 16px rgba(78,20,32,.2))}
+.glass{position:absolute;left:25.5%;top:11.6%;width:53.9%;height:64.4%;border-radius:50%;background:#fbf6ec;box-shadow:inset 0 0 24px rgba(201,162,74,.25);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 7%;text-wrap:balance}
+.story-t{font-size:calc(var(--w) * .039);line-height:1.6;color:var(--ink)}
+.tag{margin-top:10px;font-size:calc(var(--w) * .05);color:var(--burg)}
+:lang(hi) .tag{font-size:calc(var(--w) * .036)}
 .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .8s ease,transform 1.2s ease}
 .slides img.on{opacity:1;transform:none}
-.pframe{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 14px 22px rgba(120,110,80,0.22))}
-.nav{position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;border:1px solid rgba(210,171,136,0.4);background:rgba(255,250,248,.9);
-  color:#b85868;font:400 24px/1 'Cormorant Garamond',serif;cursor:pointer;box-shadow:0 4px 10px rgba(179,76,93,0.18)}
-.nav.prev{left:-6px}.nav.next{right:-6px}
-.caption{min-height:1.4em;margin-top:14px;font-size:28px;color:var(--ink);transition:opacity .4s}
+.nav{position:absolute;z-index:2;top:44%;width:40px;height:40px;margin-top:-20px;border-radius:50%;border:1px solid rgba(110,31,46,.3);background:rgba(255,255,255,.92);
+  color:var(--cobalt);font:400 24px/1 'Cormorant Garamond',serif;cursor:pointer;box-shadow:0 4px 10px rgba(110,31,46,.18)}
+.nav.prev{left:4%}.nav.next{right:4%}
+.caption{min-height:1.4em;margin-top:14px;font-size:28px;transition:opacity .4s}
 .dots{display:flex;justify-content:center;gap:7px;margin-top:6px}
-.dots i{width:7px;height:7px;border-radius:50%;background:#e5cfbb;transition:.3s}.dots i.on{background:#c37280;width:18px;border-radius:4px}
-/* thank you: no frame; the garden path fades up out of the paper */
+.dots i{width:7px;height:7px;border-radius:50%;background:#e6d8bf;transition:.3s}.dots i.on{background:var(--cobalt);width:18px;border-radius:4px}
+/* thank you: the moonlit garden rises out of the paper */
 .thanks{text-align:center;padding:10px 0 0}
 .thanks>:not(.thanks-scene){position:relative;z-index:1}
-.thanks .sec-head{padding-bottom:18px}
+.thanks .sec-head{padding-bottom:14px}
 .thanks .lead{padding:0 30px;max-width:420px;margin:0 auto}
-.thanks-scene{position:relative;margin-top:-110px;aspect-ratio:900/1117;background:url(/img/thanks-garden.webp) center bottom/cover;
-  -webkit-mask:linear-gradient(transparent 0,#000 30%);mask:linear-gradient(transparent 0,#000 30%)}
-/* credit line: sits on the bottom of the garden photo, no extra section */
+.thanks-scene{position:relative;margin-top:0;aspect-ratio:756/1100;background:url(/img/garden.webp) center bottom/cover;
+  -webkit-mask:linear-gradient(transparent 0,#000 34%);mask:linear-gradient(transparent 0,#000 34%)}
 .credit{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));z-index:2;text-align:center;padding:0 64px}
-.credit span{font:600 15px/1.4 'Cormorant Garamond',serif;letter-spacing:.06em;color:#5d2730;
-  text-shadow:0 0 6px rgba(252,246,240,.95),0 0 14px rgba(252,246,240,.9),0 1px 2px rgba(252,246,240,.9)}
-.credit i{font-style:normal;color:#c9a865;display:inline-block;margin:0 .15em;font-size:1.15em;animation:beat 2.4s ease-in-out infinite;text-shadow:0 0 6px rgba(252,246,240,.9)}
-.credit a{color:#471c23;text-decoration:none;border-bottom:1px solid rgba(201,168,101,.85);padding-bottom:1px;transition:color .2s,border-color .2s}
-.credit a:hover{color:#b85767;border-color:#c9a865}
+.credit span{font:600 15px/1.4 'Cormorant Garamond',serif;letter-spacing:.06em;color:var(--burg);text-shadow:0 0 8px rgba(251,231,198,.95)}
+.credit i{font-style:normal;color:var(--lightb);display:inline-block;margin:0 .15em;font-size:1.15em;animation:beat 2.4s ease-in-out infinite}
+.credit a{color:var(--burg);text-decoration:none;border-bottom:1px solid rgba(227,201,138,.85);padding-bottom:1px}
 @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
-@media (prefers-reduced-motion:reduce){.credit i{animation:none}}
-/* form */
-.form{display:grid;gap:calc(14px * var(--k));text-align:left}
-.form>.eyebrow,.form>.h{text-align:center}
-.form .lead{text-align:center;margin-bottom:2px}
-.form label{display:grid;gap:calc(5px * var(--k));font:600 calc(10px * var(--k))/1.4 'Cormorant Garamond',serif;letter-spacing:.24em;text-transform:uppercase;color:#c16e7c}
-:lang(hi) .form label,:lang(hi) .form legend{letter-spacing:.03em;font-size:calc(13px * var(--k))}
-.form input,.form textarea{font:400 calc(16px * var(--k))/1.4 'Cormorant Garamond',serif;padding:calc(11px * var(--k)) calc(14px * var(--k));border:1px solid #ead7c6;border-radius:calc(12px * var(--k));background:#fffaf9;color:var(--ink);letter-spacing:0;text-transform:none;width:100%}
-.form fieldset{border:0;padding:0}.form legend{font:600 calc(10px * var(--k))/1.4 'Cormorant Garamond',serif;letter-spacing:.24em;text-transform:uppercase;color:#c16e7c;margin-bottom:calc(6px * var(--k))}
-.toggle{display:flex;gap:calc(8px * var(--k))}.toggle label{flex:1}.toggle input{position:absolute;opacity:0}
-.toggle span{display:block;text-align:center;padding:calc(10px * var(--k)) calc(6px * var(--k));border-radius:99px;border:1px solid #e7d2bf;background:#fffaf9;font:500 calc(14px * var(--k))/1.2 'Cormorant Garamond','Tiro Devanagari Hindi',serif;letter-spacing:0;text-transform:none;color:#b34e5f;cursor:pointer;transition:.25s}
-.toggle input:checked+span{background:#c9a865;border-color:#c9a865;color:#fff}
-.stepper{display:flex;align-items:center;gap:calc(8px * var(--k))}.stepper input{text-align:center}
-.stepper button{flex:0 0 calc(40px * var(--k));height:calc(40px * var(--k));border-radius:50%;border:1px solid #e7d2bf;background:#fffaf9;font-size:calc(20px * var(--k));color:#b34e5f;cursor:pointer}
+.sage{background:var(--burg);color:#fff;box-shadow:0 8px 18px rgba(110,31,46,.3)}
 .btn{justify-self:center;margin:8px auto 0;display:inline-block;border:0;border-radius:99px;padding:calc(13px * var(--k)) calc(30px * var(--k));font:600 calc(12px * var(--k))/1 'Cormorant Garamond','Tiro Devanagari Hindi',serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:transform .2s,box-shadow .2s;text-decoration:none}
 .btn:active{transform:scale(.97)}
-.sage{background:linear-gradient(135deg,#e6cf98,#c9a865 55%,#b8924c);color:#fff;text-shadow:0 1px 1px rgba(120,90,40,0.35);box-shadow:0 8px 18px rgba(170,135,70,0.3)}
-.pill-btn{background:#fffaf9;border:1px solid #e5cfbb;color:#b65364}
+.pill-btn{background:#fff;border:1px solid #e6d8bf;color:var(--cobalt);margin-top:14px}
 #saveDate{margin-top:14px}
-/* thanks */
 .couple{font-size:40px;margin:2px 0}
-.thanks .btn{margin-top:18px}
 /* music */
-.music{position:fixed;z-index:150;right:max(16px,calc(50% - var(--w)/2 + 16px));bottom:max(18px,env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:1.5px solid var(--blush);background:linear-gradient(145deg,var(--rosegold),var(--sage-d));box-shadow:0 0 0 3px rgba(212,174,141,.18),0 5px 13px rgba(107,45,56,.24);cursor:pointer;display:grid;place-items:center;transition:transform .2s ease,box-shadow .2s ease}
-.music::before{content:'';position:absolute;inset:-6px;border:1px solid rgba(212,174,141,.55);border-radius:50%;pointer-events:none}
-.music::after{content:'';position:absolute;width:27px;height:2px;border-radius:2px;background:#fffaf8;box-shadow:0 1px 3px rgba(107,45,56,.35);transform:rotate(-48deg) scaleX(0);opacity:0;pointer-events:none;transition:transform .18s ease,opacity .18s ease}
-.music i{font:400 21px/1 'Cormorant Garamond',serif;color:#fffaf8;text-shadow:0 1px 5px rgba(255,250,248,.3);font-style:normal}
+.music{position:fixed;z-index:150;right:max(16px,calc(50% - var(--w)/2 + 16px));bottom:max(18px,env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:var(--burg);box-shadow:0 0 0 3px rgba(201,162,74,.25),0 5px 13px rgba(80,30,20,.3);cursor:pointer;display:grid;place-items:center;transition:transform .2s ease}
+.music::after{content:'';position:absolute;width:27px;height:2px;border-radius:2px;background:#fff;transform:rotate(-48deg) scaleX(0);opacity:0;pointer-events:none;transition:transform .18s ease,opacity .18s ease}
+.music i{font:400 21px/1 'Cormorant Garamond',serif;color:#fff;font-style:normal}
 .music.off::after{transform:rotate(-48deg) scaleX(1);opacity:1}
-.music:not(.off)::before{animation:music-ring 2s ease-out infinite}
 .music:not(.off) i{animation:music-note 1.4s ease-in-out infinite alternate}
-.music:hover{transform:scale(1.05);box-shadow:0 0 0 5px rgba(212,174,141,.24),0 8px 20px rgba(107,45,56,.3)}
-.music:active{transform:scale(.96)}
-@keyframes music-ring{0%{transform:scale(.88);opacity:.8}100%{transform:scale(1.24);opacity:0}}
 @keyframes music-note{from{transform:rotate(-8deg) translateY(1px)}to{transform:rotate(8deg) translateY(-1px)}}
-@media (prefers-reduced-motion:reduce){.music,.music::before,.music i{animation:none!important;transition:none}}
 
-
-/* ---------- butterflies: wings flap in 3D, each flies a randomised wandering path ---------- */
-#flutter{position:fixed;z-index:60;top:0;bottom:0;left:50%;width:var(--w);transform:translateX(-50%);pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.5s ease}
-body.go #flutter{opacity:1}
-.bfly{position:absolute;left:0;top:0;width:var(--s);height:calc(var(--s) * .82);offset-rotate:auto 90deg;offset-distance:0%;
-  animation:fly var(--dur) linear forwards;filter:drop-shadow(0 6px 5px rgba(137,58,71,0.18))}
-@keyframes fly{to{offset-distance:100%}}
-.bfly:not(.on){visibility:hidden}
-.bfly .wing{position:absolute;inset:0;perspective:240px}
-.bfly .w{position:absolute;top:0;width:50%;height:100%;
-  background:var(--bfly) 0 0/200% 100% no-repeat,
-    radial-gradient(70% 55% at 70% 32%,#f7dcc5 0 45%,#e9c4a3 46% 58%,transparent 60%),
-    radial-gradient(55% 40% at 65% 78%,#f3e2d3 0 50%,#d9b799 51% 62%,transparent 64%)}
-.bfly .w.l{left:0;transform-origin:100% 50%;animation:flapL var(--flap) ease-in-out infinite alternate}
-.bfly .w.r{right:0;transform-origin:0 50%;animation:flapR var(--flap) ease-in-out infinite alternate;
-  background:var(--bfly) 100% 0/200% 100% no-repeat,
-    radial-gradient(70% 55% at 30% 32%,#f7dcc5 0 45%,#e9c4a3 46% 58%,transparent 60%),
-    radial-gradient(55% 40% at 35% 78%,#f3e2d3 0 50%,#d9b799 51% 62%,transparent 64%)}
-.bfly .body{position:absolute;left:50%;top:18%;width:7%;height:64%;transform:translateX(-50%);border-radius:99px;background:#b85969}
-.bfly.art .body{display:none}
-.bfly.art .w.l{background:var(--bfly) 0 0/200% 100% no-repeat}
-.bfly.art .w.r{background:var(--bfly) 100% 0/200% 100% no-repeat}
-@keyframes flapL{from{transform:rotateY(8deg)}to{transform:rotateY(72deg)}}
-@keyframes flapR{from{transform:rotateY(-8deg)}to{transform:rotateY(-72deg)}}
-@media (prefers-reduced-motion:reduce){#flutter{display:none}}
-
-@media (prefers-reduced-motion:reduce){.leaf,.garden,#drape{transition-duration:.01s!important}.petals{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .garden{transition-duration:.01s!important}
+  .cam,.near,.leaf,.seamlight{animation-duration:.01s!important}
+  body.opening #intro{animation-delay:0s}
+  .petals,.music i,.credit i{animation:none}
+  .ev,.ev.flip{transform:none;transition:opacity .6s ease}
+}
 
 /* ---------- desktop: same layout, bigger column + bigger type, all centred ---------- */
 @media (min-width:900px){
-  :root{--w:min(100vw,640px);--k:1.5;--fw:calc(341px * var(--k))}   /* card 511px wide, its text 1.5x the phone size, so it keeps the same proportions */
+  :root{--w:min(100vw,640px);--k:1.5;--fw:calc(341px * var(--k))}
   body{font-size:22px}
-  .stage,.hero-t,.sec,.reveal,.forever,.moments,.thanks,.frame,.form{text-align:center}
-  .form label,.form fieldset{text-align:center}
-  .form input,.form textarea{text-align:center}
-  .hero-t{top:17%}
   .together{font-size:22px}
-  .names{font-size:92px}
-  :lang(hi) .names{font-size:80px}
-  .married{font-size:16px}
-  :lang(hi) .married{font-size:20px}
-  .frame{margin-bottom:120px}
-  /* text that lives inside frames scales with the frame; headings outside keep their own desktop sizes */
-  .frame .eyebrow{font-size:calc(11px * var(--k))}
-  :lang(hi) .frame .eyebrow{font-size:calc(14px * var(--k))}
-  .frame .h{font-size:calc(41px * var(--k))}
-  :lang(hi) .frame .h{font-size:calc(30px * var(--k))}
+  .names{font-size:88px}
+  :lang(hi) .names{font-size:76px}
+  .married{font-size:15px}
+  .frame{margin-bottom:110px}
+  .frame .eyebrow{font-size:calc(18px * var(--k))}
+  .frame .h{font-size:calc(26px * var(--k))}
   .frame .lead{font-size:calc(17px * var(--k))}
   .frame .small{font-size:calc(15px * var(--k))}
-  .frame .orn{margin:calc(14px * var(--k)) auto}
-  /* event cards share one height and keep their content centred inside the frame */
-  .frame.ev{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(var(--fw) * 1.42)}
-  .frame.ev .fn{width:68%}
-  /* keep every line inside the arch's narrow top and bottom: long text wraps and balances instead of touching the pearls */
-  .frame p,.frame dd,.frame .lead{text-wrap:balance;max-width:calc(var(--fw) * .74);margin-left:auto;margin-right:auto}
-  /* the last lines sit where the arch curves in: keep them clear of the pearls */
-  #ganesh .date,#ganesh .eyebrow{max-width:calc(var(--fw) * .62)}
-  #ganesh [data-k=venue]{max-width:calc(var(--fw) * .52);font-size:calc(14px * var(--k));line-height:1.35}
-  .frame .orn{width:62%}
-  .frame.form .h{font-size:calc(29px * var(--k));line-height:1.1;white-space:nowrap}
-  :lang(hi) .frame.form .h{font-size:calc(24px * var(--k))}
-  .frame.form{padding-left:calc(var(--fw) * .15);padding-right:calc(var(--fw) * .15)}
+  .frame .orn{margin:calc(12px * var(--k)) auto}
+  .frame p,.frame dd{text-wrap:balance;max-width:calc(var(--fw) * .74);margin-left:auto;margin-right:auto}
   .lead{font-size:22px}
   .small{font-size:19px}
-  .eyebrow{font-size:14px}
-  .h{font-size:68px}
-  :lang(hi) .h{font-size:50px}
-  .heart{width:480px}
-  .heart-in b{font-size:120px}
-  .heart-in em{font-size:56px}
-  .heart-in span{font-size:14px}
-  .cd-panel{max-width:580px}
-  .tiles b{font-size:42px}
+  .eyebrow{font-size:22px}
+  .h{font-size:38px}
+  :lang(hi) .h{font-size:42px}
+  .heart{width:460px}
+  .heart-in b{font-size:116px}
+  .heart-in em{font-size:54px}
+  .cd-panel{max-width:560px}
+  .tiles b{font-size:40px}
   .tiles span{font-size:11px}
   .until{font-size:22px}
-  .gallery{width:480px}
+  .gallery{width:440px}
   .caption{font-size:36px}
-  .thanks .lead{max-width:540px}
   .couple{font-size:52px}
-  .medal span{font-size:15px}
-  .music{width:54px;height:54px}
-  .credit span{font-size:17px}
+  .medal span{font-size:14px}
 }
-
-/* ---------- Rajasthani layer ----------
-   Until the Rajasthani artwork (IMAGE-PROMPTS.md) replaces the sample lavender art, the old images are tinted
-   warm (rose, sandstone, saffron). Delete the TINT block once the new images are in. */
-/* TINT */
-.garden,.hero .tied,.valance,.doors{filter:sepia(.55) saturate(1.7) hue-rotate(-14deg) brightness(1.02)}
-.paper,.hero{background-blend-mode:multiply;background-color:#f6dccb}
-.frame::before{filter:sepia(.28) saturate(1.05) hue-rotate(-4deg) drop-shadow(0 10px 18px rgba(182,84,100,0.14))}
-/* /TINT */
-/* kangura (fort battlement) band: sandstone-rose crenellations + gold line, under the hero and above the thanks scene */
-.kangura{height:22px;margin:0 auto;width:100%;background:
-  conic-gradient(from 135deg at 50% 100%,transparent 0 0) ,
-  linear-gradient(90deg,#b5354f 0 100%) 0 100%/100% 8px no-repeat,
-  radial-gradient(circle at 50% 100%,#b5354f 0 11px,transparent 11.5px) 0 0/28px 22px repeat-x;
-  -webkit-mask:linear-gradient(#000,#000);mask:linear-gradient(#000,#000);filter:drop-shadow(0 1px 0 #c9a865)}
-/* bandhani dots: rani and saffron, a real tie-dye rhythm */
-.bandhani{height:18px;margin:6px auto;width:86%;background:
-  radial-gradient(circle,#c2185b 0 2.2px,transparent 2.6px) 0 0/18px 18px,
-  radial-gradient(circle,#f29f05 0 1.6px,transparent 2px) 9px 9px/18px 18px;opacity:.85}
-/* section divider: gold line with a small lotus and two diamonds */
-.orn{height:22px;width:78%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 22'%3E%3Cg fill='none' stroke='%23c9a865' stroke-width='1'%3E%3Cpath d='M0 11h100M160 11h100'/%3E%3C/g%3E%3Cg fill='%23c9a865'%3E%3Cpath d='M108 11l5 -5 5 5 -5 5z'/%3E%3Cpath d='M142 11l5 -5 5 5 -5 5z'/%3E%3Cpath d='M130 3c4 4 4 9 0 16c-4-7-4-12 0-16z' fill='%23c2185b'/%3E%3Cpath d='M130 19c-6-2-9-6-9-9c4 0 7 3 9 9zM130 19c6-2 9-6 9-9c-4 0-7 3-9 9z' fill='%23d98200'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
-.orn::after{display:none}
-/* jharokha arch over the Ganesh card greeting */
-.together::before{content:'';display:block;width:34px;height:26px;margin:0 auto 8px;opacity:.9;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 26'%3E%3Cpath d='M3 26V13C3 7 9 5 12 3c2 2 3 2 5 0c2 2 3 2 5 0c3 2 9 4 9 10v13' fill='none' stroke='%23c9a865' stroke-width='1.3'/%3E%3Cpath d='M17 0v3' stroke='%23c9a865' stroke-width='1.3'/%3E%3Ccircle cx='17' cy='15' r='2.2' fill='%23c2185b'/%3E%3C/svg%3E") center/contain no-repeat}
