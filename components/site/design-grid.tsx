@@ -29,14 +29,15 @@ export function ChooseDesign({ d, className = "h-10 px-4 text-sm" }: { d: Demo; 
 
 /* eslint-disable @next/next/no-img-element -- static, pre-sized screenshots */
 /** Mobile: just the phone view, big and centred. sm and up: laptop with the phone resting in front of it. */
-export function Devices({ d }: { d: Demo }) {
+export function Devices({ d, eager = false }: { d: Demo; eager?: boolean }) {
+  const load = eager ? "eager" : "lazy";
   const label = `${d.kind === "client" ? d.couple : d.name}: ${d.culture} digital wedding invitation (${d.lang})`;
   return (
     <>
       <div className="px-[18%] pb-8 pt-14 sm:hidden">
         <div className="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5">
           <Phone bg={d.bg} light={d.light}>
-            <img src={`/site/demos/${d.slug}.webp`} alt={label} loading="lazy" className="h-full w-full object-cover object-top" />
+            <img src={`/site/demos/${d.slug}.webp`} alt={label} width={600} height={1070} loading={load} decoding="async" className="h-full w-full object-cover object-top" />
           </Phone>
         </div>
       </div>
@@ -44,7 +45,7 @@ export function Devices({ d }: { d: Demo }) {
       <div className="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5">
         <div className="mx-auto w-[88%] rounded-t-[0.9rem] bg-[#1d1417] p-[2.2%] pb-[3%] shadow-[0_30px_50px_-30px_rgb(59_26_40/0.7)]">
           <div className="aspect-[16/10] overflow-hidden rounded-[0.3rem] bg-black">
-            <img src={`/site/demos/${d.slug}-desktop.webp`} alt={label} loading="lazy" className="h-full w-full object-cover object-top" />
+            <img src={`/site/demos/${d.slug}-desktop.webp`} alt={label} width={1200} height={750} loading={load} decoding="async" className="h-full w-full object-cover object-top" />
           </div>
         </div>
         <div className="relative h-[0.65rem] rounded-b-[0.8rem] bg-gradient-to-b from-[#e2dcd8] to-[#a79e9b] shadow-[0_14px_20px_-12px_rgb(59_26_40/0.6)]">
@@ -53,7 +54,7 @@ export function Devices({ d }: { d: Demo }) {
       </div>
       <div className="absolute bottom-[3%] right-[5%] w-[21%] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-3 group-hover:-rotate-3">
         <Phone bg={d.bg} light={d.light}>
-          <img src={`/site/demos/${d.slug}.webp`} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+          <img src={`/site/demos/${d.slug}.webp`} alt="" width={600} height={1070} loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
         </Phone>
       </div>
     </div>
@@ -132,7 +133,7 @@ export function DesignGrid({ limit, initialFilter = "All", showFilters = true }:
               <span aria-hidden="true" className="absolute right-2.5 top-2.5 z-10 grid size-9 place-items-center rounded-full border-[1.5px] border-ink text-ink transition-[opacity,border-width] duration-300 hover:border hover:opacity-60 [&:hover_svg]:stroke-[1.25]">
                 <Eye className="size-4 transition-[stroke-width] duration-300" />
               </span>
-              <Devices d={d} />
+              <Devices d={d} eager={i < 3} />
             </Link>
             <div className="mt-5">
               <h3 className="truncate font-display text-xl font-medium tracking-[-0.01em]">

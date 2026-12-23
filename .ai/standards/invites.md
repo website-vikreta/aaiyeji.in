@@ -22,3 +22,7 @@ Every invite shows the Aaiyeji icon in the browser tab, never the couple's own e
 1. Every live URL still answers the same: compare the live sitemap plus every `public/to-*` (with `/en`) against your local build, status and title.
 2. `git ls-tree -r --name-only origin/releases/<current> public standalone` has nothing missing from `git ls-files public standalone`.
 3. Open the invite: the tab shows the Aaiyeji icon.
+
+## Before you raise a PR
+
+Run the `invite-standards` skill (`.claude/skills/invite-standards/SKILL.md`) and `scripts/check-invite.sh <slug>`. No PR until it passes.
