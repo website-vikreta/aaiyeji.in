@@ -125,7 +125,7 @@ export default async function DesignPage({ params }: Props) {
               </ul>
 
               <p className="mt-8 text-sm text-ink-soft">
-                {pkg.name} · <span className="font-display text-2xl font-semibold text-ink">{pkg.priceLabel}</span> · ready in {pkg.deliveryHours} hours
+                <span className="font-display text-2xl font-semibold text-ink">{pkg.priceLabel}</span> · ready in {pkg.deliveryHours} hours
                 {client && " · made to look like this one, with your names"}
               </p>
 

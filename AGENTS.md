@@ -24,3 +24,7 @@ Whenever a real client wedding invite is ready (and approved for showcase by the
 Never use em dashes (`—`) in user-facing copy, page metadata (titles, descriptions), headings, FAQs, or card text. For better readability and SEO, use natural punctuation instead: a comma, period, colon, middle dot (`·`), or pipe (`|`).
 
 - Tool-specific notes: `.claude/rules/copy.md` (Claude Code).
+
+## Pushing and PRs
+
+Use `/push` (Claude Code) or follow `.ai/commands/push.md` (any other tool). It runs the lint, typecheck and build gate, splits commits, and opens or updates the PR against the active `releases/YYYY-MM` branch with an honest Testing checklist.
