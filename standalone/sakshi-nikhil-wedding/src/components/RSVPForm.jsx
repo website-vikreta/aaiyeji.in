@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { ExternalLink, Info, Send } from 'lucide-react';
 import { buildWhatsappRsvpUrl } from '../services/rsvpService';
 import ArchDivider from './motion/ArchDivider';
 import HeritageReveal from './motion/HeritageReveal';
 
-export default function RSVPForm({ language, t }) {
+function RSVPForm({ language, t }) {
   const [formValues, setFormValues] = useState({
     guestName: '',
     attendance: '',
@@ -207,3 +207,5 @@ export default function RSVPForm({ language, t }) {
     </section>
   );
 }
+
+export default memo(RSVPForm);

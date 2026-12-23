@@ -4,19 +4,21 @@ import { TRANSLATIONS } from './data/translations';
 import Home from './pages/Home';
 
 /**
- * Resolves language from URL path so the footer can provide two separate links
- * (/to-sakshi-nikhil-wedding for English, /to-sakshi-nikhil-wedding/hi for Hindi).
+ * Resolves invitation language from URL pathname:
+ *  - Default base route (`/` or `/to-sakshi-nikhil-wedding`) -> Hindi (`hi`)
+ *  - `/en` (or `/to-sakshi-nikhil-wedding/en`)               -> English (`en`)
+ * Separate routes are used rather than an in-page language toggle.
  */
-function resolveLanguageFromPath(fallback = 'en') {
+function resolveLanguageFromPath(fallback = 'hi') {
   if (typeof window === 'undefined') return fallback;
   const path = window.location.pathname.replace(/\/+$/, '');
-  if (path.endsWith('/hi')) return 'hi';
+  if (path === '/en' || path.endsWith('/en')) return 'en';
   return fallback;
 }
 
 export default function App({ language }) {
-  const activeLanguage = language || resolveLanguageFromPath('en');
-  const t = TRANSLATIONS[activeLanguage] || TRANSLATIONS.en;
+  const activeLanguage = language || resolveLanguageFromPath('hi');
+  const t = TRANSLATIONS[activeLanguage] || TRANSLATIONS.hi;
 
   useEffect(() => {
     document.documentElement.lang = activeLanguage;

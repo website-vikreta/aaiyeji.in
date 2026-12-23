@@ -26,7 +26,10 @@
   --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
   --font-editorial: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-devanagari: 'Noto Serif Devanagari', 'Cormorant Garamond', serif;
+  --font-devanagari-serif: 'Noto Serif Devanagari', 'Tiro Devanagari Hindi', serif;
+  --font-devanagari-editorial: 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif;
+  --font-devanagari-sans: 'Noto Sans Devanagari', 'DM Sans', sans-serif;
+  --font-devanagari: var(--font-devanagari-serif);
 
   --shadow-card: 0 20px 48px rgba(38, 14, 16, 0.15);
   --shadow-deep: 0 26px 58px rgba(16, 5, 9, 0.36);
@@ -52,8 +55,8 @@ body {
 }
 
 img { display: block; max-width: 100%; height: auto; }
-a { color: inherit; text-decoration: none; }
-button { font-family: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 figure { margin: 0; }
 
 /* Whisper-thin reading progress indicator (no navbar!) */
@@ -80,7 +83,6 @@ figure { margin: 0; }
 }
 .rm-title-mask__inner {
   display: inline-block;
-  will-change: transform, opacity;
 }
 
 .rm-monogram {
@@ -95,6 +97,20 @@ figure { margin: 0; }
   filter: drop-shadow(0 8px 18px rgba(48, 20, 12, 0.2));
 }
 .rm-monogram--hero { width: clamp(82px, 21vw, 108px); margin-bottom: 0.45rem; }
+.rm-jain-symbol {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 0.5rem;
+  pointer-events: none;
+  user-select: none;
+}
+.rm-jain-symbol__img {
+  height: clamp(92px, 24vw, 122px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
 .rm-monogram--divider { width: 52px; flex-shrink: 0; }
 .rm-monogram--badge { width: 38px; margin-bottom: 0.42rem; opacity: 0.94; }
 .rm-monogram--wedding { width: clamp(70px, 18vw, 90px); margin-bottom: 0.55rem; }
@@ -144,8 +160,9 @@ figure { margin: 0; }
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.14;
+  background-image: url('/to-sakshi-nikhil-wedding/assets/textures/stone-grain.webp');
+  background-size: 160px 160px;
 }
 
 .vi-jaali-texture {
@@ -153,14 +170,13 @@ figure { margin: 0; }
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url('/to-sakshi-nikhil-wedding/assets/backgrounds/man-mandir-jaali.jpg');
-  background-size: 560px auto;
+  background-image: url('/to-sakshi-nikhil-wedding/assets/backgrounds/man-mandir-jaali.webp');
+  background-size: 520px auto;
   background-position: center;
-  opacity: 0.045;
-  mix-blend-mode: multiply;
+  opacity: 0.04;
 }
-.vi-jaali-texture--warm { opacity: 0.055; }
-.vi-jaali-texture--gold { opacity: 0.038; }
+.vi-jaali-texture--warm { opacity: 0.05; }
+.vi-jaali-texture--gold { opacity: 0.032; }
 
 .rm-scene-divider {
   position: relative;
@@ -187,7 +203,15 @@ figure { margin: 0; }
 @media (min-width: 780px) { .rm-tassel-cluster { display: flex; } }
 .rm-tassel-cluster--left { left: max(12px, calc(50% - 540px)); }
 .rm-tassel-cluster--right { right: max(12px, calc(50% - 540px)); }
-.rm-tassel-strand { width: 22px; display: block; }
+@keyframes tasselSway {
+  0%, 100% { transform: rotate(-1deg); }
+  50% { transform: rotate(1deg); }
+}
+.rm-tassel-strand {
+  width: 22px;
+  display: block;
+  animation: tasselSway 5.8s ease-in-out infinite;
+}
 
 /* ==========================================================================
    ENVELOPE OPENING — LOCKED 100% VERBATIM
@@ -195,6 +219,7 @@ figure { margin: 0; }
 .env-screen {
   position: fixed;
   inset: 0;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -204,6 +229,7 @@ figure { margin: 0; }
     radial-gradient(circle at 50% 35%, rgba(255, 251, 242, 0.82), transparent 62%),
     linear-gradient(160deg, #EFE2CE 0%, #DFC8A6 100%);
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
 .env-desk-texture {
@@ -215,12 +241,12 @@ figure { margin: 0; }
   background-size: 12px 12px;
 }
 
-/* Seamless bridge synced 1:1 with .vi-fort-backdrop so handoff has zero pixel shift */
+/* Seamless bridge synced 1:1 with .vi-hero warm sandstone canvas so handoff has zero color flash */
 .env-bridge-canvas {
   position: fixed;
   inset: 0;
   z-index: 20;
-  background: var(--ivory);
+  background: linear-gradient(180deg, #F6E9D2 0%, #EED6AE 56%, #E2C191 100%);
   opacity: 0;
   pointer-events: none;
   display: flex;
@@ -273,6 +299,11 @@ figure { margin: 0; }
   width: min(440px, 88vw);
   perspective: 1600px;
 }
+@media (max-height: 520px) {
+  .env-header { margin-bottom: 0.65rem; }
+  .env-footer-bar { margin-top: 0.85rem; }
+  .env-perspective { width: min(300px, 60vh); }
+}
 
 .env-coordinate-stage {
   position: relative;
@@ -287,7 +318,6 @@ figure { margin: 0; }
   inset: 0;
   transform-style: preserve-3d;
   will-change: transform;
-  filter: drop-shadow(0 26px 40px rgba(45, 16, 14, 0.28));
 }
 
 .env-body-frame {
@@ -297,7 +327,7 @@ figure { margin: 0; }
   background: #5E1E28;
   border-radius: 3px;
   padding: 2px;
-  box-shadow: inset 0 0 0 1px rgba(185, 154, 88, 0.45);
+  box-shadow: 0 22px 42px rgba(45, 16, 14, 0.3), inset 0 0 0 1px rgba(185, 154, 88, 0.45);
 }
 
 .env-body-interior {
@@ -521,27 +551,141 @@ figure { margin: 0; }
   overflow-x: clip;
 }
 
-.vi-lang-hi,
+/* ==========================================================================
+   DEVANAGARI / HINDI TYPOGRAPHY & SHAPING SAFEGUARDS
+   - Zero letter-spacing on Devanagari so shirorekha connecting bars never break!
+   - Zero uppercase transforms; generous line-height & vertical padding so upper
+     velanti/matras (ि, ी, े, ै, ं) and lower marks (ु, ू, ृ, ्) never clip.
+   - Noto Serif Devanagari (true 500/600/700 weights) for royal headings +
+     Noto Sans Devanagari (true 400/500/600/700) for crisp event details & forms +
+     Tiro Devanagari Hindi for warm editorial closing quote.
+   ========================================================================== */
+.env-screen--hi,
+.env-screen--hi .env-header__eyebrow,
+.env-screen--hi .env-tap-label,
+.env-screen--hi .env-card__kicker,
+.env-screen--hi .env-card__meta,
+.env-screen--hi .env-card__place {
+  font-family: var(--font-devanagari-sans);
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  line-height: 1.55;
+}
+.env-screen--hi .env-header__names,
+.env-screen--hi .env-card__couple {
+  font-family: var(--font-devanagari-serif);
+  letter-spacing: 0 !important;
+  line-height: 1.42;
+}
+.env-screen--hi .env-header__eyebrow {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+.env-screen--hi .env-tap-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 0.72rem 1.45rem;
+}
+
+.vi-lang-hi {
+  font-family: var(--font-devanagari-sans);
+  line-height: 1.7;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
 .vi-lang-hi .vi-hero__names,
 .vi-lang-hi .vi-heading,
+.vi-lang-hi .vi-heading--editorial,
 .vi-lang-hi .vi-title-mehendi,
 .vi-lang-hi .vi-title-sangeet,
 .vi-lang-hi .vi-title-haldi,
 .vi-lang-hi .vi-title-wedding,
-.vi-lang-hi .vi-family-names,
 .vi-lang-hi .vi-climax-couple,
-.vi-lang-hi .vi-finale__sig,
-.vi-lang-hi .vi-footer-royal__couple {
-  font-family: var(--font-devanagari);
+.vi-lang-hi .vi-footer-royal__couple,
+.vi-lang-hi .rsvp .section-title {
+  font-family: var(--font-devanagari-serif);
   font-style: normal;
-  letter-spacing: 0.01em;
+  letter-spacing: 0 !important;
+  line-height: 1.42;
 }
-.vi-lang-hi .vi-hero__eyebrow { margin-bottom: 0.72rem; }
-.vi-lang-hi .vi-hero__names { line-height: 1.34; }
+.vi-lang-hi .vi-finale__headline,
+.vi-lang-hi .vi-finale__sig {
+  font-family: var(--font-devanagari-editorial);
+  font-style: normal;
+  letter-spacing: 0 !important;
+  line-height: 1.52;
+}
+.vi-lang-hi .vi-eyebrow,
+.vi-lang-hi .vi-ceremony-num,
+.vi-lang-hi .vi-family-label,
+.vi-lang-hi .vi-jharokha-frame__plate small,
+.vi-lang-hi .vi-btn,
+.vi-lang-hi .btn,
+.vi-lang-hi .vi-dresscode,
+.vi-lang-hi .vi-hero__location,
+.vi-lang-hi .vi-footer-royal__date,
+.vi-lang-hi .rsvp .section-eyebrow,
+.vi-lang-hi .vi-footer-royal__langs a {
+  font-family: var(--font-devanagari-sans);
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  line-height: 1.6;
+}
+.vi-lang-hi .vi-copy,
+.vi-lang-hi .vi-ledger-row,
+.vi-lang-hi .vi-address-text,
+.vi-lang-hi .rsvp__deadline,
+.vi-lang-hi .form-field > label,
+.vi-lang-hi .form-input,
+.vi-lang-hi .radio-card,
+.vi-lang-hi .rsvp__info-note,
+.vi-lang-hi .vi-jharokha-frame__plate strong {
+  font-family: var(--font-devanagari-sans);
+  letter-spacing: 0 !important;
+  line-height: 1.72;
+}
+/* Give Devanagari headings room inside the reveal clip mask so matras never slice */
+.vi-lang-hi .rm-title-mask {
+  padding-top: 0.24em;
+  padding-bottom: 0.28em;
+  margin-top: -0.18em;
+  margin-bottom: -0.18em;
+}
+.vi-lang-hi .vi-title-sangeet .rm-title-mask__inner {
+  padding-top: 0.12em;
+  padding-bottom: 0.14em;
+}
+.vi-lang-hi .vi-hero__eyebrow {
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 0.55rem;
+}
+.vi-lang-hi .vi-eyebrow,
+.vi-lang-hi .vi-ceremony-num,
+.vi-lang-hi .rsvp .section-eyebrow {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.vi-lang-hi .vi-btn,
+.vi-lang-hi .btn {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.vi-lang-hi .vi-dresscode {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.vi-lang-hi .vi-hero__names {
+  line-height: 1.38;
+  font-size: clamp(2rem, 7.6vw, 3.6rem);
+}
 
 .vi-fort-backdrop {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100lvh;
   z-index: 0;
   pointer-events: none;
   display: flex;
@@ -952,24 +1096,287 @@ figure { margin: 0; }
   }
 }
 
-.vi-hero__date {
-  margin: 0 0 clamp(1.2rem, 3vw, 1.8rem);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 0.1rem;
+.vi-hero__location {
+  margin: 0.82rem 0 clamp(1.1rem, 2.8vw, 1.65rem);
   font-family: var(--font-display);
-  font-size: clamp(0.76rem, 2.2vw, 0.9rem);
+  font-size: clamp(0.74rem, 2vw, 0.86rem);
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--brown);
 }
-.vi-dot-sep { display: none; color: var(--gold-text); }
-@media (min-width: 520px) {
-  .vi-hero__date { flex-direction: row; gap: 0.55rem; }
-  .vi-dot-sep { display: inline; }
+
+/* ==========================================================================
+   ANTIQUE ROYAL GOLD-LEAF SCRATCH-TO-REVEAL WEDDING DATE PLAQUE
+   Concealed hammered gold inscription with reactive marigold/rose/gold petals
+   ========================================================================== */
+.wdr-wrap {
+  position: relative;
+  width: min(352px, 90%);
+  margin: 0.68rem auto 0.25rem;
+  z-index: 6;
+}
+
+.wdr-stage {
+  position: relative;
+}
+
+/* Subtle animated ceremonial cue — fades out smoothly as scratching begins */
+@keyframes wdrCuePulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+@keyframes wdrCueShimmer {
+  0% { background-position: -140% center; }
+  100% { background-position: 240% center; }
+}
+.wdr-instruction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 0 auto 0.72rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.68rem, 2vw, 0.76rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  pointer-events: none;
+  user-select: none;
+}
+.wdr-instruction--hi {
+  font-family: var(--font-devanagari-sans);
+  font-size: clamp(0.8rem, 2.3vw, 0.88rem);
+  font-weight: 600;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  line-height: 1.5;
+}
+.wdr-instruction.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: wdrCuePulse 3s ease-in-out infinite;
+}
+.wdr-instruction.is-hidden {
+  opacity: 0;
+  transform: translateY(-4px);
+  animation: none;
+}
+.wdr-instruction.is-hidden .wdr-instruction__text {
+  animation: none;
+}
+.wdr-instruction__text {
+  background: linear-gradient(90deg, #7C5816 0%, #B88A2E 42%, #D9B052 50%, #B88A2E 58%, #7C5816 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: wdrCueShimmer 4.6s linear infinite;
+}
+.wdr-instruction__tick {
+  width: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.wdr-instruction__tick:last-of-type {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.wdr-petals {
+  position: absolute;
+  inset: -24px -28px;
+  pointer-events: none;
+  z-index: 1;
+}
+.wdr-petal {
+  position: absolute;
+  display: block;
+}
+.wdr-petal--far {
+  opacity: 0.65;
+}
+.wdr-petal--near {
+  opacity: 0.96;
+}
+
+.wdr-surface-drift {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+.wdr-surface-drift__petal {
+  position: absolute;
+  left: 0;
+  display: block;
+}
+.wdr-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+.wdr-burst__petal {
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  display: block;
+}
+
+.wdr-plaque {
+  position: relative;
+  z-index: 2;
+  padding: 7px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #6E2430 0%, #4E1620 55%, #370E16 100%);
+  border: 1.5px solid #D8B45E;
+  box-shadow:
+    0 14px 30px rgba(48, 18, 14, 0.26),
+    inset 0 1px 0 rgba(255, 236, 182, 0.45);
+}
+.wdr-plaque__outer-rim {
+  position: absolute;
+  inset: 3px;
+  border-radius: 11px;
+  border: 1px solid rgba(229, 193, 105, 0.48);
+  pointer-events: none;
+}
+.wdr-plaque__finial {
+  position: absolute;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  transform: translateX(-50%) rotate(45deg);
+  background: linear-gradient(135deg, #F5DC93, #B8872C);
+  border: 1px solid #4A1620;
+  z-index: 5;
+  pointer-events: none;
+}
+.wdr-plaque__finial--top { top: -6px; }
+.wdr-plaque__finial--bottom { bottom: -6px; }
+
+.wdr-plaque__well {
+  position: relative;
+  min-height: 82px;
+  border-radius: 8px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 50%, #FFFBF2 0%, #F5E6CA 72%, #E8D0A8 100%);
+  border: 1px solid #B58E44;
+  box-shadow: inset 0 4px 12px rgba(68, 38, 16, 0.2);
+  display: grid;
+  place-items: center;
+}
+
+.wdr-inscription {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  user-select: none;
+  opacity: 0;
+  visibility: hidden;
+}
+.wdr-wrap.is-foil-ready .wdr-inscription,
+.wdr-wrap.is-revealed .wdr-inscription {
+  opacity: 1;
+  visibility: visible;
+}
+.wdr-foil-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(145deg, #8D651A 0%, #CFA241 24%, #F5DC93 48%, #BF8E30 72%, #7D5714 100%);
+}
+.wdr-inscription__halo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(229, 193, 105, 0.36) 0%, transparent 68%);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+.wdr-wrap.is-revealed .wdr-inscription__halo { opacity: 1; }
+
+.wdr-inscription__rule {
+  flex: 1;
+  max-width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #9C7222);
+}
+.wdr-inscription__rule:last-of-type {
+  background: linear-gradient(90deg, #9C7222, transparent);
+}
+
+.wdr-inscription__date {
+  margin: 0;
+  font-family: var(--font-display-ornate);
+  font-size: clamp(1.16rem, 4.4vw, 1.48rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  color: var(--maroon-dark);
+  text-shadow:
+    0 1px 0 rgba(255, 250, 232, 0.9),
+    0 2px 6px rgba(124, 88, 22, 0.22);
+  white-space: nowrap;
+}
+.wdr-inscription__date--hi {
+  font-family: var(--font-devanagari-serif);
+  font-size: clamp(1.3rem, 5vw, 1.62rem);
+  letter-spacing: 0 !important;
+  line-height: 1.45;
+  padding: 0.08em 0;
+}
+
+.wdr-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  cursor: grab;
+  touch-action: none;
+  opacity: 1;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wdr-canvas:active { cursor: grabbing; }
+.wdr-wrap.is-revealed .wdr-canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes wdrSheenSweep {
+  0% { transform: translateX(-140%) skewX(-18deg); }
+  26%, 100% { transform: translateX(240%) skewX(-18deg); }
+}
+.wdr-foil-sheen {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 44%;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 250, 225, 0.48), transparent);
+  animation: wdrSheenSweep 4.8s ease-in-out infinite;
+}
+.wdr-wrap.is-scratching .wdr-foil-sheen { opacity: 0; }
+
+@media (max-width: 380px) {
+  .wdr-wrap { width: min(326px, 94%); }
+  .wdr-plaque__well { min-height: 76px; }
+  .wdr-inscription { gap: 0.45rem; padding: 0.78rem 0.65rem; }
+  .wdr-inscription__rule { max-width: 22px; }
 }
 
 /* Primary Centerpiece Hero Couple Portrait Inside Jharokha Gold Arch */
@@ -1182,7 +1589,7 @@ figure { margin: 0; }
   inset: 22% 10% 0;
   border-radius: 26px 26px 0 0;
   background:
-    url('/to-sakshi-nikhil-wedding/assets/backgrounds/man-mandir-jaali.jpg') center / 340px auto repeat,
+    url('/to-sakshi-nikhil-wedding/assets/backgrounds/man-mandir-jaali.webp') center / 340px auto repeat,
     linear-gradient(180deg, rgba(168, 124, 72, 0.34) 0%, rgba(196, 154, 98, 0.46) 58%, rgba(122, 82, 42, 0.5) 100%);
   background-blend-mode: soft-light, normal;
   box-shadow: inset 0 18px 34px rgba(56, 30, 14, 0.26);
@@ -1287,11 +1694,33 @@ figure { margin: 0; }
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url('/to-sakshi-nikhil-wedding/assets/backgrounds/man-mandir-jaali.jpg');
+  background-image: url('/to-sakshi-nikhil-wedding/assets/backgrounds/man-mandir-jaali.webp');
   background-size: 460px auto;
   background-position: center;
-  opacity: 0.045;
-  mix-blend-mode: multiply;
+  opacity: 0.04;
+}
+.vi-mehendi__henna-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.vi-mehendi__mandala {
+  position: absolute;
+  width: clamp(210px, 38vw, 340px);
+  height: auto;
+  color: #1A4331;
+  opacity: 0.1;
+}
+.vi-mehendi__mandala--l {
+  top: 42%;
+  left: clamp(-125px, -11vw, -75px);
+}
+.vi-mehendi__mandala--r {
+  top: 48%;
+  right: clamp(-125px, -11vw, -75px);
+  transform: scaleX(-1);
 }
 .vi-henna-motif {
   position: absolute;
@@ -1349,7 +1778,7 @@ figure { margin: 0; }
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url('/to-sakshi-nikhil-wedding/assets/backgrounds/man-mandir-jaali.jpg');
+  background-image: url('/to-sakshi-nikhil-wedding/assets/backgrounds/man-mandir-jaali.webp');
   background-size: 520px auto;
   background-position: center;
   opacity: 0.04;
@@ -1885,8 +2314,69 @@ figure { margin: 0; }
   border: 2px solid var(--gold);
 }
 
+/* Discreet Floating Royal Music Mute / Unmute Control */
+.vi-mute-btn {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 130;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1.25px solid rgba(229, 193, 105, 0.85);
+  background: rgba(78, 22, 31, 0.94);
+  color: #F6DFA0;
+  box-shadow:
+    0 8px 20px rgba(32, 9, 13, 0.3),
+    inset 0 1px 0 rgba(255, 240, 200, 0.2);
+  cursor: pointer;
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease, opacity 180ms ease;
+}
+.vi-mute-btn:hover {
+  background: rgba(98, 28, 39, 0.96);
+  border-color: #F6DFA0;
+  transform: translateY(-1px);
+}
+.vi-mute-btn:active {
+  transform: scale(0.95);
+}
+.vi-mute-btn:focus-visible {
+  outline: 2px solid #F6DFA0;
+  outline-offset: 2px;
+}
+.vi-mute-btn.is-muted {
+  background: rgba(48, 20, 24, 0.78);
+  border-color: rgba(201, 165, 86, 0.55);
+  color: rgba(246, 223, 160, 0.72);
+}
+@media (max-width: 480px) {
+  .vi-mute-btn {
+    width: 40px;
+    height: 40px;
+    right: max(0.85rem, env(safe-area-inset-right));
+    bottom: max(0.85rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 768px) {
+  .vi-colonnade-img { filter: saturate(0.95) contrast(1.02) drop-shadow(0 6px 10px rgba(52, 24, 14, 0.18)); }
+  .vi-toran-full__img { filter: drop-shadow(0 6px 10px rgba(38, 62, 34, 0.16)); }
+  .vi-sangeet-musicians,
+  .vi-sangeet-dancers { filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.36)); }
+  .vi-mandap-img { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.38)); }
+  .vi-finale__lamps img { filter: drop-shadow(0 0 14px rgba(232, 168, 60, 0.22)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .vi-sangeet__spotlight,
-  .vi-finale__lamp-aura { animation: none; }
+  .vi-finale__lamp-aura,
+  .wdr-foil-sheen,
+  .wdr-instruction.is-visible,
+  .wdr-instruction__text,
+  .rm-tassel-strand { animation: none; }
 }

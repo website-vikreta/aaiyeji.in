@@ -13,6 +13,7 @@ export const ROYAL_ASSETS = {
   royalCourtyard: `${BASE}assets/royal/royal-palace-courtyard.webp`,
   gwaliorFortNight: `${BASE}assets/royal/gwalior-fort-night.webp`,
   monogram: `${BASE}assets/royal/sn-royal-monogram.webp`,
+  jainSymbol: `${BASE}assets/royal/jain-symbol.webp`,
 };
 
 export const CLIENT_PHOTOS = {

@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAnimate } from 'framer-motion';
 import { ROYAL_ASSETS } from '../../data/royalAssets';
+import {
+  fadeOutEnvelopeAudio,
+  preloadWeddingAudio,
+  startEnvelopeAudio,
+  startPadharoSegment,
+} from '../../utils/weddingAudio';
 import WaxSeal from './WaxSeal';
 
 /**
@@ -10,22 +16,38 @@ import WaxSeal from './WaxSeal';
  *    physical ivory card sheet + antique-gold borders. ONLY Layer A rotates -90deg during
  *    the horizontal-to-vertical transformation!
  *  - Layer B (`.env-layer-typography`): Independent upright sibling DOM layer containing
- *    "A Royal Celebration of Love", "Sakshi Jain & Nikhil Jain", "27 January 2027", and
- *    "Gwalior, Madhya Pradesh". Never inherits rotation (`0deg` at every frame!).
+ *    "A Royal Celebration of Love", "Sakshi Jain & Nikhil Jain", and
+ *    "Gwalior, Madhya Pradesh" (date intentionally concealed until the scratch-to-reveal
+ *    plaque in the Hero!). Never inherits rotation (`0deg` at every frame!).
  *  - Layer C (`.env-layer-decor`): Upright ornamental hairline, diamond, and S & N monogram.
  *
  *  - Zero "Skip Intro" or bypass shortcut anywhere.
  */
-export default function RoyalEnvelope({ onOpened }) {
+export default function RoyalEnvelope({ onOpened, language = 'hi' }) {
+  const isHi = language === 'hi';
+  const envCopy = {
+    eyebrow: isHi ? 'शाही विवाह निमंत्रण' : 'A Royal Wedding Invitation',
+    bride: isHi ? 'साक्षी जैन' : 'Sakshi Jain',
+    groom: isHi ? 'निखिल जैन' : 'Nikhil Jain',
+    kicker: isHi ? 'प्रेम और विरासत का शाही उत्सव' : 'A Royal Celebration of Love',
+    place: isHi ? 'ग्वालियर, मध्य प्रदेश' : 'Gwalior, Madhya Pradesh',
+    cta: isHi ? 'शाही मोहर पर टैप कर खोलें' : 'Tap the Royal Seal to Open',
+  };
   const [scope, animate] = useAnimate();
   const [busy, setBusy] = useState(false);
   const startedRef = useRef(false);
   const mountedRef = useRef(true);
+  const fadeTimerRef = useRef(null);
 
   useEffect(() => {
     mountedRef.current = true;
+    preloadWeddingAudio();
     return () => {
       mountedRef.current = false;
+      if (fadeTimerRef.current) {
+        window.clearTimeout(fadeTimerRef.current);
+        fadeTimerRef.current = null;
+      }
     };
   }, []);
 
@@ -34,127 +56,124 @@ export default function RoyalEnvelope({ onOpened }) {
     startedRef.current = true;
     setBusy(true);
 
+    // Stage 1 — Start Reel audio synchronously inside this click gesture
+    startEnvelopeAudio();
+
     try {
+      const ease = [0.22, 1, 0.36, 1];
       const isNarrow = window.innerWidth < 520;
       const rotScale = isNarrow ? 0.84 : 0.96;
 
-      // Phase B — Wax seal releases gently; header & tap label fade cleanly
+      // Phase B — Wax seal releases gently; header & tap label fade in unison
       await animate([
-        ['.env-header', { opacity: 0, y: -10 }, { duration: 0.34, ease: 'easeOut' }],
-        ['.env-footer-bar', { opacity: 0, y: 10 }, { duration: 0.3, at: '<', ease: 'easeOut' }],
+        ['.env-header', { opacity: 0, y: -10 }, { duration: 0.32, ease }],
+        ['.env-footer-bar', { opacity: 0, y: 10 }, { duration: 0.3, at: '<', ease }],
         [
           '.env-seal-holder',
-          { opacity: 0, scale: 1.08, y: -8 },
-          { duration: 0.42, at: 0.08, ease: [0.22, 1, 0.36, 1] },
+          { opacity: 0, scale: 1.06, y: -6 },
+          { duration: 0.38, at: 0.04, ease },
         ],
+        ['.env-card-paper', { opacity: 1 }, { duration: 0.14, at: 0.24, ease }],
       ]);
       if (!mountedRef.current) return;
 
-      // Reveal blank interior ivory card paper inside pocket before top flap lifts
-      await animate('.env-card-paper', { opacity: 1 }, { duration: 0.08 });
-
-      // Phase C — Top flap hinges upward around top fold edge
-      await animate(
-        '.env-flap--top',
-        { rotateX: 174 },
-        { duration: 0.72, ease: [0.22, 1, 0.36, 1] }
-      );
-      if (!mountedRef.current) return;
-      const topEl = scope.current?.querySelector('.env-flap--top');
-      if (topEl) topEl.style.zIndex = '1';
-
-      // Phase D — Left flap opens, followed slightly by Right flap
+      // Phases C, D & E — Continuous flowing flap choreography with zero stop-start hitches
       await animate([
-        ['.env-flap--left', { rotateY: -168 }, { duration: 0.66, ease: [0.22, 1, 0.36, 1] }],
-        ['.env-flap--right', { rotateY: 168 }, { duration: 0.66, at: 0.11, ease: [0.22, 1, 0.36, 1] }],
+        ['.env-flap--top', { rotateX: 174 }, { duration: 0.62, ease }],
+        ['.env-flap--left', { rotateY: -168 }, { duration: 0.58, at: 0.44, ease }],
+        ['.env-flap--right', { rotateY: 168 }, { duration: 0.58, at: 0.52, ease }],
+        ['.env-flap--bottom', { rotateX: -170 }, { duration: 0.6, at: 0.92, ease }],
+        ['.env-upright-overlay', { opacity: 1 }, { duration: 0.36, at: 1.28, ease }],
       ]);
       if (!mountedRef.current) return;
-      const leftEl = scope.current?.querySelector('.env-flap--left');
-      const rightEl = scope.current?.querySelector('.env-flap--right');
-      if (leftEl) leftEl.style.zIndex = '1';
-      if (rightEl) rightEl.style.zIndex = '1';
 
-      // Phase E — Bottom flap opens downward as upright typography smoothly reveals on the card
-      await animate([
-        ['.env-flap--bottom', { rotateX: -170 }, { duration: 0.68, ease: [0.22, 1, 0.36, 1] }],
-        ['.env-upright-overlay', { opacity: 1 }, { duration: 0.45, at: 0.22, ease: 'easeOut' }],
-      ]);
-      if (!mountedRef.current) return;
-      const bottomEl = scope.current?.querySelector('.env-flap--bottom');
-      if (bottomEl) bottomEl.style.zIndex = '1';
-
-      // Elevate upright text/ornament layers cleanly above all opened flaps right as card emerges
+      // Promote emerging card & upright typography cleanly above opened flaps before lifting
+      const cardEl = scope.current?.querySelector('.env-card-paper');
       const uprightEl = scope.current?.querySelector('.env-upright-overlay');
+      if (cardEl) cardEl.style.zIndex = '6';
       if (uprightEl) uprightEl.style.zIndex = '9';
 
-      // Stage 3 — Inner ivory card paper + upright typography/decor lift upward in unison
+      // Stage 3 — Inner ivory card paper + upright typography lift smoothly in exact unison
       await animate([
-        ['.env-card-paper', { y: -18, scale: 1.05 }, { duration: 0.64, ease: [0.22, 1, 0.36, 1] }],
-        ['.env-upright-overlay', { y: -18, scale: 1.03 }, { duration: 0.64, at: '<', ease: [0.22, 1, 0.36, 1] }],
-        ['.env-card-paper__shadow', { opacity: 1 }, { duration: 0.5, at: '<' }],
+        ['.env-card-paper', { y: -18, scale: 1.04, z: 2 }, { duration: 0.56, ease }],
+        ['.env-upright-overlay', { y: -18, scale: 1.02 }, { duration: 0.56, at: '<', ease }],
+        ['.env-card-paper__shadow', { opacity: 1 }, { duration: 0.48, at: '<', ease }],
       ]);
       if (!mountedRef.current) return;
 
-      // Stage 4 — Horizontal-to-Vertical Transformation:
+      // Stage 4 — Horizontal-to-Vertical Transformation with locked duration & easing:
       //   ONLY Layer A (`.env-layer-geometry`) rotates -90deg so the physical paper outline,
       //   borders, and flaps turn from horizontal to vertical!
-      //   Layer B (`.env-layer-typography`) and Layer C (`.env-layer-decor`) NEVER rotate —
-      //   remaining 100% upright, centered, and undistorted at every frame!
+      //   Layer B (`.env-layer-typography`) & Layer C (`.env-layer-decor`) stay 100% upright.
       await animate([
-        [
-          '.env-layer-geometry',
-          { rotateZ: -90, scale: rotScale },
-          { duration: 0.92, ease: [0.22, 1, 0.36, 1] },
-        ],
-        ['.env-card-paper', { y: 0, scale: 1.04 }, { duration: 0.72, at: '<', ease: [0.22, 1, 0.36, 1] }],
+        ['.env-layer-geometry', { rotateZ: -90, scale: rotScale }, { duration: 0.84, ease }],
+        ['.env-card-paper', { y: 0, scale: 1.04, z: 2 }, { duration: 0.84, at: '<', ease }],
         [
           '.env-upright-overlay',
           { y: 0, scale: isNarrow ? 0.94 : 1 },
-          { duration: 0.82, at: '<', ease: [0.22, 1, 0.36, 1] },
+          { duration: 0.84, at: '<', ease },
         ],
-        ['.env-flaps-group', { opacity: 0.2 }, { duration: 0.65, at: 0.3 }],
+        ['.env-flaps-group', { opacity: 0.16 }, { duration: 0.62, at: 0.22, ease }],
       ]);
       if (!mountedRef.current) return;
 
-      // Stage 5 — Expand the vertical paper toward the viewer while Gwalior Fort emerges behind
-      //           and upright typography glides smoothly toward the first section position
+      // Stage 5 — Expand the vertical paper into the matching warm sandstone Hero backdrop.
+      //           Smoothly fade out Reel over the final 0.46s so it finishes before padharo starts.
+      fadeTimerRef.current = window.setTimeout(() => {
+        fadeTimerRef.current = null;
+        fadeOutEnvelopeAudio(0.46);
+      }, 340);
+
       await animate([
-        ['.env-flaps-group', { opacity: 0 }, { duration: 0.36, ease: 'easeOut' }],
-        ['.env-body-frame', { opacity: 0 }, { duration: 0.36, at: '<', ease: 'easeOut' }],
+        ['.env-flaps-group', { opacity: 0 }, { duration: 0.34, ease }],
+        ['.env-body-frame', { opacity: 0 }, { duration: 0.34, at: '<', ease }],
         [
           '.env-layer-geometry',
           { rotateZ: -90, scale: isNarrow ? 2.65 : 3.05 },
-          { duration: 0.86, at: 0.04, ease: [0.4, 0, 0.2, 1] },
+          { duration: 0.84, at: '<', ease },
         ],
         [
           '.env-upright-overlay',
-          { y: isNarrow ? -54 : -42, opacity: 0 },
-          { duration: 0.58, at: 0.34, ease: [0.22, 1, 0.36, 1] },
+          { y: isNarrow ? -44 : -34, opacity: 0 },
+          { duration: 0.5, at: 0.26, ease },
         ],
-        ['.env-bridge-canvas', { opacity: 1 }, { duration: 0.56, at: 0.34, ease: 'easeInOut' }],
+        ['.env-bridge-canvas', { opacity: 1 }, { duration: 0.54, at: 0.3, ease }],
       ]);
+      if (fadeTimerRef.current) {
+        window.clearTimeout(fadeTimerRef.current);
+        fadeTimerRef.current = null;
+      }
       if (!mountedRef.current) return;
 
+      // Stage 2 — Automatically stop Reel completely & start padharo (00:56 -> 01:25)
+      startPadharoSegment();
       onOpened?.();
     } catch {
+      if (fadeTimerRef.current) {
+        window.clearTimeout(fadeTimerRef.current);
+        fadeTimerRef.current = null;
+      }
+      startPadharoSegment();
       if (mountedRef.current) onOpened?.();
     }
   };
 
   return (
-    <div ref={scope} className="env-screen">
+    <div ref={scope} className={`env-screen ${isHi ? 'env-screen--hi' : ''}`}>
       <div className="env-desk-texture" aria-hidden="true" />
 
       {/* Seamless bridge matching the opening Hero + 30% Gwalior Fort backdrop */}
       <div className="env-bridge-canvas" aria-hidden="true">
         <div className="env-bridge-canvas__border" />
-        <img src={ROYAL_ASSETS.gwaliorFort} alt="" className="env-bridge-canvas__fort" />
+        <img src={ROYAL_ASSETS.gwaliorFort} alt="" className="env-bridge-canvas__fort" decoding="async" />
       </div>
 
       {/* Subtle header above closed envelope */}
       <div className="env-header">
-        <p className="env-header__eyebrow">A Royal Wedding Invitation</p>
-        <h1 className="env-header__names">Sakshi Jain &amp; Nikhil Jain</h1>
+        <p className="env-header__eyebrow">{envCopy.eyebrow}</p>
+        <h1 className="env-header__names">
+          {envCopy.bride} &amp; {envCopy.groom}
+        </h1>
       </div>
 
       {/* Shared Coordinate Stage housing separated Layer A (geometry) and Layers B & C (upright) */}
@@ -253,15 +272,9 @@ export default function RoyalEnvelope({ onOpened }) {
                         <stop offset="0%" stopColor="#5E1D27" />
                         <stop offset="100%" stopColor="#772A35" />
                       </linearGradient>
-                      <filter id="bottomFoldShadow" x="-10%" y="-15%" width="120%" height="130%">
-                        <feDropShadow dx="0" dy="-3" stdDeviation="3" floodColor="#20060A" floodOpacity="0.42" />
-                      </filter>
                     </defs>
-                    <polygon
-                      points="0,200 132,92 168,92 300,200"
-                      fill="url(#maroonBottom)"
-                      filter="url(#bottomFoldShadow)"
-                    />
+                    <polygon points="0,196 132,87 168,87 300,196 300,200 0,200" fill="#20060A" fillOpacity="0.22" />
+                    <polygon points="0,200 132,92 168,92 300,200" fill="url(#maroonBottom)" />
                     <polyline
                       points="12,193 136,99 164,99 288,193"
                       fill="none"
@@ -287,15 +300,9 @@ export default function RoyalEnvelope({ onOpened }) {
                         <stop offset="0%" stopColor="#832E3A" />
                         <stop offset="100%" stopColor="#66212B" />
                       </linearGradient>
-                      <filter id="topFoldShadow" x="-10%" y="-10%" width="120%" height="130%">
-                        <feDropShadow dx="0" dy="4" stdDeviation="3.5" floodColor="#1E0509" floodOpacity="0.48" />
-                      </filter>
                     </defs>
-                    <polygon
-                      points="0,0 300,0 150,118"
-                      fill="url(#maroonTop)"
-                      filter="url(#topFoldShadow)"
-                    />
+                    <polygon points="0,0 300,0 150,124" fill="#1E0509" fillOpacity="0.26" />
+                    <polygon points="0,0 300,0 150,118" fill="url(#maroonTop)" />
                     <polygon
                       points="13,7 287,7 150,109"
                       fill="none"
@@ -347,11 +354,11 @@ export default function RoyalEnvelope({ onOpened }) {
 
             {/* Layer B — Upright Invitation Typography */}
             <div className="env-layer-typography">
-              <span className="env-card__kicker">A Royal Celebration of Love</span>
+              <span className="env-card__kicker">{envCopy.kicker}</span>
               <span className="env-card__couple env-card__couple--stacked">
-                <span>Sakshi Jain</span>
+                <span>{envCopy.bride}</span>
                 <em>&amp;</em>
-                <span>Nikhil Jain</span>
+                <span>{envCopy.groom}</span>
               </span>
             </div>
 
@@ -362,10 +369,9 @@ export default function RoyalEnvelope({ onOpened }) {
               <span className="env-decor-line" />
             </div>
 
-            {/* Layer B — Upright Date & Location */}
+            {/* Layer B — Upright Location (date stays concealed until Hero scratch-to-reveal) */}
             <div className="env-layer-typography">
-              <span className="env-card__meta">27 January 2027</span>
-              <span className="env-card__place">Gwalior, Madhya Pradesh</span>
+              <span className="env-card__place">{envCopy.place}</span>
             </div>
           </div>
         </div>
@@ -374,7 +380,7 @@ export default function RoyalEnvelope({ onOpened }) {
       {/* Single Royal Opening Button — Zero Skip Intro */}
       <div className="env-footer-bar">
         <button type="button" className="env-tap-label" onClick={handleOpen} disabled={busy}>
-          Tap the Royal Seal to Open
+          {envCopy.cta}
         </button>
       </div>
     </div>

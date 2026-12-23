@@ -6,9 +6,9 @@ export default function HeritageReveal({
   children,
   className = '',
   delay = 0,
-  y = 26,
-  duration = 0.72,
-  amount = 0.2,
+  y = 14,
+  duration = 0.64,
+  amount = 0.08,
 }) {
   return (
     <motion.div
