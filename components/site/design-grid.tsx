@@ -13,9 +13,9 @@ import { Phone } from "@/components/site/ui";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const filters = ["All", "Signature", "Royal", ...Array.from(new Set(demos.map((d) => d.culture)))];
+const filters = ["All", ...Array.from(new Set(demos.map((d) => d.culture)))];
 const matches = (d: Demo, f: string) =>
-  f === "All" || (f === "Signature" ? demoTier(d) === "signature" : f === "Royal" ? demoTier(d) === "royal" : d.culture === f);
+  f === "All" || d.culture === f;
 
 /** Opens the enquiry form with both this design and its matching package tier preselected. */
 export function ChooseDesign({ d, className = "h-10 px-4 text-sm" }: { d: Demo; className?: string }) {
@@ -128,16 +128,7 @@ export function DesignGrid({ limit, initialFilter = "All", showFilters = true }:
         {list.map((d, i) => (
           <li key={`${filter}-${d.slug}`} className="d-card group flex flex-col">
             <Link href={`/demo/${d.slug}`} aria-label={`See ${d.kind === "client" ? `${d.couple}'s invitation` : `the ${d.name} design`}`} className={`relative block overflow-hidden rounded-[1.75rem] ${i % 2 ? "bg-cream" : "bg-lilac"}`}>
-              {/* The whole card opens /demo/<slug>; the tier badge + eye sit in the corners. */}
-              {(() => {
-                const pkg = packages.find((p) => p.id === demoTier(d));
-                const isRoyal = pkg?.id === "royal";
-                return pkg ? (
-                  <span className={`absolute left-3 top-3 z-10 inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide ${isRoyal ? "bg-coral text-white shadow-sm" : "border border-ink/15 bg-white/90 text-ink backdrop-blur-xs"}`}>
-                    {pkg.name}
-                  </span>
-                ) : null;
-              })()}
+              {/* The whole card opens /demo/<slug>; the eye sits in the corner. */}
               <span aria-hidden="true" className="absolute right-2.5 top-2.5 z-10 grid size-9 place-items-center rounded-full border-[1.5px] border-ink text-ink transition-[opacity,border-width] duration-300 hover:border hover:opacity-60 [&:hover_svg]:stroke-[1.25]">
                 <Eye className="size-4 transition-[stroke-width] duration-300" />
               </span>
