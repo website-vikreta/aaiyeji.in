@@ -17,8 +17,7 @@ Read `.ai/standards/invites.md` and `.ai/standards/designs.md` too. No PR until 
 - TODO confirm with owner: which languages are mandatory per invite.
 
 ## 3. Footer
-- Small Aaiyeji credit linking to `https://aaiyeji.in`, on every page, never the couple's emblem as branding.
-- TODO confirm with owner: exact footer wording.
+- Footer credit: **Made with love by [Aaiyeji.in](https://aaiyeji.in)** (as in Sakshi & Nikhil), on every page, plus separate language links (`English` and `हिन्दी` / the couple's language) to the other page. Never the couple's emblem as branding.
 
 ## 4. Must not be there
 - Prices or package names, placeholder or lorem text, em dashes in copy, the couple's emblem as favicon, debug logs, unused assets (`assets/original`, source PNGs), phone numbers the couple did not approve, autoplay audio with sound before a tap.
