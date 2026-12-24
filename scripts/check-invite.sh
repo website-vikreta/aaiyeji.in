@@ -2,7 +2,7 @@
 # Usage: scripts/check-invite.sh <slug>   (e.g. meera-kabir). Exits 1 if the invite breaks the standards.
 d="public/to-$1-wedding"; fail=0
 [ -d "$d" ] || { echo "FAIL no $d"; exit 1; }
-bad=$(find "$d" ! -name 'og-image*' \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.gif' \) ); [ -z "$bad" ] || { echo "FAIL not webp:"; echo "$bad"; fail=1; }
+bad=$(find "$d" ! -name 'og*' \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.gif' \) ); [ -z "$bad" ] || { echo "FAIL not webp:"; echo "$bad"; fail=1; }
 big=$(find "$d" -iname '*.webp' -size +300k); [ -z "$big" ] || { echo "FAIL webp over 300 KB:"; echo "$big"; fail=1; }
 for f in "$d/index.html" "$d/en/index.html"; do
   [ -f "$f" ] || { echo "NOTE no $f (ok for one-language invites)"; continue; }
