@@ -1,3 +1,4 @@
+@import './fonts.css';
 :root{
   /* Keep the phone-width layout on every screen, capped at 480px. */
   --w:min(100vw,480px);
@@ -57,6 +58,7 @@ body.go .married{opacity:1;transition-delay:3.8s}
 
 /* ---------- intro: doors swing inward + camera flight through the marble passage ---------- */
 #intro{position:fixed;z-index:100;top:0;bottom:0;left:50%;width:var(--w);transform:translateX(-50%);overflow:hidden;cursor:pointer;background:var(--paper)}
+#intro:not(.ready) .medal{opacity:0}
 #intro.done{display:none}   /* gone from layout, so the address bar moving never re-lays the 3D gate */
 body.opening #intro{animation:fadeout .12s linear 3.95s forwards;cursor:default;background:none}
 @keyframes fadeout{to{opacity:0}}
@@ -150,6 +152,24 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 .small{font-size:15px;color:var(--soft)}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
+/* headings: each word rises out of a soft blur, one after another */
+.h.rv{opacity:1;transform:none}
+.h .wd{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(.45em);
+  transition:opacity .8s ease,filter .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.15s + var(--i) * .12s)}
+.h.in .wd{opacity:1;filter:none;transform:none}
+/* names written by hand: a soft-edged mask wipes left to right (same as the hero names) */
+.couple-c.rv,.couple.rv,.inv-card .nm{-webkit-mask:linear-gradient(90deg,#000 42%,transparent 58%) 100% 0/250% 100% no-repeat;mask:linear-gradient(90deg,#000 42%,transparent 58%) 100% 0/250% 100% no-repeat;
+  transition:opacity .7s ease,transform .7s ease,-webkit-mask-position 1.6s ease-in-out .3s,mask-position 1.6s ease-in-out .3s}
+.couple-c.in,.couple.in,.inv-card.in .nm{-webkit-mask-position:0 0;mask-position:0 0}
+.inv-card.in .nm~.nm{transition-delay:0s,0s,1.1s,1.1s}
+/* cards swing up into place as they scroll in (like the Jitesh & Khushbu invite); browsers without scroll timelines
+   just show them */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .sw{animation:swing-in linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  }
+}
+@keyframes swing-in{from{opacity:.35;transform:perspective(900px) translateY(2.5rem) rotateX(24deg) scale(.92)}}
 /* jharokha cards: the frame art (845x1184) is sliced with border-image. Top 390 (arch + bells), sides 84, bottom 150.
    Border widths are the same fractions of --fw, so the art never stretches out of shape */
 /* ---------- 1. invitation card: paper art sliced so its foil corners never stretch ---------- */
@@ -163,7 +183,8 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
   --cw:min(calc((var(--w) - 4px) * 1100 / 1134),460px);--u:calc(var(--cw) / var(--aw));--pw:calc(var(--cw) * 487 / 664);
   width:var(--cw);min-height:calc(var(--u) * 1300);margin:0 auto;
   padding:calc(var(--u) * 520) calc(var(--u) * 190) calc(var(--u) * 450);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  color:#5b4636;text-wrap:balance;text-shadow:0 0 6px #f8f1e6;filter:drop-shadow(0 3px 3px rgba(78,20,32,.16)) drop-shadow(0 14px 18px rgba(110,31,46,.18))}
+  color:#5b4636;text-wrap:balance;text-shadow:0 0 6px #f8f1e6}
+.ac-crown,.ac-pl,.ac-pr,.ac-ledge,.ac-el,.ac-lotus{filter:drop-shadow(0 3px 3px rgba(78,20,32,.16)) drop-shadow(0 12px 14px rgba(110,31,46,.16))}
 .ac{position:absolute;z-index:-1;pointer-events:none;background:0 0/100% 100% no-repeat}
 .ac-panel{left:calc(var(--u) * var(--pi));right:calc(var(--u) * var(--pi));top:calc(var(--u) * var(--pt));bottom:calc(var(--u) * (var(--lh) - 30));
   border-radius:calc(var(--u) * var(--rx)) calc(var(--u) * var(--rx)) 0 0 / calc(var(--u) * var(--ry)) calc(var(--u) * var(--ry)) 0 0;
@@ -182,6 +203,9 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 .ac-lotus::after{left:30%;right:30%}
 .ac-el{left:calc(var(--u) * var(--ex));bottom:calc(var(--u) * (var(--lh) - 14));width:calc(var(--u) * var(--ew));aspect-ratio:853/757;background-image:url(/img/elephant.webp)}
 .ac-er{left:auto;right:calc(var(--u) * var(--ex));transform:scaleX(-1)}
+.ac-el{transform-origin:40% 100%;will-change:rotate;animation:sway 3.2s ease-in-out infinite alternate}
+.ac-er{animation-delay:-1.6s}
+@keyframes sway{to{rotate:-1.6deg}}
 .ac-lotus{left:calc(50% - var(--u) * var(--lw) / 2);bottom:calc(var(--u) * (var(--lh) - 16));width:calc(var(--u) * var(--lw));aspect-ratio:919/704;background-image:url(/img/lotus.webp)}
 .ac-crown{left:0;top:0;width:100%;height:calc(var(--u) * var(--ch));background-image:url(/img/arch-crown.webp)}
 .inv-card>*{margin:0;max-width:100%}
@@ -392,6 +416,8 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 
 @media (prefers-reduced-motion:reduce){
   .heart .sheen,.heart .tw,.ev .wp{display:none}
+  .ac-el{animation:none}
+  .h .wd{transition:none;opacity:1;filter:none;transform:none}
   .ev .halo{animation:none}
   .garden{transition-duration:.01s!important}
   .cam,.near,.leaf,.seamlight{animation-duration:.01s!important}

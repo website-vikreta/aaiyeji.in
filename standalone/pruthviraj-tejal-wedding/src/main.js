@@ -35,6 +35,7 @@ function setLang(l) {
   const t = C[lang];
   document.documentElement.lang = lang;
   $$('[data-k]').forEach((el) => (el.textContent = t[el.dataset.k] ?? ''));
+  $$('.h').forEach((el) => (el.innerHTML = el.textContent.split(' ').map((w, i) => `<span class="wd" style="--i:${i}">${w}</span>`).join(' ')));
   $$('[data-ph]').forEach((el) => (el.placeholder = t[el.dataset.ph] ?? ''));
   // one jharokha card per celebration: name, arch-topped picture, then When | Where
   // one venue for every function: the venue section shows it, so the carriages leave it out
@@ -99,6 +100,10 @@ intro.addEventListener('click', () => intro.classList.contains('ready') && open(
 {
   const sfx = matchMedia('(min-width: 1024px) and (min-aspect-ratio: 1/1)').matches ? '-wide' : '';
   const load = ['gate-outer', 'doors', 'gate-inner', 'garden'].map((n) => { const i = new Image(); i.src = `${B}img/${n}${sfx}.webp`; return i.decode().catch(() => {}); });
+  // every face the page uses, Latin and Devanagari both, so no text ever redraws in a late font
+  for (const f of ['400', '500', '600', 'italic 400', 'italic 500'].map((w) => `${w} 1em "Cormorant Garamond"`)
+    .concat('400 1em "Great Vibes"', '400 1em "Tiro Devanagari Hindi"', 'italic 400 1em "Tiro Devanagari Hindi"'))
+    load.push(document.fonts.load(f, 'Aa अआ').catch(() => {}));
   Promise.race([Promise.all(load), new Promise((r) => setTimeout(r, 8000))]).then(() => intro.classList.add('ready'));
 }
 musicBtn.onclick = () => {
