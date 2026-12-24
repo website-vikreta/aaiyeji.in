@@ -58,7 +58,7 @@ export function GET() {
     "",
     "## Live demo invitations (fictional names, venues and dates)",
     "",
-    ...clientSites.map((d) => `- [${d.styleName}](${url(d.href.replace(/\/en$/, ""))}): ${d.description}`),
+    ...clientSites.map((d) => `- [${d.styleName}](${url(d.href.replace(/(\/en)?\/?$/, "/"))}): ${d.description}`),
     "",
     "## FAQs",
     "",

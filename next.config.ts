@@ -67,6 +67,27 @@ const singlePageInvites = [
   "sakshi-nikhil-wedding",
 ];
 
+// Netlify serves each invite at the URL with a trailing slash and redirects the one without it.
+// Name that final URL as canonical, so search engines see one address per invite. The /en copies made
+// below inherit it. Noindex (real client) invites are left alone. Safe to run again: it only fills gaps.
+const setCanonical = (dir: string, canonical: string) => {
+  const file = path.join(process.cwd(), "public", dir, "index.html");
+  if (!fs.existsSync(file)) return;
+  const html = fs.readFileSync(file, "utf8");
+  if (/<meta[^>]+robots[^>]+noindex/i.test(html)) return;
+  const url = `https://aaiyeji.in/${canonical}`;
+  const next = html.includes('rel="canonical"')
+    ? html.replaceAll(`${url}"`, `${url}/"`).replaceAll(`${url}\\"`, `${url}/\\"`)
+    : html.replace("</head>", `<link rel="canonical" href="${url}/"/></head>`);
+  if (next !== html) fs.writeFileSync(file, next);
+};
+for (const slug of singlePageInvites) setCanonical(`to-${slug}`, `to-${slug}`);
+for (const slug of languageRouteInvites) {
+  setCanonical(`to-${slug}`, `to-${slug}`);
+  setCanonical(`to-${slug}/mr`, `to-${slug}`); // same page as the default
+  setCanonical(`to-${slug}/en`, `to-${slug}/en`);
+}
+
 // Netlify serves /public straight from its CDN and can skip Next rewrites that
 // point at static files. Mirror the single-page invites' index.html into
 // their /en folder so those URLs resolve as real static pages everywhere.
