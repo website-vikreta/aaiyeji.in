@@ -40,6 +40,7 @@ function setLang(l) {
   // one venue for every function: say it once under the heading, not on each carriage
   const where = (k) => t[k][4] + '|' + t[k][5], oneVenue = C.events.every((e) => where(e.key) === where(C.events[0].key));
   const [, , , , vPlace, vAddr] = t[C.events[0].key];
+  $('#vName').textContent = vPlace; $('#vAddr').textContent = vAddr; $('#mapBtn').href = C.venueMap;
   $('#events').innerHTML = `<header class="sec-head"><p class="eyebrow rv">${t.celebE}</p><h2 class="h rv">${t.celebH}</h2><div class="orn rv" aria-hidden="true"></div>
     ${oneVenue ? `<p class="ev-venue rv"><b>${vPlace}</b>${vAddr}</p>` : ''}</header>` + C.events.map(({ key, img, map }, i) => {
     const [name, day, date, time, place, addr] = t[key];
@@ -180,7 +181,13 @@ tiles.style.setProperty('--ar', ar);
 const tileIO = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => {
   if (isIntersecting) { if (!v.src) v.src = `${B}img/page-bg-${cut}.mp4`; if (!still) v.play().catch(() => {}); } else v.pause();
 }), { rootMargin: '50% 0px' });
+const lace = $('.lace'), evs = $('#events');
+const layLace = () => {
+  const t = lace.getBoundingClientRect().top, e = evs.getBoundingClientRect(), st = $('#story').getBoundingClientRect();
+  for (const [k, v] of [['--ev', e.top], ['--ee', e.bottom], ['--st', st.top], ['--se', st.bottom]]) lace.style.setProperty(k, v - t + 'px');
+};
 const layTiles = () => {
+  layLace();
   const m = $('#story');
   const sTop = stage.getBoundingClientRect().top + scrollY, r = m.getBoundingClientRect();
   const top = r.top + scrollY - 200, h = r.height + 320, n = Math.ceil(h / (tiles.clientWidth / ar));

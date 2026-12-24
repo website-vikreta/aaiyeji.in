@@ -9,6 +9,8 @@ export const C = {
   // "Our Moments": the couple's photos, e.g. { src: B + 'img/p1.webp', en: 'Hand in hand', hi: 'हाथों में हाथ' }.
   // Empty until the family sends them: the frame shows empty
   photos: [],
+  // the venue section's button: a Google Maps search for the resort (swap for the family's pin link when they send one)
+  venueMap: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('The Backwoods Emerald Resort, Jamner, Jalgaon'),
   events: [
     { key: 'pujan',   img: B + 'img/ganesh.webp',     map: '' },
     { key: 'mehendi', img: B + 'img/fn-mehendi.webp', map: '' },
@@ -33,6 +35,7 @@ export const C = {
     shaadi: ['Shaadi', 'Sunday', '14 February 2027', '7:00 PM onwards', 'The Backwoods Emerald Resort', 'Jamner, Dist. Jalgaon', 'Rajasthani: safa, bandhani, leheriya'], // day + time SAMPLE
     when: 'When', where: 'Where', dress: 'Dress code', map: 'View on map',
     foreverE: 'Counting down to', foreverH: 'Our Forever', d: 'Days', h: 'Hours', m: 'Minutes', s: 'Seconds', until: 'until we say “I do”',
+    venueE: 'Where we celebrate', venueH: 'The Venue', venueNote: 'Every celebration takes place here', venueBtn: 'Open in Google Maps',
     storyE: 'Meet the couple', storyH: 'Our Story', tag: '#PruthvirajTejal',   // story: SAMPLE until the couple sends theirs
     story: 'Two families, two hometowns, one beautiful beginning. From Aundha to Bodwad our paths found each other, and with the blessings of our elders we now begin a lifetime together.',
     momentsE: 'Captured with love', momentsH: 'Our Moments',
@@ -61,6 +64,7 @@ export const C = {
     shaadi: ['विवाह', 'रविवार', '14 फ़रवरी 2027', 'शाम 7 बजे से', 'द बैकवुड्स एमराल्ड रिज़ॉर्ट', 'जामनेर, जि. जलगाँव', 'राजस्थानी: साफ़ा, बांधणी, लहरिया'],
     when: 'कब', where: 'कहाँ', dress: 'परिधान', map: 'मैप पर देखें',
     foreverE: 'उलटी गिनती', foreverH: 'हमारा हमेशा', d: 'दिन', h: 'घंटे', m: 'मिनट', s: 'सेकंड', until: 'सात फेरों तक',
+    venueE: 'जहाँ उत्सव होगा', venueH: 'समारोह स्थल', venueNote: 'सभी समारोह यहीं होंगे', venueBtn: 'गूगल मैप पर देखें',
     storyE: 'मिलिए हमसे', storyH: 'हमारी कहानी', tag: '#PruthvirajTejal',   // story: SAMPLE
     story: 'दो परिवार, दो शहर और एक सुंदर शुरुआत। औंढा से बोदवड तक हमारी राहें एक-दूसरे से मिलीं, और बड़ों के आशीर्वाद से अब हम जीवन भर का साथ शुरू कर रहे हैं।',
     momentsE: 'प्यार से सँजोए', momentsH: 'हमारे पल',

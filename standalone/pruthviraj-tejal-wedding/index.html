@@ -17,10 +17,12 @@
     </section>
 
 
-    <!-- 1. invitation card (gold foil on ivory paper) -->
+    <!-- one continuous page: the lace-damask tile runs under everything from the invitation to the thank-you -->
+    <div class="lace">
+    <!-- 1. invitation card: a carved marble arch (crown + two pillars + elephant ledge) around plain marble -->
     <section class="inv" id="ganesh">
-          <div class="gframe rv"><i class="g-crest" aria-hidden="true"></i><i class="g-drop" aria-hidden="true"></i>
-          <div class="inv-card">
+          <div class="inv-card rv">
+            <i class="ac ac-panel" aria-hidden="true"></i><i class="ac ac-pl" aria-hidden="true"></i><i class="ac ac-pr" aria-hidden="true"></i><i class="ac ac-base" aria-hidden="true"></i><i class="ac ac-crown" aria-hidden="true"></i>
             <i class="gan" aria-hidden="true"></i>
             <p class="shri" data-k="shri"></p>
             <p class="shlok" data-k="shlok"></p>
@@ -32,7 +34,7 @@
             <p class="par" data-k="p2"></p>
             <p class="date" data-k="date"></p>
             <p class="small" data-k="venue"></p>
-          </div></div>
+          </div>
     </section>
 
     <div class="paper">
@@ -82,6 +84,23 @@
       </section>
 
       <!-- 5. our story: a few lines about the couple inside a royal standing mirror, the garden film behind it -->
+      <!-- the venue: one place for every celebration, with a Google Maps button -->
+      <section class="venue" id="venue">
+        <header class="sec-head">
+          <p class="eyebrow rv" data-k="venueE"></p>
+          <h2 class="h rv" data-k="venueH"></h2>
+          <div class="orn rv" aria-hidden="true"></div>
+        </header>
+        <div class="vframe rv"><div class="vin">
+          <i class="pin" aria-hidden="true"></i>
+          <p class="v-name" id="vName"></p>
+          <p class="v-addr" id="vAddr"></p>
+          <div class="orn" aria-hidden="true"></div>
+          <p class="v-note" data-k="venueNote"></p>
+          <a class="btn sage" id="mapBtn" target="_blank" rel="noopener" data-k="venueBtn"></a>
+        </div></div>
+      </section>
+
       <section class="story" id="story">
         <header class="sec-head">
           <p class="eyebrow rv" data-k="storyE"></p>
@@ -125,6 +144,7 @@
           <footer class="credit"><span>Made with <i aria-label="love">♥</i> by <a href="https://aaiyeji.in" target="_blank" rel="noopener">Aaiyeji.in</a></span></footer>
         </div>
       </section>
+    </div>
     </div>
   </main>
 

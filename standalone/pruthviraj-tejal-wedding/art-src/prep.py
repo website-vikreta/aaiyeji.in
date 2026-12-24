@@ -10,13 +10,13 @@ from PIL import Image, ImageOps, ImageFilter
 
 SRC = Path(__file__).parent
 OUT = SRC.parent / 'public' / 'img'
-KEY = {'mirror', 'carriage', 'card-frame', 'fn-mehendi', 'fn-haldi', 'fn-shaadi', 'gate-outer', 'inv-frame', 'blind', 'blind-roll', 'ganesh', 'gate-inner', 'card-arch', 'crest-sm'}
+KEY = {'mirror', 'carriage', 'card-frame', 'fn-mehendi', 'fn-haldi', 'fn-shaadi', 'gate-outer', 'inv-frame', 'blind', 'blind-roll', 'ganesh', 'gate-inner', 'card-arch', 'crest-sm', 'gate-outer-wide', 'gate-inner-wide', 'arch-crown', 'arch-pillar', 'arch-base', 'venue-arch'}
 # cutouts generated with margin around them: crop to the art and scale it to fill the canvas (cover)
 FILL = set()
 # cutouts cropped to the art (no green margin left around them)
-TRIM = {'blind', 'blind-roll', 'ganesh', 'fn-mehendi', 'fn-haldi', 'fn-shaadi'}
+TRIM = {'arch-crown', 'arch-pillar', 'blind', 'blind-roll', 'ganesh', 'fn-mehendi', 'fn-haldi', 'fn-shaadi'}
 # the carriage is not left-right symmetric, so the mirrored-patch trick would paint the horse onto the wheel
-NO_MARK = {'carriage', 'doors', 'page-bg'}   # doors: the mark sits on the jamb, which gate-outer covers; the patch would darken the door corner
+NO_MARK = {'carriage', 'doors', 'doors-wide', 'page-bg', 'page-tile', 'jharokha-card', 'gate-outer-wide', 'gate-inner-wide', 'arch-crown', 'arch-pillar', 'arch-base', 'venue-arch'}   # doors: the mark sits on the jamb, which gate-outer covers; the patch would darken the door corner
 
 
 def paper_fill(im, seed):
@@ -87,6 +87,27 @@ def lengthen_blind(im, period=186, extra=600, y0=12, blend=28):
     return out
 
 
+def desparkle(im, cx, cy, r=28, alpha=.28, dx=0):
+    # Gemini's sparkle is a white 4-point star (astroid) laid over the picture at ~28% opacity: undo that blend
+    # exactly, pixel = (seen - a*255) / (1 - a), so the carving under it comes back instead of being painted over
+    import numpy as np
+    box = (cx - r - 12, cy - r - 12, cx + r + 13, cy + r + 13)
+    px = np.asarray(im.crop(box)).astype(float)
+    y, x = np.mgrid[box[1]:box[3], box[0]:box[2]]
+    d = (np.abs(x - cx) / r) ** (2 / 3) + (np.abs(y - cy) / r) ** (2 / 3)
+    a = alpha * np.clip((1 - d) * 12, 0, 1)[..., None]          # soft 1-2 px edge
+    if dx:      # a nearly solid star hides what is under it: paint in the texture from dx px beside it instead
+        src = np.asarray(im.crop((box[0] + dx, box[1], box[2] + dx, box[3]))).astype(float)
+        ring = (d > 1.15) & (d < 1.6)
+        src = src + (px[ring].mean(0) - src[ring].mean(0))       # match the brightness around the star
+        m = np.clip((1 - d) * 5 + .3, 0, 1)[..., None]
+        out = np.clip(src * m + px * (1 - m), 0, 255)
+    else:
+        out = np.clip((px - a * 255) / (1 - a), 0, 255)
+    im.paste(Image.fromarray(out.astype('uint8')), box[:2])
+    return im
+
+
 def unmark(im):
     w, h = im.size
     patch = ImageOps.mirror(im.crop((70, h - 175, 175, h - 65)))
@@ -106,9 +127,15 @@ def key(im):
     return im
 
 
+# plain marble behind the arch card's text: the empty marble of the first jharokha card
+if not sys.argv[1:] or 'arch-marble' in sys.argv[1:]:
+    Image.open(SRC / 'jharokha-card.png').convert('RGB').crop((165, 380, 590, 980)).save(OUT / 'arch-marble.webp', quality=86, method=6)
+
 for p in sorted(SRC.glob('*.png')):
     n = p.stem
     if sys.argv[1:] and n not in sys.argv[1:]:
+        continue
+    if n in ('jharokha-card', 'inv-card'):     # sources only (arch-marble, carriage paper), not shown on the page
         continue
     im = Image.open(p).convert('RGB')
     if n == 'blind':
@@ -118,12 +145,22 @@ for p in sorted(SRC.glob('*.png')):
     if n == 'page-bg':
         # sparkle sits on the pink wash; cover it with the wash just above it (the mirrored patch would bring leaves)
         im.paste(im.crop((606, 1130, 668, 1190)), (606, 1194))
+    if n == 'jharokha-card':
+        im = desparkle(im, 636, 1222)
+    if n == 'gate-outer-wide':
+        im = desparkle(im, 1223, 636, 29, dx=-80)
+    if n == 'gate-inner-wide':
+        im = desparkle(im, 1223, 636, 29, dx=-80)
+    if n in ('arch-crown', 'arch-base'):
+        im = desparkle(im, 1223, 634, 27, .31)
+    if n == 'arch-pillar':
+        im = desparkle(im, 636, 1223, 27, .31)
     if n in KEY:
         im = key(im)
-    if n == 'doors':
+    if n in ('doors', 'doors-wide'):
         # doors.png is the whole closed gate; keep only the doors, cut by the green opening of gate-outer.png
         # (same photo with the doors erased), grown a few px so no gap shows under the frame's edge
-        g = Image.open(SRC / 'gate-outer.png').convert('RGB')
+        g = Image.open(SRC / (n.replace('doors', 'gate-outer') + '.png')).convert('RGB')
         unmark(g)
         hole = key(g).getchannel('A').point(lambda a: 255 if a < 250 else 0).filter(ImageFilter.MaxFilter(7))
         im = im.convert('RGBA')
@@ -136,6 +173,50 @@ for p in sorted(SRC.glob('*.png')):
         im = im.crop(im.getchannel('A').point(lambda a: 255 if a > 40 else 0).getbbox())
     if n == 'blind':
         im = lengthen_blind(im)
+    if n == 'arch-base':
+        # keep the elephants + ledge (rows 150..696) and lengthen the ledge 92 px each side with its own end, mirrored,
+        # so it runs under the pillars while the elephants stay between them
+        im = im.crop((0, 150, im.width, 696)); e = 110; ledge = 412         # ledge top surface starts at row 415
+        out = Image.new('RGBA', (im.width + 2 * e, im.height))
+        out.paste(ImageOps.mirror(im.crop((0, ledge, e, im.height))), (0, ledge))
+        out.paste(ImageOps.mirror(im.crop((im.width - e, ledge, im.width, im.height))), (im.width + e, ledge))
+        out.alpha_composite(im, (e, 0))
+        # finished ends: a soft shade then a thin gold edge, so the ledge stops like carved stone, not a cut
+        px = out.load(); W = out.width
+        for y in range(ledge, out.height):
+            for i in range(14):
+                k = .55 + .45 * i / 14
+                for x in (i, W - 1 - i):
+                    r, g, b, a = px[x, y]
+                    px[x, y] = (201, 162, 74, a) if i < 3 else (int(r * k), int(g * k), int(b * k), a)
+        im = out
+    if n == 'venue-arch':
+        # fill everything see-through that the outside cannot reach (the inside of the arch, the gaps in the hanging
+        # ornament) with the card's plain marble: flood the outside from the border, the rest is inside
+        from collections import deque
+        ap = im.getchannel('A').load(); w, h = im.size
+        out = Image.new('L', im.size, 0); op = out.load()
+        q = deque([(x, y) for x in range(w) for y in (0, h - 1)] + [(x, y) for y in range(h) for x in (0, w - 1)])
+        for x, y in q: op[x, y] = 255
+        while q:
+            x, y = q.popleft()
+            for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if 0 <= nx < w and 0 <= ny < h and not op[nx, ny] and ap[nx, ny] < 200:
+                    op[nx, ny] = 255; q.append((nx, ny))
+        hole = Image.eval(out, lambda v: 255 - v)
+        # the hanging paisley's fine gold lines were blended with the green: pull them back to gold
+        px = im.load()
+        for y in range(200, 445):
+            for x in range(390, 500):
+                r, g, b, a = px[x, y]
+                if a and a < 255:
+                    px[x, y] = (201, 162, 74, a)
+                elif a and g >= r:                         # green-tinted gold only; the marble (r > g) stays
+                    px[x, y] = (r, int(r * .82), b, a)
+        box = (220, 215, 675, 1075)                     # the arch opening
+        marble = Image.open(SRC / 'jharokha-card.png').convert('RGBA').crop((165, 380, 590, 980)).resize((box[2] - box[0], box[3] - box[1]))
+        under = Image.new('RGBA', im.size); under.paste(marble, box[:2])
+        im = Image.alpha_composite(Image.composite(under, Image.new('RGBA', im.size), hole.filter(ImageFilter.MaxFilter(3))), im)
     if n in FILL:
         w, h = im.size
         art = im.crop(im.getchannel('A').point(lambda a: 255 if a > 128 else 0).getbbox())
