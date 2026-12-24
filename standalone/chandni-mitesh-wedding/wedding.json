@@ -7,13 +7,12 @@
   "hi": {
     "lang": "hi", "path": "", "og": "og-image.jpg",
     "bride": "चाँदनी", "groom": "मितेश", "amp": "एवं",
-    "date": "शुक्रवार, 12 फ़रवरी 2027", "city": "वडोदरा, गुजरात",
+    "date": "12 फ़रवरी 2027", "city": "वडोदरा",
     "title": "चाँदनी और मितेश | शुभ विवाह निमंत्रण",
     "desc": "चाँदनी और मितेश के शुभ विवाह में आप सपरिवार सादर आमंत्रित हैं। 12 फ़रवरी 2027, वडोदरा।",
     "ogDesc": "निमंत्रण खोलने के लिए मोहर छुएँ।",
     "shubh": "शुभ विवाह",
     "hint": "मोहर छूकर निमंत्रण खोलें", "sealLabel": "मोहर तोड़कर निमंत्रण खोलें",
-    "families": "दोनों परिवारों के आशीर्वाद से",
     "heroAlt": "लाल और हाथीदाँत रंग के पानेतर में दुल्हन और लाल साफ़े में दूल्हा, हाथ थामे मंडप की ओर बढ़ते हुए",
     "welcome": "पधारो, आपका स्वागत है",
     "welcomeText": "श्री गणेश की कृपा और बड़ों के आशीर्वाद से हमारे आँगन में शहनाई बजने वाली है। मेहंदी, गरबा और फेरों के इन तीन दिनों में आप सपरिवार पधारें।",
@@ -25,19 +24,18 @@
     "story": "हमारी कहानी", "story1": "एक गरबा की रात, एक डांडिया कम, और दो लोग जो हार मानने को तैयार नहीं थे।", "story2": "फिर फाफड़ा की एक प्लेट, लंबी बातें, और एक सवाल जिसका जवाब दोनों परिवार पहले से जानते थे।",
     "gallery": "तस्वीरें", "venue": "विवाह स्थल", "venueText": "वडोदरा। रास्ता, पार्किंग और ठहरने की पूरी जानकारी।", "rsvp": "आपकी उपस्थिति", "rsvpText": "बताइए, आप किन समारोहों में पधार रहे हैं।",
     "lock": "पूरा निमंत्रण खोलने के लिए {{price}} का भुगतान करें", "lockText": "आपकी कहानी, तस्वीरें, स्थल का नक्शा और RSVP, सब आपके नाम और तारीख़ के साथ।", "cta": "Instagram पर अनलॉक करें", "ctaNote": "हमें @aaiyeji.in पर संदेश भेजें",
-    "otherLang": "en", "otherHref": "/preview/to-chandni-mitesh-wedding/en", "otherName": "English",
+    "otherLang": "en", "otherHref": "/preview/to-chandni-mitesh-wedding/en",
     "play": "संगीत चलाएँ", "pause": "संगीत रोकें"
   },
   "en": {
     "lang": "en", "path": "/en", "og": "og-image-en.jpg",
     "bride": "Chandni", "groom": "Mitesh", "amp": "&",
-    "date": "Friday, 12 February 2027", "city": "Vadodara, Gujarat",
+    "date": "12 February 2027", "city": "Vadodara",
     "title": "Chandni & Mitesh | Wedding Invitation",
     "desc": "Chandni and Mitesh invite you and your family to their wedding in Vadodara on 12 February 2027.",
     "ogDesc": "Tap the seal to open the invitation.",
     "shubh": "Shubh Vivah",
     "hint": "Tap the seal to open", "sealLabel": "Break the seal and open the invitation",
-    "families": "Together with our families",
     "heroAlt": "A bride in a red and ivory panetar and a groom in a red safa walk hand in hand towards a marigold mandap",
     "welcome": "Padharo, you are welcome",
     "welcomeText": "With the grace of Shri Ganesh and the blessings of our elders, the shehnai is about to play in our courtyard. Join us with your family for three days of mehndi, garba and pheras.",
@@ -49,7 +47,7 @@
     "story": "Our Story", "story1": "It began on a garba night, with one dandiya stick too few and two people too stubborn to give theirs up.", "story2": "Then a shared plate of fafda, a long talk, and a question both families had already answered.",
     "gallery": "Gallery", "venue": "Venue & Stay", "venueText": "Vadodara. Directions, parking and rooms for guests from out of town.", "rsvp": "RSVP", "rsvpText": "Tell us which celebrations you are joining.",
     "lock": "Pay {{price}} to unlock the full invitation", "lockText": "Your story, photo gallery, venue map and RSVP, made with your own names, photos and dates.", "cta": "Unlock on Instagram", "ctaNote": "Message us at @aaiyeji.in",
-    "otherLang": "hi", "otherHref": "/preview/to-chandni-mitesh-wedding", "otherName": "हिन्दी",
+    "otherLang": "hi", "otherHref": "/preview/to-chandni-mitesh-wedding",
     "play": "Play music", "pause": "Pause music"
   }
 }

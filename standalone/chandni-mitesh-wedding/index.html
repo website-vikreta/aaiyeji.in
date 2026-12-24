@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="{{lang}}">
+<html lang="{{lang}}" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0F3D3A">
 <title>{{title}}</title>
@@ -37,18 +38,16 @@
     </div>
     <p class="hint">{{hint}}</p>
   </div>
-  <a class="lang" lang="{{otherLang}}" href="{{otherHref}}">{{otherName}}</a>
 </div>
 <div id="petals" aria-hidden="true"></div>
 
 <main inert>
   <section id="hero" class="hero" aria-labelledby="names">
-    <img class="hero-art" src="/images/4-hero-couple.webp" alt="{{heroAlt}}" width="756" height="1344">
+    <img class="hero-art" src="/images/4-hero-couple.webp" alt="{{heroAlt}}" width="756" height="1424">
     <div class="hero-text">
-      <p>{{families}}</p>
       <h1 id="names">{{bride}} <i>{{amp}}</i> {{groom}}</h1>
-      <p class="date">{{date}}</p>
-      <p>{{city}}</p>
+      <svg viewBox="0 0 160 14" width="160" height="14" aria-hidden="true"><path d="M0 7h58M102 7h58" stroke="#b98a3c"/><path d="M80 1c4 4 4 8 0 12-4-4-4-8 0-12zM78 13c-6 0-10-3-11-8 6 0 10 3 11 8zM82 13c6 0 10-3 11-8-6 0-10 3-11 8z" fill="#b98a3c"/></svg>
+      <p>{{date}} · {{city}}</p>
     </div>
   </section>
 
@@ -108,7 +107,7 @@
         <a href="https://ig.me/m/aaiyeji.in" target="_blank" rel="noopener noreferrer">{{cta}}</a>
         <small>{{ctaNote}}</small>
       </div>
-      <p class="credit">Made with love by <a href="https://aaiyeji.in">Aaiyeji.in</a><br><a lang="{{otherLang}}" href="{{otherHref}}">{{otherName}}</a></p>
+      <p class="credit">Made with love by <a href="https://aaiyeji.in">Aaiyeji.in</a></p>
     </div>
   </section>
 </main>

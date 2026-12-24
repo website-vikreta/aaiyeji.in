@@ -10,7 +10,7 @@ ART = {
     "1-envelope-body": (1000, 714, True, 200),
     "2-envelope-flap": (1000, 501, True, 200),
     "3-ganesh-seal": (400, 400, True, 80),
-    "4-hero-couple": (756, 1344, False, 150),
+    "4-hero-couple": (756, 1424, False, 150),
     "5-mehndi": (900, 1125, False, 200),
     "6-garba-night": (900, 1125, False, 200),
     "7-wedding-mandap": (900, 1125, False, 200),
@@ -46,6 +46,16 @@ def cover_star(im, name):
     return im
 
 
+def lower_mandap(im, extra=80):
+    """More open sky above the mandap: stretch the plain rows between the toran and the roof."""
+    top, sky, rest = im.crop((0, 0, 756, 250)), im.crop((0, 250, 756, 470)), im.crop((0, 470, 756, 1344))
+    out = Image.new("RGB", (756, 1344 + extra))
+    out.paste(top, (0, 0))
+    out.paste(sky.resize((756, 220 + extra), Image.BICUBIC), (0, 250))
+    out.paste(rest, (0, 470 + extra))
+    return out
+
+
 def cut_blue(im):
     a = np.asarray(im.convert("RGB")).astype(float)
     top = a[..., :2].max(axis=2)
@@ -69,6 +79,8 @@ for name, (w, h, cut, max_kb) in ART.items():
         print("waiting ", name)
         continue
     im = cover_star(Image.open(src).convert("RGB"), name)
+    if name == "4-hero-couple":
+        im = lower_mandap(im)
     im = cut_blue(im).resize((w, h), Image.LANCZOS) if cut else cover(im, w, h)
     dst = HERE / "public/images" / f"{name}.webp"
     for q in range(86, 30, -6):
