@@ -1,0 +1,13 @@
+{
+  "name": "chandni-mitesh-wedding",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "art": "python3 art.py",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "vite": "^8.0.0"
+  }
+}
