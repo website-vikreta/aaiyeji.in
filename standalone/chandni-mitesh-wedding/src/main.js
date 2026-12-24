@@ -50,10 +50,13 @@ setInterval(tick, 1000);
 history.scrollRestoration = "manual";
 const opener = $("#opener"), card = $(".env-card"), main = $("main"), hero = $("#hero");
 const RISE = 0.52; // matches .rise .env-card in style.css
-$("#seal").addEventListener("click", async (e) => {
-  if (opener.classList.contains("crack")) return;
-  e.stopPropagation();
-  opener.addEventListener("click", () => { skipped = true; skip(); });
+// A tap anywhere opens it; the seal stays a real button for keyboards and screen readers.
+opener.addEventListener("click", async () => {
+  if (opener.classList.contains("crack")) {
+    // Not before the flap moves, so an accidental double tap does not lose the opening.
+    if (opener.classList.contains("unfold")) { skipped = true; skip(); }
+    return;
+  }
   play();
   scrollTo(0, 0);
   const page = opener.getBoundingClientRect(), from = card.getBoundingClientRect(), env = $(".envelope").getBoundingClientRect();
