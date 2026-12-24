@@ -18,11 +18,11 @@ body.locked{overflow:hidden;height:100dvh}
 @media (min-width:481px){body{background:#efe4d4}}
 
 /* ---------- hero: moonlit chhatri + names over the sky ---------- */
-.hero{position:relative;z-index:1;height:100dvh;min-height:600px;overflow:hidden;text-align:center;background:var(--paper)}
+.hero{position:relative;z-index:1;height:100svh;min-height:600px;overflow:hidden;text-align:center;background:var(--paper)}
 /* art fits the width. It is placed so the palace roofline (41% down the art) lands at 47% of the screen, but never
    higher than flush with the bottom; the art's top edge (warm left, cool right) is continued above it */
 .garden{position:absolute;inset:0;transform:scale(1.06);transform-origin:50% 55%;will-change:transform;
-  background:url(/img/garden.webp) center max(max(100dvh,600px) * .47 - var(--w) * 1344 / 756 * .41, max(100dvh,600px) - var(--w) * 1344 / 756)/100% auto no-repeat,
+  background:url(/img/garden.webp) center max(max(100svh,600px) * .47 - var(--w) * 1344 / 756 * .41, max(100svh,600px) - var(--w) * 1344 / 756)/100% auto no-repeat,
     linear-gradient(90deg,#bdb7b0,#d0c1b9 50%,#dccbbd);
   -webkit-mask:linear-gradient(#000 0,#000 88%,transparent 100%);mask:linear-gradient(#000 0,#000 88%,transparent 100%)}
 body.opening .garden{transform:scale(1);transition:transform 4.2s cubic-bezier(.25,.6,.25,1) .4s}
@@ -57,7 +57,7 @@ body.go .married{opacity:1;transition-delay:3.8s}
 
 /* ---------- intro: doors swing inward + camera flight through the marble passage ---------- */
 #intro{position:fixed;z-index:100;top:0;bottom:0;left:50%;width:var(--w);transform:translateX(-50%);overflow:hidden;cursor:pointer;background:var(--paper)}
-#intro.done{visibility:hidden}
+#intro.done{display:none}   /* gone from layout, so the address bar moving never re-lays the 3D gate */
 body.opening #intro{animation:fadeout .12s linear 3.95s forwards;cursor:default;background:none}
 @keyframes fadeout{to{opacity:0}}
 /* the camera. Real dolly = parallax: the near layer (doors + outer frame) grows faster than the far passage,
@@ -148,7 +148,7 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 .lead{font-size:17px;line-height:1.55;color:var(--soft);font-style:italic}
 :lang(hi) .lead{font-style:normal}
 .small{font-size:15px;color:var(--soft)}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 /* jharokha cards: the frame art (845x1184) is sliced with border-image. Top 390 (arch + bells), sides 84, bottom 150.
    Border widths are the same fractions of --fw, so the art never stretches out of shape */

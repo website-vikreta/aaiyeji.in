@@ -24,7 +24,7 @@ const hideScrollHint = () => {
 addEventListener('scroll', hideScrollHint, { passive: true });
 
 // scroll reveal
-const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { threshold: 0.2 });
+const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { rootMargin: '0px 0px 12% 0px' });
 __cl.push(() => io.disconnect());
 const watch = (els) => els.forEach((el) => io.observe(el));
 
@@ -79,7 +79,21 @@ function open() {
   audio.currentTime = 0;
   audio.play().catch((error) => console.error('Unable to start wedding music.', error));
   at(4200, () => body.classList.add('go'));
+  at(6000, warmImages);
   at(4300, () => { unlock(); musicBtn.hidden = !audio.getAttribute('src'); syncMusicButton(); });   // no song file = no dead music button
+}
+const warm = [];
+function warmImages() {
+  const urls = new Set();
+  for (const sh of document.styleSheets) {
+    let rules; try { rules = sh.cssRules; } catch { continue; }
+    const walk = (rs) => { for (const r of rs) { if (r.cssRules) walk(r.cssRules); const m = r.cssText && r.cssText.match(/url\("?([^")]+\.webp)"?\)/g); if (m) m.forEach((u) => urls.add(u.replace(/^url\("?|"?\)$/g, ''))); } };
+    walk(rules);
+  }
+  $$('img[src]').forEach((i) => urls.add(i.getAttribute('src')));
+  const q = [...urls], idle = window.requestIdleCallback || ((f) => setTimeout(f, 50));
+  const next = () => { const u = q.shift(); if (!u) return; const i = new Image(); i.src = u; warm.push(i); i.decode().catch(() => {}).finally(() => idle(next)); };
+  next(); next();
 }
 intro.addEventListener('click', () => intro.classList.contains('ready') && open());
 {
@@ -115,7 +129,8 @@ function paintCover() {
 paintCover();
 heart.insertAdjacentHTML('beforeend', '<i class="sheen" aria-hidden="true"></i>' + Array.from({ length: 12 }, () =>
   `<i class="tw" aria-hidden="true" style="left:${20 + Math.random() * 56}%;top:${14 + Math.random() * 50}%;--s:${8 + Math.random() * 10}px;animation-delay:${-Math.random() * 2.4}s"></i>`).join(''));
-addEventListener('resize', () => { if (!revealed) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over'; paintCover(); } });
+let coverW = innerWidth;
+addEventListener('resize', () => { if (innerWidth === coverW) return; coverW = innerWidth; if (!revealed) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over'; paintCover(); } });
 // the canvas is the heart's bounding box and the heart fills ~70% of it, so 0.21 of the box ≈ 30% of the heart
 const REVEAL_AT = 0.21;
 let last = null, strokes = 0, revealed = false;
@@ -196,7 +211,7 @@ const cut = matchMedia('(min-width: 900px)').matches ? 'desk' : 'mob', ar = cut 
 tiles.style.setProperty('--ar', ar);
 const tileIO = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => {
   if (isIntersecting) { if (!v.src) v.src = `${B}img/page-bg-${cut}.mp4`; if (!still) v.play().catch(() => {}); } else v.pause();
-}), { rootMargin: '50% 0px' });
+}), { rootMargin: '150% 0px' });
 const lace = $('.lace'), evs = $('#events');
 const layLace = () => {
   const t = lace.getBoundingClientRect().top, e = evs.getBoundingClientRect(), st = $('#story').getBoundingClientRect();
@@ -215,6 +230,6 @@ const layTiles = () => {
     tiles.append(v); tileIO.observe(v);
   }
 };
-new ResizeObserver(layTiles).observe(stage); addEventListener('resize', layTiles);
+new ResizeObserver(layTiles).observe(stage);   // fires on real size changes only, not on the address bar
 watch($$('.rv:not(#events .rv)'));
 
