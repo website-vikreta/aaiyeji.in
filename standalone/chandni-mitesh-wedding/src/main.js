@@ -57,6 +57,7 @@ const letters = document.fonts.load("700 30px Amita", $("#names").textContent).c
 Promise.race([Promise.all([...landing, letters]), new Promise((r) => setTimeout(r, 7000))]).then(() => {
   opener.classList.remove("wait");
   $$('img[loading="lazy"]').forEach((img) => (img.loading = "eager"));
+  audio.preload = "auto"; // so the song starts right at the tap
 });
 
 const RISE = 0.52; // matches .rise .env-card in style.css

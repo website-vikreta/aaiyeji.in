@@ -114,7 +114,9 @@ h1 i { font-size: .72em; color: #8a5a10; }
   background: linear-gradient(90deg, transparent 3.6%, #c39a4c 3.6%, #c39a4c 4%, transparent 4%, transparent 96%, #c39a4c 96%, #c39a4c 96.4%, transparent 96.4%) 0 40px / 100% calc(100% - 80px) no-repeat, var(--ivory); }
 #invite > :not(img) { margin-left: 34px; margin-right: 34px; }
 .branches, .pond { width: 100%; height: auto; mix-blend-mode: darken; }
-.branches { padding-top: 24px; margin-bottom: -46px; }
+.branches { padding-top: 24px; }
+/* sits in the gap between the two branches */
+.ganesh { width: 42%; height: auto; margin: -29% auto 10px; }
 .pond { margin-top: -14px; }
 #invite h2 { color: var(--green); margin: .35em 0 .6em; }
 .gu { font-size: 1.7rem; color: var(--red); }

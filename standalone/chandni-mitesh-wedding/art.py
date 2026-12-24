@@ -15,6 +15,7 @@ ART = {
     "6-garba-night": (900, 1125, False, 200),
     "7-wedding-mandap": (900, 1125, False, 200),
     "8-opener-scene": (756, 1344, False, 150),
+    "10-ganesh": (440, 597, True, 90),
 }
 
 # Corner star on the generated picture: (centre x, y) covered by the area at an offset (dx, dy).
@@ -29,6 +30,7 @@ STAR = {
     "7-wedding-mandap": (774, 998, (42, 60)),
     "8-opener-scene": (638, 1226, (0, 58)),
     "9-invite-paper": (635, 1222, "mirror"),
+    "10-ganesh": (903, 903, (0, -80)),
 }
 
 
