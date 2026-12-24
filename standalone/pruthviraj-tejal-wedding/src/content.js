@@ -26,7 +26,6 @@ export const C = {
     together: 'Padharo Sa, together with their families', n1: 'Pruthviraj', n2: 'Tejal', married: 'are getting married',
     shri: '॥ श्री गणेशाय नमः ॥',
     shlok: 'वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥',
-    blessing: 'With the blessings of Lord Ganesha, we request the honour of your presence at the wedding celebration of',
     p1: 'S/O Mr. Rameshsingh & Smt. Meera Thakur\nAundha (Na), Dist. Hingoli',
     p2: 'D/O Mr. Anupsingh & Smt. Bina Hajari\nBodwad, Dist. Jalgaon',
     date: 'Sunday, 14th February 2027', shubh: 'Shubh Vivah', venue: 'The Backwoods Emerald Resort, Jamner, Dist. Jalgaon', // date SAMPLE
@@ -55,7 +54,6 @@ export const C = {
     together: 'पधारो सा, अपने परिवारों के आशीर्वाद से', n1: 'पृथ्वीराज', n2: 'तेजल', married: 'विवाह के पवित्र बंधन में बंधने जा रहे हैं',
     shri: '॥ श्री गणेशाय नमः ॥',
     shlok: 'वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥',
-    blessing: 'श्री गणेश जी के मंगलमय आशीर्वाद से, आपको हमारे परिवार के इस शुभ अवसर पर सादर आमंत्रित करते हैं।',
     p1: 'सुपुत्र श्री रमेशसिंह एवं सौ. मीरा ठाकुर\nनिवासी औंढा (ना.), जि. हिंगोली',
     p2: 'सुपुत्री श्री अनुपसिंह एवं सौ. बीना हजारी\nनिवासी बोदवड, जि. जलगाँव',
     date: 'रविवार, 14 फ़रवरी 2027', shubh: 'शुभ विवाह', venue: 'द बैकवुड्स एमराल्ड रिज़ॉर्ट, जामनेर, जि. जलगाँव',

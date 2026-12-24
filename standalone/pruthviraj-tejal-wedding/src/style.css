@@ -180,7 +180,7 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
    arch-crown-wide (1208x598), with the geometry in the variables below. --lh is the ledge height; things stand 14 px
    below its top, on its top face. */
 .inv-card{position:relative;isolation:isolate;--aw:1100;--ch:716;--pi:100;--pt:150;--rx:450;--ry:450;--plx:-17;--plw:160;--plt:708;--lh:150;--ew:330;--ex:150;--lw:190;
-  --cw:min(calc((var(--w) - 4px) * 1100 / 1134),460px);--u:calc(var(--cw) / var(--aw));--pw:calc(var(--cw) * 487 / 664);
+  --cw:min(calc((var(--w) - 4px) * 1100 / 1134),460px);--u:calc(var(--cw) / var(--aw));--pw:calc(var(--cw) * 487 / 664 * 1.12);
   width:var(--cw);min-height:calc(var(--u) * 1300);margin:0 auto;
   padding:calc(var(--u) * 520) calc(var(--u) * 190) calc(var(--u) * 450);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;
   color:#5b4636;text-wrap:balance;text-shadow:0 0 6px #f8f1e6}
@@ -494,7 +494,7 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
   /* invitation: the arch card larger in the centre */
   .inv{padding:70px 0 40px}
   /* the wide crown: a lower, wider arch like a palace niche; text keeps its phone-desktop size via --pw */
-  .inv-card{--cw:820px;--pw:425px;--aw:1208;--ch:598;--pi:100;--pt:115;--rx:504;--ry:451;--plx:-25;--plw:179;--plt:590;--ew:360;--ex:170;--lw:210;
+  .inv-card{--cw:820px;--pw:476px;--aw:1208;--ch:598;--pi:100;--pt:115;--rx:504;--ry:451;--plx:-25;--plw:179;--plt:590;--ew:360;--ex:170;--lw:210;
     min-height:calc(var(--u) * 1150);padding:calc(var(--u) * 560) calc(var(--u) * 260) calc(var(--u) * 480)}
   .ac-crown{background-image:url(/img/arch-crown-wide.webp)}
   /* scratch heart on the left, its heading, hint and button on the right */
