@@ -137,6 +137,9 @@ const nextConfig: NextConfig = {
       // Private preview (Next static export with basePath /preview/to-ragi-saurabh-wedding)
       ...page("/preview/to-ragi-saurabh-wedding", "/preview/to-ragi-saurabh-wedding/index.html"),
       ...page("/preview/to-ragi-saurabh-wedding/en", "/preview/to-ragi-saurabh-wedding/index.html"),
+      // Private preview with a paywall for a prospect (Vite build from standalone/chandni-mitesh-wedding)
+      ...page("/preview/to-chandni-mitesh-wedding", "/preview/to-chandni-mitesh-wedding/index.html"),
+      ...page("/preview/to-chandni-mitesh-wedding/en", "/preview/to-chandni-mitesh-wedding/en/index.html"),
       ...page("/to-ragi-saurabh-wedding", "/preview/to-ragi-saurabh-wedding/index.html"),
       ...page("/to-ragi-saurabh-wedding/en", "/preview/to-ragi-saurabh-wedding/index.html"),
     ];

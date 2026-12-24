@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="{{lang}}" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F3D3A">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<link rel="canonical" href="https://aaiyeji.in/preview/to-chandni-mitesh-wedding{{path}}">
+<link rel="alternate" hreflang="{{otherLang}}" href="https://aaiyeji.in{{otherHref}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{ogDesc}}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aaiyeji.in/preview/to-chandni-mitesh-wedding/images/{{og}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="/brand-assets/aaiyeji-favicon.svg">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/images/8-opener-scene.webp">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/images/1-envelope-body.webp">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/images/2-envelope-flap.webp">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/images/3-ganesh-seal.webp">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/images/4-hero-couple.webp">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="sealed">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="arch" clipPathUnits="objectBoundingBox"><path transform="scale(.0027778 .0022222)" d="M0 450V170C0 150 6 138 20 134C18 100 42 74 76 76C84 48 112 36 146 30C164 26 174 14 180 0C186 14 196 26 214 30C248 36 276 48 284 76C318 74 342 100 340 134C354 138 360 150 360 170V450Z"/></clipPath>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc9c"/><stop offset=".35" stop-color="#c4943f"/><stop offset=".6" stop-color="#f0d08a"/><stop offset="1" stop-color="#a87a2e"/></linearGradient>
+    <symbol id="orn" viewBox="0 0 160 14"><path d="M0 7h58M102 7h58" stroke="currentColor"/><path d="M80 1c4 4 4 8 0 12-4-4-4-8 0-12zM78 13c-6 0-10-3-11-8 6 0 10 3 11 8zM82 13c6 0 10-3 11-8-6 0-10 3-11 8z" fill="currentColor"/></symbol>
+    <path id="arch-line" d="M0 450V170C0 150 6 138 20 134C18 100 42 74 76 76C84 48 112 36 146 30C164 26 174 14 180 0C186 14 196 26 214 30C248 36 276 48 284 76C318 74 342 100 340 134C354 138 360 150 360 170V450Z"/>
+  </defs>
+</svg>
+
+<div id="opener" class="wait">
+  <svg class="loader" width="160" height="14" role="img" aria-label="{{loading}}"><use href="#orn"/></svg>
+  <div class="scene">
+    <img class="scene-art" src="/images/8-opener-scene.webp" alt="" width="756" height="1344">
+    <div class="opener-names"><small>{{shubh}}</small>{{bride}} <i>{{amp}}</i> {{groom}}</div>
+    <div class="envelope">
+      <div class="env-back"></div>
+      <div class="env-card" aria-hidden="true"></div>
+      <div class="env-pocket"><img class="env-body" src="/images/1-envelope-body.webp" alt="" width="1000" height="714"></div>
+      <div class="env-flap"><img src="/images/2-envelope-flap.webp" alt="" width="1000" height="501"><div class="env-lining"></div></div>
+      <button id="seal" type="button" aria-label="{{sealLabel}}">
+        <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+        <svg class="beads" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.5"/></svg>
+        <img class="half left" src="/images/3-ganesh-seal.webp" alt="" width="400" height="400">
+        <img class="half right" src="/images/3-ganesh-seal.webp" alt="" width="400" height="400">
+        <span class="tap">{{hint}}</span>
+      </button>
+    </div>
+  </div>
+</div>
+<div id="petals" aria-hidden="true"></div>
+
+<main inert>
+  <section id="hero" class="hero" aria-labelledby="names">
+    <img class="hero-art" src="/images/4-hero-couple.webp" alt="{{heroAlt}}" width="756" height="1424">
+    <div class="hero-text">
+      <h1 id="names">{{bride}} <i>{{amp}}</i> {{groom}}</h1>
+      <svg class="orn" width="160" height="14" aria-hidden="true"><use href="#orn"/></svg>
+      <p>{{date}} · {{city}}</p>
+    </div>
+  </section>
+
+  <section id="invite" aria-labelledby="invite-title">
+    <img class="branches" loading="lazy" src="/images/9-paper-top.webp" alt="" width="756" height="336">
+    <img class="ganesh rv" loading="lazy" src="/images/10-ganesh.webp" alt="{{ganeshAlt}}" width="440" height="597">
+    <p class="gu rv" lang="gu">શુભ વિવાહ</p>
+    <h2 id="invite-title" class="rv">{{welcome}}</h2>
+    <p class="rv">{{welcomeText}}</p>
+    <dl id="count" class="rv" data-date="{{dateIso}}" aria-label="{{countLabel}}">
+      <div><dd data-u="d">0</dd><dt>{{d}}</dt></div><div><dd data-u="h">0</dd><dt>{{h}}</dt></div><div><dd data-u="m">0</dd><dt>{{m}}</dt></div><div><dd data-u="s">0</dd><dt>{{s}}</dt></div>
+    </dl>
+    <img class="pond" loading="lazy" src="/images/9-paper-bottom.webp" alt="" width="756" height="484">
+  </section>
+
+  <section id="events" aria-label="{{eventsLabel}}">
+    <article class="ev mehndi">
+      <div class="arch rv">
+        <img loading="lazy" src="/images/5-mehndi.webp" alt="{{e1Alt}}" width="900" height="1125">
+        <svg viewBox="0 0 360 450" aria-hidden="true"><use href="#arch-line" class="outer"/><use href="#arch-line" class="frame"/></svg>
+        <p class="day"><span>{{e1Day}}</span><b>{{e1Num}}</b><span>{{month}}</span></p>
+      </div>
+      <h2 class="rv">{{e1}}</h2>
+      <p class="time rv">{{e1Time}}</p>
+      <svg class="orn rv" width="160" height="14" aria-hidden="true"><use href="#orn"/></svg>
+      <p class="rv">{{e1Text}}</p>
+      <p class="wear rv">{{e1Wear}}</p>
+    </article>
+    <article class="ev garba">
+      <div class="arch rv">
+        <img loading="lazy" src="/images/6-garba-night.webp" alt="{{e2Alt}}" width="900" height="1125">
+        <svg viewBox="0 0 360 450" aria-hidden="true"><use href="#arch-line" class="outer"/><use href="#arch-line" class="frame"/></svg>
+        <p class="day"><span>{{e2Day}}</span><b>{{e2Num}}</b><span>{{month}}</span></p>
+      </div>
+      <h2 class="rv">{{e2}}</h2>
+      <p class="time rv">{{e2Time}}</p>
+      <svg class="orn rv" width="160" height="14" aria-hidden="true"><use href="#orn"/></svg>
+      <p class="rv">{{e2Text}}</p>
+      <p class="wear rv">{{e2Wear}}</p>
+    </article>
+    <article class="ev vivah">
+      <div class="arch rv">
+        <img loading="lazy" src="/images/7-wedding-mandap.webp" alt="{{e3Alt}}" width="900" height="1125">
+        <svg viewBox="0 0 360 450" aria-hidden="true"><use href="#arch-line" class="outer"/><use href="#arch-line" class="frame"/></svg>
+        <p class="day"><span>{{e3Day}}</span><b>{{e3Num}}</b><span>{{month}}</span></p>
+      </div>
+      <h2 class="rv">{{e3}}</h2>
+      <p class="time rv">{{e3Time}}</p>
+      <svg class="orn rv" width="160" height="14" aria-hidden="true"><use href="#orn"/></svg>
+      <p class="rv">{{e3Text}}</p>
+      <p class="wear rv">{{e3Wear}}</p>
+    </article>
+  </section>
+
+  <section id="locked" aria-labelledby="lock-title">
+    <div class="teaser" aria-hidden="true" inert>
+      <h2>{{story}}</h2>
+      <p>{{story1}}</p>
+      <p>{{story2}}</p>
+      <h2>{{gallery}}</h2>
+      <div class="grid"><img loading="lazy" src="/images/6-garba-night.webp" alt=""><img loading="lazy" src="/images/5-mehndi.webp" alt=""><img loading="lazy" src="/images/7-wedding-mandap.webp" alt=""><img loading="lazy" src="/images/4-hero-couple.webp" alt=""></div>
+      <h2>{{venue}}</h2>
+      <p>{{venueText}}</p>
+      <h2>{{rsvp}}</h2>
+      <p>{{rsvpText}}</p>
+      <div class="grid"><b></b><b></b></div>
+    </div>
+    <div class="veil">
+      <div class="lock-card">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg>
+        <h2 id="lock-title">{{lock}}</h2>
+        <a href="https://www.instagram.com/aaiyeji.in/" target="_blank" rel="noopener noreferrer">@aaiyeji.in</a>
+      </div>
+      <p class="credit">Made with love by <a href="https://aaiyeji.in">Aaiyeji.in</a></p>
+    </div>
+  </section>
+</main>
+
+<button id="music" type="button" aria-label="{{play}}" data-play="{{play}}" data-pause="{{pause}}" hidden>
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="off" d="M3 3l18 18"/></svg>
+</button>
+<audio id="audio" src="/audio/music.mp3" loop preload="none"></audio>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

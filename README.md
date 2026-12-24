@@ -111,6 +111,7 @@ serve the same page at both `/to-{slug}` and `/to-{slug}/en`.
 | `/to-arjun-nila-wedding` | Thanjavur Temple Wedding — Arjun & Nila |
 | `/to-aarav-meera-wedding` | Doli & Palace — Aarav & Meera |
 | `/preview/to-ragi-saurabh-wedding` | Bollywood Premiere — Ragi & Saurabh |
+| `/preview/to-chandni-mitesh-wedding` | Private paywall preview, not on `/demo`: Chandni & Mitesh (Hindi + English at `/en`) |
 | `/to-khushbu-jitesh-wedding` | Royal Curtain — Jitesh & Khushbu |
 | `/to-ajinkya-sakshi-wedding` | Kailash Blessings — Ajinkya & Sakshi (Marathi + English at `/en`) |
 
