@@ -1,5 +1,6 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { ChevronDown } from 'lucide-react';
 
 /**
  * Multi-depth ambient marigold, rose, blush-pink floral & antique-gold petals
@@ -199,6 +200,9 @@ function WeddingDateReveal({ dateText, language = 'hi' }) {
 
   const isHi = language === 'hi';
   const instructionText = isHi ? 'शुभ तिथि प्रकट करें' : 'Reveal the Auspicious Date';
+  const subInstructionText = isHi
+    ? 'तिथि देखने के लिए नीचे स्वर्ण कार्ड को खुरचें या टैप करें'
+    : 'Tap or scratch the gold card below';
 
   useEffect(() => {
     const el = wrapperRef.current;
@@ -395,17 +399,21 @@ function WeddingDateReveal({ dateText, language = 'hi' }) {
         scratching ? 'is-scratching' : ''
       }`}
     >
-      {/* Subtle animated ceremonial cue — fades out gently as scratching starts */}
-      <p
-        className={`wdr-instruction ${isHi ? 'wdr-instruction--hi' : ''} ${
-          showInstruction ? 'is-visible' : 'is-hidden'
-        }`}
+      {/* Prominent dark ceremonial cue — unmistakable call to tap/scratch the plaque below */}
+      <div
+        className={`wdr-instruction-group ${showInstruction ? 'is-visible' : 'is-hidden'}`}
         aria-hidden={!showInstruction}
       >
-        <span className="wdr-instruction__tick" aria-hidden="true" />
-        <span className="wdr-instruction__text">{instructionText}</span>
-        <span className="wdr-instruction__tick" aria-hidden="true" />
-      </p>
+        <p className={`wdr-instruction ${isHi ? 'wdr-instruction--hi' : ''}`}>
+          <span className="wdr-instruction__tick" aria-hidden="true" />
+          <span className="wdr-instruction__text">{instructionText}</span>
+          <span className="wdr-instruction__tick" aria-hidden="true" />
+        </p>
+        <p className={`wdr-sub-instruction ${isHi ? 'wdr-sub-instruction--hi' : ''}`}>
+          <span>{subInstructionText}</span>
+          <ChevronDown size={18} strokeWidth={2.3} className="wdr-sub-instruction__arrow" aria-hidden="true" />
+        </p>
+      </div>
 
       {/* Plaque stage containing ambient depth petals, burst, and concealed gold inscription */}
       <div className="wdr-stage">

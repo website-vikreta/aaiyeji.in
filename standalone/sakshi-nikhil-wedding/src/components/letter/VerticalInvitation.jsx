@@ -1,6 +1,6 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CalendarPlus, Clock, Compass, MapPin, X } from 'lucide-react';
+import { CalendarPlus, ChevronDown, Clock, Compass, MapPin, X } from 'lucide-react';
 import { WEDDING_DATA } from '../../data/weddingData';
 import { CLIENT_PHOTOS, ROYAL_ASSETS } from '../../data/royalAssets';
 import { downloadEventCalendar } from '../../utils/calendar';
@@ -111,8 +111,38 @@ const WEDDING_EVENT = EVENTS_BY_ID.wedding;
 
 export default function VerticalInvitation({ t, language = 'hi' }) {
   const [lightbox, setLightbox] = useState(null);
+  const [hasScrolled, setHasScrolled] = useState(false);
+  const [inactivityTriggered, setInactivityTriggered] = useState(false);
+  const inactivityHandledRef = useRef(false);
   const closeLightbox = useCallback(() => setLightbox(null), []);
   const isHi = language === 'hi';
+
+  // One-time 5-second inactivity reminder after the envelope opens:
+  // never auto-scrolls and never interrupts if the visitor scrolls early.
+  useEffect(() => {
+    const onScroll = () => {
+      if (window.scrollY > 36) {
+        setHasScrolled(true);
+        if (!inactivityHandledRef.current) {
+          inactivityHandledRef.current = true;
+          window.clearTimeout(timer);
+        }
+      }
+    };
+
+    const timer = window.setTimeout(() => {
+      if (!inactivityHandledRef.current && window.scrollY <= 36) {
+        inactivityHandledRef.current = true;
+        setInactivityTriggered(true);
+      }
+    }, 5000);
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
 
   // Compute separate language route URLs cleanly for both standalone (`/`, `/en`)
   // and subpath hosting (`/to-sakshi-nikhil-wedding`, `/to-sakshi-nikhil-wedding/en`)
@@ -129,12 +159,15 @@ export default function VerticalInvitation({ t, language = 'hi' }) {
 
   // Exact localized helper fields while keeping approved client data verbatim
   const copy = {
-    eyebrowHero: isHi ? 'प्रेम और विरासत का शाही उत्सव' : 'A Royal Celebration of Love',
-    coupleDisplayA: isHi ? 'साक्षी जैन' : 'Sakshi Jain',
-    coupleDisplayB: isHi ? 'निखिल जैन' : 'Nikhil Jain',
+    eyebrowHero: isHi
+      ? 'जैन परिवार का स्नेहिल आमंत्रण'
+      : 'The Jain Family Cordially Invites You to the Wedding Ceremony of',
+    coupleDisplayA: isHi ? 'साक्षी' : 'Sakshi',
+    coupleDisplayB: isHi ? 'निखिल' : 'Nikhil',
     dateDisplay: isHi ? WEDDING_DATA.date.hi : WEDDING_DATA.date.en,
     locDisplay: isHi ? WEDDING_DATA.location.displayHi : WEDDING_DATA.location.displayEn,
-    viewCouple: isHi ? 'साक्षी और निखिल का चित्र देखें' : 'View portrait of Sakshi Jain & Nikhil Jain',
+    scrollCue: isHi ? 'आमंत्रण देखने के लिए नीचे स्क्रॉल करें' : 'Scroll to explore the invitation',
+    viewCouple: isHi ? 'साक्षी और निखिल का चित्र देखें' : 'View portrait of Sakshi & Nikhil',
     portraitsEyebrow: isHi ? 'मान मंदिर महल · शाही चित्र दीर्घा' : 'Man Mandir Palace · Portrait Gallery',
     portraitsHeading: isHi ? 'वधू एवं वर' : 'The Bride & The Groom',
     portraitsCopy: isHi
@@ -159,6 +192,7 @@ export default function VerticalInvitation({ t, language = 'hi' }) {
       ? 'आपकी उपस्थिति हमारे इस पावन उत्सव को और भी अविस्मरणीय बनाएगी।'
       : 'Your presence will make our celebration even more special.',
     finaleSig: isHi ? 'साक्षी एवं निखिल' : 'Sakshi & Nikhil',
+    invitedBy: isHi ? 'सादर आमंत्रित: मधु जैन एवं परिवार' : 'Invited by Madhu Jain and Family',
     madeWithLove: isHi ? 'Aaiyeji द्वारा स्नेहपूर्वक निर्मित' : 'Made with love by Aaiyeji',
   };
 
@@ -245,7 +279,9 @@ export default function VerticalInvitation({ t, language = 'hi' }) {
             </motion.div>
 
             <motion.p
-              className="vi-eyebrow vi-hero__eyebrow"
+              className={`vi-eyebrow vi-hero__eyebrow ${
+                inactivityTriggered && !hasScrolled ? 'is-reminded' : ''
+              }`}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.52, delay: 0.18, ease: ROYAL_EASE }}
@@ -288,7 +324,7 @@ export default function VerticalInvitation({ t, language = 'hi' }) {
                 <div className="vi-hero-portrait__arch">
                   <img
                     src={coupleHero.src}
-                    alt="Sakshi Jain & Nikhil Jain"
+                    alt="Sakshi & Nikhil"
                     style={{ objectPosition: coupleHero.objectPosition }}
                     width="1195"
                     height="1316"
@@ -299,6 +335,22 @@ export default function VerticalInvitation({ t, language = 'hi' }) {
                 <span className="vi-hero-portrait__pedestal" aria-hidden="true" />
               </button>
             </HeroStageReveal>
+
+            {/* Subtle Scroll Invitation Indicator below main Hero content */}
+            <motion.div
+              className={`vi-scroll-cue ${hasScrolled ? 'is-dismissed' : ''} ${
+                inactivityTriggered && !hasScrolled ? 'is-reminded' : ''
+              }`}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: hasScrolled ? 0 : 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.48, ease: ROYAL_EASE }}
+              aria-hidden={hasScrolled}
+            >
+              <span className={`vi-scroll-cue__text ${isHi ? 'vi-scroll-cue__text--hi' : ''}`}>
+                {copy.scrollCue}
+              </span>
+              <ChevronDown size={18} strokeWidth={1.75} className="vi-scroll-cue__arrow" aria-hidden="true" />
+            </motion.div>
           </div>
 
           <RoyalSceneDivider tone="hero-to-gallery" />
@@ -647,15 +699,19 @@ export default function VerticalInvitation({ t, language = 'hi' }) {
             </h2>
             <RoyalSvgFlourish variant="haldi" />
 
-            <ArchPortalReveal className="vi-courtyard-showcase" delay={0.08}>
+            <ArchPortalReveal className="vi-haldi-celebration" delay={0.08}>
               <RoyalArchCrownSvg className="vi-courtyard-crown" stroke="#9B6E18" />
-              <div className="vi-courtyard-sky">
+              <div className="vi-haldi-celebration__frame">
                 <img
-                  src={ROYAL_ASSETS.royalCourtyard}
-                  alt="Sunlit royal palace courtyard with bougainvillea, marigold garlands and brass lotus urli"
-                  className="vi-courtyard-img"
-                  width="1120"
-                  height="560"
+                  src={ROYAL_ASSETS.haldiCelebration}
+                  alt={
+                    isHi
+                      ? 'हल्दी समारोह में साक्षी और निखिल परिवार के साथ'
+                      : 'Sakshi and Nikhil celebrating Haldi surrounded by family applying turmeric amidst marigold decorations'
+                  }
+                  className="vi-haldi-celebration__img"
+                  width="1024"
+                  height="576"
                   loading="lazy"
                   decoding="async"
                 />
@@ -872,6 +928,8 @@ export default function VerticalInvitation({ t, language = 'hi' }) {
                 English
               </a>
             </nav>
+
+            <p className="vi-footer-royal__invited">{copy.invitedBy}</p>
 
             <p className="vi-footer-royal__credit" data-brand="aaiyeji">
               Made with love by{' '}
