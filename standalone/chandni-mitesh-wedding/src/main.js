@@ -49,9 +49,20 @@ setInterval(tick, 1000);
    The card holds a small copy of the hero; the real one takes its place at the same size and spot, then grows. */
 history.scrollRestoration = "manual";
 const opener = $("#opener"), card = $(".env-card"), main = $("main"), hero = $("#hero");
+
+/* The envelope and the first screen load before anything shows; the rest follows in the background.
+   After 7 seconds it opens with whatever has arrived, so a bad connection never blocks the guest. */
+const landing = [...$$("#opener img"), $(".hero-art")].map((img) => img.decode().catch(() => {}));
+const letters = document.fonts.load("700 30px Amita", $("#names").textContent).catch(() => {});
+Promise.race([Promise.all([...landing, letters]), new Promise((r) => setTimeout(r, 7000))]).then(() => {
+  opener.classList.remove("wait");
+  $$('img[loading="lazy"]').forEach((img) => (img.loading = "eager"));
+});
+
 const RISE = 0.52; // matches .rise .env-card in style.css
 // A tap anywhere opens it; the seal stays a real button for keyboards and screen readers.
 opener.addEventListener("click", async () => {
+  if (opener.classList.contains("wait")) return;
   if (opener.classList.contains("crack")) {
     // Not before the flap moves, so an accidental double tap does not lose the opening.
     if (opener.classList.contains("unfold")) { skipped = true; skip(); }
