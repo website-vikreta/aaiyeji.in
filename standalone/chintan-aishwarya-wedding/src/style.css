@@ -358,3 +358,10 @@ body.go #flutter{opacity:1}
   .music{width:54px;height:54px}
   .credit span{font-size:17px}
 }
+
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.form .fstatus{text-align:center;min-height:1.4em;margin:0}
+.form .fstatus.err{color:#a4454f}
+.btn.busy{pointer-events:none;opacity:.9}
+.btn.busy::after{content:'';display:inline-block;width:1em;height:1em;margin-left:.7em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-.15em;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}

@@ -39,7 +39,7 @@ export const C = {
     momentsE: 'Captured with love', momentsH: 'Our Moments',
     rsvpE: 'Kindly reply', rsvpH: 'Will You Join Us?', rsvpP: 'Your presence would make our day complete',
     fName: 'Your name', fPhone: 'Phone number', fAtt: 'Will you be there?', fYes: 'Joyfully accept', fNo: 'Regretfully decline',
-    fGuests: 'Number of guests', fMsg: 'A message for the couple', fMsgPh: 'Your blessings & wishes…', fSend: 'Send RSVP',
+    fGuests: 'Number of guests', fMsg: 'A message for the couple', fMsgPh: 'Your blessings & wishes…', fSend: 'Send RSVP', fSending: 'Sending…', fDone: 'Thank you! Your RSVP has reached us.', fErr: 'Sorry, we could not send it. Please check your details and try again.',
     thanksE: 'With love & gratitude', thanksH: 'Thank You',
     thanksP: 'For your love and blessings. Our celebration will not be complete without you.',
     withLove: 'With love,', fam: '& their families', blessBtn: 'Leave us a blessing', blessMsg: 'Blessings to Chintan & Aishwarya! '
@@ -65,7 +65,7 @@ export const C = {
     momentsE: 'प्यार से सँजोए', momentsH: 'हमारे पल',
     rsvpE: 'कृपया बताएँ', rsvpH: 'क्या आप आएँगे?', rsvpP: 'आपकी उपस्थिति से हमारा दिन पूरा होगा',
     fName: 'आपका नाम', fPhone: 'फ़ोन नंबर', fAtt: 'क्या आप आएँगे?', fYes: 'सहर्ष स्वीकार', fNo: 'खेद सहित असमर्थ',
-    fGuests: 'अतिथियों की संख्या', fMsg: 'जोड़े के लिए संदेश', fMsgPh: 'आपका आशीर्वाद और शुभकामनाएँ…', fSend: 'RSVP भेजें',
+    fGuests: 'अतिथियों की संख्या', fMsg: 'जोड़े के लिए संदेश', fMsgPh: 'आपका आशीर्वाद और शुभकामनाएँ…', fSend: 'RSVP भेजें', fSending: 'भेज रहे हैं…', fDone: 'धन्यवाद! आपका RSVP हमें मिल गया है।', fErr: 'क्षमा करें, भेज नहीं पाए। कृपया जानकारी जाँचकर फिर कोशिश करें।',
     thanksE: 'प्यार और आभार सहित', thanksH: 'धन्यवाद',
     thanksP: 'आपके प्यार और आशीर्वाद के लिए। आपके बिना हमारा उत्सव अधूरा है।',
     withLove: 'सप्रेम,', fam: 'एवं परिवार', blessBtn: 'अपना आशीर्वाद दें', blessMsg: 'चिंतन और ऐश्वर्या को ढेर सारा आशीर्वाद! '
