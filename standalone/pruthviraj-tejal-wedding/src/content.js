@@ -1,4 +1,4 @@
-// served under /to-chintan-aishwarya-wedding/ (vite base)
+// served under /to-pruthviraj-tejal-wedding/ (vite base)
 const B = import.meta.env.BASE_URL;
 
 // All copy and details live here. Values marked SAMPLE are placeholders until the family sends real ones.
@@ -6,8 +6,12 @@ const B = import.meta.env.BASE_URL;
 export const C = {
   shaadi: '2027-02-14T19:00:00+05:30',   // SAMPLE: wedding day/time not confirmed by the family yet: countdown + calendar file use this
   whatsapp: '',                            // RSVP + blessings go here: digits with country code. Empty = WhatsApp asks whom to send to
-  // "Our Moments": the couple's photos, e.g. { src: B + 'img/p1.webp', en: 'Hand in hand', hi: 'हाथों में हाथ' }.
-  // Empty until the family sends them: the frame shows empty
+  // "Our Moments" heart collage: 10 photos, in this order (shape on a 625x556 board, see COLLAGE in main.js):
+  //   1-4 the four small top ones (left to right), 5-6 the wide ones at the sides, 7-8 the tall ones under them,
+  //   9 the big centre portrait (4:5), 10 the small one at the bottom tip. Empty slots show as grey blocks.
+  collage: [],
+  // "Glimpses" polaroid slider: { src, en, hi } (caption optional) or just a path, landscape 4:3 looks best.
+  // Empty until the family sends them: GLIMPSE_SLOTS grey polaroids show instead
   photos: [],
   // the venue section's button: a Google Maps search for the resort (swap for the family's pin link when they send one)
   venueMap: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('The Backwoods Emerald Resort, Jamner, Jalgaon'),
@@ -38,7 +42,7 @@ export const C = {
     venueE: 'Where we celebrate', venueH: 'The Venue', venueNote: 'Every celebration takes place here', venueBtn: 'Open in Google Maps',
     storyE: 'Meet the couple', storyH: 'Our Story', tag: '#PruthvirajTejal',   // story: SAMPLE until the couple sends theirs
     story: 'Two families, two hometowns, one beautiful beginning. From Aundha to Bodwad our paths found each other, and with the blessings of our elders we now begin a lifetime together.',
-    momentsE: 'Captured with love', momentsH: 'Our Moments',
+    momentsE: 'Captured with love', momentsH: 'Our Moments', glimpsesE: 'Moments to treasure', glimpsesH: 'Glimpses',
     rsvpE: 'Kindly reply', rsvpH: 'Will You Join Us?', rsvpP: 'Your presence would make our day complete',
     fName: 'Your name', fPhone: 'Phone number', fAtt: 'Will you be there?', fYes: 'Joyfully accept', fNo: 'Regretfully decline',
     fGuests: 'Number of guests', fMsg: 'A message for the couple', fMsgPh: 'Your blessings & wishes…', fSend: 'Send RSVP',
@@ -67,7 +71,7 @@ export const C = {
     venueE: 'जहाँ उत्सव होगा', venueH: 'समारोह स्थल', venueNote: 'सभी समारोह यहीं होंगे', venueBtn: 'गूगल मैप पर देखें',
     storyE: 'मिलिए हमसे', storyH: 'हमारी कहानी', tag: '#PruthvirajTejal',   // story: SAMPLE
     story: 'दो परिवार, दो शहर और एक सुंदर शुरुआत। औंढा से बोदवड तक हमारी राहें एक-दूसरे से मिलीं, और बड़ों के आशीर्वाद से अब हम जीवन भर का साथ शुरू कर रहे हैं।',
-    momentsE: 'प्यार से सँजोए', momentsH: 'हमारे पल',
+    momentsE: 'प्यार से सँजोए', momentsH: 'हमारे पल', glimpsesE: 'यादों के पन्ने', glimpsesH: 'झलकियाँ',
     rsvpE: 'कृपया बताएँ', rsvpH: 'क्या आप आएँगे?', rsvpP: 'आपकी उपस्थिति से हमारा दिन पूरा होगा',
     fName: 'आपका नाम', fPhone: 'फ़ोन नंबर', fAtt: 'क्या आप आएँगे?', fYes: 'सहर्ष स्वीकार', fNo: 'खेद सहित असमर्थ',
     fGuests: 'अतिथियों की संख्या', fMsg: 'जोड़े के लिए संदेश', fMsgPh: 'आपका आशीर्वाद और शुभकामनाएँ…', fSend: 'RSVP भेजें',

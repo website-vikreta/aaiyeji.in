@@ -237,6 +237,16 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 .heart.done{touch-action:pan-y}
 .burst{position:absolute;left:50%;top:45%;width:10px;height:12px;border-radius:70% 0 70% 0;background:var(--c);pointer-events:none;animation:burst 1.4s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+/* the cover shimmers until it is scratched: a soft light sweeps across it and stars twinkle */
+.heart .sheen{position:absolute;inset:0;z-index:2;overflow:hidden;clip-path:url(#heartClip);pointer-events:none}
+.heart .sheen::before{content:'';position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;transform:skewX(-14deg);
+  background:linear-gradient(100deg,transparent,rgba(255,236,200,.08) 30%,rgba(255,246,224,.4) 50%,rgba(255,236,200,.08) 70%,transparent);animation:sheen 4s ease-in-out infinite}
+@keyframes sheen{0%{left:-60%}55%,100%{left:120%}}
+.heart .tw{position:absolute;z-index:2;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);pointer-events:none;opacity:0;
+  background:radial-gradient(closest-side,#fff,#fff3d0 35%,transparent);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);
+  animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.heart.done .sheen,.heart.done .tw{display:none}
 /* events: name, divider, arch-topped picture, then When | Where */
 .ev{position:relative;width:var(--w);margin:0 auto 28px;--c:calc(var(--w) / 896);text-align:center;
   padding:calc(var(--c) * 214) calc(var(--c) * 206) calc(var(--c) * 330) calc(var(--c) * 301);
@@ -252,6 +262,16 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 .ev.flip{padding-left:calc(var(--c) * 206);padding-right:calc(var(--c) * 301);transform:translateX(-70%)}
 .ev.flip::before{transform:scaleX(-1)}
 .ev.in{transform:none;opacity:1}
+/* the wedding carriage: a warm glow behind it, rose petals drifting down over it, and a garland across its arch */
+.ev .halo{position:absolute;z-index:-3;inset:-4% -2% 6%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(241,213,138,.55),rgba(241,213,138,.18) 60%,transparent);animation:halo 3.6s ease-in-out infinite}
+@keyframes halo{50%{opacity:.6;transform:scale(.96)}}
+.ev .wp{position:absolute;z-index:3;top:4%;width:9px;height:11px;border-radius:70% 0 70% 0;pointer-events:none;opacity:0;
+  background:linear-gradient(135deg,#e9b7b0,#a3263a);animation:wp var(--t) linear var(--d) infinite}
+.ev .wp:nth-child(3n){background:linear-gradient(135deg,#f6e3a6,#c9a24a)}
+@keyframes wp{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:.9}85%{opacity:.8}100%{opacity:0;transform:translate(var(--x),calc(var(--w) * .95)) rotate(320deg)}}
+.ev>div{position:relative}
+.ev .garland{position:absolute;left:-12%;width:124%;top:calc(var(--c) * -120);pointer-events:none;filter:drop-shadow(0 4px 4px rgba(78,20,32,.25))}
 .ev h3{font:400 calc(var(--c) * 76)/1.05 'Great Vibes',cursive;color:var(--ink);padding:0 6%;text-wrap:balance}
 :lang(hi) .ev h3{padding:0 14%}
 :lang(hi) .ev h3{font:400 calc(var(--c) * 58)/1.3 'Tiro Devanagari Hindi',serif}
@@ -261,24 +281,53 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 :lang(hi) .ev-date{letter-spacing:.02em;font-size:calc(var(--c) * 40)}
 .ev-day{margin-top:2px;font:italic 400 calc(var(--c) * 38)/1.4 'Cormorant Garamond','Tiro Devanagari Hindi',serif;color:var(--soft)}
 .ev-place{margin-top:6px;font-size:calc(var(--c) * 30);line-height:1.35;color:var(--ink)}
-.ev-venue{margin-top:10px;font-size:16px;line-height:1.4;color:var(--soft)}.ev-venue b{display:block;font-size:19px;font-weight:600;color:var(--ink)}
 /* countdown: four gold rings on an ivory band */
 .forever{text-align:center;padding:0 12px 90px}
-.cd-panel{position:relative;max-width:440px;margin:0 auto;padding:14px 10px;background:rgba(251,246,236,.72);
-  border-block:6px double var(--cobalt);box-shadow:0 10px 22px rgba(110,31,46,.12)}
+.cd-panel{position:relative;max-width:440px;margin:0 auto;padding:34px 12px;background:url(/img/arch-marble.webp) center/cover;
+  box-shadow:0 14px 26px rgba(110,31,46,.16),inset 0 0 34px rgba(140,106,36,.2)}
+/* the frieze band of ledge-tile (rows ~100..283 of 374) as the top and bottom edge, so it matches the invitation's ledge */
+.cd-panel::before,.cd-panel::after{content:'';position:absolute;left:0;right:0;height:18px;background:url(/img/ledge-tile.webp) 0 -10px/auto 37px repeat-x;
+  box-shadow:0 2px 4px rgba(78,20,32,.18)}
+.cd-panel::before{top:0}.cd-panel::after{bottom:0}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:3%}
-.tiles div{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;
-  border:3px solid var(--cobalt);box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px var(--lightb),0 0 0 3px #fff,0 0 0 5px var(--turq)}
-.tiles b{font:500 clamp(22px,7vw,30px)/1 'Cormorant Garamond',serif;color:var(--ink);font-variant-numeric:tabular-nums}
-.tiles span{font:600 clamp(7px,2vw,9px)/1.6 'Cormorant Garamond',serif;letter-spacing:.16em;text-transform:uppercase;color:var(--cobalt)}
+.tiles div{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:5px solid transparent;
+  background:url(/img/arch-marble.webp) center/cover padding-box,conic-gradient(from 200deg,#f6e3a6,#b8923f,#ecd28c,#8c6a24,#f1d58a,#b8923f,#f6e3a6) border-box;
+  box-shadow:inset 0 0 0 2px #fff8e8,inset 0 0 0 4px var(--burg),inset 0 4px 12px rgba(78,20,32,.2),0 7px 12px rgba(78,20,32,.22)}
+.tiles b{font:500 clamp(22px,7vw,30px)/1 'Cormorant Garamond',serif;color:var(--burg);text-shadow:0 1px 0 #fff8e8;font-variant-numeric:tabular-nums}
+.tiles span{font:600 clamp(7px,2vw,9px)/1.6 'Cormorant Garamond',serif;letter-spacing:.16em;text-transform:uppercase;color:#8c6a24}
 :lang(hi) .tiles span{letter-spacing:0;font-size:11px}
 .until{margin-top:18px;font-style:italic;font-size:18px;color:var(--soft)}
-/* our moments */
+/* our moments: photos in the shape of a heart (625x556 board), grey blocks until they come */
+.collage{position:relative;width:min(92vw,460px);aspect-ratio:625/556;margin:0 auto}
+.cph{position:absolute;overflow:hidden;background:linear-gradient(110deg,#ddd6cb 30%,#e8e2d8 50%,#ddd6cb 70%) 0 0/300% 100%;
+  box-shadow:0 4px 10px rgba(62,23,32,.18);animation:ph 2.4s linear infinite}
+.cph:has(img){animation:none}
+.cph img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes ph{to{background-position:-300% 0}}
+.couple-c{margin-top:26px;font-size:46px;line-height:1.1;color:var(--burg)}
+.couple-c i{font-style:normal;font-size:.5em;vertical-align:middle;color:#c32148}
+:lang(hi) .couple-c{font:400 34px/1.3 'Tiro Devanagari Hindi',serif}
+.c-date{margin-top:8px;font:600 13px/1.4 'Cormorant Garamond','Tiro Devanagari Hindi',serif;letter-spacing:.18em;text-transform:uppercase;color:#92774f}
+:lang(hi) .c-date{letter-spacing:.02em;font-size:16px}
+/* glimpses: a polaroid stack; the front card shows one photo, two tilted cards sit behind it */
+.glimpses{text-align:center;padding:0 16px 90px}
+.stack{position:relative;width:min(86vw,400px);margin:0 auto;touch-action:pan-y;user-select:none}
+.pol{display:block;background:#fffdf8;padding:4.5% 4.5% 15%;box-shadow:0 14px 28px rgba(62,23,32,.2)}
+.pol.back{position:absolute;inset:0}
+.pol.b1{transform:rotate(-4deg) translate(-2%,2%)}
+.pol.b2{transform:rotate(3deg) translate(2%,3%);box-shadow:0 8px 18px rgba(62,23,32,.14)}
+.pol.front{position:relative;transform:rotate(-1deg)}
+.shots{position:relative;aspect-ratio:4/3;overflow:hidden;background:#ddd6cb}
+.shot{position:absolute;inset:0;opacity:0;transform:translateX(calc(var(--dir,1) * 8%));transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.3,1);
+  background:linear-gradient(110deg,#ddd6cb 30%,#e8e2d8 50%,#ddd6cb 70%) 0 0/300% 100%;animation:ph 2.4s linear infinite}
+.shot.on{opacity:1;transform:none}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.pcap{position:absolute;left:0;right:0;bottom:3%;font-size:26px;color:var(--burg)}
+.snav{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:28px}
+.sbtn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(201,162,74,.7);background:#fffdf8;color:var(--burg);font:400 28px/1 'Cormorant Garamond',serif;
+  cursor:pointer;box-shadow:0 4px 10px rgba(110,31,46,.14)}
+#scount{min-width:4em;font:500 18px/1 'Cormorant Garamond',serif;letter-spacing:.2em;color:#92774f}
 .moments{text-align:center;padding:0 16px 90px}
-.gallery{position:relative;width:min(78vw,360px);aspect-ratio:3/4;margin:0 auto;touch-action:pan-y}
-.slides{position:absolute;inset:0;overflow:hidden;border-radius:18px;background:#fbf6ec;border:1px solid var(--gold);
-  box-shadow:0 16px 30px rgba(78,20,32,.18),inset 0 0 0 7px #fbf6ec,inset 0 0 0 8px var(--gold)}
-.moments:not(.has-photos) .nav,.moments:not(.has-photos) .dots,.moments:not(.has-photos) .caption{display:none}
 /* the venue: jaali arch frame (venue-arch.webp 895x1120, inside already marble). border-image keeps the arch + lanterns
    (top 710) and the roses (bottom 330) whole; only the plain stretch between them grows. The text runs from under the
    hanging ornament (y 440) to the gold line (y 1040), so .vin reaches 270 up into the top slice and 250 into the bottom */
@@ -310,14 +359,6 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 .story-t{font-size:calc(var(--w) * .039);line-height:1.6;color:var(--ink)}
 .tag{margin-top:10px;font-size:calc(var(--w) * .05);color:var(--burg)}
 :lang(hi) .tag{font-size:calc(var(--w) * .036)}
-.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .8s ease,transform 1.2s ease}
-.slides img.on{opacity:1;transform:none}
-.nav{position:absolute;z-index:2;top:44%;width:40px;height:40px;margin-top:-20px;border-radius:50%;border:1px solid rgba(110,31,46,.3);background:rgba(255,255,255,.92);
-  color:var(--cobalt);font:400 24px/1 'Cormorant Garamond',serif;cursor:pointer;box-shadow:0 4px 10px rgba(110,31,46,.18)}
-.nav.prev{left:4%}.nav.next{right:4%}
-.caption{min-height:1.4em;margin-top:14px;font-size:28px;transition:opacity .4s}
-.dots{display:flex;justify-content:center;gap:7px;margin-top:6px}
-.dots i{width:7px;height:7px;border-radius:50%;background:#e6d8bf;transition:.3s}.dots i.on{background:var(--cobalt);width:18px;border-radius:4px}
 /* thank you: the moonlit garden rises out of the paper */
 .thanks{text-align:center;padding:10px 0 0}
 .thanks>:not(.thanks-scene){position:relative;z-index:1}
@@ -347,6 +388,8 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 @keyframes music-note{from{transform:rotate(-8deg) translateY(1px)}to{transform:rotate(8deg) translateY(-1px)}}
 
 @media (prefers-reduced-motion:reduce){
+  .heart .sheen,.heart .tw,.ev .wp{display:none}
+  .ev .halo{animation:none}
   .garden{transition-duration:.01s!important}
   .cam,.near,.leaf,.seamlight{animation-duration:.01s!important}
   body.opening #intro{animation-delay:0s}
@@ -381,8 +424,6 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
   .tiles b{font-size:40px}
   .tiles span{font-size:11px}
   .until{font-size:22px}
-  .gallery{width:440px}
-  .caption{font-size:36px}
   .couple{font-size:52px}
   .medal span{font-size:14px}
   .lace::before{background-size:480px}
@@ -429,8 +470,10 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
   .ac-crown{background-image:url(/img/arch-crown-wide.webp)}
   /* scratch heart on the left, its heading, hint and button on the right */
   .reveal{display:grid;grid-template-columns:460px 420px;column-gap:90px;justify-content:center;align-content:center;align-items:center;padding:60px 40px 110px}
+  .reveal{grid-template-rows:1fr repeat(5,auto) 1fr}
   .reveal>*{grid-column:2}
-  .reveal .heart{grid-column:1;grid-row:1 / span 5;margin:0}
+  .reveal>.eyebrow{grid-row:2}.reveal>.h{grid-row:3}.reveal>.orn{grid-row:4}.reveal>.small{grid-row:5}.reveal>#saveDate{grid-row:6}
+  .reveal .heart{grid-column:1;grid-row:1 / -1;margin:0}
   .reveal .orn{width:70%}
   /* events: two carriages a row; the left column drives in from the left (horse leading right), the right column
      from the right, so the two rows meet in the middle */
@@ -442,14 +485,15 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
   .ev.flip{padding-left:calc(var(--c) * 301);padding-right:calc(var(--c) * 206);transform:translateX(60%)}
   .ev.flip::before{transform:none}
   .ev.in{transform:none}
-  .ev-venue b{font-size:26px}
-  .ev-venue{font-size:20px}
   /* countdown: one wide band */
   .forever{padding-bottom:120px}
-  .cd-panel{max-width:820px;padding:22px 30px}
+  .cd-panel{max-width:820px;padding:48px 30px}
+  .cd-panel::before,.cd-panel::after{height:26px;background-position:0 -14px;background-size:auto 53px}
+  .tiles div{border-width:7px}
   .tiles{gap:5%}
   .tiles b{font-size:52px}
   .tiles span{font-size:13px}
+  :lang(hi) .tiles span{font-size:15px}
   /* venue: the jaali arch larger in the centre */
   .venue{padding-bottom:110px}
   .vframe{width:560px;--v:calc(560px / 895)}
@@ -461,8 +505,10 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
   .story-t{font-size:22px}
   .tag{font-size:30px}
   :lang(hi) .tag{font-size:24px}
-  /* photos: a wider landscape frame */
-  .gallery{width:640px;aspect-ratio:4/3}
+  /* photos: a bigger heart, a wide polaroid */
+  .collage{width:625px}
+  .couple-c{font-size:64px}
+  .stack{width:640px}
   /* thank you: the same garden at dusk, lamps lit, closes the page edge to edge */
   .thanks .lead{max-width:620px}
   .thanks-scene{aspect-ratio:1493/640;background-image:url(/img/thanks-wide.webp);-webkit-mask:linear-gradient(transparent 0,#000 28%);mask:linear-gradient(transparent 0,#000 28%)}

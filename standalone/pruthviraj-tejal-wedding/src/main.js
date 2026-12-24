@@ -37,14 +37,17 @@ function setLang(l) {
   $$('[data-k]').forEach((el) => (el.textContent = t[el.dataset.k] ?? ''));
   $$('[data-ph]').forEach((el) => (el.placeholder = t[el.dataset.ph] ?? ''));
   // one jharokha card per celebration: name, arch-topped picture, then When | Where
-  // one venue for every function: say it once under the heading, not on each carriage
+  // one venue for every function: the venue section shows it, so the carriages leave it out
   const where = (k) => t[k][4] + '|' + t[k][5], oneVenue = C.events.every((e) => where(e.key) === where(C.events[0].key));
   const [, , , , vPlace, vAddr] = t[C.events[0].key];
   $('#vName').textContent = vPlace; $('#vAddr').textContent = vAddr; $('#mapBtn').href = C.venueMap;
-  $('#events').innerHTML = `<header class="sec-head"><p class="eyebrow rv">${t.celebE}</p><h2 class="h rv">${t.celebH}</h2><div class="orn rv" aria-hidden="true"></div>
-    ${oneVenue ? `<p class="ev-venue rv"><b>${vPlace}</b>${vAddr}</p>` : ''}</header>` + C.events.map(({ key, img, map }, i) => {
+  $('#events').innerHTML = `<header class="sec-head"><p class="eyebrow rv">${t.celebE}</p><h2 class="h rv">${t.celebH}</h2><div class="orn rv" aria-hidden="true"></div></header>` + C.events.map(({ key, img, map }, i) => {
     const [name, day, date, time, place, addr] = t[key];
-    return `<article class="ev${i % 2 ? ' flip' : ''}"><div>
+    // the wedding itself: a warm glow behind the carriage, rose petals drifting down over it, a garland across its arch
+    const wed = key === 'shaadi' ? `<i class="halo" aria-hidden="true"></i>` + Array.from({ length: 9 }, (_, j) =>
+      `<i class="wp" aria-hidden="true" style="left:${8 + j * 10 + Math.random() * 6}%;--d:${-Math.random() * 7}s;--t:${6 + Math.random() * 3}s;--x:${Math.random() * 40 - 20}px"></i>`).join('') : '';
+    return `<article class="ev${i % 2 ? ' flip' : ''}${wed ? ' wed' : ''}">${wed}<div>
+      ${wed ? `<img class="garland" src="${B}img/wed-garland.webp" alt="" onerror="this.style.display='none'">` : ''}
       <img class="fn" src="${img}" alt="" onerror="this.style.visibility='hidden'">
       <h3>${name}</h3><div class="orn" aria-hidden="true"></div>
       <p class="ev-date">${date}</p><p class="ev-day">${day}${time ? ' · ' + time : ''}</p>
@@ -78,7 +81,12 @@ function open() {
   at(4200, () => body.classList.add('go'));
   at(4300, () => { unlock(); musicBtn.hidden = !audio.getAttribute('src'); syncMusicButton(); });   // no song file = no dead music button
 }
-intro.addEventListener('click', open);
+intro.addEventListener('click', () => intro.classList.contains('ready') && open());
+{
+  const sfx = matchMedia('(min-width: 1024px) and (min-aspect-ratio: 1/1)').matches ? '-wide' : '';
+  const load = ['gate-outer', 'doors', 'gate-inner', 'garden'].map((n) => { const i = new Image(); i.src = `${B}img/${n}${sfx}.webp`; return i.decode().catch(() => {}); });
+  Promise.race([Promise.all(load), new Promise((r) => setTimeout(r, 8000))]).then(() => intro.classList.add('ready'));
+}
 musicBtn.onclick = () => {
   if (audio.paused) audio.play().catch((error) => console.error('Unable to play wedding music.', error));
   else audio.pause();
@@ -105,6 +113,8 @@ function paintCover() {
   ctx.globalCompositeOperation = 'destination-out'; ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(38, w * 0.13);
 }
 paintCover();
+heart.insertAdjacentHTML('beforeend', '<i class="sheen" aria-hidden="true"></i>' + Array.from({ length: 12 }, () =>
+  `<i class="tw" aria-hidden="true" style="left:${20 + Math.random() * 56}%;top:${14 + Math.random() * 50}%;--s:${8 + Math.random() * 10}px;animation-delay:${-Math.random() * 2.4}s"></i>`).join(''));
 addEventListener('resize', () => { if (!revealed) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over'; paintCover(); } });
 // the canvas is the heart's bounding box and the heart fills ~70% of it, so 0.21 of the box ≈ 30% of the heart
 const REVEAL_AT = 0.21;
@@ -150,24 +160,30 @@ function tick() {
 tick(); setInterval(tick, 1000);
 
 // ---------------- moments ----------------
-// photos: { src, en, hi } (caption optional) or just a path; crossfade in the frame, arrows + swipe + auto-advance.
-// No photos yet: the frame stays, empty
-if (C.photos.length) {
-  const P = C.photos.map((p) => (typeof p === 'string' ? { src: p } : p));
-  $('#moments').classList.add('has-photos');
-  $('#slides').innerHTML = P.map((p) => `<img src="${p.src}" alt="" loading="lazy">`).join('');
-  $('#dots').innerHTML = P.map(() => '<i></i>').join('');
-  const imgs = $$('#slides img'), dots = $$('#dots i'); let cur = 0, timer;
-  const show = (n) => {
+// heart collage (same shape as the Jitesh & Khushbu invite) on a 625x556 board: [x, y, w, h]; C.collage fills it in
+// this order, an empty slot stays a grey block
+const COLLAGE = [[70, 0, 97, 81], [175, 40, 96, 71], [354, 40, 97, 71], [459, 0, 97, 81], [0, 90, 165, 130], [459, 90, 166, 130],
+  [48, 229, 118, 148], [459, 229, 118, 148], [175, 120, 276, 336], [259, 465, 107, 91]];
+$('#collage').innerHTML = COLLAGE.map(([x, y, w, h], i) => `<div class="cph" style="left:${x / 6.25}%;top:${y / 5.56}%;width:${w / 6.25}%;height:${h / 5.56}%">${
+  C.collage[i] ? `<img src="${C.collage[i]}" alt="" loading="lazy" decoding="async">` : ''}</div>`).join('');
+
+// glimpses: one polaroid at a time over two tilted ones, arrows + swipe + auto-advance; no photos yet = grey polaroids
+const GLIMPSE_SLOTS = 10;
+const P = C.photos.length ? C.photos.map((p) => (typeof p === 'string' ? { src: p } : p)) : Array.from({ length: GLIMPSE_SLOTS }, () => ({}));
+$('#shots').innerHTML = P.map((p) => `<div class="shot">${p.src ? `<img src="${p.src}" alt="" loading="lazy" decoding="async">` : ''}</div>`).join('');
+{
+  const shots = $$('#shots .shot'); let cur = 0, timer;
+  const show = (n, dir = 1) => {
     cur = (n + P.length) % P.length;
-    imgs.forEach((im, i) => im.classList.toggle('on', i === cur)); dots.forEach((d, i) => d.classList.toggle('on', i === cur));
-    $('#caption').textContent = P[cur][lang] || '';
+    shots.forEach((el, i) => { el.classList.toggle('on', i === cur); el.style.setProperty('--dir', dir); });
+    $('#scount').textContent = `${cur + 1} / ${P.length}`;
+    $('#pcap').textContent = P[cur][lang] || '';
     clearInterval(timer); timer = setInterval(() => show(cur + 1), 5000);
   };
-  $('.nav.prev').onclick = () => show(cur - 1); $('.nav.next').onclick = () => show(cur + 1);
-  let x0 = null; const g = $('.gallery');
-  g.addEventListener('pointerdown', (e) => (x0 = e.clientX));
-  g.addEventListener('pointerup', (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) show(cur + (e.clientX < x0 ? 1 : -1)); x0 = null; });
+  $('.sbtn.prev').onclick = () => show(cur - 1, -1); $('.sbtn.next').onclick = () => show(cur + 1);
+  let x0 = null; const st = $('#stack');
+  st.addEventListener('pointerdown', (e) => (x0 = e.clientX));
+  st.addEventListener('pointerup', (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) show(cur + (e.clientX < x0 ? 1 : -1), e.clientX < x0 ? 1 : -1); x0 = null; });
   show(0);
 }
 
