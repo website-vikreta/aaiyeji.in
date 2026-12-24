@@ -1,8 +1,7 @@
 {
   "_note": "Names, date and city come from the preview form. Times and the other two days are placeholders.",
   "all": {
-    "dateIso": "2027-02-12T17:30:00+05:30",
-    "price": "₹1,999"
+    "dateIso": "2027-02-12T17:30:00+05:30"
   },
   "hi": {
     "lang": "hi", "path": "", "og": "og-image.jpg",
@@ -23,7 +22,7 @@
     "e3": "शुभ विवाह", "e3Day": "शुक्रवार", "e3Num": "12", "e3Time": "हस्त मेलाप शाम 5:30 बजे", "e3Text": "वरमाला, सात फेरे और गुजराती भोज।", "e3Wear": "परिधान: पारंपरिक", "e3Alt": "गेंदे के फूलों से सजा विवाह मंडप और पवित्र अग्नि",
     "story": "हमारी कहानी", "story1": "एक गरबा की रात, एक डांडिया कम, और दो लोग जो हार मानने को तैयार नहीं थे।", "story2": "फिर फाफड़ा की एक प्लेट, लंबी बातें, और एक सवाल जिसका जवाब दोनों परिवार पहले से जानते थे।",
     "gallery": "तस्वीरें", "venue": "विवाह स्थल", "venueText": "वडोदरा। रास्ता, पार्किंग और ठहरने की पूरी जानकारी।", "rsvp": "आपकी उपस्थिति", "rsvpText": "बताइए, आप किन समारोहों में पधार रहे हैं।",
-    "lock": "पूरा निमंत्रण खोलने के लिए {{price}} का भुगतान करें", "lockText": "आपकी कहानी, तस्वीरें, स्थल का नक्शा और RSVP, सब आपके नाम और तारीख़ के साथ।", "cta": "Instagram पर अनलॉक करें", "ctaNote": "हमें @aaiyeji.in पर संदेश भेजें",
+    "lock": "आगे का निमंत्रण अभी बंद है",
     "otherLang": "en", "otherHref": "/preview/to-chandni-mitesh-wedding/en",
     "play": "संगीत चलाएँ", "pause": "संगीत रोकें"
   },
@@ -46,7 +45,7 @@
     "e3": "The Wedding", "e3Day": "Friday", "e3Num": "12", "e3Time": "Hast melap at 5:30 PM", "e3Text": "Varmala, seven pheras and a full Gujarati dinner.", "e3Wear": "Wear traditional festive", "e3Alt": "A marigold wedding mandap with the sacred fire at its centre",
     "story": "Our Story", "story1": "It began on a garba night, with one dandiya stick too few and two people too stubborn to give theirs up.", "story2": "Then a shared plate of fafda, a long talk, and a question both families had already answered.",
     "gallery": "Gallery", "venue": "Venue & Stay", "venueText": "Vadodara. Directions, parking and rooms for guests from out of town.", "rsvp": "RSVP", "rsvpText": "Tell us which celebrations you are joining.",
-    "lock": "Pay {{price}} to unlock the full invitation", "lockText": "Your story, photo gallery, venue map and RSVP, made with your own names, photos and dates.", "cta": "Unlock on Instagram", "ctaNote": "Message us at @aaiyeji.in",
+    "lock": "The rest is locked for now",
     "otherLang": "hi", "otherHref": "/preview/to-chandni-mitesh-wedding",
     "play": "Play music", "pause": "Pause music"
   }
