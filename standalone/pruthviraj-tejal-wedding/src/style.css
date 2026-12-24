@@ -154,26 +154,36 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
    Border widths are the same fractions of --fw, so the art never stretches out of shape */
 /* ---------- 1. invitation card: paper art sliced so its foil corners never stretch ---------- */
 .inv{position:relative;z-index:1;padding:40px 0 30px;overflow:hidden}
-/* the card IS an arch, built from pieces so it grows with the text (all numbers in crown-art px, --u = 1 px):
-   arch-crown 1100x716 (bell ends ~y 505, feet at x 10..142 / 958..1087), a marble panel whose round top (circle r 450,
-   centre y 600) hides under the crown's band, the pillar (263x1344: capital 0..420 and base 960..1344 stay whole, the
-   plain shaft between stretches) under each foot, and the elephant ledge (1564x546, ledge top at 317 when scaled) */
-.inv-card{position:relative;isolation:isolate;--cw:min(calc((var(--w) - 6px) * 1100 / 1167),460px);width:var(--cw);min-height:calc(var(--u) * 1300);margin:0 auto;--u:calc(var(--cw) / 1100);--pw:calc(var(--cw) * 487 / 664);
-  padding:calc(var(--u) * 520) calc(var(--u) * 190) calc(var(--u) * 400);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  color:#5b4636;text-wrap:balance;text-shadow:0 0 6px #f8f1e6;filter:drop-shadow(0 3px 3px rgba(78,20,32,.16)) drop-shadow(0 16px 20px rgba(110,31,46,.2))}
-.inv-card::after{content:'';position:absolute;z-index:-2;left:-2%;right:-2%;bottom:calc(var(--u) * -26);height:calc(var(--u) * 60);border-radius:50%;
-  background:radial-gradient(closest-side,rgba(60,30,20,.34),transparent)}
+/* the card IS an arch built into the page's wall: a marble ledge that runs the full screen width (ledge-tile, seamless),
+   two pillars standing on it, the elephants and lotus between them, the crown on the pillars, plain marble inside.
+   All numbers are crown-art px (--u = 1 px of the crown in use); phone uses arch-crown (1100x716), desktop
+   arch-crown-wide (1208x598), with the geometry in the variables below. --lh is the ledge height; things stand 14 px
+   below its top, on its top face. */
+.inv-card{position:relative;isolation:isolate;--aw:1100;--ch:716;--pi:100;--pt:150;--rx:450;--ry:450;--plx:-17;--plw:160;--plt:708;--lh:150;--ew:330;--ex:150;--lw:190;
+  --cw:min(calc((var(--w) - 4px) * 1100 / 1134),460px);--u:calc(var(--cw) / var(--aw));--pw:calc(var(--cw) * 487 / 664);
+  width:var(--cw);min-height:calc(var(--u) * 1300);margin:0 auto;
+  padding:calc(var(--u) * 520) calc(var(--u) * 190) calc(var(--u) * 450);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#5b4636;text-wrap:balance;text-shadow:0 0 6px #f8f1e6;filter:drop-shadow(0 3px 3px rgba(78,20,32,.16)) drop-shadow(0 14px 18px rgba(110,31,46,.18))}
 .ac{position:absolute;z-index:-1;pointer-events:none;background:0 0/100% 100% no-repeat}
-.ac-panel{left:calc(var(--u) * 100);right:calc(var(--u) * 100);top:calc(var(--u) * 150);bottom:calc(var(--u) * 90);border-radius:calc(var(--u) * 450) calc(var(--u) * 450) 0 0;
+.ac-panel{left:calc(var(--u) * var(--pi));right:calc(var(--u) * var(--pi));top:calc(var(--u) * var(--pt));bottom:calc(var(--u) * (var(--lh) - 30));
+  border-radius:calc(var(--u) * var(--rx)) calc(var(--u) * var(--rx)) 0 0 / calc(var(--u) * var(--ry)) calc(var(--u) * var(--ry)) 0 0;
   background:url(/img/arch-marble.webp) center/cover;box-shadow:inset 0 0 calc(var(--u) * 60) rgba(140,106,36,.22)}
-.ac-pl,.ac-pr{top:calc(var(--u) * 708);bottom:calc(var(--u) * 90);width:calc(var(--u) * 160);border:solid transparent;
-  border-width:calc(var(--u) * 255) 0 calc(var(--u) * 233);border-image:url(/img/arch-pillar.webp) 420 0 384 fill / 1 / 0 stretch}
-.ac-pl{left:calc(var(--u) * -17)}
-.ac-pr{right:calc(var(--u) * -17);transform:scaleX(-1)}
-.ac-pl::after,.ac-pr::after{content:'';position:absolute;left:10%;right:-8%;bottom:calc(var(--u) * -246);height:calc(var(--u) * 26);border-radius:50%;
-  background:radial-gradient(closest-side,rgba(78,50,20,.35),transparent)}
-.ac-base{left:calc(var(--u) * -33.5);right:calc(var(--u) * -33.5);bottom:0;height:calc(var(--u) * 407);background-image:url(/img/arch-base.webp)}
-.ac-crown{left:0;top:0;width:100%;height:calc(var(--u) * 716);background-image:url(/img/arch-crown.webp)}
+/* the ledge: edge to edge of the screen (.inv clips it), a soft shadow under it on the wall */
+.ac-ledge{left:calc(50% - 50vw);width:100vw;max-width:none !important;bottom:0;height:calc(var(--u) * var(--lh));background:url(/img/ledge-tile.webp) 50% 0/auto 100% repeat-x}
+.ac-ledge::after{content:'';position:absolute;left:0;right:0;top:100%;height:calc(var(--u) * 34);background:linear-gradient(rgba(60,30,20,.26),transparent)}
+.ac-pl,.ac-pr{top:calc(var(--u) * var(--plt));bottom:calc(var(--u) * (var(--lh) - 14));width:calc(var(--u) * var(--plw));border:solid transparent;
+  border-width:calc(var(--u) * var(--plw) * 420 / 263) 0 calc(var(--u) * var(--plw) * 384 / 263);border-image:url(/img/arch-pillar.webp) 420 0 384 fill / 1 / 0 stretch}
+.ac-pl{left:calc(var(--u) * var(--plx))}
+.ac-pr{right:calc(var(--u) * var(--plx));transform:scaleX(-1)}
+/* contact shadows: under each pillar base, elephant and the lotus, on the ledge's top face */
+.ac-pl::after,.ac-pr::after,.ac-el::after,.ac-lotus::after{content:'';position:absolute;left:10%;right:-8%;bottom:calc(var(--u) * (var(--plw) * -384 / 263 - 13));height:calc(var(--u) * 26);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(78,50,20,.38),transparent)}
+.ac-el::after,.ac-lotus::after{left:6%;right:6%;bottom:calc(var(--u) * -12)}
+.ac-lotus::after{left:30%;right:30%}
+.ac-el{left:calc(var(--u) * var(--ex));bottom:calc(var(--u) * (var(--lh) - 14));width:calc(var(--u) * var(--ew));aspect-ratio:853/757;background-image:url(/img/elephant.webp)}
+.ac-er{left:auto;right:calc(var(--u) * var(--ex));transform:scaleX(-1)}
+.ac-lotus{left:calc(50% - var(--u) * var(--lw) / 2);bottom:calc(var(--u) * (var(--lh) - 16));width:calc(var(--u) * var(--lw));aspect-ratio:919/704;background-image:url(/img/lotus.webp)}
+.ac-crown{left:0;top:0;width:100%;height:calc(var(--u) * var(--ch));background-image:url(/img/arch-crown.webp)}
 .inv-card>*{margin:0;max-width:100%}
 .gan{width:calc(var(--pw) * .13);aspect-ratio:488/690;background:url(/img/ganesh.webp) center/contain no-repeat;margin-bottom:calc(var(--pw) * 4 / 322)}
 .inv .shri{font:400 calc(var(--pw) * 13 / 322)/1.4 'Tiro Devanagari Hindi',serif;color:var(--burg)}
@@ -291,6 +301,9 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 /* our story: mirror.webp 832x1248, glass (oval) at x 216..656, y 150..943; the text sits in the glass, the frame on top */
 .story{text-align:center;padding:0 0 70px}
 .mirror-box{position:relative;width:min(100vw,460px);aspect-ratio:832/1248;margin:0 auto}
+/* the mirror stands on the page: a floor shadow under its base (art x 325..544, bottom at y 1199 of 832x1248) */
+.mirror-box::after{content:'';position:absolute;z-index:0;left:31%;width:44%;top:93.2%;height:5.4%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(60,30,20,.5),rgba(60,30,20,.2) 55%,transparent)}
 .mirror{position:absolute;inset:0;z-index:1;pointer-events:none;background:url(/img/mirror.webp) center/100% 100% no-repeat;filter:drop-shadow(0 14px 16px rgba(78,20,32,.2))}
 .glass{position:absolute;left:25.5%;top:11.6%;width:53.9%;height:64.4%;border-radius:50%;background:#fbf6ec;box-shadow:inset 0 0 24px rgba(201,162,74,.25);
   display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 7%;text-wrap:balance}
@@ -410,7 +423,10 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
   :lang(hi) .hdate{font-size:20px}
   /* invitation: the arch card larger in the centre */
   .inv{padding:70px 0 40px}
-  .inv-card{--cw:580px}
+  /* the wide crown: a lower, wider arch like a palace niche; text keeps its phone-desktop size via --pw */
+  .inv-card{--cw:820px;--pw:425px;--aw:1208;--ch:598;--pi:100;--pt:115;--rx:504;--ry:451;--plx:-25;--plw:179;--plt:590;--ew:360;--ex:170;--lw:210;
+    min-height:calc(var(--u) * 1150);padding:calc(var(--u) * 560) calc(var(--u) * 260) calc(var(--u) * 480)}
+  .ac-crown{background-image:url(/img/arch-crown-wide.webp)}
   /* scratch heart on the left, its heading, hint and button on the right */
   .reveal{display:grid;grid-template-columns:460px 420px;column-gap:90px;justify-content:center;align-content:center;align-items:center;padding:60px 40px 110px}
   .reveal>*{grid-column:2}

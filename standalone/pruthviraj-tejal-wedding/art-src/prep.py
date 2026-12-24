@@ -10,13 +10,13 @@ from PIL import Image, ImageOps, ImageFilter
 
 SRC = Path(__file__).parent
 OUT = SRC.parent / 'public' / 'img'
-KEY = {'mirror', 'carriage', 'card-frame', 'fn-mehendi', 'fn-haldi', 'fn-shaadi', 'gate-outer', 'inv-frame', 'blind', 'blind-roll', 'ganesh', 'gate-inner', 'card-arch', 'crest-sm', 'gate-outer-wide', 'gate-inner-wide', 'arch-crown', 'arch-pillar', 'arch-base', 'venue-arch'}
+KEY = {'mirror', 'carriage', 'card-frame', 'fn-mehendi', 'fn-haldi', 'fn-shaadi', 'gate-outer', 'inv-frame', 'blind', 'blind-roll', 'ganesh', 'gate-inner', 'card-arch', 'crest-sm', 'gate-outer-wide', 'gate-inner-wide', 'arch-crown', 'arch-pillar', 'arch-base', 'venue-arch', 'arch-crown-wide', 'elephant', 'lotus', 'ledge-tile'}
 # cutouts generated with margin around them: crop to the art and scale it to fill the canvas (cover)
 FILL = set()
 # cutouts cropped to the art (no green margin left around them)
-TRIM = {'arch-crown', 'arch-pillar', 'blind', 'blind-roll', 'ganesh', 'fn-mehendi', 'fn-haldi', 'fn-shaadi'}
+TRIM = {'arch-crown', 'arch-pillar', 'arch-crown-wide', 'elephant', 'lotus', 'blind', 'blind-roll', 'ganesh', 'fn-mehendi', 'fn-haldi', 'fn-shaadi'}
 # the carriage is not left-right symmetric, so the mirrored-patch trick would paint the horse onto the wheel
-NO_MARK = {'carriage', 'doors', 'doors-wide', 'page-bg', 'page-tile', 'jharokha-card', 'gate-outer-wide', 'gate-inner-wide', 'arch-crown', 'arch-pillar', 'arch-base', 'venue-arch', 'thanks-wide'}   # doors: the mark sits on the jamb, which gate-outer covers; the patch would darken the door corner
+NO_MARK = {'carriage', 'doors', 'doors-wide', 'page-bg', 'page-tile', 'jharokha-card', 'gate-outer-wide', 'gate-inner-wide', 'arch-crown', 'arch-pillar', 'arch-base', 'venue-arch', 'thanks-wide', 'arch-crown-wide', 'elephant', 'lotus', 'ledge-tile'}   # doors: the mark sits on the jamb, which gate-outer covers; the patch would darken the door corner
 
 
 def paper_fill(im, seed):
@@ -135,7 +135,7 @@ for p in sorted(SRC.glob('*.png')):
     n = p.stem
     if sys.argv[1:] and n not in sys.argv[1:]:
         continue
-    if n in ('jharokha-card', 'inv-card'):     # sources only (arch-marble, carriage paper), not shown on the page
+    if n in ('jharokha-card', 'inv-card', 'arch-base'):     # sources only, or replaced (arch-base: now ledge-tile + elephant + lotus)
         continue
     im = Image.open(p).convert('RGB')
     if n == 'blind':
@@ -191,6 +191,12 @@ for p in sorted(SRC.glob('*.png')):
                 for x in (i, W - 1 - i):
                     r, g, b, a = px[x, y]
                     px[x, y] = (201, 162, 74, a) if i < 3 else (int(r * k), int(g * k), int(b * k), a)
+        im = out
+    if n == 'ledge-tile':
+        # the scroll frieze has no clean repeat, so the tile is the ledge plus its mirror: seamless by construction.
+        # cut at x 1190, before Gemini's star (x 1200..1248), so the star never makes it in
+        im = im.crop((0, 379, 1190, 753))
+        out = Image.new('RGBA', (im.width * 2, im.height)); out.paste(im, (0, 0)); out.paste(ImageOps.mirror(im), (im.width, 0))
         im = out
     if n == 'venue-arch':
         # fill everything see-through that the outside cannot reach (the inside of the arch, the gaps in the hanging

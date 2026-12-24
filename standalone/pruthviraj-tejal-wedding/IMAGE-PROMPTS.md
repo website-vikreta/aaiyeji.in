@@ -4,7 +4,7 @@ Only the prompts still to be generated live here. Once a set is delivered and wi
 
 **Look:** a warm Rajasthani mahal at golden hour: ivory marble, champagne gold, blush roses, burgundy silk. Every image must look like a real photograph taken by a person standing there (eye level, 35 mm lens), with real depth. No flat illustration, no cartoon, no plastic CGI look.
 
-**Done and in use:** `doors`, `gate-outer`, `gate-inner`, `garden`, `garden-wide` (opening + hero); `doors-wide`, `gate-outer-wide`, `gate-inner-wide` (desktop opening); `arch-crown`, `arch-pillar`, `arch-base`, `ganesh` (invitation card, built from pieces; `jharokha-card` only gives the plain marble); `page-tile` (lace under the whole page); `carriage`, `fn-mehendi`, `fn-haldi`, `fn-shaadi` (events); `page-bg-desk.mp4` + `page-bg-mob.mp4` (background film behind the story); `mirror` (story); `venue-arch` (venue); `thanks-wide` (desktop page end).
+**Done and in use:** `doors`, `gate-outer`, `gate-inner`, `garden`, `garden-wide` (opening + hero); `doors-wide`, `gate-outer-wide`, `gate-inner-wide` (desktop opening); `arch-crown`, `arch-pillar`, `arch-base`, `ganesh` (invitation card, built from pieces; `jharokha-card` only gives the plain marble); `page-tile` (lace under the whole page); `carriage`, `fn-mehendi`, `fn-haldi`, `fn-shaadi` (events); `page-bg-desk.mp4` + `page-bg-mob.mp4` (background film behind the story); `mirror` (story); `venue-arch` (venue); `thanks-wide` (desktop page end); `ledge-tile`, `elephant`, `lotus`, `arch-crown-wide` (card pieces).
 
 ## How to use
 
