@@ -1,0 +1,297 @@
+/**
+ * Konkan Wedding Invitation — Main Interactivity
+ * Wires all optimized painted WebP images, 3D teakwood door gate,
+ * parallax sky, scroll reveals, live countdown, .ics calendar download,
+ * optional music player, and WhatsApp RSVP.
+ */
+import { SITE_CONFIG } from "./site.config.js";
+
+const doc = document.documentElement;
+const isEnglish = doc.lang === "en";
+const basePrefix = document.body.dataset.base || "./";
+
+doc.classList.add("js");
+
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+scrollTo(0, 0);
+
+const resolveAsset = (path) => {
+  if (!path) return "";
+  if (/^(https?:|data:|\/)/.test(path)) return path;
+  return `${basePrefix}${path}`;
+};
+
+const imgs = SITE_CONFIG.images || {};
+const isDesktop = () => matchMedia("(min-width: 1000px)").matches;
+
+// ---- Populate all [data-img] tags cleanly from SITE_CONFIG ----
+document.querySelectorAll("[data-img]").forEach((el) => {
+  const key = el.dataset.img;
+  if (!key || !imgs[key]) return;
+  el.src = resolveAsset(imgs[key]);
+  el.hidden = false;
+  // When a real painted swastik seal cutout is provided, hide the temporary SVG fallback
+  if (key === "swastikSeal") {
+    const fallback = el.parentElement?.querySelector(".seal-fallback");
+    if (fallback) fallback.hidden = true;
+  }
+});
+
+// ---- Preload critical opening doors & hero layers so first reveal is seamless ----
+const criticalKeys = isDesktop()
+  ? ["doorWideLeft", "doorWideRight", "swastikSeal", "heroWide"]
+  : ["doorLeft", "doorRight", "swastikSeal", "heroBg", "heroFrame", "heroCouple"];
+
+const preloadTasks = criticalKeys
+  .map((k) => imgs[k])
+  .filter(Boolean)
+  .map((src) => {
+    const i = new Image();
+    i.src = resolveAsset(src);
+    return i.decode().catch(() => {});
+  });
+
+// ---- Optional background music ----
+const audio = document.querySelector("audio");
+const mute = document.querySelector(".mute");
+let fadeTimer = 0;
+
+const fadeTo = (target, ms = 1400) => {
+  if (!audio) return;
+  clearInterval(fadeTimer);
+  const start = audio.volume;
+  const t0 = performance.now();
+  fadeTimer = setInterval(() => {
+    const k = Math.min(1, (performance.now() - t0) / ms);
+    audio.volume = start + (target - start) * k;
+    if (k >= 1) {
+      clearInterval(fadeTimer);
+      if (!target) audio.pause();
+    }
+  }, 45);
+};
+
+const playMusic = () => {
+  if (!audio || !audio.getAttribute("src")) return;
+  audio.volume = 0;
+  audio.play().then(() => fadeTo(SITE_CONFIG.maxVolume ?? 0.5)).catch(() => {});
+};
+
+if (audio && mute && SITE_CONFIG.musicSrc) {
+  audio.src = resolveAsset(SITE_CONFIG.musicSrc);
+  audio.addEventListener("loadedmetadata", () => (mute.hidden = false), { once: true });
+  audio.addEventListener("play", () => mute.classList.add("on"));
+  audio.addEventListener("pause", () => mute.classList.remove("on"));
+  mute.addEventListener("click", () => (audio.paused ? playMusic() : fadeTo(0, 600)));
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && !audio.paused) audio.pause();
+  });
+}
+
+// ---- Opening gate: 3D carved teakwood wada doors ----
+const gate = document.querySelector(".gate");
+const openBtn = gate?.querySelector(".open");
+
+if (gate && openBtn) {
+  gate.style.setProperty("--p", ".45");
+  Promise.race([
+    Promise.all(preloadTasks),
+    new Promise((r) => setTimeout(r, 2600)),
+  ]).then(() => requestAnimationFrame(() => gate.classList.add("shown")));
+
+  Promise.race([
+    document.fonts?.ready || Promise.resolve(),
+    new Promise((r) => setTimeout(r, 4200)),
+  ]).then(() => {
+    gate.style.setProperty("--p", "1");
+    gate.classList.add("ready");
+    if (audio && SITE_CONFIG.musicSrc) {
+      audio.preload = "auto";
+      audio.load();
+    }
+  });
+
+  openBtn.addEventListener("click", () => {
+    if (gate.classList.contains("opening")) return;
+    gate.classList.add("shown", "ready", "opening");
+    document.body.classList.add("opened");
+    playMusic();
+    setTimeout(() => gate.classList.add("gone"), 2250);
+  });
+} else {
+  document.body.classList.add("opened");
+}
+
+// ---- Mobile hero sky parallax ----
+const skyLayer = document.querySelector(".hero-bg");
+const prefersReduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (skyLayer && !prefersReduced) {
+  let ticking = false;
+  addEventListener(
+    "scroll",
+    () => {
+      if (isDesktop() || ticking || scrollY > innerHeight * 1.3) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        skyLayer.style.translate = `0 ${scrollY * 0.28}px`;
+        ticking = false;
+      });
+    },
+    { passive: true }
+  );
+}
+
+// ---- Wide-screen coastal twilight -> night side darkening ----
+const root = document.documentElement;
+let nightBusy = false;
+addEventListener(
+  "scroll",
+  () => {
+    if (nightBusy) return;
+    nightBusy = true;
+    requestAnimationFrame(() => {
+      const maxScroll = Math.max(1, root.scrollHeight - innerHeight);
+      const p = scrollY / maxScroll;
+      root.style.setProperty("--night", Math.min(1, Math.max(0, (p - 0.52) / 0.42)).toFixed(3));
+      nightBusy = false;
+    });
+  },
+  { passive: true }
+);
+
+// ---- Scroll reveal ----
+const io = new IntersectionObserver(
+  (entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add("in-view");
+      io.unobserve(e.target);
+    }
+  },
+  { threshold: 0.12 }
+);
+document.querySelectorAll(".r").forEach((el, i) => {
+  el.style.transitionDelay = `${(i % 3) * 75}ms`;
+  io.observe(el);
+});
+
+// ---- Live Countdown ----
+const targetTime = new Date(SITE_CONFIG.weddingDateISO).getTime();
+const ddEl = document.querySelector("[data-cd='d']");
+const hhEl = document.querySelector("[data-cd='h']");
+const mmEl = document.querySelector("[data-cd='m']");
+const ssEl = document.querySelector("[data-cd='s']");
+const pad = (n) => String(n).padStart(2, "0");
+const toMarathiDigits = (str) =>
+  isEnglish ? str : str.replace(/\d/g, (d) => "०१२३४५६७८९"[Number(d)]);
+
+const updateCountdown = () => {
+  if (!ddEl || !hhEl || !mmEl || !ssEl) return;
+  const diff = Math.max(0, targetTime - Date.now());
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  ddEl.textContent = toMarathiDigits(pad(d));
+  hhEl.textContent = toMarathiDigits(pad(h));
+  mmEl.textContent = toMarathiDigits(pad(m));
+  ssEl.textContent = toMarathiDigits(pad(s));
+};
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ---- Add to Calendar (.ics download) ----
+const calBtn = document.querySelector("[data-calendar]");
+if (calBtn) {
+  calBtn.addEventListener("click", () => {
+    const info = isEnglish ? SITE_CONFIG.calendar.en : SITE_CONFIG.calendar.mr;
+    const fmt = (iso) => new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Kokan Wedding Invite//EN",
+      "BEGIN:VEVENT",
+      `DTSTART:${fmt(SITE_CONFIG.weddingDateISO)}`,
+      `DTEND:${fmt(SITE_CONFIG.weddingEndISO)}`,
+      `SUMMARY:${info.title}`,
+      `LOCATION:${info.location}`,
+      `DESCRIPTION:${info.description}`,
+      "END:VEVENT",
+      "END:VCALENDAR",
+    ].join("\r\n");
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "wedding-invitation.ics";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      URL.revokeObjectURL(a.href);
+      a.remove();
+    }, 500);
+  });
+}
+
+// ---- WhatsApp RSVP ----
+const rsvpForm = document.querySelector(".rsvp-form");
+if (rsvpForm) {
+  let attending = true;
+  let guests = 2;
+
+  const choiceBtns = rsvpForm.querySelectorAll(".rsvp-choice");
+  const guestVal = rsvpForm.querySelector("[data-guests]");
+  const guestWrap = rsvpForm.querySelector(".stepper");
+  const minusBtn = rsvpForm.querySelector("[data-step='-1']");
+  const plusBtn = rsvpForm.querySelector("[data-step='1']");
+  const nameInput = rsvpForm.querySelector("input[name='guestName']");
+
+  const renderGuests = () => {
+    if (guestVal) guestVal.textContent = toMarathiDigits(attending ? String(guests) : "0");
+    if (guestWrap) guestWrap.classList.toggle("disabled", !attending);
+  };
+  renderGuests();
+
+  choiceBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      attending = btn.dataset.attend === "yes";
+      choiceBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      renderGuests();
+    });
+  });
+
+  minusBtn?.addEventListener("click", () => {
+    if (!attending) return;
+    guests = Math.max(1, guests - 1);
+    renderGuests();
+  });
+  plusBtn?.addEventListener("click", () => {
+    if (!attending) return;
+    guests = Math.min(12, guests + 1);
+    renderGuests();
+  });
+
+  rsvpForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const guestName = (nameInput?.value || "").trim() || (isEnglish ? "Guest" : "पाहुणे");
+    const couple = isEnglish ? SITE_CONFIG.rsvpCoupleEn : SITE_CONFIG.rsvpCoupleMr;
+
+    const lines = isEnglish
+      ? [
+          `Namaskar! RSVP for ${couple}'s Wedding`,
+          `Guest Name: ${guestName}`,
+          `Response: ${attending ? "Attending" : "Not Attending"}`,
+          `Number of Guests Attending: ${attending ? guests : 0}`,
+        ]
+      : [
+          `नमस्कार! ${couple} यांच्या शुभविवाहासाठी उपस्थिती संदेश`,
+          `पाहुण्यांचे नाव: ${guestName}`,
+          `उपस्थिती: ${attending ? "येणार आहोत" : "येणे शक्य नाही"}`,
+          `येणाऱ्या पाहुण्यांची संख्या: ${toMarathiDigits(String(attending ? guests : 0))}`,
+        ];
+
+    const text = encodeURIComponent(lines.join("\n"));
+    const phone = (SITE_CONFIG.rsvpPhone || "").replace(/\D/g, "");
+    const url = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  });
+}
