@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "art": "python3 art.py && python3 cutouts.py",
+    "art": "python3 art.py",
     "build": "vite build"
   },
   "devDependencies": {

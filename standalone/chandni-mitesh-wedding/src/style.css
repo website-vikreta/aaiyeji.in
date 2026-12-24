@@ -28,45 +28,29 @@ i { font-style: normal; }
 :focus-visible { outline: 3px solid var(--marigold); outline-offset: 4px; }
 
 /* ---------- envelope ---------- */
-#opener {
-  position: fixed; inset: 0; z-index: 10; max-width: 430px; margin: auto; overflow: hidden;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  color: var(--ivory); text-align: center;
-  background: radial-gradient(circle at 50% 58%, rgba(229, 154, 28, .26), transparent 58%), var(--green);
-  transition: opacity .9s ease;
-}
-#opener::before { content: ""; position: absolute; inset: 0; color: var(--marigold); opacity: .16; background: var(--dots) 0 0 / 22px 22px, var(--dots) 11px 11px / 22px 22px; }
-#opener > * { position: relative; }
-#opener .toran { position: absolute; top: 0; left: 0; width: 100%; height: auto; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .35)); }
-.shubh { font: 700 1.45rem/1.3 Amita, serif; color: #f3c879; margin-top: 9vh; }
-.opener-names { font-size: min(10.4vw, 45px); white-space: nowrap; margin: .12em 0 .4em; }
-:lang(hi) .opener-names { font-size: min(12vw, 52px); }
+#opener { position: fixed; inset: 0; z-index: 10; max-width: 430px; margin: auto; overflow: hidden; color: var(--ivory); text-align: center; background: var(--green); }
+/* The haveli picture covers the screen; everything on it is placed in % of the picture, so the envelope always sits on the table */
+.scene { --w: max(min(100vw, 430px), 56.25vh); --w: max(min(100vw, 430px), 56.25svh); position: absolute; left: 50%; bottom: 0; width: var(--w); height: calc(var(--w) * 1.7778); margin-left: calc(var(--w) / -2); }
+.scene > * { position: absolute; }
+.scene-art { inset: 0; width: 100%; height: 100%; }
+.opener-names { left: 0; right: 0; bottom: 57.5%; font-size: calc(var(--w) * .083); line-height: 1.3; white-space: nowrap; text-shadow: 0 2px 10px rgba(5, 25, 24, .7); }
+:lang(hi) .opener-names { font-size: calc(var(--w) * .098); }
+.opener-names small { display: block; font-size: .56em; line-height: 1.5; color: #f3c879; }
 .opener-names i { color: var(--marigold); font-size: .7em; }
-.stage { width: 86%; z-index: 1; }
-/* red bandhani cloth the envelope stands on */
-.cloth { position: absolute; left: -20%; right: -20%; top: calc(100% - 14px); height: 100vh; color: #f1c56b; border-top: 3px solid var(--gold); background: linear-gradient(rgba(20, 5, 5, .5), transparent 34px), linear-gradient(transparent 12px, var(--gold) 12px, var(--gold) 14px, transparent 14px), var(--dots) 0 0 / 18px 18px, var(--dots) 9px 9px / 18px 18px, var(--red-deep); }
-.hint { z-index: 2; margin-top: 2.1rem; font-size: 1.15rem; font-weight: 600; padding: .5em 1.3em .4em; background: var(--red-deep); border: 1px solid #e9c77e; border-radius: 4px; }
-.lang { z-index: 2; margin-top: .7rem; padding: .3em 1em; color: var(--ivory); background: var(--red-deep); }
-.shubh, .opener-names, .hint, .lang { transition: opacity .5s; }
-.crack .lang, .crack .shubh, .crack .opener-names, .crack .hint { opacity: 0; }
+.hint { left: 50%; top: 77%; transform: translateX(-50%); white-space: nowrap; font-size: 1.1rem; font-weight: 600; padding: .5em 1.3em .4em; background: var(--red-deep); border: 1px solid #e9c77e; border-radius: 4px; }
+.lang { position: absolute; left: 12px; bottom: 12px; padding: .35em .9em .25em; color: var(--ivory); background: var(--green-deep); border-radius: 4px; }
+.opener-names, .hint, .lang { transition: opacity .5s; }
+.crack .opener-names, .crack .hint, .crack .lang { opacity: 0; }
 
-.envelope { position: relative; width: 100%; aspect-ratio: 7 / 5; transition: transform 1.2s var(--ease); }
+.envelope { left: 14%; width: 72%; bottom: 26.5%; aspect-ratio: 7 / 5; transition: transform 1.2s var(--ease); }
 .envelope > * { position: absolute; }
+/* contact shadow on the cloth */
+.envelope::before { content: ""; position: absolute; left: 1%; right: 1%; bottom: -3%; height: 7%; background: rgba(40, 4, 8, .7); filter: blur(7px); }
 .env-back { inset: 0; border-radius: 3px; background: var(--red-deep); }
-/* The kankotri: folded in half inside the envelope, its top leaf swings up when it is read */
-.env-card { left: 5%; right: 5%; top: 5%; bottom: 5%; perspective: 1400px; transition: transform 1s var(--ease); }
-.leaf { position: absolute; inset: 0; }
-.leaf.bottom, .inside, .cover { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15em; line-height: 1.4; color: var(--ink); background: var(--ivory); }
-.leaf.bottom { justify-content: flex-start; padding-top: 5%; border: solid var(--red); border-width: 0 6px 6px; box-shadow: inset 0 -1px 0 4px var(--ivory), inset 0 0 0 5px var(--gold); background: url(/images/lotus.webp) 50% 100% / 100% auto no-repeat, var(--ivory); background-blend-mode: multiply; }
-.leaf.top { bottom: 100%; top: -100%; transform-style: preserve-3d; transform-origin: 50% 100%; transform: rotateX(-180deg); transition: transform 1.1s cubic-bezier(.45, 0, .15, 1); }
-.inside, .cover { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.inside { border: solid var(--red); border-width: 6px 6px 0; box-shadow: inset 0 1px 0 4px var(--ivory), inset 0 0 0 5px var(--gold); }
-.inside img { width: 21%; height: auto; margin-bottom: .3em; }
-.inside strong { font: 700 1.75rem/1.35 Amita, serif; color: var(--green); }
-.cover { transform: rotateX(180deg); border: 6px solid var(--red); box-shadow: inset 0 0 0 4px var(--ivory), inset 0 0 0 5px var(--gold); }
-.cover span { font-size: 1.5rem; color: #8a5a10; }
-.env-card b { font-size: min(8.2vw, 35px); color: var(--red); white-space: nowrap; }
-.env-card b i { font-size: .7em; color: #8a5a10; }
+/* The card inside is the first screen itself; main.js puts a copy of the hero in it */
+.env-card { left: 5%; right: 5%; top: 5%; bottom: 5%; overflow: hidden; background: var(--ivory); transition: transform .95s var(--ease); }
+/* the real page grows out of the card */
+main.growing { position: relative; transform-origin: 0 0; z-index: 12; background: var(--ivory); }
 /* V-shaped mouth of the pocket, hidden under the flap until it opens */
 .env-pocket { inset: 0; filter: drop-shadow(0 -2px 3px rgba(44, 33, 24, .35)); }
 .env-body { width: 100%; height: 100%; clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%); }
@@ -94,45 +78,34 @@ i { font-style: normal; }
 .rise .env-back { z-index: -1; }
 .rise .env-card { transform: translateY(-52%); z-index: 1; }
 .rise .env-pocket { z-index: 2; }
-.env-back, .env-pocket, .env-flap { transition: transform .9s, opacity .6s; }
-.out .env-back, .out .env-pocket, .out .env-flap, .out .cloth { opacity: 0; }
-.cloth { transition: opacity .8s; }
-.rise.out .env-card { z-index: 5; transform: translateY(-20%) scale(1.06); }
-.rise.read .env-card { transform: translateY(26%) scale(1.06); }
-.read .leaf.top { transform: rotateX(0); }
-.gone { opacity: 0; pointer-events: none; }
-
-#petals { position: fixed; inset: 0; z-index: 11; max-width: 430px; margin: auto; overflow: hidden; pointer-events: none; }
+#petals { position: fixed; inset: 0; z-index: 13; max-width: 430px; margin: auto; overflow: hidden; pointer-events: none; }
 #petals span { position: absolute; top: -20px; border-radius: 80% 10% 80% 30%; opacity: 0; animation: fall linear forwards; }
 @keyframes fall { 8% { opacity: .95; } 85% { opacity: .9; } to { opacity: 0; transform: translate(var(--x), 105vh) rotate(var(--r)); } }
 
 /* ---------- 1 hero ---------- */
-#hero { position: relative; height: 100vh; height: 100svh; min-height: 620px; max-height: 940px; overflow: hidden; text-align: center; }
-.hero-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; transform: scale(1.12); transform-origin: 50% 80%; transition: transform 2.6s var(--ease); }
-.open .hero-art { transform: none; }
-#hero::after { content: ""; position: absolute; inset: auto 0 -1px; height: 14%; background: linear-gradient(rgba(251, 243, 228, 0), var(--ivory) 94%); }
+.hero { position: relative; color: var(--ink); background: var(--ivory); height: 100vh; height: 100svh; min-height: 620px; max-height: 940px; overflow: hidden; text-align: center; }
+.hero-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.hero::after { content: ""; position: absolute; inset: auto 0 -1px; height: 14%; background: linear-gradient(rgba(251, 243, 228, 0), var(--ivory) 94%); }
 /* the open sky between the toran and the mandap roof */
 .hero-text { position: absolute; z-index: 1; inset: 14.5% 16px 66%; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.3; }
 h1 { font-size: min(10.8vw, 47px); color: var(--red); margin: 0; line-height: 1.3; white-space: nowrap; }
 :lang(hi) h1 { font-size: min(13.5vw, 58px); }
 h1 i { font-size: .72em; color: #8a5a10; }
 .date { font-weight: 600; font-size: 1.3rem; }
-.up { opacity: 0; transform: translateY(18px); transition: opacity .9s, transform .9s var(--ease); }
-.open .up { opacity: 1; transform: none; }
-.open .up:nth-child(2) { transition-delay: .2s; }
-.open .up:nth-child(3) { transition-delay: .4s; }
-.open .up:nth-child(4) { transition-delay: .5s; }
 .rv { opacity: 0; transform: translateY(26px); transition: opacity .8s, transform .8s var(--ease); }
 .rv.in { opacity: 1; transform: none; }
 
 /* ---------- 2 invitation ---------- */
-#invite { position: relative; margin-top: -2px; background: var(--ivory); padding: 48px 26px 47%; text-align: center; overflow: hidden; }
-/* lotus pond from the envelope art */
-#invite::after { content: ""; position: absolute; inset: auto 0 0; aspect-ratio: 928 / 377; background: url(/images/lotus.webp) 50% 100% / 100% auto; mix-blend-mode: multiply; -webkit-mask: linear-gradient(transparent, #000 30%); mask: linear-gradient(transparent, #000 30%); }
-#invite > * { position: relative; z-index: 1; }
+#invite { position: relative; margin-top: -2px; text-align: center;
+  /* the painting's gold side lines, carried on behind the text */
+  background: linear-gradient(90deg, transparent 3.6%, #c39a4c 3.6%, #c39a4c 4%, transparent 4%, transparent 96%, #c39a4c 96%, #c39a4c 96.4%, transparent 96.4%) 0 40px / 100% calc(100% - 80px) no-repeat, var(--ivory); }
+#invite > :not(img) { margin-left: 34px; margin-right: 34px; }
+.branches, .pond { width: 100%; height: auto; mix-blend-mode: darken; }
+.branches { padding-top: 24px; margin-bottom: -46px; }
+.pond { margin-top: -14px; }
 #invite h2 { color: var(--green); margin: .35em 0 .6em; }
 .gu { font-size: 1.7rem; color: var(--red); }
-#count { display: grid; grid-template-columns: repeat(4, 1fr); margin: 30px 14px 0; padding: 14px 0 12px; border-block: 1px solid var(--gold); }
+#count { display: grid; grid-template-columns: repeat(4, 1fr); margin: 30px 14px 0; padding: 14px 0 12px; border-top: 1px solid var(--gold); }
 #count div { display: flex; flex-direction: column; }
 #count dd { font: 700 2rem/1.25 Amita, serif; color: var(--red); font-variant-numeric: tabular-nums; }
 #count dt { font-size: 1.02rem; }
@@ -176,5 +149,5 @@ h1 i { font-size: .72em; color: #8a5a10; }
 #music[hidden] { display: none; }
 #music.on .off { display: none; }
 
-@media (max-height: 700px) { .shubh { margin-top: 7vh; } .hero-text { line-height: 1.2; } }
+@media (max-height: 700px) { .hero-text { line-height: 1.2; } }
 @media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; transition: none !important; } }

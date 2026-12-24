@@ -16,26 +16,18 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="/brand-assets/aaiyeji-favicon.svg">
-<link rel="preload" as="image" href="/images/1-envelope-body.webp">
+<link rel="preload" as="image" href="/images/8-opener-scene.webp">
 <link rel="stylesheet" href="/src/style.css">
 </head>
 <body class="sealed">
 
 <div id="opener">
-  <img class="toran" src="/images/toran.webp" alt="" width="756" height="242">
-  <p class="shubh">{{shubh}}</p>
-  <p class="opener-names">{{bride}} <i>{{amp}}</i> {{groom}}</p>
-  <div class="stage">
-    <div class="cloth"></div>
+  <div class="scene">
+    <img class="scene-art" src="/images/8-opener-scene.webp" alt="" width="756" height="1344">
+    <div class="opener-names"><small>{{shubh}}</small>{{bride}} <i>{{amp}}</i> {{groom}}</div>
     <div class="envelope">
       <div class="env-back"></div>
-      <div class="env-card">
-        <div class="leaf bottom"><b>{{bride}} <i>{{amp}}</i> {{groom}}</b><span>{{date}}</span><span>{{city}}</span></div>
-        <div class="leaf top">
-          <div class="inside"><img src="/images/3-ganesh-seal.webp" alt="" width="400" height="400"><span lang="hi">{{ganesh}}</span><strong>{{shubh}}</strong><span>{{families}}</span></div>
-          <div class="cover"><span lang="gu">શુભ વિવાહ</span><b>{{invited}}</b></div>
-        </div>
-      </div>
+      <div class="env-card" aria-hidden="true"></div>
       <div class="env-pocket"><img class="env-body" src="/images/1-envelope-body.webp" alt="" width="1000" height="714"></div>
       <div class="env-flap"><img src="/images/2-envelope-flap.webp" alt="" width="1000" height="501"><div class="env-lining"></div></div>
       <button id="seal" type="button" aria-label="{{sealLabel}}">
@@ -43,30 +35,32 @@
         <img class="half right" src="/images/3-ganesh-seal.webp" alt="" width="400" height="400">
       </button>
     </div>
+    <p class="hint">{{hint}}</p>
   </div>
-  <p class="hint">{{hint}}</p>
   <a class="lang" lang="{{otherLang}}" href="{{otherHref}}">{{otherName}}</a>
 </div>
 <div id="petals" aria-hidden="true"></div>
 
 <main inert>
-  <section id="hero" aria-labelledby="names">
+  <section id="hero" class="hero" aria-labelledby="names">
     <img class="hero-art" src="/images/4-hero-couple.webp" alt="{{heroAlt}}" width="756" height="1344">
     <div class="hero-text">
-      <p class="up">{{families}}</p>
-      <h1 id="names" class="up">{{bride}} <i>{{amp}}</i> {{groom}}</h1>
-      <p class="up date">{{date}}</p>
-      <p class="up">{{city}}</p>
+      <p>{{families}}</p>
+      <h1 id="names">{{bride}} <i>{{amp}}</i> {{groom}}</h1>
+      <p class="date">{{date}}</p>
+      <p>{{city}}</p>
     </div>
   </section>
 
   <section id="invite" aria-labelledby="invite-title">
+    <img class="branches" src="/images/9-paper-top.webp" alt="" width="756" height="336">
     <p class="gu rv" lang="gu">શુભ વિવાહ</p>
     <h2 id="invite-title" class="rv">{{welcome}}</h2>
     <p class="rv">{{welcomeText}}</p>
     <dl id="count" class="rv" data-date="{{dateIso}}" aria-label="{{countLabel}}">
       <div><dd data-u="d">0</dd><dt>{{d}}</dt></div><div><dd data-u="h">0</dd><dt>{{h}}</dt></div><div><dd data-u="m">0</dd><dt>{{m}}</dt></div><div><dd data-u="s">0</dd><dt>{{s}}</dt></div>
     </dl>
+    <img class="pond" src="/images/9-paper-bottom.webp" alt="" width="756" height="484">
   </section>
 
   <section id="events" aria-label="{{eventsLabel}}">

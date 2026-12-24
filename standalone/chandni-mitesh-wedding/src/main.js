@@ -45,24 +45,44 @@ function tick() {
 tick();
 setInterval(tick, 1000);
 
-/* Seal cracks, flap folds back, the kankotri slides out, comes forward, unfolds, then the hero takes over. */
+/* Seal cracks, flap folds back, and the first screen itself slides out of the envelope and grows to full size.
+   The card holds a small copy of the hero; the real one takes its place at the same size and spot, then grows. */
 history.scrollRestoration = "manual";
-const opener = $("#opener");
+const opener = $("#opener"), card = $(".env-card"), main = $("main"), hero = $("#hero");
+const RISE = 0.52; // matches .rise .env-card in style.css
 $("#seal").addEventListener("click", async (e) => {
   if (opener.classList.contains("crack")) return;
   e.stopPropagation();
   opener.addEventListener("click", () => { skipped = true; skip(); });
   play();
-  for (const [step, ms] of [["crack", 550], ["unfold", 850], ["rise", 900], ["out", 800], ["read", 2700]]) {
+  scrollTo(0, 0);
+  const page = opener.getBoundingClientRect(), from = card.getBoundingClientRect(), env = $(".envelope").getBoundingClientRect();
+  const top = from.top - from.height * RISE, left = from.left - page.left, scale = from.width / page.width;
+  const copy = hero.cloneNode(true);
+  copy.removeAttribute("id");
+  copy.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+  copy.style.cssText = `position:absolute;top:0;left:0;width:${page.width}px;height:${hero.offsetHeight}px;transform-origin:0 0;transform:scale(${scale})`;
+  card.append(copy);
+
+  for (const [step, ms] of [["crack", 550], ["unfold", 800], ["rise", 950]]) {
     opener.classList.add(step);
     if (step === "unfold") petals();
     await wait(ms);
   }
-  scrollTo(0, 0);
-  opener.classList.add("gone");
+  main.classList.add("growing");
+  // Start with only what shows above the pocket's V mouth (46% deep, see .env-body), end with the full screen.
+  const w = page.width, h = page.height;
+  const side = (env.top + env.height * 0.046 - top) / scale, tip = (env.top + env.height * 0.46 - top) / scale;
+  const grow = main.animate([
+    { transform: `translate(${left}px, ${top}px) scale(${scale})`, clipPath: `polygon(0px 0px, ${w}px 0px, ${w}px ${side}px, ${w / 2}px ${tip}px, 0px ${side}px)` },
+    { transform: "translate(0px, 0px) scale(1)", clipPath: `polygon(0px 0px, ${w}px 0px, ${w}px ${h}px, ${w / 2}px ${h}px, 0px ${h}px)` },
+  ], { duration: skipped ? 0 : 1000, easing: "cubic-bezier(.6, 0, .15, 1)", fill: "forwards" });
+  await new Promise((r) => { grow.onfinish = r; });
+  grow.cancel();
+  main.classList.remove("growing");
+  opener.remove();
   document.body.classList.replace("sealed", "open");
-  $("main").inert = false;
+  main.inert = false;
   music.hidden = false;
   $$(".rv").forEach((el) => seen.observe(el));
-  setTimeout(() => opener.remove(), 1000);
 });

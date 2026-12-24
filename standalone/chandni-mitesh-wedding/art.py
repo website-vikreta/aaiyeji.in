@@ -14,6 +14,7 @@ ART = {
     "5-mehndi": (900, 1125, False, 200),
     "6-garba-night": (900, 1125, False, 200),
     "7-wedding-mandap": (900, 1125, False, 200),
+    "8-opener-scene": (756, 1344, False, 150),
 }
 
 # Corner star on the generated picture: (centre x, y) covered by the area at an offset (dx, dy).
@@ -26,6 +27,8 @@ STAR = {
     "5-mehndi": (775, 998, (-35, 50)),
     "6-garba-night": (774, 997, (-58, 40)),
     "7-wedding-mandap": (774, 998, (42, 60)),
+    "8-opener-scene": (638, 1226, (0, 58)),
+    "9-invite-paper": (635, 1222, "mirror"),
 }
 
 
@@ -73,3 +76,12 @@ for name, (w, h, cut, max_kb) in ART.items():
         if dst.stat().st_size <= max_kb * 1024:
             break
     print("done    ", name, f"{dst.stat().st_size // 1024} KB, quality {q}")
+
+# The painted paper is used in two pieces, so the text between them can be any length.
+src = HERE / "art-src/9-invite-paper.png"
+if src.exists():
+    im = cover_star(Image.open(src).convert("RGB"), "9-invite-paper")
+    a = np.asarray(im).astype(float) / np.array([250, 242, 229]) * 263  # paper to white, so only the painting shows on the page colour
+    im = Image.fromarray(np.clip(a, 0, 255).astype("uint8"))
+    for part, top, bottom in (("top", 176, 512), ("bottom", 860, 1344)):
+        im.crop((0, top, 756, bottom)).save(HERE / f"public/images/9-paper-{part}.webp", quality=84, method=6)
