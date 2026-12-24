@@ -57,7 +57,11 @@ body.go .married{opacity:1;transition-delay:1.75s}
 @keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--dx),55dvh) rotate(200deg)}100%{transform:translate(0,110dvh) rotate(420deg)}}
 
 /* ---------- intro: doors swing inward + camera flight through the marble passage ---------- */
-#intro{position:fixed;z-index:100;top:0;bottom:0;left:50%;width:var(--w);transform:translateX(-50%);overflow:hidden;cursor:pointer;background:var(--paper)}
+html{-webkit-tap-highlight-color:transparent}
+/* light first load: until the doors open only the gate and the hero exist, so their pictures and the fonts get the whole
+   connection; the rest of the page (and every picture in it) joins once the guest taps (main.js) */
+body:not(.opening) .lace,body:not(.opening) .bgtiles{display:none}
+#intro{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:fixed;z-index:100;top:0;bottom:0;left:50%;width:var(--w);transform:translateX(-50%);overflow:hidden;cursor:pointer;background:var(--paper)}
 #intro:not(.ready) .medal{opacity:0}
 #intro.done{display:none}   /* gone from layout, so the address bar moving never re-lays the 3D gate */
 body.opening #intro{animation:fadeout .12s linear 3.95s forwards;cursor:default;background:none}
