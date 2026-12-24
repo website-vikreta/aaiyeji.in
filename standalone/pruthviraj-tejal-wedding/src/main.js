@@ -48,8 +48,8 @@ function setLang(l) {
     const wed = key === 'shaadi' ? `<i class="halo" aria-hidden="true"></i>` + Array.from({ length: 9 }, (_, j) =>
       `<i class="wp" aria-hidden="true" style="left:${8 + j * 10 + Math.random() * 6}%;--d:${-Math.random() * 7}s;--t:${6 + Math.random() * 3}s;--x:${Math.random() * 40 - 20}px"></i>`).join('') : '';
     return `<article class="ev${i % 2 ? ' flip' : ''}${wed ? ' wed' : ''}">${wed}<div>
-      ${wed ? `<img class="garland" src="${B}img/wed-garland.webp" alt="" onerror="this.style.display='none'">` : ''}
-      <img class="fn" src="${img}" alt="" onerror="this.style.visibility='hidden'">
+      ${wed ? `<img class="garland" src="${B}img/wed-garland.webp" loading="lazy" decoding="async" alt="" onerror="this.style.display='none'">` : ''}
+      <img class="fn" src="${img}" loading="lazy" decoding="async" alt="" onerror="this.style.visibility='hidden'">
       <h3>${name}</h3><div class="orn" aria-hidden="true"></div>
       <p class="ev-date">${date}</p><p class="ev-day">${day}${time ? ' · ' + time : ''}</p>
       ${oneVenue ? '' : `<p class="ev-place"><b>${place}</b><br>${addr}</p>`}
@@ -76,7 +76,8 @@ function syncMusicButton() {
 let started = false;
 function open() {
   if (started) return; started = true;
-  body.classList.add('opening');
+  body.classList.add('opening');           // shows the rest of the page (hidden until now, see style.css)
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over'; paintCover();   // the heart had no size while hidden
   audio.currentTime = 0;
   audio.play().catch((error) => console.error('Unable to start wedding music.', error));
   at(4200, () => body.classList.add('go'));
@@ -223,6 +224,7 @@ const layLace = () => {
   for (const [k, v] of [['--ev', e.top], ['--ee', e.bottom], ['--st', st.top], ['--se', st.bottom]]) lace.style.setProperty(k, v - t + 'px');
 };
 const layTiles = () => {
+  if (!tiles.clientWidth) return;   // hidden until the doors open; the ResizeObserver calls again once shown
   layLace();
   const m = $('#story');
   const sTop = stage.getBoundingClientRect().top + scrollY, r = m.getBoundingClientRect();
