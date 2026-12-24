@@ -6,7 +6,7 @@ import MusicMuteButton from '../components/motion/MusicMuteButton';
 import { disposeWeddingAudio } from '../utils/weddingAudio';
 
 /**
- * Sakshi Jain & Nikhil Jain — Royal Gwalior Wedding Invitation
+ * Sakshi & Nikhil — Royal Gwalior Wedding Invitation
  * - Preserved 4-flap royal maroon envelope with separated upright typography layer
  * - Zero Skip Intro option
  * - Mounts VerticalInvitation cleanly on envelope bridge handoff so every scroll

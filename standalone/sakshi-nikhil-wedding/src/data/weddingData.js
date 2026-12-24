@@ -1,12 +1,12 @@
 export const WEDDING_DATA = {
   bride: {
     firstName: 'Sakshi',
-    fullName: 'Sakshi Jain',
+    fullName: 'Sakshi',
     family: 'Sumat Kumar Jain & Krishna Jain',
   },
   groom: {
     firstName: 'Nikhil',
-    fullName: 'Nikhil Jain',
+    fullName: 'Nikhil',
     family: 'Late Dr. Sunil Kumar Jain & Madhu Jain',
   },
   date: {
@@ -40,19 +40,19 @@ export const WEDDING_DATA = {
     couple: [
       {
         src: '/assets/couple/sakshi-nikhil-couple.webp',
-        alt: 'Sakshi Jain & Nikhil Jain',
+        alt: 'Sakshi & Nikhil',
       },
     ],
     bride: [
       {
         src: '/assets/bride/sakshi-jain-bride.webp',
-        alt: 'Sakshi Jain — The Bride',
+        alt: 'Sakshi — The Bride',
       },
     ],
     groom: [
       {
         src: '/assets/groom/nikhil-jain-groom.webp',
-        alt: 'Nikhil Jain — The Groom',
+        alt: 'Nikhil — The Groom',
       },
     ],
   },

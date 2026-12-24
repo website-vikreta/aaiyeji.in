@@ -11,6 +11,7 @@ export const ROYAL_ASSETS = {
   folkMusicians: `${BASE}assets/royal/folk-musicians.webp`,
   brassDiyaLantern: `${BASE}assets/royal/brass-diya-lantern.webp`,
   royalCourtyard: `${BASE}assets/royal/royal-palace-courtyard.webp`,
+  haldiCelebration: `${BASE}assets/royal/haldi-celebration.webp`,
   gwaliorFortNight: `${BASE}assets/royal/gwalior-fort-night.webp`,
   monogram: `${BASE}assets/royal/sn-royal-monogram.webp`,
   jainSymbol: `${BASE}assets/royal/jain-symbol.webp`,
