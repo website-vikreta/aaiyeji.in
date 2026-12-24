@@ -16,7 +16,7 @@ import WaxSeal from './WaxSeal';
  *    physical ivory card sheet + antique-gold borders. ONLY Layer A rotates -90deg during
  *    the horizontal-to-vertical transformation!
  *  - Layer B (`.env-layer-typography`): Independent upright sibling DOM layer containing
- *    "A Royal Celebration of Love", "Sakshi Jain & Nikhil Jain", and
+ *    "The Jain Family Cordially Invites You to the Wedding Ceremony of", "Sakshi & Nikhil", and
  *    "Gwalior, Madhya Pradesh" (date intentionally concealed until the scratch-to-reveal
  *    plaque in the Hero!). Never inherits rotation (`0deg` at every frame!).
  *  - Layer C (`.env-layer-decor`): Upright ornamental hairline, diamond, and S & N monogram.
@@ -27,9 +27,11 @@ export default function RoyalEnvelope({ onOpened, language = 'hi' }) {
   const isHi = language === 'hi';
   const envCopy = {
     eyebrow: isHi ? 'शाही विवाह निमंत्रण' : 'A Royal Wedding Invitation',
-    bride: isHi ? 'साक्षी जैन' : 'Sakshi Jain',
-    groom: isHi ? 'निखिल जैन' : 'Nikhil Jain',
-    kicker: isHi ? 'प्रेम और विरासत का शाही उत्सव' : 'A Royal Celebration of Love',
+    bride: isHi ? 'साक्षी' : 'Sakshi',
+    groom: isHi ? 'निखिल' : 'Nikhil',
+    kicker: isHi
+      ? 'जैन परिवार का स्नेहिल आमंत्रण'
+      : 'The Jain Family Cordially Invites You to the Wedding Ceremony of',
     place: isHi ? 'ग्वालियर, मध्य प्रदेश' : 'Gwalior, Madhya Pradesh',
     cta: isHi ? 'शाही मोहर पर टैप कर खोलें' : 'Tap the Royal Seal to Open',
   };

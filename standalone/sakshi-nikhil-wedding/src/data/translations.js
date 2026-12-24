@@ -94,7 +94,7 @@ export const TRANSLATIONS = {
     gallery: {
       eyebrow: 'Our Moments',
       heading: 'Portrait Gallery',
-      subtitle: 'Sakshi Jain & Nikhil Jain — a few moments before forever.',
+      subtitle: 'Sakshi & Nikhil — a few moments before forever.',
       tabs: {
         couple: 'The Couple',
         bride: 'The Bride',
@@ -230,7 +230,7 @@ export const TRANSLATIONS = {
     gallery: {
       eyebrow: 'यादगार पल',
       heading: 'चित्र गैलरी',
-      subtitle: 'Sakshi Jain & Nikhil Jain — एक नई शुरुआत से पहले के सुंदर पल।',
+      subtitle: 'Sakshi & Nikhil — एक नई शुरुआत से पहले के सुंदर पल।',
       tabs: {
         couple: 'वर-वधू',
         bride: 'वधू',
