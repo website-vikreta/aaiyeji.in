@@ -16,7 +16,7 @@ FILL = set()
 # cutouts cropped to the art (no green margin left around them)
 TRIM = {'arch-crown', 'arch-pillar', 'blind', 'blind-roll', 'ganesh', 'fn-mehendi', 'fn-haldi', 'fn-shaadi'}
 # the carriage is not left-right symmetric, so the mirrored-patch trick would paint the horse onto the wheel
-NO_MARK = {'carriage', 'doors', 'doors-wide', 'page-bg', 'page-tile', 'jharokha-card', 'gate-outer-wide', 'gate-inner-wide', 'arch-crown', 'arch-pillar', 'arch-base', 'venue-arch'}   # doors: the mark sits on the jamb, which gate-outer covers; the patch would darken the door corner
+NO_MARK = {'carriage', 'doors', 'doors-wide', 'page-bg', 'page-tile', 'jharokha-card', 'gate-outer-wide', 'gate-inner-wide', 'arch-crown', 'arch-pillar', 'arch-base', 'venue-arch', 'thanks-wide'}   # doors: the mark sits on the jamb, which gate-outer covers; the patch would darken the door corner
 
 
 def paper_fill(im, seed):
@@ -87,7 +87,7 @@ def lengthen_blind(im, period=186, extra=600, y0=12, blend=28):
     return out
 
 
-def desparkle(im, cx, cy, r=28, alpha=.28, dx=0):
+def desparkle(im, cx, cy, r=28, alpha=.28, dx=0, edge=12):
     # Gemini's sparkle is a white 4-point star (astroid) laid over the picture at ~28% opacity: undo that blend
     # exactly, pixel = (seen - a*255) / (1 - a), so the carving under it comes back instead of being painted over
     import numpy as np
@@ -95,7 +95,7 @@ def desparkle(im, cx, cy, r=28, alpha=.28, dx=0):
     px = np.asarray(im.crop(box)).astype(float)
     y, x = np.mgrid[box[1]:box[3], box[0]:box[2]]
     d = (np.abs(x - cx) / r) ** (2 / 3) + (np.abs(y - cy) / r) ** (2 / 3)
-    a = alpha * np.clip((1 - d) * 12, 0, 1)[..., None]          # soft 1-2 px edge
+    a = alpha * np.clip((1 - d) * edge, 0, 1)[..., None]          # soft 1-2 px edge
     if dx:      # a nearly solid star hides what is under it: paint in the texture from dx px beside it instead
         src = np.asarray(im.crop((box[0] + dx, box[1], box[2] + dx, box[3]))).astype(float)
         ring = (d > 1.15) & (d < 1.6)
@@ -155,6 +155,8 @@ for p in sorted(SRC.glob('*.png')):
         im = desparkle(im, 1223, 634, 27, .31)
     if n == 'arch-pillar':
         im = desparkle(im, 636, 1223, 27, .31)
+    if n == 'thanks-wide':
+        im = desparkle(im, 1373, 519, 27, .3, edge=6)
     if n in KEY:
         im = key(im)
     if n in ('doors', 'doors-wide'):

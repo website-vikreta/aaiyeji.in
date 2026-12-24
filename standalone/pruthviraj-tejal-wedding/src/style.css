@@ -447,9 +447,9 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
   :lang(hi) .tag{font-size:24px}
   /* photos: a wider landscape frame */
   .gallery{width:640px;aspect-ratio:4/3}
-  /* thank you: the wide garden closes the page edge to edge */
+  /* thank you: the same garden at dusk, lamps lit, closes the page edge to edge */
   .thanks .lead{max-width:620px}
-  .thanks-scene{aspect-ratio:1344/756;background-image:url(/img/garden-wide.webp);-webkit-mask:linear-gradient(transparent 0,#000 28%);mask:linear-gradient(transparent 0,#000 28%)}
+  .thanks-scene{aspect-ratio:1493/640;background-image:url(/img/thanks-wide.webp);-webkit-mask:linear-gradient(transparent 0,#000 28%);mask:linear-gradient(transparent 0,#000 28%)}
   /* music: top right, like the other desktop invites */
   .music{top:24px;right:24px;bottom:auto;width:52px;height:52px}
 }
