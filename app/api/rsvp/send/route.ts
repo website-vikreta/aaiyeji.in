@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { isValidWhatsAppNumber } from "@/lib/validation";
 
 export const runtime = "nodejs";
@@ -13,7 +13,7 @@ const bad = (status: number, error: string) => NextResponse.json({ success: fals
 
 /**
  * POST /api/rsvp/send (JSON): { slug, name, attending: boolean, guests?, phone?, message?, website? }
- * Validates, then forwards to the Apps Script, which appends a row.
+ * Validates, then answers at once, then forwards to the Apps Script (after the response) which appends a row.
  * `website` is a honeypot: bots fill it, people never see it.
  */
 export async function POST(req: Request) {
@@ -53,19 +53,27 @@ export async function POST(req: Request) {
     return bad(503, "RSVP is unavailable right now.");
   }
 
-  try {
-    // text/plain keeps it a simple request; Apps Script answers with a redirect that fetch follows.
-    const res = await fetch(SCRIPT_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ secret: SCRIPT_SECRET, slug, name, phone, attending, guests, message: str("message", 500) }),
-      signal: AbortSignal.timeout(15000),
-    });
-    const out = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
-    if (out?.ok) return NextResponse.json({ success: true });
-    throw new Error(`script said ${res.status} ${out?.error ?? "no json"}`);
-  } catch (err) {
-    console.error("[rsvp] save failed:", err);
-    return bad(502, "Could not save your RSVP. Please try again.");
-  }
+  // Answer the guest now; saving to the sheet happens after the response, so a slow or failing
+  // Google Script never slows down or breaks the invite. Up to 3 tries, then it is only logged.
+  const payload = JSON.stringify({ secret: SCRIPT_SECRET, slug, name, phone, attending, guests, message: str("message", 500) });
+  after(async () => {
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        // text/plain keeps it a simple request; Apps Script answers with a redirect that fetch follows.
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: payload,
+          signal: AbortSignal.timeout(20000),
+        });
+        const out = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+        if (out?.ok) return;
+        throw new Error(`script said ${res.status} ${out?.error ?? "no json"}`);
+      } catch (err) {
+        console.error(`[rsvp] save failed (try ${attempt}/3), slug=${slug}:`, err);
+        if (attempt < 3) await new Promise((r) => setTimeout(r, attempt * 3000));
+      }
+    }
+  });
+  return NextResponse.json({ success: true });
 }
