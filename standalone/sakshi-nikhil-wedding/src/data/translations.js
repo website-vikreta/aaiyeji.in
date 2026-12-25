@@ -30,7 +30,7 @@ export const TRANSLATIONS = {
       heading: 'Our Wedding Date',
       tapHint: 'Tap to Reveal the Date',
       revealedDate: 'Wednesday, 27 January 2027',
-      revealedTime: '4:00 PM · Sanskrit Garden, Gwalior',
+      revealedTime: '4:00 PM · Sanskriti Garden, Gwalior',
       days: 'Days',
       hours: 'Hours',
       mins: 'Mins',
@@ -94,7 +94,7 @@ export const TRANSLATIONS = {
     gallery: {
       eyebrow: 'Our Moments',
       heading: 'Portrait Gallery',
-      subtitle: 'Sakshi Jain & Nikhil Jain — a few moments before forever.',
+      subtitle: 'Sakshi & Nikhil — a few moments before forever.',
       tabs: {
         couple: 'The Couple',
         bride: 'The Bride',
@@ -166,7 +166,7 @@ export const TRANSLATIONS = {
       heading: 'हमारी विवाह तिथि',
       tapHint: 'तिथि देखने के लिए टैप करें',
       revealedDate: 'बुधवार, 27 जनवरी 2027',
-      revealedTime: 'शाम 4:00 बजे · संस्कृत गार्डन, ग्वालियर',
+      revealedTime: 'शाम 4:00 बजे · संस्कृति गार्डन, ग्वालियर',
       days: 'दिन',
       hours: 'घंटे',
       mins: 'मिनट',
@@ -230,7 +230,7 @@ export const TRANSLATIONS = {
     gallery: {
       eyebrow: 'यादगार पल',
       heading: 'चित्र गैलरी',
-      subtitle: 'Sakshi Jain & Nikhil Jain — एक नई शुरुआत से पहले के सुंदर पल।',
+      subtitle: 'Sakshi & Nikhil — एक नई शुरुआत से पहले के सुंदर पल।',
       tabs: {
         couple: 'वर-वधू',
         bride: 'वधू',
