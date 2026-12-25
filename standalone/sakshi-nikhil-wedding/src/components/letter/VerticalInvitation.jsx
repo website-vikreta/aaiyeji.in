@@ -192,7 +192,9 @@ export default function VerticalInvitation({ t, language = 'hi' }) {
       ? 'आपकी उपस्थिति हमारे इस पावन उत्सव को और भी अविस्मरणीय बनाएगी।'
       : 'Your presence will make our celebration even more special.',
     finaleSig: isHi ? 'साक्षी एवं निखिल' : 'Sakshi & Nikhil',
-    invitedBy: isHi ? 'मधु जैन एवं समस्त परिवार जन....' : 'Invited by Madhu Jain & entire family',
+    invitedBy: isHi
+      ? 'सादर आमंत्रण: मधु जैन एवं समस्त परिवार जन'
+      : 'Invited by Madhu Jain & entire family',
     madeWithLove: isHi ? 'Aaiyeji द्वारा स्नेहपूर्वक निर्मित' : 'Made with love by Aaiyeji',
   };
 
