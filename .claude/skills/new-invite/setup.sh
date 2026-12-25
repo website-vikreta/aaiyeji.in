@@ -1,8 +1,8 @@
 #!/bin/sh
-# Usage: scripts/new-invite.sh <slug> <language>   (e.g. rahul-priya mr). Starts an invite from standalone/_template.
+# Run by the new-invite skill: setup.sh <slug> <language>   (e.g. rahul-priya mr). Starts an invite from ./template.
 # language: the couple's language (mr hi gu ta te kn ml bn pa ur), or en for an English-only invite.
 set -e
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../../.."
 slug=${1%-wedding}; lang=$2
 echo "$slug" | grep -qE '^[a-z0-9]+(-[a-z0-9]+)+$' || { echo "Slug must be like rahul-priya: lowercase names joined with hyphens"; exit 1; }
 case $lang in
@@ -15,7 +15,7 @@ if [ -e "$dir" ] || [ -e "public/to-$id" ] || [ -e "public/preview/to-$id" ] || 
   echo "/to-$id/ is already taken. Pick another slug, e.g. $slug-pune"; exit 1
 fi
 
-cp -R standalone/_template "$dir"; rm -rf "$dir/node_modules"
+cp -R .claude/skills/new-invite/template "$dir"; rm -rf "$dir/node_modules"
 [ "$lang" = en ] && { rm -r "$dir/en"; list=singlePageInvites; } || list=twoLanguageInvites
 SLUG=$slug LANG_=$lang NAME=$name LIST=$list node -e '
   const fs = require("fs"), { SLUG, LANG_, NAME, LIST } = process.env, dir = `standalone/${SLUG}-wedding/`;

@@ -5,7 +5,7 @@ description: Checklist every developer and AI agent must pass before raising a P
 
 # Invite standards
 
-Starting a new invite? Use the `new-invite` skill (`.ai/commands/new-invite.md`); this is the check at the end.
+Starting a new invite? Use the `new-invite` skill; this is the check at the end.
 
 Read `.ai/standards/invites.md` and `.ai/standards/designs.md` too. No PR until `scripts/check-invite.sh <slug>` prints `OK`.
 

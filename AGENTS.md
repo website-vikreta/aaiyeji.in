@@ -17,7 +17,7 @@ Read by every AI agent and tool working in this repo (Claude Code, Codex, Cursor
 
 ## New invites
 
-Asked to build or start a wedding invitation? Follow `.ai/commands/new-invite.md` (Claude Code: the `new-invite` skill). The route `/to-<slug>-wedding/` comes first, from `scripts/new-invite.sh`. Every invite has the Aaiyeji favicon and the footer credit "Made with love by Aaiyeji.in".
+Asked to build or start a wedding invitation? Use the `new-invite` skill: Claude loads it on its own, other agents read `.claude/skills/new-invite/SKILL.md` and follow it. The route `/to-<slug>-wedding/` always comes first. Every invite has the Aaiyeji favicon and the footer credit "Made with love by Aaiyeji.in".
 
 ## Real weddings & `/demo`
 
