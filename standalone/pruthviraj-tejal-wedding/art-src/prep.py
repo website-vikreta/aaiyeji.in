@@ -6,17 +6,17 @@
 # Run: python3 art-src/prep.py [name ...]
 import os, sys
 from pathlib import Path
-from PIL import Image, ImageOps, ImageFilter
+from PIL import Image, ImageOps, ImageFilter, ImageChops
 
 SRC = Path(__file__).parent
 OUT = Path(os.environ.get('OUT', SRC.parent / 'public' / 'img'))
-KEY = {'mirror', 'carriage', 'card-frame', 'fn-mehendi', 'fn-haldi', 'fn-shaadi', 'gate-outer', 'inv-frame', 'blind', 'blind-roll', 'ganesh', 'gate-inner', 'card-arch', 'crest-sm', 'gate-outer-wide', 'gate-inner-wide', 'arch-crown', 'arch-pillar', 'arch-base', 'venue-arch', 'arch-crown-wide', 'elephant', 'lotus', 'ledge-tile', 'wed-garland'}
+KEY = {'tutari', 'mirror', 'carriage', 'card-frame', 'fn-mehendi', 'fn-haldi', 'fn-shaadi', 'gate-outer', 'inv-frame', 'blind', 'blind-roll', 'ganesh', 'gate-inner', 'card-arch', 'crest-sm', 'gate-outer-wide', 'gate-inner-wide', 'arch-crown', 'arch-pillar', 'arch-base', 'venue-arch', 'arch-crown-wide', 'elephant', 'lotus', 'ledge-tile', 'wed-garland'}
 # cutouts generated with margin around them: crop to the art and scale it to fill the canvas (cover)
 FILL = set()
 # cutouts cropped to the art (no green margin left around them)
-TRIM = {'arch-crown', 'arch-pillar', 'arch-crown-wide', 'elephant', 'lotus', 'wed-garland', 'blind', 'blind-roll', 'ganesh', 'fn-mehendi', 'fn-haldi', 'fn-shaadi'}
+TRIM = {'tutari', 'monogram', 'inv-lantern', 'inv-pavilion', 'inv-couple', 'arch-crown', 'arch-pillar', 'arch-crown-wide', 'elephant', 'lotus', 'wed-garland', 'blind', 'blind-roll', 'ganesh', 'fn-mehendi', 'fn-haldi', 'fn-shaadi'}
 # the carriage is not left-right symmetric, so the mirrored-patch trick would paint the horse onto the wheel
-NO_MARK = {'carriage', 'doors', 'doors-wide', 'page-bg', 'page-tile', 'jharokha-card', 'gate-outer-wide', 'gate-inner-wide', 'arch-crown', 'arch-pillar', 'arch-base', 'venue-arch', 'thanks-wide', 'arch-crown-wide', 'elephant', 'lotus', 'ledge-tile', 'wed-garland'}   # doors: the mark sits on the jamb, which gate-outer covers; the patch would darken the door corner
+NO_MARK = {'inv-bg', 'inv-lantern', 'inv-pavilion', 'inv-couple', 'tutari', 'thanks', 'monogram', 'garden', 'garden-wide', 'gate-outer', 'carriage', 'doors', 'doors-wide', 'page-bg', 'page-tile', 'jharokha-card', 'gate-outer-wide', 'gate-inner-wide', 'arch-crown', 'arch-pillar', 'arch-base', 'venue-arch', 'thanks-wide', 'arch-crown-wide', 'elephant', 'lotus', 'ledge-tile', 'wed-garland'}   # doors: the mark sits on the jamb, which gate-outer covers; the patch would darken the door corner
 
 
 def paper_fill(im, seed):
@@ -117,8 +117,12 @@ def unmark(im):
 def key(im):
     im = im.convert('RGBA')
     px = im.load()
-    for y in range(im.height):
-        for x in range(im.width):
+    # only around the real screen (pure #00FF00), so green leaves elsewhere (bougainvillea) stay opaque
+    r, g, b, _ = im.split()
+    m = ImageChops.multiply(ImageChops.multiply(g.point(lambda v: 255 * (v > 200)), r.point(lambda v: 255 * (v < 90))), b.point(lambda v: 255 * (v < 90)))
+    x0, y0, x1, y1 = m.getbbox() or (0, 0, im.width, im.height)
+    for y in range(max(0, y0 - 4), min(im.height, y1 + 4)):
+        for x in range(max(0, x0 - 4), min(im.width, x1 + 4)):
             r, g, b, _ = px[x, y]
             k = g - max(r, b)            # how "green screen" this pixel is
             if k > 20:
@@ -131,11 +135,26 @@ def key(im):
 if not sys.argv[1:] or 'arch-marble' in sys.argv[1:]:
     Image.open(SRC / 'jharokha-card.png').convert('RGB').crop((165, 380, 590, 980)).save(OUT / 'arch-marble.webp', quality=86, method=6)
 
+# invitation background: tinted so its paper is the page's --paper (#f8f2e8), then cut into the four corners
+# (flowers top, washes + leaves bottom), each feathered into the plain paper so the section can be any height
+if not sys.argv[1:] or 'inv-bg' in sys.argv[1:]:
+    bg = Image.open(SRC / 'inv-bg.png').convert('RGB')
+    bg = Image.merge('RGB', [c.point(lambda v, k=k: min(255, round(v * k))) for c, k in zip(bg.split(), (248 / 244, 242 / 233, 232 / 210))])
+    for name, box, fade in (('tl', (0, 0, 378, 600), 'b'), ('tr', (378, 0, 756, 600), 'b'), ('bl', (0, 860, 378, 1344), 't'), ('br', (378, 860, 756, 1344), 't')):
+        c = bg.crop(box).convert('RGBA')
+        h = c.height
+        ramp = Image.linear_gradient('L').resize((c.width, h))      # 0 at top .. 255 at bottom
+        f = 100
+        a = ramp.point(lambda v: 255 if v < 255 * (h - f) / h else round(255 * (255 - v) * h / 255 / f)) if fade == 'b' \
+            else ramp.point(lambda v: 255 if v > 255 * f / h else round(255 * v * h / 255 / f))
+        c.putalpha(a)
+        c.save(OUT / f'inv-{name}.webp', quality=80, method=6)
+
 for p in sorted(SRC.glob('*.png')):
     n = p.stem
     if sys.argv[1:] and n not in sys.argv[1:]:
         continue
-    if n in ('jharokha-card', 'inv-card', 'arch-base'):     # sources only, or replaced (arch-base: now ledge-tile + elephant + lotus)
+    if n in ('jharokha-card', 'inv-card', 'arch-base', 'inv-bg'):     # sources only, or replaced (arch-base: now ledge-tile + elephant + lotus)
         continue
     im = Image.open(p).convert('RGB')
     if n == 'blind':
@@ -147,18 +166,28 @@ for p in sorted(SRC.glob('*.png')):
         im.paste(im.crop((606, 1130, 668, 1190)), (606, 1194))
     if n == 'jharokha-card':
         im = desparkle(im, 636, 1222)
-    if n == 'gate-outer-wide':
-        im = desparkle(im, 1223, 636, 29, dx=-80)
     if n == 'gate-inner-wide':
         im = desparkle(im, 1223, 636, 29, dx=-80)
     if n in ('arch-crown', 'arch-base'):
         im = desparkle(im, 1223, 634, 27, .31)
     if n == 'arch-pillar':
         im = desparkle(im, 636, 1223, 27, .31)
+    if n == 'tutari':
+        im.paste((17, 243, 11), (860, 860, 950, 950))     # the sparkle sits on empty green: paint it green
+    if n == 'thanks':
+        im = desparkle(im, 636, 980, 27)
     if n == 'thanks-wide':
         im = desparkle(im, 1373, 519, 27, .3, edge=6)
     if n in KEY:
         im = key(im)
+    if n in ('monogram', 'inv-lantern', 'inv-pavilion', 'inv-couple'):
+        # BLUE screen (green leaves and emerald would be eaten by a green key): hide the sparkle in the empty margin,
+        # then key with blue and green swapped so the same key() works
+        for box in {'monogram': [(850, 850, 960, 960)], 'inv-lantern': [(680, 1095, 745, 1160)],
+                    'inv-couple': [(715, 1015, 780, 1065), (740, 1000, 780, 1015)]}.get(n, []):
+            im.paste((1, 0, 251), box)
+        r, g, b = im.split(); im = key(Image.merge('RGB', (r, b, g)))
+        r, g, b, a = im.split(); im = Image.merge('RGBA', (r, b, g, a))
     if n in ('doors', 'doors-wide'):
         # doors.png is the whole closed gate; keep only the doors, cut by the green opening of gate-outer.png
         # (same photo with the doors erased), grown a few px so no gap shows under the frame's edge
@@ -235,5 +264,7 @@ for p in sorted(SRC.glob('*.png')):
     if n == 'page-tile':
         im = im.resize((720, 720), Image.LANCZOS)     # shown at 360 px (style.css): 2x is plenty
     # 78: no visible difference on a phone, about a third lighter than 88
+    if n == 'monogram':
+        im = im.resize((round(im.width * 400 / im.height), 400), Image.LANCZOS)   # shown at most 130 px tall
     im.save(OUT / f'{n}.webp', quality=int(os.environ.get('Q', 78)), method=6)
     print(n, im.size)
