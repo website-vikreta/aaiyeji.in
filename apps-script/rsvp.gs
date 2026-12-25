@@ -81,8 +81,14 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const sh = sheetFor_(b.slug);
-    const row = track_(b.slug, sh.getParent().getUrl());
-    if (b.action === "sheet") return reply_({ ok: true, url: sh.getParent().getUrl(), registry: registry_().getParent().getUrl() });
+    // the registry is a nice-to-have: if it ever fails, the RSVP is still saved
+    let row = 0;
+    try {
+      row = track_(b.slug, sh.getParent().getUrl());
+    } catch (err) {
+      console.error("registry: " + err);
+    }
+    if (b.action === "sheet") return reply_({ ok: true, url: sh.getParent().getUrl(), registry: row ? registry_().getParent().getUrl() : "" });
 
     // keep the total row last: drop it, add the response, write it again
     const last = sh.getLastRow();
@@ -92,9 +98,15 @@ function doPost(e) {
     sh.appendRow([TOTAL, "", "", "", '=SUMIF(D2:D' + n + ',"yes",E2:E' + n + ')', ""]);
     sh.getRange(n + 1, 1, 1, HEADERS.length).setFontWeight("bold").setBackground("#fff2cc");
 
-    const rows = sh.getRange(2, 4, n - 1, 2).getValues(); // attending, guests
-    const people = rows.reduce((s, r) => s + (r[0] === "yes" ? Number(r[1]) || 0 : 0), 0);
-    registry_().getRange(row, 5, 1, 3).setValues([[n - 1, people, new Date()]]);
+    if (row) {
+      try {
+        const rows = sh.getRange(2, 4, n - 1, 2).getValues(); // attending, guests
+        const people = rows.reduce((s, r) => s + (r[0] === "yes" ? Number(r[1]) || 0 : 0), 0);
+        registry_().getRange(row, 5, 1, 3).setValues([[n - 1, people, new Date()]]);
+      } catch (err) {
+        console.error("registry: " + err);
+      }
+    }
   } finally {
     lock.releaseLock();
   }
