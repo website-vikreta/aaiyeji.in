@@ -5,6 +5,7 @@ import { landingPages } from "@/lib/landing-pages";
 import { clientSites } from "@/lib/client-sites";
 import { demos } from "@/lib/demos";
 import { guides } from "@/lib/guides";
+import { caseStudies } from "@/lib/case-studies";
 
 // Only indexable, canonical URLs belong here:
 // - /demo/{slug} template demos (royal, floral, minimal) are noindex, so they are left out.
@@ -27,6 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/demo"), changeFrequency: "weekly", priority: 0.8 },
     ...demos.map((d) => ({
       url: url(`/demo/${d.slug}`),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    { url: url("/case-studies"), changeFrequency: "monthly", priority: 0.8 },
+    ...caseStudies.map((c) => ({
+      url: url(`/case-studies/${c.slug}`),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),

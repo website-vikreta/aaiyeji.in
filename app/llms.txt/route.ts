@@ -4,6 +4,7 @@ import { faqs } from "@/lib/faqs";
 import { landingPages } from "@/lib/landing-pages";
 import { clientSites } from "@/lib/demo-library";
 import { guides } from "@/lib/guides";
+import { caseStudies } from "@/lib/case-studies";
 import { careers } from "@/lib/careers";
 
 // /llms.txt (llmstxt.org): a plain-text brief for AI assistants. Built from the
@@ -50,6 +51,8 @@ export function GET() {
     `- [Contact](${url("/contact")}): send an enquiry or message Aaiyeji directly on WhatsApp or email.`,
     `- [FAQs](${url("/faq")}): how invitations work, delivery, revisions, languages and RSVP.`,
     `- [Demo library](${url("/demo")}): live sample invitations to open and explore.`,
+    `- [Case studies](${url("/case-studies")}): real couples, the invitation we built for each and how it went.`,
+    ...caseStudies.map((c) => `- [${c.demo.couple}](${url(`/case-studies/${c.slug}`)}): ${c.demo.culture} wedding invite in ${c.demo.lang}. ${c.demo.description}`),
     `- [Wedding invite wording](${url("/wedding-invite-wording")}): copy-paste WhatsApp & card messages, quotes and email samples for friends, boss, parents, Hindi, Marathi and Tamil.`,
     `- [Guides](${url("/guides")}): practical Indian wedding e-invite guides.`,
     ...guides.map((g) => `- [${g.title}](${url(`/guides/${g.slug}`)}): ${g.metaDescription}`),

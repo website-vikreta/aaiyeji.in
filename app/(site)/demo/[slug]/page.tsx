@@ -17,6 +17,7 @@ import { getLandingPageForCulture } from "@/lib/landing-pages";
 import { pageMetadata, graph, webPageNode, serviceNode, breadcrumbNode } from "@/lib/seo";
 import { invitationDemos, getInvitationDemo } from "@/lib/invitation-demos";
 import { InvitationPage } from "@/components/invitation/invitation-page";
+import { getCaseStudy } from "@/lib/case-studies";
 
 const pkgForDemo = (d: (typeof demos)[number]) => packages.find((p) => p.id === demoTier(d)) ?? packages[0];
 
@@ -146,6 +147,14 @@ export default async function DesignPage({ params }: Props) {
                   <Link href="/wedding-invitation-website" className="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-coral">
                     wedding invitation websites
                   </Link>
+                )}
+                {getCaseStudy(d.slug) && (
+                  <>
+                    {" · "}
+                    <Link href={`/case-studies/${d.slug}`} className="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-coral">
+                      Read their story
+                    </Link>
+                  </>
                 )}
                 {" · "}
                 <Link href="/pricing" className="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-coral">
