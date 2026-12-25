@@ -111,7 +111,7 @@ export default function Finale({ onShare, guest }) {
         </nav>
 
         <p className="finale-credit">
-          Made with <span aria-label="love">♥</span> by{' '}
+          Made with love by{' '}
           <a href="https://aaiyeji.in" target="_blank" rel="noreferrer">
             Aaiyeji.in
           </a>
