@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { careers } from "@/lib/careers";
@@ -9,7 +11,11 @@ import { guides } from "@/lib/guides";
 // Only indexable, canonical URLs belong here:
 // - /demo/{slug} template demos (royal, floral, minimal) are noindex, so they are left out.
 // - Real client invitations are noindex (standalone/{slug}), so they are left out.
-// - Demo invitations are listed at their canonical URL (/to-{slug}), not the /en alias.
+// - Demo invitations are listed at their canonical URL (/to-{slug}/, with the slash), not the /en alias.
+// - Any demo invitation whose built page says noindex is left out.
+const isIndexable = (invite: string) =>
+  !/<meta[^>]+robots[^>]+noindex/i.test(fs.readFileSync(path.join(process.cwd(), "public", invite, "index.html"), "utf8"));
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => `${siteConfig.url}${path}`;
   return [
@@ -44,8 +50,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.5,
     })),
-    ...clientSites.map((site) => ({
-      url: url(site.href.replace(/\/en$/, "")),
+    ...clientSites.map((site) => site.href.replace(/\/en$/, "")).filter(isIndexable).map((href) => ({
+      url: url(`${href}/`),
       changeFrequency: "yearly" as const,
       priority: 0.5,
     })),
