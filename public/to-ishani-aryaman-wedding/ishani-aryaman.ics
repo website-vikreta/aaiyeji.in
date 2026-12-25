@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ishani and Aryaman//Royal Shubho Bibaho 2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Ishani & Aryaman · Royal Shubho Bibaho
+X-WR-CALDESC:Wedding celebrations of Ishani SenGupta and Aryaman Thakur, 11-13 February 2027, Cooch Behar Palace, West Bengal.
+BEGIN:VEVENT
+UID:mehendi-ishani-aryaman-2027@royal-bibaho
+DTSTAMP:20261216T000000Z
+DTSTART:20270211T103000Z
+DTEND:20270211T163000Z
+SUMMARY:Mehendi & Sangeet · Ishani & Aryaman
+LOCATION:Rose Garden, Cooch Behar Palace, Cooch Behar, West Bengal 736101
+DESCRIPTION:Henna, dhol beats and a family sangeet in the Rose Garden. Dress code: emerald and antique gold.
+END:VEVENT
+BEGIN:VEVENT
+UID:holud-ishani-aryaman-2027@royal-bibaho
+DTSTAMP:20261216T000000Z
+DTSTART:20270212T033000Z
+DTEND:20270212T073000Z
+SUMMARY:Gaye Holud · Ishani & Aryaman
+LOCATION:Darbar Courtyard, Cooch Behar Palace, Cooch Behar, West Bengal 736101
+DESCRIPTION:Turmeric, conch shells, sandesh and a golden morning. Dress code: marigold yellow and garad.
+END:VEVENT
+BEGIN:VEVENT
+UID:bibaho-ishani-aryaman-2027@royal-bibaho
+DTSTAMP:20261216T000000Z
+DTSTART:20270213T030000Z
+DTEND:20270213T080000Z
+SUMMARY:Shubho Bibaho · Ishani & Aryaman
+LOCATION:Royal Mandap, Cooch Behar Palace, Cooch Behar, West Bengal 736101
+DESCRIPTION:Seven vows, sindoordaan and blessings. Auspicious lagna 9:40 AM IST. Dress code: red-and-white Benarasi and dhoti-panjabi.
+END:VEVENT
+BEGIN:VEVENT
+UID:reception-ishani-aryaman-2027@royal-bibaho
+DTSTAMP:20261216T000000Z
+DTSTART:20270213T133000Z
+DTEND:20270213T173000Z
+SUMMARY:Royal Reception · Ishani & Aryaman
+LOCATION:Darbar Hall, Cooch Behar Palace, Cooch Behar, West Bengal 736101
+DESCRIPTION:A royal feast and celebration beneath the chandeliers. Dress code: royal garad, silk and heirlooms.
+END:VEVENT
+END:VCALENDAR

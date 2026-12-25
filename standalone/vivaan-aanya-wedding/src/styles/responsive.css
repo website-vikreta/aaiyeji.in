@@ -1,0 +1,1151 @@
+/* =========================================================
+   Responsive refinements
+   ========================================================= */
+
+@media (max-width: 1180px) {
+  .primary-nav {
+    gap: 1.1rem;
+  }
+
+  .primary-nav a {
+    font-size: 0.56rem;
+    letter-spacing: 0.14em;
+  }
+
+  .header-date {
+    display: none;
+  }
+
+  .hero-frame {
+    gap: clamp(1.8rem, 4vw, 3.2rem);
+  }
+
+}
+
+/* ---------- Tablet navigation ---------- */
+
+@media (max-width: 1080px) {
+  .primary-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .site-header {
+    padding-block: 0.9rem;
+  }
+
+  .hero-frame {
+    padding-top: clamp(2.2rem, 5vh, 4rem);
+  }
+}
+
+/* ---------- Tablet & small laptops ---------- */
+
+@media (max-width: 920px) {
+  body {
+    font-size: 17px;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-frame {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.2rem;
+    padding: 4rem 0 3.5rem;
+    text-align: center;
+  }
+
+  .hero-copy {
+    max-width: 660px;
+    margin-inline: auto;
+  }
+
+  .hero-overline,
+  .hero-date,
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-guest {
+    margin-top: 0.7rem;
+  }
+
+  .hero-visual {
+    width: min(350px, 78vw);
+    margin-inline: auto;
+  }
+
+  .hero-note {
+    margin-top: 1.5rem;
+    max-width: 290px;
+  }
+
+  .hero-frame-line {
+    right: -14px;
+  }
+
+  .hero-footer {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem 1.3rem;
+    text-align: center;
+  }
+
+  .hero-sprig {
+    height: 48vh;
+    opacity: 0.12;
+  }
+
+  .hero-butterfly {
+    top: 11%;
+    right: 6%;
+    width: 46px;
+  }
+
+  /* Invitation */
+
+  .invitation-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.4rem, 5vw, 3.6rem);
+  }
+
+  .invitation-photo {
+    width: 100%;
+    max-width: 440px;
+    justify-self: center;
+  }
+
+  .invitation-photo::before {
+    inset: 16px -12px -12px 16px;
+  }
+
+  .invitation-panel {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  /* Story */
+
+  .story-timeline {
+    max-width: 640px;
+    padding-left: 30px;
+  }
+
+  .story-line {
+    top: 0;
+    bottom: 0;
+    left: 7px;
+  }
+
+  .story-chapter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.7rem;
+    margin-bottom: clamp(3.4rem, 8vw, 5rem);
+  }
+
+  .story-chapter .story-photo,
+  .story-chapter.reverse .story-photo {
+    order: 0;
+    width: 100%;
+    max-width: 430px;
+    justify-self: start;
+  }
+
+  .story-chapter .story-copy,
+  .story-chapter.reverse .story-copy {
+    order: 1;
+    max-width: 100%;
+    justify-self: start;
+    text-align: left;
+  }
+
+  .story-chapter.reverse .story-photo figcaption,
+  .story-photo figcaption {
+    right: -10px;
+    left: auto;
+  }
+
+  .story-no,
+  .story-chapter.reverse .story-no {
+    top: -46px;
+    right: 0;
+    left: auto;
+    font-size: 5.4rem;
+  }
+
+  .story-note,
+  .story-chapter.reverse .story-note {
+    justify-content: flex-start;
+  }
+
+  .story-sprig {
+    right: -4rem;
+    opacity: 0.12;
+  }
+
+  /* Union */
+
+  .union {
+    height: 235vh;
+  }
+
+  .union-stage {
+    margin-top: 1rem;
+  }
+
+  .union-quote {
+    max-width: 540px;
+  }
+
+  /* Save the date */
+
+  .save-inner {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 2.2rem;
+    text-align: center;
+  }
+
+  .save-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .save-copy .divider {
+    margin: 1.2rem auto;
+  }
+
+  .save-actions {
+    align-items: center;
+    width: 100%;
+  }
+
+  .save-actions .btn {
+    max-width: 340px;
+  }
+
+  .save-all {
+    align-self: center;
+  }
+
+  .save-ring {
+    right: -28%;
+    opacity: 0.08;
+  }
+
+  /* Celebrations */
+
+  .events-list {
+    gap: clamp(3.4rem, 8vw, 5rem);
+  }
+
+  .event-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .event-row.reverse .event-visual {
+    order: 0;
+  }
+
+  .event-row.reverse .event-card {
+    order: 1;
+  }
+
+  .event-visual {
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+  }
+
+  .event-card {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  /* Gallery */
+
+  .gallery-grid {
+    columns: 2;
+    column-gap: 12px;
+  }
+
+  .gallery-item {
+    margin-bottom: 12px;
+  }
+
+  .gallery-strip img {
+    width: 136px;
+    height: 96px;
+  }
+
+  /* Venue */
+
+  .venue-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.6rem, 6vw, 4rem);
+  }
+
+  .venue-copy {
+    max-width: 660px;
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  .venue-visual {
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+  }
+
+  .venue-map-card {
+    right: 0.6rem;
+    bottom: 3.8rem;
+    width: min(240px, 66%);
+  }
+
+  /* RSVP */
+
+  .rsvp-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.4rem, 6vw, 3.5rem);
+  }
+
+  .rsvp-copy {
+    max-width: 580px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .rsvp-copy > p {
+    margin-inline: auto;
+  }
+
+  .rsvp-deadline {
+    margin-inline: auto;
+  }
+
+  .rsvp-seal {
+    margin-inline: auto;
+  }
+
+  .rsvp-form-wrap {
+    width: 100%;
+    max-width: 620px;
+    margin-inline: auto;
+  }
+}
+
+/* ---------- Large phones ---------- */
+
+@media (max-width: 680px) {
+  :root {
+    --gutter: clamp(1.15rem, 5vw, 1.6rem);
+    --section-y: clamp(4rem, 12vw, 6rem);
+  }
+
+  body {
+    font-size: 16.5px;
+    line-height: 1.65;
+  }
+
+  .site-header {
+    padding-block: 0.75rem;
+  }
+
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+    font-size: 0.66rem;
+  }
+
+  .brand-names {
+    font-size: 1.4rem;
+  }
+
+  .header-side {
+    gap: 0.65rem;
+  }
+
+  .header-share {
+    width: 32px;
+    height: 32px;
+  }
+
+  .menu-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .mobile-menu {
+    padding-top: 1.1rem;
+  }
+
+  .mobile-nav a {
+    padding: 0.95rem 0;
+  }
+
+  .hero {
+    padding-top: 4.6rem;
+  }
+
+  .hero-frame {
+    gap: 2.6rem;
+    padding: 3rem 0 2.8rem;
+  }
+
+  .hero-overline {
+    font-size: 0.54rem;
+    letter-spacing: 0.24em;
+  }
+
+  .hero-names {
+    justify-content: center;
+    font-size: clamp(3.6rem, 12.5vw, 5.1rem);
+  }
+
+  .hero-date {
+    gap: 0.4rem 0.6rem;
+    margin-top: 1.3rem;
+    font-size: 0.55rem;
+    letter-spacing: 0.13em;
+  }
+
+  .hero-date i {
+    width: 4px;
+    height: 4px;
+  }
+
+  .hero-guest {
+    font-size: 1rem;
+  }
+
+  .hero-actions {
+    gap: 1.1rem 1.4rem;
+    margin-top: 1.8rem;
+  }
+
+  .hero-actions .btn {
+    min-width: 240px;
+  }
+
+  .hero-visual {
+    width: min(320px, 76vw);
+  }
+
+  .hero-arch-caption {
+    right: 1.6rem;
+    bottom: 1.5rem;
+    left: 1.6rem;
+    font-size: 0.5rem;
+  }
+
+  .hero-plaque {
+    display: none;
+  }
+
+  .hero-footer {
+    padding-bottom: 1.3rem;
+    font-size: 0.5rem;
+  }
+
+  .hero-hashtag {
+    display: none;
+  }
+
+  .hero-sprig {
+    height: 36vh;
+    opacity: 0.09;
+  }
+
+  .hero-butterfly {
+    display: none;
+  }
+
+  .marquee {
+    padding: 0.8rem 0;
+  }
+
+  .marquee-row,
+  .marquee-item {
+    gap: 1.8rem;
+  }
+
+  .marquee-row {
+    padding-right: 1.8rem;
+  }
+
+  .display {
+    font-size: clamp(2.35rem, 10.5vw, 3.4rem);
+  }
+
+  .section-lede {
+    font-size: 1rem;
+  }
+
+  /* Invitation */
+
+  .invitation-panel {
+    padding: 2.2rem 1.35rem;
+  }
+
+  .invite-names {
+    font-size: clamp(2.7rem, 13vw, 3.6rem);
+  }
+
+  .invite-parents {
+    gap: 0.65rem;
+  }
+
+  .invite-parents p {
+    font-size: 0.92rem;
+  }
+
+  .panel-sprig {
+    width: 54px;
+    height: 150px;
+    opacity: 0.18;
+  }
+
+  .panel-sprig.tl {
+    top: 8px;
+    left: 6px;
+  }
+
+  .panel-sprig.br {
+    right: 6px;
+    bottom: 8px;
+  }
+
+  /* Blessing */
+
+  .blessing blockquote {
+    font-size: clamp(1.32rem, 6vw, 1.75rem);
+    line-height: 1.6;
+  }
+
+  .quote-mark {
+    font-size: 3rem;
+  }
+
+  .blessing-note {
+    font-size: 0.98rem;
+  }
+
+  .blessing-ring {
+    opacity: 0.14;
+  }
+
+  /* Story */
+
+  .story-sprig {
+    display: none;
+  }
+
+  .story-timeline {
+    padding-left: 24px;
+  }
+
+  .story-line {
+    left: 5px;
+  }
+
+  .story-chapter {
+    gap: 1.4rem;
+  }
+
+  .story-copy h3 {
+    font-size: clamp(1.8rem, 8vw, 2.3rem);
+  }
+
+  .story-copy > p {
+    font-size: 0.97rem;
+  }
+
+  .story-photo-frame {
+    padding: 8px;
+    border-radius: 180px 180px 4px 4px;
+  }
+
+  .story-photo-frame img {
+    border-radius: 172px 172px 2px 2px;
+  }
+
+  .story-no,
+  .story-chapter.reverse .story-no {
+    top: -34px;
+    font-size: 4.2rem;
+  }
+
+  .story-photo figcaption {
+    right: -6px;
+    bottom: -12px;
+    font-size: 0.44rem;
+  }
+
+  /* Union */
+
+  .union {
+    height: 225vh;
+  }
+
+  .union-content {
+    padding-top: 1.5rem;
+  }
+
+  .union-title {
+    font-size: clamp(2.5rem, 11vw, 3.4rem);
+  }
+
+  .union-stage {
+    width: min(360px, 92vw);
+    height: 190px;
+    margin-top: 0.8rem;
+  }
+
+  .union-orbit {
+    width: 94px;
+    height: 94px;
+  }
+
+  .union-ring {
+    font-size: 2.1rem;
+  }
+
+  .union-dashes {
+    width: 250px;
+  }
+
+  .union-merge {
+    width: 138px;
+    height: 138px;
+  }
+
+  .union-mono {
+    font-size: 2.4rem;
+  }
+
+  .union-quote {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .union-quote span {
+    font-size: 0.44rem;
+  }
+
+  .union-meter {
+    margin-top: 1.1rem;
+  }
+
+  /* Save the date */
+
+  .save-date {
+    padding: 3.6rem 0;
+  }
+
+  .save-date-text {
+    font-size: clamp(1.75rem, 8vw, 2.4rem);
+  }
+
+  .save-medallion {
+    width: 156px;
+    height: 156px;
+  }
+
+  .medallion-day {
+    font-size: 4rem;
+  }
+
+  .save-actions {
+    gap: 0.8rem;
+  }
+
+  .save-actions .btn {
+    max-width: 320px;
+  }
+
+  /* Celebrations */
+
+  .event-card {
+    padding: 1.8rem 1.3rem;
+  }
+
+  .event-details div {
+    grid-template-columns: 54px 1fr;
+    gap: 0.7rem;
+  }
+
+  .event-card h3 {
+    font-size: clamp(2rem, 9vw, 2.6rem);
+  }
+
+  .event-actions {
+    gap: 0.9rem 1.2rem;
+  }
+
+  /* Gallery */
+
+  .gallery-grid {
+    columns: 2;
+    column-gap: 9px;
+  }
+
+  .gallery-item {
+    margin-bottom: 9px;
+  }
+
+  .gallery-strip {
+    margin-top: 2.6rem;
+  }
+
+  .gallery-strip img {
+    width: 118px;
+    height: 84px;
+  }
+
+  .lightbox {
+    padding: 4.3rem 0.75rem 6rem;
+  }
+
+  .lightbox-figure img {
+    max-height: 66vh;
+  }
+
+  .lightbox-figure figcaption {
+    font-size: 1.05rem;
+  }
+
+  .lightbox-close {
+    top: 0.8rem;
+    right: 0.8rem;
+    width: 42px;
+    height: 42px;
+    font-size: 1.7rem;
+  }
+
+  .lightbox-nav {
+    top: auto;
+    bottom: 1.4rem;
+    width: 46px;
+    height: 46px;
+    font-size: 1.7rem;
+    transform: none;
+  }
+
+  .lightbox-nav.prev {
+    left: calc(50% - 58px);
+  }
+
+  .lightbox-nav.next {
+    right: calc(50% - 58px);
+  }
+
+  /* Venue */
+
+  .venue-sprig {
+    height: 260px;
+    opacity: 0.1;
+  }
+
+  .venue-photo img {
+    aspect-ratio: 4 / 4.7;
+  }
+
+  .venue-map-card {
+    position: static;
+    width: 100%;
+    margin-top: 0.9rem;
+    padding: 8px 10px 10px;
+  }
+
+  .venue-map-card p {
+    font-size: 0.78rem;
+  }
+
+  .venue-actions {
+    gap: 1rem;
+  }
+
+  /* RSVP */
+
+  .rsvp-form,
+  .rsvp-success {
+    padding: 1.6rem 1.25rem;
+  }
+
+  .rsvp-copy .display {
+    margin-bottom: 0.9rem;
+  }
+
+  .rsvp-deadline {
+    max-width: 300px;
+  }
+
+  .rsvp-seal {
+    width: 84px;
+    height: 84px;
+  }
+
+  .choice-grid {
+    gap: 0.6rem;
+  }
+
+  .choice {
+    padding: 0.8rem 0.7rem;
+  }
+
+  .choice strong {
+    font-size: 0.94rem;
+  }
+
+  .choice small {
+    font-size: 0.74rem;
+  }
+
+  /* Finale */
+
+  .finale {
+    min-height: auto;
+    padding: 4.5rem 0 1.8rem;
+  }
+
+  .finale-names {
+    white-space: nowrap;
+    font-size: clamp(3rem, 14vw, 5rem);
+  }
+
+  .finale-script {
+    font-size: 1.5rem;
+  }
+
+  .finale-actions {
+    width: 100%;
+    gap: 0.8rem;
+  }
+
+  .finale-actions .btn {
+    width: 100%;
+    max-width: 310px;
+  }
+
+  .finale-nav {
+    gap: 0.7rem 1.4rem;
+    margin-top: 2rem;
+  }
+
+  .finale-credit {
+    font-size: 0.42rem;
+    line-height: 1.9;
+  }
+
+  .toast {
+    bottom: 1rem;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    padding: 0.8rem 1rem;
+    font-size: 0.56rem;
+  }
+
+  /* Envelope */
+
+  .envelope-scene {
+    align-items: flex-start;
+    padding: 4.4rem var(--gutter) 2rem;
+    overflow-y: auto;
+  }
+
+  .env-content {
+    margin-block: auto;
+    padding-block: 0.5rem;
+  }
+
+  .env-overline {
+    font-size: 0.5rem;
+    letter-spacing: 0.24em;
+  }
+
+  .env-names {
+    font-size: clamp(2.9rem, 13vw, 4rem);
+  }
+
+  .env-date {
+    margin-top: 0.55rem;
+    font-size: 0.52rem;
+    letter-spacing: 0.14em;
+  }
+
+  .guest-pill {
+    margin-top: 0.85rem;
+    padding: 0.4rem 1rem;
+    font-size: 0.95rem;
+  }
+
+  .envelope-wrap {
+    width: min(340px, 84vw);
+    margin-top: 1.35rem;
+  }
+
+  .wax-seal {
+    width: 76px;
+    height: 76px;
+  }
+
+  .seal-mono {
+    font-size: 0.82rem;
+  }
+
+  .seal-word {
+    font-size: 0.34rem;
+  }
+
+  .env-hint {
+    margin-top: 1.25rem;
+    font-size: 0.52rem;
+    letter-spacing: 0.14em;
+  }
+
+  .env-tap {
+    margin-top: 0.4rem;
+    font-size: 0.46rem;
+  }
+
+  .env-sprig {
+    height: 42vh;
+    opacity: 0.11;
+  }
+
+  .env-butterfly {
+    display: none;
+  }
+
+  .env-footer {
+    display: none;
+  }
+
+  .env-skip {
+    top: 1.15rem;
+    right: var(--gutter);
+    font-size: 0.5rem;
+  }
+}
+
+/* ---------- Small phones ---------- */
+
+@media (max-width: 440px) {
+  .brand-names {
+    display: none;
+  }
+
+  .header-side {
+    margin-left: auto;
+  }
+
+  .hero-names {
+    flex-direction: column;
+    gap: 0;
+    font-size: clamp(3.9rem, 18vw, 4.8rem);
+    line-height: 0.78;
+  }
+
+  .hero-and {
+    align-self: center;
+    margin: 0.04em 0;
+    font-size: 0.19em;
+  }
+
+  .hero-date {
+    max-width: 290px;
+    margin-inline: auto;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .hero-plaque {
+    display: none;
+  }
+
+  .hero-frame-line {
+    right: -8px;
+  }
+
+  .save-medallion {
+    width: 140px;
+    height: 140px;
+  }
+
+  .medallion-day {
+    font-size: 3.6rem;
+  }
+
+  .save-ring {
+    right: -42%;
+  }
+
+  .rsvp-form,
+  .rsvp-success {
+    padding: 1.45rem 1.05rem;
+  }
+
+  .rsvp-summary {
+    gap: 0.35rem 0.8rem;
+    padding-inline: 0.5rem;
+    font-size: 0.42rem;
+  }
+
+  .choice strong {
+    font-size: 0.88rem;
+  }
+
+  .envelope-wrap {
+    width: min(300px, 85vw);
+  }
+
+  .wax-seal {
+    width: 70px;
+    height: 70px;
+  }
+
+  .guest-pill {
+    max-width: 88vw;
+  }
+
+  .env-names {
+    font-size: clamp(2.5rem, 13vw, 3.4rem);
+  }
+
+  .mobile-nav a {
+    font-size: clamp(1.55rem, 8vw, 2rem);
+  }
+}
+
+/* ---------- Landscape phones & short screens ---------- */
+
+@media (max-height: 740px) and (min-width: 681px) {
+  .envelope-scene {
+    align-items: flex-start;
+    padding-block: 1.4rem;
+    overflow-y: auto;
+  }
+
+  .env-content {
+    margin-block: auto;
+  }
+
+  .env-names {
+    font-size: clamp(2.6rem, 7vw, 3.6rem);
+  }
+
+  .env-overline {
+    margin-bottom: 0.4rem;
+  }
+
+  .env-date {
+    margin-top: 0.4rem;
+  }
+
+  .guest-pill {
+    margin-top: 0.55rem;
+    padding-block: 0.3rem;
+  }
+
+  .envelope-wrap {
+    width: min(300px, 52vw);
+    margin-top: 0.9rem;
+  }
+
+  .env-hint {
+    margin-top: 0.9rem;
+  }
+
+  .env-sprig {
+    height: 80vh;
+    opacity: 0.1;
+  }
+
+  .env-footer {
+    display: none;
+  }
+}
+
+@media (max-height: 560px) {
+  .envelope-scene {
+    align-items: flex-start;
+    padding-block: 3.4rem 1rem;
+    overflow-y: auto;
+  }
+
+  .env-footer {
+    display: none;
+  }
+}
+
+/* ---------- Touch devices ---------- */
+
+@media (hover: none) {
+  .gallery-overlay {
+    padding: 2rem 0.8rem 0.8rem;
+    opacity: 1;
+    transform: none;
+  }
+
+  .gallery-caption {
+    font-size: 1rem;
+  }
+
+  .gallery-zoom {
+    display: none;
+  }
+
+  .gallery-item:hover img {
+    transform: none;
+  }
+
+  .event-visual:hover .event-photo img,
+  .story-photo:hover .story-photo-frame img {
+    transform: none;
+  }
+}
+
+/* ---------- Reduced motion: unstick the union ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .union {
+    height: auto;
+  }
+
+  .union-sticky {
+    position: relative;
+    height: auto;
+    min-height: 82svh;
+    padding: var(--section-y) 0;
+  }
+
+  .union-ring-bg {
+    transform: translate(-50%, -50%);
+  }
+
+  .hero-arch {
+    transform: none;
+  }
+
+  .lantern {
+    display: none;
+  }
+}
