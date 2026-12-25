@@ -49,7 +49,7 @@ Try the Royal personalisation: `/demo/royal?to=Sharma%20Family`.
 
 Every client invitation is its own standalone app in `standalone/{slug}/`,
 independent of this Next app. Its build output is committed in `public/to-{slug}/` and served
-by the rewrites in `next.config.ts`. The `/demo` library shows forty-three
+by the rewrites in `next.config.ts`. The `/demo` library shows forty-nine
 invitation designs: the original Rutika & Abhishek client build plus forty-two
 demo designs, each with a phone and desktop WebP card. Thirty of those demo
 cards were added in the demo-library expansion, each with its own
@@ -110,6 +110,12 @@ serve the same page at both `/to-{slug}` and `/to-{slug}/en`.
 | `/to-kabir-ananya-delhi-wedding` | The Ashok Celebration — Kabir & Ananya |
 | `/to-arjun-nila-wedding` | Thanjavur Temple Wedding — Arjun & Nila |
 | `/to-aarav-meera-wedding` | Doli & Palace — Aarav & Meera |
+| `/to-elena-julian-wedding` | Lake Como Velvet: Elena & Julian |
+| `/to-ranveer-meher-wedding` | Patiala Palace: Ranveer & Meher |
+| `/to-vivaan-aanya-wedding` | English Garden: Vivaan & Aanya |
+| `/to-kian-zara-wedding` | Amalfi Weekend: Kian & Zara |
+| `/to-rukmini-aritra-wedding` | Terracotta Rajbari: Rukmini & Aritra (English + Bengali at `/bn`) |
+| `/to-ishani-aryaman-wedding` | Royal Cooch Behar: Ishani & Aryaman (Bengali + English at `/en`) |
 | `/preview/to-ragi-saurabh-wedding` | Bollywood Premiere — Ragi & Saurabh |
 | `/preview/to-chandni-mitesh-wedding` | Private paywall preview, not on `/demo`: Chandni & Mitesh (Hindi + English at `/en`) |
 | `/to-khushbu-jitesh-wedding` | Royal Curtain — Jitesh & Khushbu |
@@ -117,10 +123,10 @@ serve the same page at both `/to-{slug}` and `/to-{slug}/en`.
 
 | App type | Invites | Edit | Build |
 | -------- | ------- | ---- | ----- |
-| Vite (React or plain JS) | 27 | `index.html`/`src/` and `public/` (vishal-bhakti and ajinkya-sakshi also have `en/index.html`) | `npm install && npm run build` (writes `public/to-{slug}`) |
-| Next static export | 22 | `src/` or `app/` | `npm install && npm run build`, then copy `out/` to `public/to-{slug}/` (ragi-saurabh copies itself to `public/preview/`) |
-| Plain static | 1 | `index.html`, `script.js`, `style.css` | copy into `public/to-aarya-siddharth-wedding/` |
-| **Total** | **50** | | |
+| Vite (React or plain JS) | 30 | `index.html`/`src/` and `public/` (vishal-bhakti and ajinkya-sakshi also have `en/index.html`) | `npm install && npm run build` (writes `public/to-{slug}`) |
+| Next static export | 24 | `src/` or `app/` | `npm install && npm run build`, then copy `out/` to `public/to-{slug}/` (ragi-saurabh copies itself to `public/preview/`) |
+| Plain static | 2 | `index.html`, scripts and styles | copy into `public/to-{slug}/` (aarya-siddharth, elena-julian) |
+| **Total** | **56** | | |
 
 All committed photographic and decorative raster artwork is WebP (with AVIF
 responsive variants where an invitation emits them). Source images live beside

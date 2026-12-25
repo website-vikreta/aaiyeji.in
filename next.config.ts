@@ -14,6 +14,7 @@ const twoLanguageInvites = [
   "vishal-bhakti-wedding",
   "ajinkya-sakshi-wedding",
   "rutika-devang-wedding",
+  "ishani-aryaman-wedding",
 ];
 
 // Invites with their own generated language pages (index.html, mr/index.html, en/index.html)
@@ -67,6 +68,11 @@ const singlePageInvites = [
   "dhurya-jawal",
   "raghav-dhani-wedding",
   "sakshi-nikhil-wedding",
+  "elena-julian-wedding",
+  "ranveer-meher-wedding",
+  "vivaan-aanya-wedding",
+  "kian-zara-wedding",
+  "rukmini-aritra-wedding",
 ];
 
 // Netlify serves /public straight from its CDN and can skip Next rewrites that
@@ -136,6 +142,7 @@ const nextConfig: NextConfig = {
         ...page(`/to-${slug}/en`, `/to-${slug}/index.html`),
       ]),
       ...page("/to-sakshi-nikhil-wedding/hi", "/to-sakshi-nikhil-wedding/index.html"),
+      ...page("/to-rukmini-aritra-wedding/bn", "/to-rukmini-aritra-wedding/bn/index.html"),
       // Private preview (Next static export with basePath /preview/to-ragi-saurabh-wedding)
       ...page("/preview/to-ragi-saurabh-wedding", "/preview/to-ragi-saurabh-wedding/index.html"),
       ...page("/preview/to-ragi-saurabh-wedding/en", "/preview/to-ragi-saurabh-wedding/index.html"),
