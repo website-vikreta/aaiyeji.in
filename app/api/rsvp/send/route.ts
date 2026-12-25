@@ -68,6 +68,10 @@ export async function POST(req: Request) {
         });
         const out = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
         if (out?.ok) return;
+        if (out?.error === "unknown invitation") {
+          console.error(`[rsvp] no sheet for slug=${slug}: run scripts/rsvp-sheet.sh ${slug}. RSVP not saved.`);
+          return; // retrying cannot help
+        }
         throw new Error(`script said ${res.status} ${out?.error ?? "no json"}`);
       } catch (err) {
         console.error(`[rsvp] save failed (try ${attempt}/3), slug=${slug}:`, err);
