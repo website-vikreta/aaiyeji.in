@@ -1,0 +1,1398 @@
+/* ============================================================================
+   Kokan Wedding Invitation — Full Painted Edition (Zero Decorative SVGs)
+   Every surface, arch, botanical cutout, landscape, and door uses the
+   bespoke Konkan fine-art gouache artworks in img/web/.
+   Palette: Terracotta red · Lush emerald · Deep Arabian Sea blue ·
+            Warm teakwood & antique brass · Monsoon mist & handmade parchment.
+   ============================================================================ */
+
+:root {
+  --col: min(100vw, 440px);
+
+  --terracotta: #A8442C;
+  --terracotta-d: #7D2F1E;
+  --terracotta-l: #C96846;
+  --emerald: #1F5B42;
+  --emerald-d: #143D29;
+  --sea: #144459;
+  --sea-d: #0D2D3D;
+  --sea-l: #2B7A94;
+  --wood: #3B2418;
+  --wood-m: #633D26;
+  --brass: #C59B4E;
+  --brass-l: #E7C983;
+  --mist: #E7E2D9;
+  --mist-grey: #5F6A6D;
+  --cream: #F4EFE3;
+  --paper: #FBF8F2;
+  --ink: #34251C;
+  --dim: #665548;
+
+  --deva: "Tiro Devanagari Marathi", "Cormorant Garamond", Georgia, serif;
+  --title: "Rozha One", "Tiro Devanagari Marathi", Georgia, serif;
+  --serif: "Cormorant Garamond", "Tiro Devanagari Marathi", Georgia, serif;
+  --script: "Great Vibes", cursive;
+  --sans: "Montserrat", var(--deva), system-ui, sans-serif;
+  --night: 0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(180deg, #C7D4D8 0%, #EFE8DC 55%, #163E52 100%);
+  background-attachment: fixed;
+}
+body {
+  font: 19px/1.7 var(--serif);
+  color: var(--ink);
+  text-align: center;
+  background: none;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+body.opened { overflow: auto; }
+html:lang(mr) body { font-family: var(--deva); font-size: 18px; line-height: 1.85; }
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--night, 0);
+  background: radial-gradient(ellipse at 50% 100%, #16445A, #091D2A 78%);
+}
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+button { font: inherit; }
+
+#app {
+  position: relative;
+  max-width: var(--col);
+  margin-inline: auto;
+  background: var(--cream) url("../img/web/chira-tile.webp") repeat center top / 420px auto;
+  overflow-x: clip;
+  box-shadow: 0 0 80px rgba(17, 57, 79, .28);
+}
+.wrap { width: min(100%, 560px); margin: 0 auto; position: relative; }
+.sec { position: relative; padding: 72px 22px; }
+
+.eyebrow {
+  font: 600 11px/1.6 var(--sans);
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+html:lang(mr) .eyebrow {
+  font: 500 16px/1.6 var(--deva);
+  letter-spacing: .06em;
+  text-transform: none;
+}
+h2 {
+  font: clamp(32px, calc(var(--col) * .082), 46px)/1.16 var(--title);
+  color: var(--wood);
+  margin: 6px 0 10px;
+}
+html:lang(en) h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(34px, calc(var(--col) * .086), 50px);
+}
+
+.lotus-sep {
+  display: block;
+  width: min(210px, 68%);
+  height: auto;
+  margin: 14px auto;
+  filter: drop-shadow(0 2px 4px rgba(80, 42, 16, .16));
+}
+.lotus-sep.wide { width: min(270px, 78%); margin: 10px auto 0; }
+
+/* ============================================================================
+   1. OPENING GATE — Painted 3D Swinging Teakwood Wada Doors
+   ============================================================================ */
+.gate {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - var(--col) / 2);
+  width: var(--col);
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  perspective: 1300px;
+  overflow: hidden;
+}
+.gate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #23130B;
+  transition: opacity 1s .3s;
+}
+.gate.opening::before { opacity: 0; }
+.gate > .door, .gate > .seal { opacity: 0; }
+.gate > .seal { transition: opacity .7s ease; }
+.gate.shown > .door, .gate.shown > .seal { opacity: 1; }
+
+.door {
+  --T: clamp(18px, calc(var(--col) * .046), 30px);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 1;
+  transform-style: preserve-3d;
+  rotate: y 0deg;
+  will-change: transform, rotate;
+  backface-visibility: hidden;
+  transition: rotate 2.15s cubic-bezier(.55, .02, .2, 1), opacity .7s ease;
+  background-color: #361E11;
+  background-size: cover;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 44px rgba(0, 0, 0, .35);
+}
+.door::before, .door::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--T);
+  background: linear-gradient(90deg, #24120A, #5B3620 40%, #73462A 65%, #2D170C);
+}
+.door.dl {
+  left: 0;
+  transform-origin: left center;
+  background-image: url("../img/web/door-l.webp");
+  background-position: right center;
+}
+.door.dl::before { right: 0; transform-origin: right center; transform: rotateY(90deg); }
+.door.dl::after { left: 0; transform-origin: left center; transform: rotateY(-90deg); }
+.door.dr {
+  right: 0;
+  transform-origin: right center;
+  background-image: url("../img/web/door-r.webp");
+  background-position: left center;
+}
+.door.dr::before { left: 0; transform-origin: left center; transform: rotateY(-90deg); }
+.door.dr::after { right: 0; transform-origin: right center; transform: rotateY(90deg); }
+
+.gate.opening .door.dl { rotate: y -102deg; }
+.gate.opening .door.dr { rotate: y 102deg; }
+.gate.gone { opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
+
+/* Engraved brass tap button positioned cleanly on the painted medallion */
+.gate .seal {
+  position: absolute;
+  left: 50%;
+  top: 50.86%;
+  translate: -50% -50%;
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  gap: 0;
+}
+.gate.shown.opening > .seal { opacity: 0; transition-duration: .35s; }
+.open {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(72px, calc(var(--col) * .18), 96px);
+  height: clamp(72px, calc(var(--col) * .18), 96px);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #541D12;
+  cursor: pointer;
+  opacity: .55;
+  transition: opacity .4s, scale .25s ease;
+}
+.open .seal-art {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(34, 14, 4, .58));
+}
+.open .seal-art[hidden], .open .seal-fallback[hidden] { display: none; }
+.open .seal-fallback {
+  width: 72%;
+  height: 72%;
+  fill: currentColor;
+  filter: drop-shadow(0 -1px 0 rgba(52, 18, 6, .52)) drop-shadow(0 1px 0 rgba(255, 244, 210, .85));
+}
+.open .seal-fallback circle, .open .seal-fallback text { fill: currentColor; }
+/* Generous circular hit target matching the whole brass medallion */
+.open::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  width: clamp(130px, calc(var(--col) * .36), 210px);
+  height: clamp(130px, calc(var(--col) * .36), 210px);
+}
+.gate.ready .open { opacity: 1; animation: seal-pulse 2.8s ease-in-out infinite; }
+.open:active { scale: .94; }
+.open:focus-visible { outline: 2px solid var(--brass-l); outline-offset: 8px; }
+@keyframes seal-pulse { 50% { scale: 1.045; } }
+
+.bar {
+  position: absolute;
+  top: calc(100% + 26px);
+  left: 50%;
+  translate: -50% 0;
+  width: 108px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: rgba(231, 201, 131, .26);
+  overflow: hidden;
+}
+.bar i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--brass-l); transition: width .3s; }
+.gate.ready .bar { opacity: 0; }
+
+/* Editorial luxury invitation prompt — no chunky pill box */
+.hint {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 52px);
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  color: #F7E8C6;
+  text-shadow: 0 2px 10px rgba(20, 8, 4, .95), 0 0 22px rgba(20, 8, 4, .75);
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+.hint-txt {
+  font: italic 500 18px/1.2 var(--serif);
+  letter-spacing: .06em;
+}
+html:lang(mr) .hint-txt {
+  font: 500 16.5px/1.2 var(--deva);
+  letter-spacing: .05em;
+}
+.hint-line {
+  width: 30px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #E7C983);
+}
+.hint-line:last-child {
+  background: linear-gradient(90deg, #E7C983, transparent);
+}
+.gate.ready .hint { opacity: 1; animation: hint-breathe 2.6s ease-in-out infinite; }
+@keyframes hint-breathe { 0%, 100% { opacity: .72; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }
+
+/* ============================================================================
+   2. MUSIC BUTTON & AMBIENT KONKANI PETALS / FIREFLIES
+   ============================================================================ */
+.mute {
+  position: fixed;
+  z-index: 30;
+  right: calc(50% - var(--col) / 2 + 16px);
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: #FBF4E4;
+  background: radial-gradient(circle at 34% 28%, var(--terracotta-l), var(--terracotta-d) 76%);
+  border: 1.8px solid var(--brass-l);
+  box-shadow: 0 8px 20px rgba(32, 16, 10, .45);
+}
+.mute[hidden], body:not(.opened) .mute { display: none; }
+.mute svg { width: 22px; height: 22px; }
+.mute::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(231, 201, 131, .7);
+  opacity: 0;
+}
+.mute.on::before { animation: ring 2.2s ease-out infinite; }
+.mute:not(.on)::after {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 2px;
+  background: #FBF4E4;
+  rotate: -42deg;
+  box-shadow: 0 0 0 1.5px var(--terracotta-d);
+}
+@keyframes ring { from { scale: 1; opacity: .75; } to { scale: 1.75; opacity: 0; } }
+
+.petals {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - var(--col) / 2);
+  width: var(--col);
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+}
+body:not(.opened) .petals { display: none; }
+.petals i {
+  position: absolute;
+  top: -24px;
+  left: var(--x);
+  width: 9px;
+  height: 14px;
+  border-radius: 75% 0 75% 0;
+  background: linear-gradient(135deg, #6EA875, #256444);
+  opacity: 0;
+  animation: konkan-fall var(--d) linear var(--w) infinite;
+}
+.petals i:nth-child(3n) {
+  width: 10px;
+  height: 11px;
+  border-radius: 65% 65% 45% 45% / 75% 75% 40% 40%;
+  background: linear-gradient(160deg, #E89678, #A8442C);
+}
+.petals i:nth-child(n+12) {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #F6DE9C;
+  box-shadow: 0 0 8px rgba(246, 222, 156, .92);
+}
+.petals i:nth-child(1) { --x: 6%; --d: 14s; --w: .4s; }
+.petals i:nth-child(2) { --x: 16%; --d: 17s; --w: 4.2s; }
+.petals i:nth-child(3) { --x: 28%; --d: 15s; --w: 7.1s; }
+.petals i:nth-child(4) { --x: 40%; --d: 18s; --w: 2.1s; }
+.petals i:nth-child(5) { --x: 52%; --d: 14.5s; --w: 5.5s; }
+.petals i:nth-child(6) { --x: 64%; --d: 16s; --w: 1.4s; }
+.petals i:nth-child(7) { --x: 76%; --d: 19s; --w: 8.2s; }
+.petals i:nth-child(8) { --x: 88%; --d: 15.5s; --w: 9.8s; }
+.petals i:nth-child(9) { --x: 11%; --d: 16.5s; --w: 6.2s; }
+.petals i:nth-child(10) { --x: 34%; --d: 13.5s; --w: 10.8s; }
+.petals i:nth-child(11) { --x: 58%; --d: 17.5s; --w: 3.1s; }
+.petals i:nth-child(12) { --x: 21%; --d: 11s; --w: 1.8s; }
+.petals i:nth-child(13) { --x: 48%; --d: 12.5s; --w: 7.8s; }
+.petals i:nth-child(14) { --x: 73%; --d: 11.5s; --w: 4.5s; }
+.petals i:nth-child(15) { --x: 92%; --d: 13s; --w: 11.5s; }
+.petals i:nth-child(16) { --x: 8%; --d: 12s; --w: 9.2s; }
+@keyframes konkan-fall {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0); }
+  12% { opacity: .85; }
+  52% { transform: translate(24px, 54vh) rotate(190deg); }
+  88% { opacity: .75; }
+  100% { opacity: 0; transform: translate(-14px, 108vh) rotate(360deg); }
+}
+
+/* ============================================================================
+   3. HERO — 3 Layered Painted Pieces on Mobile / Wide Veranda on Desktop
+   ============================================================================ */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  color: #2E1B12;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding: clamp(148px, 37vw, 198px) 28px clamp(260px, 66vw, 350px);
+  background: #1B4E66;
+}
+.hero-bg {
+  position: absolute;
+  inset: -6% 0 0;
+  z-index: 0;
+  background: url("../img/web/hero-bg.webp") center bottom / cover no-repeat;
+  will-change: translate;
+}
+.hero-frame {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: 102%;
+  max-width: none;
+  height: auto;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  z-index: 2;
+  pointer-events: none;
+}
+.hero-couple {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: min(82%, 340px);
+  height: auto;
+  max-height: 46svh;
+  object-fit: contain;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 22px rgba(10, 26, 36, .34));
+}
+/* Whisper-thin bottom seam so trees, cottage & Sahyadri hills stay crisp and visible */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4.5%;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(244, 239, 227, 0) 0%, #F4EFE3 100%);
+}
+
+.hero .txt {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  gap: 6px;
+  max-width: 82%;
+  color: #2C1911;
+  text-shadow: 0 1px 14px rgba(255, 248, 230, .78), 0 0 28px rgba(255, 246, 226, .52);
+}
+.hero .shloka {
+  font: 600 15.5px/1.45 var(--deva);
+  letter-spacing: .04em;
+  color: #4B1D12;
+}
+.hero .lede {
+  font-style: italic;
+  font-weight: 500;
+  font-size: .98em;
+  line-height: 1.5;
+  color: #163847;
+  max-width: 22em;
+  margin: 2px auto 0;
+}
+html:lang(mr) .hero .lede { font-style: normal; }
+.names {
+  font: clamp(46px, calc(var(--col) * .128), 88px)/1.05 var(--title);
+  color: #4E1810;
+  margin: 2px 0;
+}
+html:lang(en) .names {
+  font-family: var(--script);
+  font-size: clamp(56px, calc(var(--col) * .152), 112px);
+  line-height: 1.02;
+}
+.names i {
+  display: block;
+  font: italic 500 .34em/1.3 var(--serif);
+  color: #8F341D;
+}
+.save {
+  font: 600 11px/1.5 var(--sans);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: #143D4F;
+}
+html:lang(mr) .save { font: 600 17px/1.5 var(--deva); letter-spacing: .04em; text-transform: none; }
+.when {
+  font: 600 clamp(19px, calc(var(--col) * .05), 27px)/1.3 var(--serif);
+  color: #3E1A11;
+}
+
+/* Arrival choreography once doors swing open */
+body:not(.opened) .hero .txt > *,
+body:not(.opened) .hero .hero-frame,
+body:not(.opened) .hero .hero-couple { opacity: 0; }
+.opened .hero .txt > * { animation: rise 1s cubic-bezier(.2, .7, .2, 1) both; }
+.opened .hero .txt > :nth-child(1) { animation-delay: .45s; }
+.opened .hero .txt > :nth-child(2) { animation-delay: .58s; }
+.opened .hero .txt > :nth-child(3) { animation-delay: .7s; }
+.opened .hero .txt > :nth-child(4) { animation-delay: .84s; }
+.opened .hero .txt > :nth-child(5) { animation-delay: .98s; }
+.opened .hero .txt > :nth-child(6) { animation-delay: 1.12s; }
+.opened .hero .hero-frame { animation: drop 1.15s cubic-bezier(.2, .7, .2, 1) .2s both; }
+.opened .hero .hero-couple { animation: rise-couple 1.3s cubic-bezier(.2, .7, .2, 1) .42s both; }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+@keyframes rise-couple { from { opacity: 0; transform: translateY(48px); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-24px); } }
+
+/* ============================================================================
+   4. INVITATION — Ganesha Shrine, Samai Lamps, Tulsi Vrindavan & Palms
+   ============================================================================ */
+.sec.invite {
+  position: relative;
+  padding: 58px 18px 0;
+  background:
+    linear-gradient(180deg, rgba(244, 239, 227, .96) 0%, rgba(244, 239, 227, .74) 40%, rgba(244, 239, 227, .82) 100%),
+    url("../img/web/chira-tile.webp") repeat center top / 420px auto;
+  overflow: hidden;
+}
+/* Classic Konkan greenery & red-earth courtyard scenery behind Tulsi & palms (mobile art) */
+.sec.invite::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(270px, 82vw, 410px);
+  z-index: 0;
+  pointer-events: none;
+  background: url("../img/web/courtyard-bg-mobile.webp") center bottom / 100% auto no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 32%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 32%, #000 100%);
+}
+.samai {
+  position: absolute;
+  top: 0;
+  width: clamp(66px, 18vw, 88px);
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  animation: lamp-sway 5.2s ease-in-out infinite alternate;
+  filter: drop-shadow(0 8px 16px rgba(59, 36, 24, .24));
+}
+.samai-l { left: -4px; }
+.samai-r { right: -4px; animation-delay: -2.6s; }
+@keyframes lamp-sway { from { rotate: -2deg; } to { rotate: 2deg; } }
+
+.angan-card {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 108px 22px 46px;
+  background:
+    linear-gradient(180deg, rgba(251, 248, 242, .88), rgba(248, 242, 232, .94)),
+    url("../img/web/chira-tile.webp") repeat center / 360px auto;
+  border: 1.5px solid rgba(197, 155, 78, .65);
+  border-radius: 18px;
+  box-shadow: 0 24px 48px -22px rgba(59, 36, 24, .26);
+  overflow: hidden;
+}
+.angan-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(168, 68, 44, .26);
+  border-radius: 12px;
+  pointer-events: none;
+}
+/* Crisp, uncropped repeating mango-leaf & mogra toran along the top edge */
+.angan-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 84px;
+  background: url("../img/web/toran.webp") center top / auto 100% repeat-x;
+  pointer-events: none;
+  z-index: 1;
+  filter: drop-shadow(0 4px 8px rgba(42, 22, 10, .18));
+}
+.angan-card > * { position: relative; z-index: 2; }
+
+.invite .shri {
+  font: 500 15.5px/1.5 var(--deva);
+  color: var(--terracotta-d);
+  margin-top: 8px;
+}
+html:lang(en) .invite .shri { font: italic 500 18px/1.4 var(--serif); }
+
+.portrait-frame {
+  width: min(268px, 82%);
+  margin: 16px auto 14px;
+  padding: 7px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #E7C983, #B48436 52%, #7D2F1E);
+  box-shadow: 0 16px 34px -16px rgba(85, 36, 18, .48);
+}
+.portrait-img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.invite h2.sv {
+  font: clamp(34px, calc(var(--col) * .092), 48px)/1.12 var(--title);
+  color: var(--terracotta-d);
+  margin: 4px 0 8px;
+}
+html:lang(en) .invite h2.sv {
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(44px, calc(var(--col) * .115), 62px);
+}
+.invite .who { display: grid; gap: 2px; color: var(--ink); }
+.invite .tag { font-size: 14px; color: var(--terracotta); }
+.invite .nm {
+  font: 600 clamp(30px, calc(var(--col) * .08), 42px)/1.15 var(--deva);
+  color: var(--wood);
+}
+html:lang(en) .invite .nm { font: 400 clamp(44px, calc(var(--col) * .115), 58px)/1.1 var(--script); }
+.invite .kin {
+  font-size: clamp(19px, calc(var(--col) * .05), 22.5px);
+  font-weight: 500;
+  line-height: 1.55;
+  color: #24150D;
+  max-width: 24em;
+  margin: 0 auto;
+}
+.invite .kin small {
+  font-size: .9em;
+  color: #3B2418;
+}
+
+.invite-courtyard {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin: 26px auto 0;
+  padding-bottom: clamp(18px, 6.2vw, 34px);
+  pointer-events: none;
+}
+.tulsi-img {
+  width: clamp(150px, 40vw, 198px);
+  height: auto;
+  filter: drop-shadow(0 14px 16px rgba(58, 28, 12, .38));
+}
+.courtyard-palm {
+  position: absolute;
+  bottom: -6px;
+  z-index: 4;
+  width: clamp(150px, 39vw, 210px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 24px rgba(24, 38, 22, .24));
+}
+.palm-left {
+  left: -12px;
+  transform-origin: 18% 100%;
+  animation: palm-sway 7s ease-in-out infinite alternate;
+}
+.palm-right {
+  right: -12px;
+  transform-origin: 82% 100%;
+  animation: palm-sway-r 7.8s ease-in-out infinite alternate;
+}
+@keyframes palm-sway { from { rotate: -1.3deg; } to { rotate: 1.5deg; } }
+@keyframes palm-sway-r { from { rotate: 1.3deg; } to { rotate: -1.5deg; } }
+
+/* ============================================================================
+   5. COUNTDOWN BANNER — Ornate Coastal Veranda Sunset
+   ============================================================================ */
+.sec.save-date {
+  position: relative;
+  min-height: 540px;
+  padding: 126px 22px 84px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #1B4E66;
+}
+.veranda-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  z-index: 0;
+}
+.veranda-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(138, 72, 42, .22) 0%, rgba(20, 62, 82, 0) 14%, rgba(16, 48, 66, 0) 100%);
+}
+.countdown-card {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 340px);
+  padding: 24px 18px 22px;
+  border-radius: 16px;
+  background: rgba(251, 248, 242, .68);
+  border: 1px solid rgba(255, 244, 218, .78);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 42px -18px rgba(10, 32, 46, .42);
+}
+.countdown-card h2 {
+  font-size: clamp(23px, calc(var(--col) * .06), 30px);
+  margin: 4px 0 6px;
+}
+html:lang(en) .countdown-card h2 {
+  font-size: clamp(25px, calc(var(--col) * .064), 32px);
+}
+.count {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  max-width: 320px;
+  margin: 12px auto 0;
+}
+.count div {
+  background: rgba(255, 253, 248, .82);
+  border: 1px solid rgba(168, 68, 44, .26);
+  border-top: 2.5px solid var(--terracotta);
+  border-radius: 8px 8px 5px 5px;
+  padding: 10px 3px 8px;
+}
+.count b {
+  display: block;
+  font: 600 clamp(21px, calc(var(--col) * .058), 28px)/1 var(--serif);
+  color: var(--emerald);
+}
+.count span {
+  font: 600 9px/1.5 var(--sans);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--mist-grey);
+}
+html:lang(mr) .count span { font: 500 13px/1.5 var(--deva); letter-spacing: 0; text-transform: none; }
+.countdown-card .btn {
+  margin-top: 14px;
+  padding: 11px 20px;
+  font-size: 11px;
+}
+html:lang(mr) .countdown-card .btn { font-size: 15.5px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 12px 24px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, var(--terracotta), var(--terracotta-d));
+  color: #FFF7EB;
+  text-decoration: none;
+  font: 600 11.5px/1 var(--sans);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  border: 1px solid rgba(231, 201, 131, .48);
+  cursor: pointer;
+  box-shadow: 0 10px 24px -10px rgba(125, 47, 30, .6);
+  transition: translate .2s, box-shadow .2s;
+}
+html:lang(mr) .btn { font: 500 16.5px/1 var(--deva); letter-spacing: .02em; text-transform: none; }
+.btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+.btn.emerald { background: linear-gradient(180deg, #2B7252, var(--emerald-d)); box-shadow: 0 10px 24px -10px rgba(20, 61, 41, .62); }
+.btn.sea { background: linear-gradient(180deg, var(--sea-l), var(--sea)); box-shadow: 0 10px 24px -10px rgba(17, 57, 79, .62); }
+.btn:hover { translate: 0 -2px; }
+.btn:active { translate: 0 1px; }
+.btn:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+
+/* ============================================================================
+   6. EVENTS — Hand-Painted Kaul Stationery Cards + Brass Bells
+   ============================================================================ */
+.events {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(244, 239, 227, .92) 0%, rgba(238, 232, 221, .76) 100%),
+    url("../img/web/chira-tile.webp") repeat center top / 420px auto;
+  padding-top: 28px;
+}
+.events-head { padding: 12px 24px 10px; }
+.sec.event {
+  position: relative;
+  padding: 22px 18px;
+}
+.event-card {
+  position: relative;
+  max-width: 390px;
+  min-height: 520px;
+  margin: 0 auto;
+  padding: 96px 40px 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  background: #FBF8F2 url("../img/web/event-frame.webp") center / 100% 100% no-repeat;
+  box-shadow: 0 22px 46px -22px rgba(62, 34, 18, .36);
+}
+.event-card.featured {
+  box-shadow: 0 0 0 4px rgba(197, 155, 78, .28), 0 28px 54px -20px rgba(125, 47, 30, .44);
+}
+.ev-bell {
+  position: absolute;
+  top: -8px;
+  width: clamp(50px, 13vw, 68px);
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  animation: lamp-sway 4.4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 6px 12px rgba(42, 22, 10, .24));
+}
+.bell-l { left: 4px; }
+.bell-r { right: 4px; animation-delay: -2.2s; }
+
+.event-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 14px;
+  border-radius: 99px;
+  background: var(--emerald);
+  color: #F8F3EA;
+  font: 600 9.5px/1.5 var(--sans);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+html:lang(mr) .event-badge { font: 500 13.5px/1.4 var(--deva); letter-spacing: .04em; text-transform: none; }
+.event-card.featured .event-badge { background: var(--terracotta-d); color: #FBEBD0; }
+.event-card .om { font: 28px/1 var(--deva); color: var(--brass); margin-bottom: 6px; }
+.event-card h3 {
+  font: clamp(28px, calc(var(--col) * .072), 36px)/1.18 var(--title);
+  color: var(--wood);
+}
+html:lang(en) .event-card h3 { font: 400 clamp(38px, calc(var(--col) * .098), 48px)/1.1 var(--script); }
+.event-card.featured h3 { color: var(--terracotta-d); }
+.event-card .line {
+  font-style: italic;
+  font-size: .94em;
+  color: var(--dim);
+  max-width: 22em;
+  margin: 8px auto 14px;
+}
+html:lang(mr) .event-card .line { font-style: normal; }
+.date {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: 100%;
+  max-width: 278px;
+  margin: 0 auto;
+  border-block: 1px solid rgba(197, 155, 78, .62);
+  padding: 8px 0;
+}
+.date span {
+  font: 600 11px/1.4 var(--sans);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+html:lang(mr) .date span { font: 500 15.5px/1.4 var(--deva); letter-spacing: 0; text-transform: none; }
+.date b {
+  font: 600 42px/1 var(--serif);
+  color: var(--terracotta-d);
+  padding: 0 14px;
+  border-inline: 1px solid rgba(197, 155, 78, .62);
+}
+.time { font-weight: 600; margin-top: 12px; color: var(--emerald-d); font-size: .95em; }
+.dress-note { margin-top: 6px; font-size: 13.5px; color: var(--mist-grey); }
+
+/* Real client photo story frames inside the hand-painted Kaul stationery cards */
+.event-card.photo-card {
+  padding: 78px 34px 62px;
+  min-height: 0;
+  justify-content: flex-start;
+}
+.photo-card h3 {
+  margin-bottom: 12px;
+}
+.photo-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  margin: 4px 0 14px;
+}
+.framed-shot {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1.5px solid rgba(197, 155, 78, .72);
+  background: #EDE5D7;
+  box-shadow: 0 10px 22px -12px rgba(62, 34, 18, .42);
+}
+.framed-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: scale .6s ease;
+}
+@media (hover: hover) { .framed-shot:hover img { scale: 1.04; } }
+.framed-shot.main-shot { aspect-ratio: 4 / 5; }
+.framed-shot.main-shot img { object-position: center 16%; }
+.framed-shot.loc-shot { aspect-ratio: 4 / 5; }
+.framed-shot.loc-shot img { object-position: center 62%; }
+.framed-shot.couple-shot {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  margin: 4px 0 14px;
+  border-radius: 12px;
+  border: 2px solid var(--brass);
+}
+.framed-shot.couple-shot img { object-position: center 18%; }
+.photo-cap {
+  font-style: italic;
+  font-size: .92em;
+  line-height: 1.55;
+  color: var(--dim);
+  max-width: 22em;
+  margin: 2px auto 0;
+}
+html:lang(mr) .photo-cap { font-style: normal; font-size: .95em; }
+
+/* Compact date row & time line inside Wedding / Reception venue cards */
+.date.compact {
+  max-width: 268px;
+  margin: 10px auto 0;
+  padding: 7px 0;
+}
+.date.compact b { font-size: 38px; padding: 0 12px; }
+.vtime {
+  font-weight: 600;
+  font-size: .96em;
+  color: var(--emerald-d);
+  margin: 10px 0 6px;
+}
+.stepper.disabled {
+  opacity: .42;
+  pointer-events: none;
+}
+
+/* ============================================================================
+   7. ATMOSPHERIC PAINTED DIVIDERS — Wadi & Sindhudurg Sea Fort
+   ============================================================================ */
+.scene {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  text-align: center;
+}
+.scene-picture {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+}
+.scene-photo {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.scene::after {
+  content: "";
+  grid-area: 1 / 1;
+  pointer-events: none;
+  z-index: 2;
+}
+.scene.wadi { margin-top: 16px; background: #E9E2D7; }
+.scene.wadi::after {
+  background: linear-gradient(180deg, #EEE7DC 0%, rgba(238, 231, 220, 0) 18%, rgba(238, 231, 220, 0) 84%, #E7ECEB 100%);
+}
+
+.scene.coast { background: #144459; }
+.scene.coast::after {
+  background: linear-gradient(180deg, #E7ECEB 0%, rgba(231, 236, 235, 0) 18%, rgba(20, 68, 89, 0) 78%, #144459 100%);
+}
+.scene.coast .cap {
+  grid-area: 1 / 1;
+  z-index: 3;
+  align-self: start;
+  justify-self: end;
+  width: 63%;
+  padding: clamp(50px, 14vw, 86px) 18px 0 8px;
+  text-align: center;
+}
+.scene.coast .eyebrow { color: var(--terracotta-d); }
+.scene.coast h2 {
+  font-size: clamp(25px, 6.6vw, 34px);
+  line-height: 1.22;
+  color: var(--sea);
+  text-shadow: 0 1px 16px rgba(255, 252, 245, .94);
+}
+
+/* ============================================================================
+   8. VENUES & RSVP — Shimmering Arabian Sea Ripples & Terracotta Rangoli
+   ============================================================================ */
+.sec.venues {
+  padding: 36px 20px 84px;
+  background:
+    linear-gradient(180deg, #144459 0%, rgba(16, 56, 74, .22) 20%, rgba(10, 34, 48, .54) 100%),
+    url("../img/web/sea-water-mobile.webp") center top / cover no-repeat,
+    #103A4D;
+  color: #F4EFE7;
+}
+.vcards { display: grid; gap: 24px; align-items: stretch; }
+.vcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px 28px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--brass);
+  border-radius: 18px;
+  box-shadow: 0 24px 48px -20px rgba(4, 18, 28, .62);
+}
+.vcard .addr { color: var(--dim); line-height: 1.6; margin-bottom: 18px; }
+.vcard .btn { margin-top: auto; align-self: center; }
+.vcard-media {
+  overflow: hidden;
+  border-radius: 11px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(197, 155, 78, .5);
+}
+.vcard-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: scale .6s ease;
+}
+@media (hover: hover) { .vcard:hover .vcard-thumb { scale: 1.04; } }
+.vfor {
+  font: 600 10.5px/1.6 var(--sans);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+html:lang(mr) .vfor { font: 500 14.5px/1.6 var(--deva); letter-spacing: .04em; text-transform: none; }
+.vcard h3 {
+  font: clamp(26px, calc(var(--col) * .068), 34px)/1.2 var(--title);
+  color: var(--wood);
+  margin: 6px 0 8px;
+}
+html:lang(en) .vcard h3 { font: 400 clamp(36px, calc(var(--col) * .092), 44px)/1.12 var(--script); }
+.addr { color: var(--dim); line-height: 1.6; }
+
+/* WhatsApp RSVP Panel — Warm Konkani Chira Terracotta & Ivory Rangoli */
+.sec.rsvp {
+  position: relative;
+  padding: 68px 20px 78px;
+  background:
+    linear-gradient(180deg, rgba(64, 22, 10, .28) 0%, rgba(56, 18, 10, .14) 50%, rgba(64, 22, 10, .32) 100%),
+    url("../img/web/rsvp-rangoli-bg.webp") center center / cover no-repeat,
+    #A64B26;
+  border-block: 2px solid rgba(231, 201, 131, .58);
+  box-shadow: inset 0 0 60px rgba(42, 14, 6, .35);
+}
+.rsvp-card {
+  position: relative;
+  z-index: 2;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 36px 24px 30px;
+  background: rgba(54, 18, 10, .54);
+  border: 1px solid rgba(255, 238, 206, .52);
+  border-radius: 18px;
+  color: #FFF8EE;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 24px 52px -18px rgba(34, 10, 4, .58);
+}
+.rsvp-card .eyebrow { color: #F7DEB0; }
+.rsvp-card h2 { color: #FFF9EF; text-shadow: 0 2px 12px rgba(40, 12, 4, .45); }
+.rsvp-lead { color: rgba(255, 246, 230, .9); font-size: .95em; margin-bottom: 18px; }
+.rsvp-form { display: grid; gap: 14px; text-align: left; }
+.rsvp-label {
+  display: grid;
+  gap: 6px;
+  font: 500 10.5px/1.4 var(--sans);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #F7DEB0;
+}
+html:lang(mr) .rsvp-label { font: 500 15px/1.4 var(--deva); letter-spacing: .03em; text-transform: none; }
+.rsvp-input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(247, 222, 176, .52);
+  background: rgba(255, 250, 240, .14);
+  color: #FFF9EF;
+  font: 17px/1.4 var(--serif);
+}
+.rsvp-input::placeholder { color: rgba(255, 246, 230, .6); }
+.rsvp-input:focus { outline: 2px solid var(--brass-l); outline-offset: 1px; background: rgba(255, 250, 240, .2); }
+.rsvp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rsvp-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rsvp-choice {
+  padding: 10px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(247, 222, 176, .42);
+  background: rgba(255, 250, 240, .06);
+  color: rgba(255, 246, 230, .92);
+  cursor: pointer;
+  font: 500 11.5px/1.3 var(--sans);
+}
+html:lang(mr) .rsvp-choice { font: 500 14.5px/1.3 var(--deva); }
+.rsvp-choice.active { background: var(--emerald); border-color: var(--brass-l); color: #FFF8EE; }
+.stepper {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  border: 1px solid rgba(247, 222, 176, .52);
+  border-radius: 10px;
+  background: rgba(255, 250, 240, .12);
+}
+.stepper button { height: 42px; border: 0; background: transparent; color: #F7DEB0; font-size: 22px; cursor: pointer; }
+.stepper span { text-align: center; font-weight: 600; color: #FFF9EF; }
+.rsvp-form .btn { width: 100%; margin-top: 6px; }
+.rsvp-note { margin-top: 10px; font-size: 13px; color: rgba(255, 246, 230, .78); text-align: center; }
+
+/* ============================================================================
+   9. CLOSING — Moonlit Arabian Sea Ripples & Painted Lantern Boat
+   ============================================================================ */
+.sec.close {
+  position: relative;
+  padding: 64px 22px 48px;
+  color: #F4EFE7;
+  background:
+    radial-gradient(58% 24% at 50% 72%, rgba(255, 200, 108, .24), transparent 72%),
+    linear-gradient(180deg, rgba(6, 22, 32, .84) 0%, rgba(7, 28, 40, .38) 44%, rgba(4, 15, 22, .76) 100%),
+    url("../img/web/sea-water-mobile.webp") center bottom / cover no-repeat,
+    #071A26;
+  overflow: hidden;
+}
+.sec.close::before, .sec.close::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 38%;
+  pointer-events: none;
+  background:
+    radial-gradient(1.4px 1.4px at 26px 40px, #FFE8C2 50%, transparent),
+    radial-gradient(1px 1px at 120px 18px, #fff 50%, transparent),
+    radial-gradient(1.6px 1.6px at 176px 128px, #FFD89A 50%, transparent),
+    radial-gradient(1px 1px at 74px 158px, #fff 50%, transparent),
+    radial-gradient(1.2px 1.2px at 208px 80px, #F4EFE7 50%, transparent);
+  background-size: 230px 190px;
+  -webkit-mask: linear-gradient(#000 38%, transparent);
+  mask: linear-gradient(#000 38%, transparent);
+  animation: twinkle 3.2s ease-in-out infinite alternate;
+}
+.sec.close::after {
+  background-size: 170px 235px;
+  background-position: 60px 88px;
+  animation-delay: -1.6s;
+  animation-duration: 4.1s;
+}
+@keyframes twinkle { from { opacity: .26; } to { opacity: .94; } }
+
+.close-plaque {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 34px 22px 28px;
+  border: 1px solid rgba(231, 201, 131, .34);
+  border-radius: 18px;
+  background: rgba(16, 48, 66, .34);
+}
+.close-plaque .om { color: var(--brass-l); font: 32px/1 var(--deva); margin-bottom: 6px; }
+.close-plaque .eyebrow { color: var(--brass-l); }
+.close-plaque h2 { color: #FFF8EE; }
+.close-plaque .fam {
+  display: grid;
+  gap: 2px;
+  margin-top: 14px;
+  font: clamp(24px, calc(var(--col) * .065), 32px)/1.35 var(--title);
+  color: #FCE9C8;
+}
+html:lang(en) .close-plaque .fam { font: 600 clamp(26px, calc(var(--col) * .07), 32px)/1.3 var(--serif); }
+.fam-dot { color: var(--brass-l); font-size: 16px; margin: 4px 0; }
+
+.boat-wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  margin: 26px auto 0;
+}
+.khadi-boat {
+  width: min(94%, 440px);
+  margin: 0 auto;
+  filter: drop-shadow(0 8px 26px rgba(255, 198, 108, .22));
+  animation: boat-rock 5.4s ease-in-out infinite alternate;
+}
+@keyframes boat-rock { from { transform: translateY(0) rotate(-1deg); } to { transform: translateY(-5px) rotate(1deg); } }
+
+.credit {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(231, 201, 131, .2);
+  font: 15px/1.5 var(--serif);
+  color: rgba(244, 239, 231, .72);
+}
+.credit .switch {
+  display: inline-block;
+  padding: 7px 18px;
+  border-radius: 99px;
+  border: 1px solid rgba(231, 201, 131, .52);
+  color: #F6DFB0;
+  text-decoration: none;
+  font: 600 15px/1.3 var(--serif);
+  transition: background .2s;
+}
+.credit .switch:hover { background: rgba(231, 201, 131, .16); }
+.credit .credit-link {
+  color: var(--brass-l);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(231, 201, 131, .55);
+}
+.credit .credit-link:hover { color: #FFF8EE; text-decoration-color: #FFF8EE; }
+
+/* Scroll reveal & reduced motion */
+.js .r { opacity: 0; translate: 0 26px; transition: opacity .88s ease, translate .88s cubic-bezier(.2, .7, .2, 1); }
+.js .r.in-view { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .js .r { opacity: 1; translate: none; }
+  .petals { display: none; }
+}
+
+/* ============================================================================
+   10. DESKTOP (≥1000px) — Full-Width Editorial Panorama Experience
+   ============================================================================ */
+@media (min-width: 1000px) {
+  :root { --col: 100vw; }
+  body { font-size: 20px; }
+  html:lang(mr) body { font-size: 19px; }
+
+  #app { max-width: none; box-shadow: none; }
+  .gate { left: 0; width: 100%; }
+  .petals { left: 0; width: 100%; }
+  .mute { right: 24px; bottom: 24px; }
+
+  /* Desktop wide carved teakwood doorway */
+  .door.dl { background-image: url("../img/web/door-wide-l.webp"); }
+  .door.dr { background-image: url("../img/web/door-wide-r.webp"); }
+  .gate .seal { top: 51.64%; }
+  .gate .open { width: clamp(104px, 10vw, 138px); height: clamp(104px, 10vw, 138px); }
+  .gate .open::before { width: clamp(180px, 19vw, 270px); height: clamp(180px, 19vw, 270px); }
+  .gate .bar { top: calc(100% + 36px); }
+  .gate .hint { top: calc(100% + 76px); gap: 16px; }
+  .gate .hint-txt { font-size: 21px; }
+  html:lang(mr) .gate .hint-txt { font-size: 19px; }
+  .gate .hint-line { width: 46px; }
+
+  /* Desktop panoramic coastal veranda hero (couple & jhula built right into painting) */
+  .hero {
+    --H: max(100svh, 56.25vw);
+    min-height: var(--H);
+    padding: calc(var(--H) * .225) 24px 0;
+    align-content: start;
+  }
+  .hero-bg {
+    inset: 0;
+    background: url("../img/web/hero-wide.webp") center top / cover no-repeat;
+    translate: none !important;
+  }
+  .hero-frame, .hero-couple { display: none; }
+  .hero::after { height: 4%; }
+  .hero .txt { max-width: calc(var(--H) * .56); gap: calc(var(--H) * .006); }
+  .hero .shloka { font-size: calc(var(--H) * .02); }
+  .hero .lede { font-size: calc(var(--H) * .023); max-width: none; }
+  .names { font-size: calc(var(--H) * .076); margin: 0; white-space: nowrap; }
+  html:lang(en) .names { font-size: calc(var(--H) * .092); }
+  .names i { display: inline; margin: 0 .22em; vertical-align: .32em; }
+  .save { font-size: calc(var(--H) * .016); }
+  html:lang(mr) .save { font-size: calc(var(--H) * .02); }
+  .when { font-size: calc(var(--H) * .028); }
+
+  /* Desktop Invitation two-column editorial card */
+  .samai { width: clamp(148px, 12.5vw, 196px); }
+  .samai-l { left: clamp(12px, 2.5vw, 48px); }
+  .samai-r { right: clamp(12px, 2.5vw, 48px); }
+  .angan-card {
+    max-width: 980px;
+    padding: 146px 60px 58px;
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    column-gap: 58px;
+    align-items: center;
+  }
+  .angan-card::after { height: 116px; }
+  .angan-card > .shri { grid-column: 1 / -1; margin-bottom: 16px; }
+  .angan-card > .portrait-frame { grid-column: 1; grid-row: 2 / 4; width: 320px; margin: 0 auto; }
+  .angan-card > .sv { grid-column: 2; grid-row: 2; align-self: end; }
+  .angan-card > .who { grid-column: 2; grid-row: 3; align-self: start; }
+  /* Desktop Konkan courtyard scenery backdrop behind Tulsi & palms */
+  .sec.invite::before {
+    height: clamp(460px, 46vw, 720px);
+    background: url("../img/web/courtyard-bg-wide.webp") center bottom / cover no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 100%);
+  }
+  .invite-courtyard { margin: 38px auto 0; padding-bottom: clamp(32px, 3vw, 52px); }
+  .tulsi-img { width: clamp(205px, 17vw, 260px); }
+  .courtyard-palm { width: clamp(270px, 27vw, 420px); bottom: -8px; }
+  .palm-left { left: 0; }
+  .palm-right { right: 0; }
+
+  /* Countdown — taller panoramic coastal veranda with compact frosted card */
+  .sec.save-date { min-height: clamp(560px, 50vw, 760px); padding: 136px 40px 104px; }
+  .veranda-bg { object-position: center center; }
+  .countdown-card { width: min(100%, 430px); padding: 28px 28px 26px; }
+  .countdown-card h2 { font-size: clamp(26px, 2.2vw, 33px); }
+  .count { max-width: 370px; gap: 9px; }
+
+  /* Events 3-column showcase with swaying bells flanking the featured wedding card */
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 28px 34px 48px;
+    align-items: center;
+  }
+  .events-grid .sec.event { padding: 0; display: flex; }
+  .events-grid .event-card { width: 100%; max-width: none; min-height: 540px; padding: 108px 44px 86px; }
+  .events-grid .event-card.photo-card { padding: 88px 34px 70px; justify-content: center; }
+  .events-grid .event-card.featured { transform: scale(1.04); }
+  .ev-bell { top: -32px; width: 70px; }
+  .bell-l { left: -24px; }
+  .bell-r { right: -24px; }
+
+  .scene.wadi .scene-photo { height: 520px; object-fit: cover; }
+  .scene.coast .scene-photo { height: 580px; object-fit: cover; object-position: center 42%; }
+  .scene.coast .cap { justify-self: center; width: min(100%, 760px); padding: 48px 24px 0; }
+  .scene.coast h2 { font-size: clamp(38px, 3.2vw, 48px); }
+
+  /* Override base .wrap { width: min(100%, 560px) } so desktop venue cards spread wide */
+  .sec.venues {
+    padding: 52px 40px 104px;
+    background:
+      linear-gradient(180deg, #144459 0%, rgba(16, 56, 74, .2) 20%, rgba(10, 34, 48, .52) 100%),
+      url("../img/web/sea-water-wide.webp") center center / cover no-repeat,
+      #103A4D;
+  }
+  .venues > .wrap { width: min(100%, 1040px); max-width: none; }
+  .vcards { grid-template-columns: 1fr 1fr; gap: 36px; }
+  .vcard { padding: 20px 22px 32px; }
+  .vcard h3 { font-size: 34px; }
+  html:lang(en) .vcard h3 { font-size: 46px; }
+
+  /* Desktop RSVP — generous breathing room so all 4 ivory rangoli corners & lotuses show */
+  .sec.rsvp { padding: 108px 40px 116px; }
+  .rsvp-card { max-width: 540px; padding: 42px 36px 36px; }
+
+  /* Desktop moonlit wide Arabian Sea water behind the lantern-lit boat */
+  .sec.close {
+    padding: 78px 40px 56px;
+    background:
+      radial-gradient(52% 24% at 50% 72%, rgba(255, 200, 108, .26), transparent 72%),
+      linear-gradient(180deg, rgba(6, 22, 32, .84) 0%, rgba(7, 28, 40, .36) 44%, rgba(4, 15, 22, .74) 100%),
+      url("../img/web/sea-water-wide.webp") center bottom / cover no-repeat,
+      #071A26;
+  }
+  .close-plaque { max-width: 680px; padding: 44px 42px 36px; }
+  .khadi-boat { width: 540px; }
+}
