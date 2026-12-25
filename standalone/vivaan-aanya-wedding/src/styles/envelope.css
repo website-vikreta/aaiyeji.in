@@ -1,0 +1,599 @@
+/* =========================================================
+   Sealed envelope intro
+   ========================================================= */
+
+body.is-locked {
+  background: var(--forest-950);
+}
+
+.envelope-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 2.2rem var(--gutter) 3.2rem;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 36%, rgba(200, 167, 107, 0.16), transparent 34%),
+    radial-gradient(circle at 12% 90%, rgba(201, 142, 139, 0.12), transparent 40%),
+    radial-gradient(circle at 88% 8%, rgba(137, 164, 140, 0.1), transparent 34%),
+    var(--forest-950);
+  color: var(--ivory);
+  isolation: isolate;
+}
+
+.env-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(760px, 130vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(227, 206, 155, 0.13), transparent 62%);
+  transform: translate(-50%, -54%);
+  pointer-events: none;
+}
+
+.env-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 28%, rgba(7, 17, 12, 0.72) 100%);
+  pointer-events: none;
+}
+
+.env-sprig {
+  position: absolute;
+  bottom: -7%;
+  height: 66vh;
+  width: auto;
+  color: var(--gold);
+  opacity: 0.17;
+  pointer-events: none;
+}
+
+.env-sprig-left {
+  left: -3rem;
+  transform: rotate(-12deg);
+}
+
+.env-sprig-right {
+  right: -3rem;
+  transform: scaleX(-1) rotate(-12deg);
+}
+
+.env-butterfly {
+  position: absolute;
+  top: 14%;
+  right: 12%;
+  z-index: 2;
+  width: 52px;
+  opacity: 0.7;
+}
+
+.env-skip {
+  position: absolute;
+  top: 1.6rem;
+  right: var(--gutter);
+  z-index: 12;
+  padding: 0.25rem 0 0.3rem;
+  border: 0;
+  border-bottom: 1px solid rgba(227, 206, 155, 0.3);
+  background: transparent;
+  color: rgba(248, 243, 232, 0.58);
+  font-family: var(--caps);
+  font-size: 0.56rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.env-skip:hover {
+  border-color: var(--gold);
+  color: var(--gold-2);
+}
+
+.env-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(620px, 100%);
+  text-align: center;
+}
+
+.envelope-scene.is-opening .env-content {
+  animation: envContentOut 0.8s ease 1.2s forwards;
+}
+
+.env-overline {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.7rem;
+  color: var(--gold-2);
+  font-family: var(--caps);
+  font-size: 0.6rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.env-overline span {
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.env-names {
+  font-family: var(--script);
+  font-size: clamp(3.4rem, 9vw, 5.8rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.9;
+}
+
+.env-names em {
+  color: var(--gold-2);
+  font-family: var(--serif);
+  font-size: 0.72em;
+  font-style: italic;
+  font-weight: 300;
+}
+
+.env-date {
+  margin-top: 0.7rem;
+  color: rgba(248, 243, 232, 0.64);
+  font-family: var(--caps);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.guest-pill {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.05rem;
+  margin-top: 1.15rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid rgba(200, 167, 107, 0.36);
+  background: rgba(200, 167, 107, 0.04);
+  color: var(--ivory);
+  font-size: 1.02rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+.guest-pill span {
+  color: var(--gold-2);
+  font-family: var(--caps);
+  font-size: 0.48rem;
+  font-style: normal;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.envelope-wrap {
+  position: relative;
+  width: min(390px, 82vw);
+  margin-top: 1.8rem;
+  perspective: 1400px;
+}
+
+.envelope-scene.is-opening .envelope-wrap {
+  animation: envelopeOut 0.8s ease 1.25s forwards;
+}
+
+.env {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.55;
+  transform-style: preserve-3d;
+  transition: transform 0.8s var(--ease);
+}
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #fbf5e8, #e7d8bc);
+  box-shadow:
+    0 44px 90px -32px rgba(0, 0, 0, 0.78),
+    0 8px 24px -10px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(125, 93, 45, 0.22);
+}
+
+.env-letter {
+  position: absolute;
+  right: 6%;
+  bottom: 7%;
+  left: 6%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 88%;
+  padding: 1rem;
+  border: 1px solid rgba(163, 127, 67, 0.34);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.65), transparent 24%),
+    #fdf9f0;
+  box-shadow: 0 12px 26px -18px rgba(48, 32, 12, 0.5);
+  transform-origin: bottom center;
+  transition:
+    transform 1s var(--ease),
+    box-shadow 1s var(--ease);
+}
+
+.envelope-scene.is-opening .env-letter {
+  z-index: 4;
+  box-shadow: 0 28px 44px -26px rgba(0, 0, 0, 0.6);
+  transform: translateY(-64%) rotate(-1.2deg);
+}
+
+.letter-kicker {
+  color: var(--gold-3);
+  font-family: var(--caps);
+  font-size: 0.45rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.letter-names {
+  margin-top: 0.35rem;
+  color: var(--forest-800);
+  font-family: var(--script);
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  line-height: 1;
+}
+
+.letter-names em {
+  color: var(--gold-3);
+  font-family: var(--serif);
+  font-size: 0.7em;
+  font-style: italic;
+}
+
+.letter-rule {
+  width: 52px;
+  height: 1px;
+  margin: 0.55rem 0;
+  background: rgba(163, 127, 67, 0.45);
+}
+
+.letter-date {
+  color: var(--forest-800);
+  font-family: var(--caps);
+  font-size: 0.55rem;
+  letter-spacing: 0.16em;
+}
+
+.letter-place {
+  margin-top: 0.18rem;
+  color: rgba(94, 106, 95, 0.9);
+  font-size: 0.78rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.env-front {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(158deg, #faf3e4 0%, #ecdfc6 100%);
+  clip-path: polygon(0 16%, 50% 52%, 100% 16%, 100% 100%, 0 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -10px 24px rgba(125, 93, 45, 0.08);
+  pointer-events: none;
+}
+
+.env-fold {
+  position: absolute;
+  top: 16%;
+  width: 50%;
+  height: 84%;
+  opacity: 0.55;
+}
+
+.env-fold-left {
+  left: 0;
+  background: linear-gradient(to top right, rgba(125, 93, 45, 0.12), transparent 58%);
+  clip-path: polygon(0 0, 100% 42%, 0 100%);
+}
+
+.env-fold-right {
+  right: 0;
+  background: linear-gradient(to top left, rgba(125, 93, 45, 0.1), transparent 58%);
+  clip-path: polygon(100% 0, 0 42%, 100% 100%);
+}
+
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 100%;
+  height: 58%;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(180deg, #fdf8ec 0%, #ebdcc0 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  box-shadow: 0 2px 6px rgba(125, 93, 45, 0.08);
+  transform-origin: top center;
+  transition:
+    transform 1s var(--ease),
+    z-index 0s linear 0.4s;
+}
+
+.envelope-scene.is-opening .env-flap {
+  z-index: -1;
+  transform: rotateX(180deg);
+}
+
+.env-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: 5px;
+  background: linear-gradient(118deg, transparent 28%, rgba(255, 255, 255, 0.32) 48%, transparent 68%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.wax-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, #f0dca9 0%, #d4b477 28%, #b98e4a 58%, #8b672f 100%);
+  box-shadow:
+    0 14px 28px -10px rgba(0, 0, 0, 0.62),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.22),
+    inset 0 0 20px rgba(101, 71, 27, 0.45);
+  color: var(--forest-950);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transform: translate(-50%, -50%);
+  transition:
+    transform 0.3s ease,
+    opacity 0.4s ease;
+}
+
+.wax-seal::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(74, 47, 18, 0.38);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.wax-seal::after {
+  content: '';
+  position: absolute;
+  top: 12%;
+  left: 22%;
+  width: 34%;
+  height: 22%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+  filter: blur(4px);
+  transform: rotate(-24deg);
+  pointer-events: none;
+}
+
+.wax-seal:hover {
+  transform: translate(-50%, -50%) scale(1.045);
+}
+
+.wax-seal:active {
+  cursor: grabbing;
+  transform: translate(-50%, -50%) scale(0.97);
+}
+
+.envelope-scene.is-opening .wax-seal {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.55) rotate(20deg);
+}
+
+.seal-ring {
+  position: absolute;
+  inset: -8px;
+  width: calc(100% + 16px);
+  height: calc(100% + 16px);
+  overflow: visible;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.seal-track {
+  fill: none;
+  stroke: rgba(248, 243, 232, 0.26);
+  stroke-width: 1.1;
+}
+
+.seal-bar {
+  fill: none;
+  stroke: var(--gold-2);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.12s linear;
+}
+
+.seal-face {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.08rem;
+  pointer-events: none;
+}
+
+.seal-mono {
+  font-family: var(--caps);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.seal-mono span {
+  font-family: var(--serif);
+  font-size: 0.78em;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.seal-word {
+  color: rgba(7, 17, 12, 0.62);
+  font-family: var(--caps);
+  font-size: 0.38rem;
+  letter-spacing: 0.22em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.env-hint {
+  margin-top: 1.6rem;
+  color: rgba(248, 243, 232, 0.58);
+  font-family: var(--caps);
+  font-size: 0.58rem;
+  letter-spacing: 0.17em;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+.env-hint strong {
+  color: var(--gold-2);
+  font-weight: 500;
+}
+
+.env-tap {
+  margin-top: 0.55rem;
+  padding: 0.2rem 0 0.25rem;
+  border: 0;
+  border-bottom: 1px solid rgba(227, 206, 155, 0.26);
+  background: transparent;
+  color: rgba(227, 206, 155, 0.62);
+  font-family: var(--caps);
+  font-size: 0.5rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.env-tap:hover {
+  border-color: var(--gold);
+  color: var(--gold-2);
+}
+
+.env-footer {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  z-index: 3;
+  color: rgba(248, 243, 232, 0.3);
+  font-family: var(--caps);
+  font-size: 0.5rem;
+  letter-spacing: 0.24em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* Petal burst */
+
+.burst {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.burst-petal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  border-radius: 62% 0 62% 0;
+  background: var(--tone);
+  opacity: 0;
+}
+
+.envelope-scene.is-opening .burst-petal {
+  animation: burstPetal 0.95s var(--ease) var(--bd, 0s) forwards;
+}
+
+@keyframes burstPetal {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1) rotate(var(--br));
+  }
+}
+
+@keyframes envContentOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.985);
+  }
+}
+
+@keyframes envelopeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-scene.is-opening .env-content,
+  .envelope-scene.is-opening .envelope-wrap {
+    animation: none;
+  }
+
+  .env-flap {
+    transition: none;
+  }
+}
