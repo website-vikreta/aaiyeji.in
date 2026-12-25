@@ -15,17 +15,17 @@
 body{background:var(--sky);color:var(--ink);font:400 18px/1.6 'Cormorant Garamond','Tiro Devanagari Hindi',serif;-webkit-font-smoothing:antialiased}
 body.locked{overflow:hidden;height:100dvh}
 :lang(hi){font-family:'Tiro Devanagari Hindi','Cormorant Garamond',serif}
-.stage{width:var(--w);margin:0 auto;position:relative;z-index:1;overflow:clip;background:linear-gradient(var(--paper) var(--cut,100%),transparent calc(var(--cut,100%) + 220px),transparent calc(var(--end,100%) - 220px),var(--paper) var(--end,100%))}
+.stage{width:var(--w);margin:0 auto;position:relative;z-index:1;overflow:clip;background:var(--paper)}
 @media (min-width:481px){body{background:#efe4d4}}
 
-/* ---------- hero: moonlit chhatri + names over the sky ---------- */
+/* ---------- hero: painted palace courtyard + names over the sky ---------- */
 .hero{position:relative;z-index:1;height:100svh;min-height:600px;overflow:hidden;text-align:center;background:var(--paper)}
 /* art fits the width. It is placed so the palace roofline (41% down the art) lands at 47% of the screen, but never
    higher than flush with the bottom; the art's top edge (warm left, cool right) is continued above it */
 .garden{position:absolute;inset:0;transform:scale(1.06);transform-origin:50% 55%;will-change:transform;
   background:url(/img/garden.webp) center max(max(100svh,600px) * .47 - var(--w) * 1344 / 756 * .41, max(100svh,600px) - var(--w) * 1344 / 756)/100% auto no-repeat,
-    linear-gradient(90deg,#bdb7b0,#d0c1b9 50%,#dccbbd);
-  -webkit-mask:linear-gradient(#000 0,#000 88%,transparent 100%);mask:linear-gradient(#000 0,#000 88%,transparent 100%)}
+    #f7f0dd;   /* the painted sky's top edge (flat cream paper) */
+  -webkit-mask:linear-gradient(#000 0,#000 97%,transparent 100%);mask:linear-gradient(#000 0,#000 97%,transparent 100%)}
 body.opening .garden{transform:scale(1);transition:transform 4.2s cubic-bezier(.25,.6,.25,1) .4s}
 /* names live in the sky above the palace: burgundy serif italic, gold ampersand, then the date (as in the reference) */
 .hero-t{position:absolute;left:0;right:0;top:7%;padding:0 10%;z-index:2;color:var(--burg);text-shadow:0 0 14px rgba(251,231,198,.9),0 0 3px rgba(251,231,198,.8)}
@@ -42,6 +42,8 @@ body.opening .garden{transform:scale(1);transition:transform 4.2s cubic-bezier(.
 .hdate{margin-top:10px;font:500 17px/1.3 'Cormorant Garamond',serif;letter-spacing:.08em;color:var(--burg);opacity:0;transition:opacity .6s ease}
 :lang(hi) .hdate{font:400 15px/1.4 'Tiro Devanagari Hindi',serif;letter-spacing:0}
 body.go .hdate{opacity:1;transition-delay:2s}
+/* the couple's PT monogram (with its crown) closes the thank-you, under the thanks text */
+.mono{display:block;width:auto;height:96px;margin:18px auto 10px;filter:drop-shadow(0 2px 3px rgba(90,50,20,.25))}
 /* names write themselves: a soft-edged mask wipes each line left to right */
 body.go .together{opacity:1}
 body.go .names .w{-webkit-mask-position:0 0;mask-position:0 0;transition:-webkit-mask-position .85s ease-in-out,mask-position .85s ease-in-out}
@@ -60,7 +62,7 @@ body.go .married{opacity:1;transition-delay:1.75s}
 html{-webkit-tap-highlight-color:transparent}
 /* light first load: until the doors open only the gate and the hero exist, so their pictures and the fonts get the whole
    connection; the rest of the page (and every picture in it) joins once the guest taps (main.js) */
-body:not(.opening) .lace,body:not(.opening) .bgtiles{display:none}
+body:not(.opening) .lace,body:not(.opening) .inv{display:none}
 #intro{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:fixed;z-index:100;top:0;bottom:0;left:50%;width:var(--w);transform:translateX(-50%);overflow:hidden;cursor:pointer;background:var(--paper)}
 #intro:not(.ready) .medal{opacity:0}
 #intro.done{display:none}   /* gone from layout, so the address bar moving never re-lays the 3D gate */
@@ -68,7 +70,7 @@ body.opening #intro{animation:fadeout .12s linear 3.95s forwards;cursor:default;
 @keyframes fadeout{to{opacity:0}}
 /* the camera. Real dolly = parallax: the near layer (doors + outer frame) grows faster than the far passage,
    both toward the same vanishing point in the inner arch */
-.cam,.near{position:absolute;inset:0;transform-origin:50% calc(var(--oy) + var(--ih) * .575);will-change:transform;backface-visibility:hidden}
+.cam,.near{position:absolute;inset:0;transform-origin:50% calc(var(--oy) + var(--ih) * .706);will-change:transform;backface-visibility:hidden}
 body.opening .cam{animation:cam 3.7s .25s forwards}
 body.opening .near{animation:near 3.7s .25s forwards}
 @keyframes cam{
@@ -79,17 +81,26 @@ body.opening .near{animation:near 3.7s .25s forwards}
   0%{transform:scale(1);animation-timing-function:cubic-bezier(.4,0,.6,1)}
   52%{transform:scale(1.04);animation-timing-function:cubic-bezier(.55,0,.7,1)}
   100%{transform:scale(1.6)}}
-.inner,.outer{position:absolute;inset:0;background:center/var(--iw) var(--ih) no-repeat}
-.inner{background-image:url(/img/gate-inner.webp)}
+.outer{position:absolute;inset:0;background:center/var(--iw) var(--ih) no-repeat}
+/* the palace gate opens straight onto the courtyard (the hero picture, same place and size as .garden),
+   and you walk into it: it eases from 1.3x to the hero's own scale, so the hand-over to the hero is seamless */
+.court{position:absolute;inset:0;transform:scale(1.3);transform-origin:50% 55%;will-change:transform;
+  background:url(/img/garden.webp) center max(max(100svh,600px) * .47 - var(--w) * 1344 / 756 * .41, max(100svh,600px) - var(--w) * 1344 / 756)/100% auto no-repeat,
+    #f7f0dd}
+body.opening .court{animation:court 3.7s .25s forwards}
+@keyframes court{
+  0%{transform:scale(1.3);animation-timing-function:cubic-bezier(.4,0,.6,1)}
+  52%{transform:scale(1.24);animation-timing-function:cubic-bezier(.3,0,.3,1)}
+  100%{transform:scale(1)}}
 .outer{background-image:url(/img/gate-outer.webp);z-index:3;pointer-events:none}
-.doors{position:absolute;inset:0;z-index:2;perspective:620px;perspective-origin:50% calc(var(--oy) + var(--ih) * .6)}
+.doors{position:absolute;inset:0;z-index:2;perspective:620px;perspective-origin:50% calc(var(--oy) + var(--ih) * .706)}
 /* each leaf shows its half of the door art and is a solid slab: its inner edge is a real 3D face.
-   The leaves hang on hinges at the jambs (art x 124 and 632 of 756) and swing INTO the passage, away from you,
+   The leaves hang on hinges at the jambs (art x 254 and 501 of 756, doorway y 762..1137, palace gate) and swing INTO the passage, away from you,
    so you walk in through them. On tap: a tiny unlatch, a breath, then a heavy swing */
-.leaf{position:absolute;top:0;bottom:0;width:50%;will-change:transform;transform-style:preserve-3d;--th:calc(var(--w) * .07)}
-.leaf.l{left:0;transform-origin:calc(var(--w)/2 - var(--iw)/2 + var(--iw) * 124 / 756) 50%;background:url(/img/doors.webp) calc(var(--w)/2 - var(--iw)/2) var(--oy)/var(--iw) var(--ih) no-repeat}
-.leaf.r{right:0;transform-origin:calc(var(--iw) * 254 / 756) 50%;background:url(/img/doors.webp) calc(0px - var(--iw)/2) var(--oy)/var(--iw) var(--ih) no-repeat}
-.leaf::before{content:'';position:absolute;top:calc(var(--oy) + var(--ih) * .19);bottom:calc(100% - var(--oy) - var(--ih) * .914);width:var(--th);background:#b8923f;box-shadow:inset 1px 0 #8c6a24,inset -1px 0 #e3c57c}
+.leaf{position:absolute;top:0;bottom:0;width:50%;will-change:transform;transform-style:preserve-3d;--th:calc(var(--w) * .027)}
+.leaf.l{left:0;transform-origin:calc(var(--w)/2 - var(--iw)/2 + var(--iw) * 254 / 756) 50%;background:url(/img/doors.webp) calc(var(--w)/2 - var(--iw)/2) var(--oy)/var(--iw) var(--ih) no-repeat}
+.leaf.r{right:0;transform-origin:calc(var(--iw) * 123 / 756) 50%;background:url(/img/doors.webp) calc(0px - var(--iw)/2) var(--oy)/var(--iw) var(--ih) no-repeat}
+.leaf::before{content:'';position:absolute;top:calc(var(--oy) + var(--ih) * .567);bottom:calc(100% - var(--oy) - var(--ih) * .846);width:var(--th);background:#4a2c1a;box-shadow:inset 1px 0 #2e2622,inset -1px 0 #7a5236}
 .leaf.l::before{right:0;transform-origin:100% 50%;transform:rotateY(-90deg)}
 .leaf.r::before{left:0;transform-origin:0 50%;transform:rotateY(90deg)}
 body.opening .leaf.l{animation:swingL 2.3s .15s forwards}
@@ -108,6 +119,12 @@ body.opening .leaf.r{animation:swingR 2.3s .15s forwards}
   box-shadow:0 0 6px 2px #fff6e4,0 0 18px 5px rgba(255,226,170,.55)}
 body.opening .seamlight{animation:seam 1.3s cubic-bezier(.3,0,.2,1) forwards}
 @keyframes seam{0%{opacity:0;transform:scaleY(0)}15%{opacity:1}40%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+/* two tutari heralds on the steps, blowing towards the doors (one image, mirrored). They ride the near layer,
+   so they part as the camera walks in. Phone art: feet at y 1300 of 1344, 400 tall, left one from x 30 */
+.herald{position:absolute;z-index:4;pointer-events:none;background:url(/img/tutari.webp) center/contain no-repeat;aspect-ratio:536/950;
+  height:calc(var(--ih) * 400 / 1344);top:calc(var(--oy) + var(--ih) * 900 / 1344)}
+.herald.l{left:calc(50% - var(--iw) / 2 + var(--iw) * 30 / 756)}
+.herald.r{right:calc(50% - var(--iw) / 2 + var(--iw) * 30 / 756);transform:scaleX(-1)}
 /* "tap to open": a small ivory plaque near the bottom of the doors */
 .medal{position:absolute;left:50%;bottom:calc(8% + env(safe-area-inset-bottom));transform:translateX(-50%);transition:opacity .25s ease;pointer-events:none;z-index:4;
   padding:9px 20px;border-radius:99px;background:rgba(248,242,232,.92);border:1px solid var(--gold);box-shadow:0 6px 16px rgba(80,50,10,.25);white-space:nowrap}
@@ -130,20 +147,13 @@ body.go .scroll-pill{opacity:1}
 body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s ease}
 .paper{position:relative;z-index:1;padding:60px 0 0;text-shadow:0 0 10px #fbf5ec,0 0 4px #fbf5ec,0 0 1px #fbf5ec}
 /* one page, not sections: the lace-damask tile (page-tile.webp, seamless) runs under everything from the invitation to
-   the thank-you. Faint (30%) behind text, full behind the events, gone behind the story where the garden film plays.
-   --ev/--ee = events top/bottom, --st/--se = story top/bottom inside .lace (set in main.js) */
+   the thank-you. Faint (30%) behind text, full behind the events.
+   --ev/--ee = events top/bottom inside .lace (set in main.js) */
 .lace{position:relative;isolation:isolate}
 .lace::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(/img/page-tile.webp) 50% 0/360px repeat;
   --m:linear-gradient(transparent,rgba(0,0,0,.3) 180px,rgba(0,0,0,.3) calc(var(--ev,100%) - 120px),#000 calc(var(--ev,100%) + 160px),
-    #000 calc(var(--ee,100%) - 160px),rgba(0,0,0,.3) calc(var(--ee,100%) + 120px),rgba(0,0,0,.3) calc(var(--st,100%) - 60px),transparent calc(var(--st,100%) + 160px),
-    transparent calc(var(--se,100%) - 160px),rgba(0,0,0,.3) calc(var(--se,100%) + 60px),rgba(0,0,0,.3));
+    #000 calc(var(--ee,100%) - 160px),rgba(0,0,0,.3) calc(var(--ee,100%) + 120px),rgba(0,0,0,.3));
   -webkit-mask:var(--m);mask:var(--m)}
-/* page-bg film as the website's own background behind the mirror (moments) section only: copies stacked over that
-   stretch, scrolling with the page (only the ones on screen play). .stage's paper fades out over 220px at --cut and
-   back in at --end, and the film fades at both ends, so it rises and settles softly */
-.bgtiles{position:absolute;left:0;right:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--paper);
-  -webkit-mask-image:linear-gradient(transparent,#000 220px,#000 calc(100% - 220px),transparent);mask-image:linear-gradient(transparent,#000 220px,#000 calc(100% - 220px),transparent)}
-.bgtiles video{display:block;width:100%;aspect-ratio:var(--ar);object-fit:cover;opacity:.5}
 /* eyebrow = italic line above, .h = spaced serif capitals (as in the reel) */
 .eyebrow{font:italic 400 18px/1.4 'Cormorant Garamond',serif;color:var(--soft)}
 :lang(hi) .eyebrow{font:400 16px/1.5 'Tiro Devanagari Hindi',serif}
@@ -176,53 +186,39 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 @keyframes swing-in{from{opacity:.35;transform:perspective(900px) translateY(2.5rem) rotateX(24deg) scale(.92)}}
 /* jharokha cards: the frame art (845x1184) is sliced with border-image. Top 390 (arch + bells), sides 84, bottom 150.
    Border widths are the same fractions of --fw, so the art never stretches out of shape */
-/* ---------- 1. invitation card: paper art sliced so its foil corners never stretch ---------- */
-.inv{position:relative;z-index:1;padding:40px 0 30px;overflow:hidden}
-/* the card IS an arch built into the page's wall: a marble ledge that runs the full screen width (ledge-tile, seamless),
-   two pillars standing on it, the elephants and lotus between them, the crown on the pillars, plain marble inside.
-   All numbers are crown-art px (--u = 1 px of the crown in use); phone uses arch-crown (1100x716), desktop
-   arch-crown-wide (1208x598), with the geometry in the variables below. --lh is the ledge height; things stand 14 px
-   below its top, on its top face. */
-.inv-card{position:relative;isolation:isolate;--aw:1100;--ch:716;--pi:100;--pt:150;--rx:450;--ry:450;--plx:-17;--plw:160;--plt:708;--lh:150;--ew:330;--ex:150;--lw:190;
-  --cw:min(calc((var(--w) - 4px) * 1100 / 1134),460px);--u:calc(var(--cw) / var(--aw));--pw:calc(var(--cw) * 487 / 664 * 1.12);
-  width:var(--cw);min-height:calc(var(--u) * 1300);margin:0 auto;
-  padding:calc(var(--u) * 520) calc(var(--u) * 190) calc(var(--u) * 450);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;
+/* ---------- 1. invitation: inv-bg cut into four feathered corners (prep.py) on the page paper, so it fits any height.
+   Lanterns hang from the top flowers, the couple stands in the chhatri at the bottom. 1 unit = --w. ---------- */
+.inv{position:relative;z-index:2;margin-top:calc(var(--w) * -.1);padding:calc(var(--w) * .3 + var(--w) * .1) 0 40px;   /* up over the painting's own paper fade */
+  -webkit-mask:linear-gradient(transparent,#000 24px);mask:linear-gradient(transparent,#000 24px);overflow:hidden;
+  background:url(/img/inv-tl.webp) left top/50% auto no-repeat,url(/img/inv-tr.webp) right top/50% auto no-repeat,var(--paper);}
+.inv::after{content:'';position:absolute;z-index:-1;left:0;right:0;bottom:0;height:calc(var(--w) * .64);pointer-events:none;
+  background:url(/img/inv-bl.webp) left bottom/50% auto no-repeat,url(/img/inv-br.webp) right bottom/50% auto no-repeat;
+  -webkit-mask:linear-gradient(#000 calc(100% - 40px),transparent);mask:linear-gradient(#000 calc(100% - 40px),transparent)}   /* melt into the page below */
+.inv{isolation:isolate}
+.lamp{position:absolute;top:0;width:calc(var(--w) * .24);aspect-ratio:409/1185;background:url(/img/inv-lantern.webp) top/100% auto no-repeat;
+  transform-origin:50% 0;animation:lamp 3.6s ease-in-out infinite alternate;filter:drop-shadow(0 6px 6px rgba(90,50,20,.18))}
+.lamp.l{left:calc(var(--w) * .04);rotate:2deg}
+.lamp.r{right:calc(var(--w) * .04);rotate:-2deg;animation-delay:-1.8s}
+@keyframes lamp{to{rotate:-2deg}}
+.lamp.r{animation-name:lampR}
+@keyframes lampR{to{rotate:2deg}}
+.inv-card{position:relative;--pw:min(calc(var(--w) * .8),400px);width:calc(var(--w) * .92);margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;
   color:#5b4636;text-wrap:balance;text-shadow:0 0 6px #f8f1e6}
-.ac-crown,.ac-pl,.ac-pr,.ac-ledge,.ac-el,.ac-lotus{filter:drop-shadow(0 3px 3px rgba(78,20,32,.16)) drop-shadow(0 12px 14px rgba(110,31,46,.16))}
-.ac{position:absolute;z-index:-1;pointer-events:none;background:0 0/100% 100% no-repeat}
-.ac-panel{left:calc(var(--u) * var(--pi));right:calc(var(--u) * var(--pi));top:calc(var(--u) * var(--pt));bottom:calc(var(--u) * (var(--lh) - 30));
-  border-radius:calc(var(--u) * var(--rx)) calc(var(--u) * var(--rx)) 0 0 / calc(var(--u) * var(--ry)) calc(var(--u) * var(--ry)) 0 0;
-  background:url(/img/arch-marble.webp) center/cover;box-shadow:inset 0 0 calc(var(--u) * 60) rgba(140,106,36,.22)}
-/* the ledge: edge to edge of the screen (.inv clips it), a soft shadow under it on the wall */
-.ac-ledge{left:calc(50% - 50vw);width:100vw;max-width:none !important;bottom:0;height:calc(var(--u) * var(--lh));background:url(/img/ledge-tile.webp) 50% 0/auto 100% repeat-x}
-.ac-ledge::after{content:'';position:absolute;left:0;right:0;top:100%;height:calc(var(--u) * 34);background:linear-gradient(rgba(60,30,20,.26),transparent)}
-.ac-pl,.ac-pr{top:calc(var(--u) * var(--plt));bottom:calc(var(--u) * (var(--lh) - 14));width:calc(var(--u) * var(--plw));border:solid transparent;
-  border-width:calc(var(--u) * var(--plw) * 420 / 263) 0 calc(var(--u) * var(--plw) * 384 / 263);border-image:url(/img/arch-pillar.webp) 420 0 384 fill / 1 / 0 stretch}
-.ac-pl{left:calc(var(--u) * var(--plx))}
-.ac-pr{right:calc(var(--u) * var(--plx));transform:scaleX(-1)}
-/* contact shadows: under each pillar base, elephant and the lotus, on the ledge's top face */
-.ac-pl::after,.ac-pr::after,.ac-el::after,.ac-lotus::after{content:'';position:absolute;left:10%;right:-8%;bottom:calc(var(--u) * (var(--plw) * -384 / 263 - 13));height:calc(var(--u) * 26);border-radius:50%;
-  background:radial-gradient(closest-side,rgba(78,50,20,.38),transparent)}
-.ac-el::after,.ac-lotus::after{left:6%;right:6%;bottom:calc(var(--u) * -12)}
-.ac-lotus::after{left:30%;right:30%}
-.ac-el{left:calc(var(--u) * var(--ex));bottom:calc(var(--u) * (var(--lh) - 14));width:calc(var(--u) * var(--ew));aspect-ratio:853/757;background-image:url(/img/elephant.webp)}
-.ac-er{left:auto;right:calc(var(--u) * var(--ex));transform:scaleX(-1)}
-.ac-el{transform-origin:40% 100%;will-change:rotate;animation:sway 3.2s ease-in-out infinite alternate}
-.ac-er{animation-delay:-1.6s}
-@keyframes sway{to{rotate:-1.6deg}}
-.ac-lotus{left:calc(50% - var(--u) * var(--lw) / 2);bottom:calc(var(--u) * (var(--lh) - 16));width:calc(var(--u) * var(--lw));aspect-ratio:919/704;background-image:url(/img/lotus.webp)}
-.ac-crown{left:0;top:0;width:100%;height:calc(var(--u) * var(--ch));background-image:url(/img/arch-crown.webp)}
+/* the chhatri (912x930): its floor is 790 down, the opening 456 across; the couple stands there, 400 tall */
+.mandap{position:relative;width:calc(var(--w) * 1.12);margin:8px 0 0 calc(var(--w) * -.06);--ph:calc(var(--w) * .96 * 400 / 930);aspect-ratio:912/930;background:url(/img/inv-pavilion.webp) center/100% 100% no-repeat}
+.pair{position:absolute;bottom:calc(100% * 140 / 930);left:calc(100% * 471 / 912);height:var(--ph);aspect-ratio:715/1067;translate:-50% 0;
+  background:url(/img/inv-couple.webp) center/100% 100% no-repeat}
 .inv-card>*{margin:0;max-width:100%}
-.gan{width:calc(var(--pw) * .13);aspect-ratio:488/690;background:url(/img/ganesh.webp) center/contain no-repeat;margin-bottom:calc(var(--pw) * 4 / 322)}
-.inv .shri{font:400 calc(var(--pw) * 13 / 322)/1.4 'Tiro Devanagari Hindi',serif;color:var(--burg)}
-.inv .shlok{white-space:pre-line;font:400 calc(var(--pw) * 10.5 / 322)/1.6 'Tiro Devanagari Hindi',serif;color:#8c6a24;margin:calc(var(--pw) * 3 / 322) 0 calc(var(--pw) * 8 / 322)}
+.gan{width:calc(var(--pw) * .19);aspect-ratio:488/565;background:url(/img/ganesh.webp) top/100% auto no-repeat;margin-bottom:calc(var(--pw) * 4 / 322)}
+.inv .shri{font:400 calc(var(--pw) * 17 / 322)/1.4 'Tiro Devanagari Hindi',serif;color:var(--burg)}
+.inv .shlok{white-space:pre-line;font:400 calc(var(--pw) * 14 / 322)/1.6 'Tiro Devanagari Hindi',serif;color:#8c6a24;margin:calc(var(--pw) * 3 / 322) 0 calc(var(--pw) * 8 / 322)}
 .inv .lead{font:italic 400 calc(var(--pw) * 13.5 / 322)/1.45 'Cormorant Garamond',serif;color:#5b4636}
 :lang(hi) .inv .lead{font:400 calc(var(--pw) * 12.5 / 322)/1.6 'Tiro Devanagari Hindi',serif}
-.inv .nm{font:italic 500 calc(var(--pw) * 34 / 322)/1.05 'Cormorant Garamond',serif;color:var(--burg);margin-top:calc(var(--pw) * 10 / 322)}
-:lang(hi) .inv .nm{font:400 calc(var(--pw) * 26 / 322)/1.3 'Tiro Devanagari Hindi',serif}
-.inv .par{white-space:pre-line;font:400 calc(var(--pw) * 12.5 / 322)/1.45 'Cormorant Garamond',serif;color:#5b4636}
-:lang(hi) .inv .par{font:400 calc(var(--pw) * 11.5 / 322)/1.6 'Tiro Devanagari Hindi',serif}
-.inv .amp2{font:italic 400 calc(var(--pw) * 22 / 322)/1 'Cormorant Garamond',serif;color:var(--gold);margin-top:calc(var(--pw) * 6 / 322)}
+.inv .nm{font:italic 500 calc(var(--pw) * 46 / 322)/1.05 'Cormorant Garamond',serif;color:var(--burg);margin-top:calc(var(--pw) * 10 / 322)}
+:lang(hi) .inv .nm{font:400 calc(var(--pw) * 38 / 322)/1.3 'Tiro Devanagari Hindi',serif}
+.inv .par{white-space:pre-line;font:400 calc(var(--pw) * 16 / 322)/1.45 'Cormorant Garamond',serif;color:#5b4636}
+:lang(hi) .inv .par{font:400 calc(var(--pw) * 15 / 322)/1.6 'Tiro Devanagari Hindi',serif}
+.inv .amp2{font:italic 400 calc(var(--pw) * 30 / 322)/1 'Cormorant Garamond',serif;color:var(--gold);margin-top:calc(var(--pw) * 6 / 322)}
 .inv .date{font:600 calc(var(--pw) * 12 / 322)/1.4 'Cormorant Garamond',serif;letter-spacing:.14em;text-transform:uppercase;color:var(--burg);margin-top:calc(var(--pw) * 12 / 322)}
 :lang(hi) .inv .date{font:400 calc(var(--pw) * 14 / 322)/1.4 'Tiro Devanagari Hindi',serif;letter-spacing:0;text-transform:none}
 .inv .small{font:italic 400 calc(var(--pw) * 12.5 / 322)/1.4 'Cormorant Garamond',serif;color:#5b4636;margin-top:calc(var(--pw) * 2 / 322)}
@@ -248,7 +244,6 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 :lang(hi) .date{letter-spacing:0;text-transform:none}
 .shubh{font-size:calc(32px * var(--k));line-height:1.2}
 :lang(hi) .shubh{font-size:calc(24px * var(--k))}
-#ganesh [data-k=venue]{font-style:italic}
 /* scratch heart */
 .reveal{position:relative;text-align:center;padding:10px 18px 80px}
 .sec-head{text-align:center;padding:0 18px 40px}
@@ -395,10 +390,10 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 .thanks>:not(.thanks-scene){position:relative;z-index:1}
 .thanks .sec-head{padding-bottom:14px}
 .thanks .lead{padding:0 30px;max-width:420px;margin:0 auto}
-.thanks-scene{position:relative;margin-top:0;aspect-ratio:756/1100;background:url(/img/garden.webp) center bottom/cover;
+.thanks-scene{position:relative;margin-top:0;aspect-ratio:756/1100;background:url(/img/thanks.webp) center bottom/cover;
   -webkit-mask:linear-gradient(transparent 0,#000 34%);mask:linear-gradient(transparent 0,#000 34%)}
-.credit{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));z-index:2;text-align:center;padding:0 64px}
-.credit span{font:600 15px/1.4 'Cormorant Garamond',serif;letter-spacing:.06em;color:var(--burg);text-shadow:0 0 8px rgba(251,231,198,.95)}
+.credit{position:absolute;left:0;right:0;bottom:calc(9% + env(safe-area-inset-bottom));   /* on the paving, not the paper edge */z-index:2;text-align:center;padding:0 64px}
+.credit span{display:inline-block;padding:6px 16px;border-radius:99px;background:rgba(250,241,222,.86);box-shadow:0 2px 10px rgba(90,50,20,.15);font:600 15px/1.4 'Cormorant Garamond',serif;letter-spacing:.06em;color:var(--burg)}
 .credit i{font-style:normal;color:var(--lightb);display:inline-block;margin:0 .15em;font-size:1.15em;animation:beat 2.4s ease-in-out infinite}
 .credit a{color:var(--burg);text-decoration:none;border-bottom:1px solid rgba(227,201,138,.85);padding-bottom:1px}
 @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
@@ -420,11 +415,11 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 
 @media (prefers-reduced-motion:reduce){
   .heart .sheen,.heart .tw,.ev .wp{display:none}
-  .ac-el{animation:none}
+  .lamp{animation:none}
   .h .wd{transition:none;opacity:1;filter:none;transform:none}
   .ev .halo{animation:none}
   .garden{transition-duration:.01s!important}
-  .cam,.near,.leaf,.seamlight{animation-duration:.01s!important}
+  .cam,.near,.leaf,.seamlight,.court{animation-duration:.01s!important}
   body.opening #intro{animation-delay:0s}
   .petals,.music i,.credit i{animation:none}
   .ev,.ev.flip{transform:none;transition:opacity .6s ease}
@@ -463,18 +458,21 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 }
 
 /* ---------- desktop landscape: the wide palace gate fills the whole screen (same doors, same flight) ---------- */
-/* wide art 1344x756: doorway x 521..822 (hinges), y 188..619; inner arch centre at 0.547 of its height */
+/* wide art 1344x756: doorway x 583..759 (hinges), y 411..637, centre at 0.693 of its height */
 @media (min-width:1024px) and (min-aspect-ratio:1/1){
   #intro{left:0;width:100%;transform:none;--w:100vw;--iw:max(100vw,calc(100dvh * 1344 / 756));--ih:max(100dvh,calc(100vw * 756 / 1344));--oy:calc((100dvh - var(--ih)) / 2)}
-  .cam,.near{transform-origin:50% calc(var(--oy) + var(--ih) * .547)}
+  .cam,.near{transform-origin:50% calc(var(--oy) + var(--ih) * .693)}
   body.opening .cam{animation-name:camW}
-  .doors{perspective-origin:50% calc(var(--oy) + var(--ih) * .55)}
-  .inner{background-image:url(/img/gate-inner-wide.webp)}
+  .doors{perspective-origin:50% calc(var(--oy) + var(--ih) * .693)}
+  .court{background:url(/img/garden-wide.webp) center 62%/cover no-repeat,#f7f0dd}   /* same place as the desktop hero */
   .outer{background-image:url(/img/gate-outer-wide.webp)}
-  .leaf{--th:calc(var(--iw) * .0234)}
-  .leaf.l{transform-origin:calc(var(--w)/2 - var(--iw)/2 + var(--iw) * 521 / 1344) 50%;background-image:url(/img/doors-wide.webp)}
-  .leaf.r{transform-origin:calc(var(--iw) * 150 / 1344) 50%;background-image:url(/img/doors-wide.webp)}
-  .leaf::before{top:calc(var(--oy) + var(--ih) * .249);bottom:calc(100% - var(--oy) - var(--ih) * .819)}
+  .leaf{--th:calc(var(--iw) * .0137)}
+  .leaf.l{transform-origin:calc(var(--w)/2 - var(--iw)/2 + var(--iw) * 583 / 1344) 50%;background-image:url(/img/doors-wide.webp)}
+  .leaf.r{transform-origin:calc(var(--iw) * 87 / 1344) 50%;background-image:url(/img/doors-wide.webp)}
+  .leaf::before{top:calc(var(--oy) + var(--ih) * .544);bottom:calc(100% - var(--oy) - var(--ih) * .843)}
+  .herald{height:calc(var(--ih) * 330 / 756);top:calc(var(--oy) + var(--ih) * 385 / 756)}   /* feet at y 715, beside the steps */
+  .herald.l{left:calc(50% - var(--iw) / 2 + var(--iw) * 374 / 1344)}
+  .herald.r{right:calc(50% - var(--iw) / 2 + var(--iw) * 374 / 1344)}
 }
 @keyframes camW{
   0%{transform:scale(1);animation-timing-function:cubic-bezier(.4,0,.6,1)}
@@ -494,13 +492,20 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
   :lang(hi) .names{font-size:84px}
   .together{font-size:24px}
   .hdate{font-size:22px}
+  .names .w{display:inline-block;vertical-align:middle}   /* one line on desktop: the date stays in the sky */
+  .names .amp{margin:0 .35em}
+  .mono{height:130px}
   :lang(hi) .hdate{font-size:20px}
-  /* invitation: the arch card larger in the centre */
-  .inv{padding:70px 0 40px}
-  /* the wide crown: a lower, wider arch like a palace niche; text keeps its phone-desktop size via --pw */
-  .inv-card{--cw:820px;--pw:476px;--aw:1208;--ch:598;--pi:100;--pt:115;--rx:504;--ry:451;--plx:-25;--plw:179;--plt:590;--ew:360;--ex:170;--lw:210;
-    min-height:calc(var(--u) * 1150);padding:calc(var(--u) * 560) calc(var(--u) * 260) calc(var(--u) * 480)}
-  .ac-crown{background-image:url(/img/arch-crown-wide.webp)}
+  /* invitation: wider paper, corners smaller so the flowers stay in the corners, chhatri at a fixed size */
+  .inv{padding:110px 0 50px;background-size:min(30%,460px) auto,min(30%,460px) auto,auto}
+  .inv::after{height:min(39vw,590px);background-size:min(30%,460px) auto,min(30%,460px) auto;--c:min(30%,460px);   /* the two washes melt at their inner edges too */
+    -webkit-mask:linear-gradient(#000 calc(100% - 40px),transparent),linear-gradient(90deg,#000 calc(var(--c) * .7),transparent var(--c),transparent calc(100% - var(--c)),#000 calc(100% - var(--c) * .7));
+    -webkit-mask-composite:source-in;mask:linear-gradient(#000 calc(100% - 40px),transparent),linear-gradient(90deg,#000 calc(var(--c) * .7),transparent var(--c),transparent calc(100% - var(--c)),#000 calc(100% - var(--c) * .7));mask-composite:intersect}
+  .lamp{width:170px}
+  .lamp.l{left:calc(min(30%,460px) * .5 - 85px)}
+  .lamp.r{right:calc(min(30%,460px) * .5 - 85px)}
+  .inv-card{--pw:476px;width:700px}
+  .mandap{width:740px;margin:30px auto 0;--ph:267px}
   /* scratch heart on the left, its heading, hint and button on the right */
   .reveal{display:grid;grid-template-columns:460px 420px;column-gap:90px;justify-content:center;align-content:center;align-items:center;padding:60px 40px 110px}
   .reveal{grid-template-rows:1fr repeat(5,auto) 1fr}
