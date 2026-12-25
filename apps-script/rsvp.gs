@@ -1,44 +1,42 @@
 /**
- * Aaiyeji RSVPs: Google Sheet as the database + one summary mail per invite at 10pm IST.
- * Paste this file into the Apps Script editor of a Google Sheet (Extensions > Apps Script).
+ * Aaiyeji RSVPs: one Google Sheet per invitation, created automatically. No mail.
+ * Runs as aaiyeji.in@gmail.com, so that account owns every sheet and is the only editor.
+ * Everyone else (client, developers) gets "anyone with the link can view".
  *
- * SETUP (once)
- * 1. Sheet tab "Config", header row then one row per invite:  slug | couple | to_email
- *      e.g.  chandni-mitesh-wedding | Chandni & Mitesh | couple@example.com
- *    (slug = the part of the invite URL after /to-). A new invite = a new row, no code change.
- * 2. Project Settings > Script properties: (standalone script only: add SHEET_ID = the long id in the sheet's URL between /d/ and /edit). Add SECRET = a long random string (same value as RSVP_SCRIPT_SECRET on the site).
- *    Project Settings > tick "Show appsscript.json" and set "timeZone": "Asia/Kolkata".
- * 3. Run setup() once (grants permissions, creates the "RSVPs" tab, schedules the 10pm mail).
+ * SETUP (once, signed in as aaiyeji.in@gmail.com)
+ * 1. script.google.com > New project, paste this file.
+ * 2. Project Settings > Script properties: SECRET = a long random string (same value as RSVP_SCRIPT_SECRET on the site).
+ * 3. Run authorize() once and allow the permissions (Sheets + Drive).
  * 4. Deploy > New deployment > Web app: Execute as Me, Who has access: Anyone. Copy the /exec URL to RSVP_SCRIPT_URL.
  * 5. After editing this code later: Deploy > Manage deployments > edit > New version (the URL stays the same).
  *
- * Mail limit: a free Gmail account can send to 100 recipients a day, Workspace 1500. One mail per invite per day is far below that.
+ * A new invite needs nothing here. Its first RSVP, or  scripts/rsvp-sheet.sh <slug>  , creates its sheet.
+ * Each sheet: header, one row per response, and a TOTAL COMING row kept at the very end.
  */
 
-const RSVP_HEADERS = ["time", "slug", "couple", "name", "phone", "attending", "guests", "message", "mailed"];
+const HEADERS = ["time", "name", "phone", "attending", "guests", "message"];
+const TOTAL = "TOTAL COMING";
 
-/** The sheet: opened by SHEET_ID if that script property is set (standalone script), else the sheet this script is bound to. */
-function ss_() {
-  const id = PropertiesService.getScriptProperties().getProperty("SHEET_ID");
-  return id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActive();
+/** Run once by hand: Google asks for the Sheets + Drive permissions, and a "setup-test" sheet is created (delete it later). Its link is logged. */
+function authorize() {
+  Logger.log(sheetFor_("setup-test").getParent().getUrl());
 }
 
-function setup() {
-  const ss = ss_();
-  let sh = ss.getSheetByName("RSVPs");
-  if (!sh) {
-    sh = ss.insertSheet("RSVPs");
-    sh.appendRow(RSVP_HEADERS);
-    sh.setFrozenRows(1);
-  }
-  ScriptApp.getProjectTriggers().filter((t) => t.getHandlerFunction() === "sendDigest").forEach((t) => ScriptApp.deleteTrigger(t));
-  ScriptApp.newTrigger("sendDigest").timeBased().everyDays(1).atHour(22).create();
-}
+/** The invite's sheet. Created on first use, view-only link sharing, id kept in script property "sheet:<slug>". */
+function sheetFor_(slug) {
+  const props = PropertiesService.getScriptProperties();
+  const key = "sheet:" + slug;
+  const id = props.getProperty(key);
+  if (id) return SpreadsheetApp.openById(id).getSheetByName("RSVPs");
 
-function configFor_(slug) {
-  const rows = ss_().getSheetByName("Config").getDataRange().getValues().slice(1);
-  const row = rows.find((r) => String(r[0]).trim() === slug);
-  return row ? { couple: String(row[1]).trim(), email: String(row[2]).trim() } : null;
+  const ss = SpreadsheetApp.create("RSVPs: " + slug);
+  const sh = ss.getSheets()[0].setName("RSVPs");
+  sh.appendRow(HEADERS);
+  sh.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold");
+  sh.setFrozenRows(1);
+  DriveApp.getFileById(ss.getId()).setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  props.setProperty(key, ss.getId());
+  return sh;
 }
 
 function reply_(obj) {
@@ -53,49 +51,23 @@ function doPost(e) {
     return reply_({ ok: false, error: "bad json" });
   }
   if (b.secret !== PropertiesService.getScriptProperties().getProperty("SECRET")) return reply_({ ok: false, error: "unauthorized" });
-  const cfg = configFor_(String(b.slug || ""));
-  if (!cfg) return reply_({ ok: false, error: "unknown invitation" });
+  if (!/^[a-z0-9-]+$/.test(String(b.slug || ""))) return reply_({ ok: false, error: "bad slug" });
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    ss_().getSheetByName("RSVPs").appendRow([
-      new Date(), b.slug, cfg.couple, b.name, "'" + (b.phone || ""), b.attending ? "yes" : "no", b.guests || 0, b.message || "", "",
-    ]);
+    const sh = sheetFor_(b.slug);
+    if (b.action === "sheet") return reply_({ ok: true, url: sh.getParent().getUrl() });
+
+    // keep the total row last: drop it, add the response, write it again
+    const last = sh.getLastRow();
+    if (last > 1 && sh.getRange(last, 1).getValue() === TOTAL) sh.deleteRow(last);
+    sh.appendRow([new Date(), b.name, "'" + (b.phone || ""), b.attending ? "yes" : "no", b.guests || 0, b.message || ""]);
+    const n = sh.getLastRow();
+    sh.appendRow([TOTAL, "", "", "", '=SUMIF(D2:D' + n + ',"yes",E2:E' + n + ')', ""]);
+    sh.getRange(n + 1, 1, 1, HEADERS.length).setFontWeight("bold").setBackground("#fff2cc");
   } finally {
     lock.releaseLock();
   }
   return reply_({ ok: true });
-}
-
-/** Runs daily at 10pm (trigger). Mails every RSVP not yet mailed, one mail per invite, then marks those rows. */
-function sendDigest() {
-  const sh = ss_().getSheetByName("RSVPs");
-  const rows = sh.getDataRange().getValues();
-  const pending = {}; // slug -> [{ rowNo, r }]
-  for (let i = 1; i < rows.length; i++) {
-    if (rows[i][8]) continue;
-    (pending[rows[i][1]] = pending[rows[i][1]] || []).push({ rowNo: i + 1, r: rows[i] });
-  }
-  const tz = Session.getScriptTimeZone();
-  const date = Utilities.formatDate(new Date(), tz, "d MMM yyyy");
-
-  Object.keys(pending).forEach((slug) => {
-    const cfg = configFor_(slug);
-    if (!cfg || !cfg.email) return; // no recipient: leave rows pending, fix Config and they go out next night
-    const list = pending[slug];
-    const yes = list.filter((x) => x.r[5] === "yes");
-    const people = yes.reduce((n, x) => n + Number(x.r[6] || 0), 0);
-    const lines = list.map((x, i) => {
-      const r = x.r;
-      const what = r[5] === "yes" ? "coming, " + r[6] + (Number(r[6]) === 1 ? " person" : " people") : "can't make it";
-      return (i + 1) + ". " + r[3] + " | " + what + (r[4] ? " | " + r[4] : "") + " | " + Utilities.formatDate(new Date(r[0]), tz, "h:mm a") + (r[7] ? '\n   "' + r[7] + '"' : "");
-    });
-    const body =
-      cfg.couple + ": RSVPs for " + date + "\n\n" +
-      list.length + " new responses: " + yes.length + " coming (" + people + " people), " + (list.length - yes.length) + " can't make it.\n\n" +
-      lines.join("\n");
-    MailApp.sendEmail({ to: cfg.email, subject: "RSVPs " + date + ": " + cfg.couple + " (" + people + " people coming)", body: body, name: "Aaiyeji" });
-    list.forEach((x) => sh.getRange(x.rowNo, 9).setValue(new Date()));
-  });
 }

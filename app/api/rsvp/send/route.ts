@@ -4,7 +4,7 @@ import { isValidWhatsAppNumber } from "@/lib/validation";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// Server-only. The Google Apps Script web app (apps-script/rsvp.gs) saves the row and mails the nightly summary.
+// Server-only. The Google Apps Script web app (apps-script/rsvp.gs) saves each RSVP as a row in the Google Sheet.
 const SCRIPT_URL = (process.env.RSVP_SCRIPT_URL ?? "").trim();
 const SCRIPT_SECRET = process.env.RSVP_SCRIPT_SECRET ?? "";
 
@@ -13,7 +13,7 @@ const bad = (status: number, error: string) => NextResponse.json({ success: fals
 
 /**
  * POST /api/rsvp/send (JSON): { slug, name, attending: boolean, guests?, phone?, message?, website? }
- * Validates, then forwards to the Apps Script, which only accepts slugs listed in the sheet's Config tab.
+ * Validates, then forwards to the Apps Script, which appends a row.
  * `website` is a honeypot: bots fill it, people never see it.
  */
 export async function POST(req: Request) {
@@ -34,7 +34,7 @@ export async function POST(req: Request) {
   if (str("website", 200)) return NextResponse.json({ success: true }); // honeypot: pretend it worked, store nothing
 
   const slug = str("slug", 80);
-  if (!/^[a-z0-9-]+$/.test(slug)) return bad(400, "Unknown invitation.");
+  if (!/^[a-z0-9-]+$/.test(slug)) return bad(400, "Invalid request.");
 
   const name = str("name", 80);
   if (name.length < 2) return bad(400, "Please enter your name.");
@@ -63,7 +63,6 @@ export async function POST(req: Request) {
     });
     const out = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
     if (out?.ok) return NextResponse.json({ success: true });
-    if (out?.error === "unknown invitation") return bad(400, "Unknown invitation.");
     throw new Error(`script said ${res.status} ${out?.error ?? "no json"}`);
   } catch (err) {
     console.error("[rsvp] save failed:", err);
