@@ -100,7 +100,7 @@ function warmImages() {
 intro.addEventListener('click', () => intro.classList.contains('ready') && open());
 {
   const sfx = matchMedia('(min-width: 1024px) and (min-aspect-ratio: 1/1)').matches ? '-wide' : '';
-  const load = ['gate-outer', 'doors', 'gate-inner', 'garden'].map((n) => { const i = new Image(); i.src = `${B}img/${n}${sfx}.webp`; return i.decode().catch(() => {}); });
+  const load = ['gate-outer', 'doors', 'garden'].map((n) => { const i = new Image(); i.src = `${B}img/${n}${sfx}.webp`; return i.decode().catch(() => {}); });
   // every face the page uses, Latin and Devanagari both, so no text ever redraws in a late font
   for (const f of ['400', '500', '600', 'italic 400', 'italic 500'].map((w) => `${w} 1em "Cormorant Garamond"`)
     .concat('400 1em "Great Vibes"', '400 1em "Tiro Devanagari Hindi"', 'italic 400 1em "Tiro Devanagari Hindi"'))
@@ -210,33 +210,13 @@ $('#shots').innerHTML = P.map((p) => `<div class="shot">${p.src ? `<img src="${p
 
 setLang(lang);
 
-// background film: tiled behind the mirror (our story) section only, scrolling with the page.
-// Desktop gets the wide cut across the whole window, phones the tall cut; a tile loads and plays only near the screen.
-const tiles = $('#bgtiles'), stage = $('.stage'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cut = matchMedia('(min-width: 900px)').matches ? 'desk' : 'mob', ar = cut === 'desk' ? 1280 / 720 : 720 / 1280;
-tiles.style.setProperty('--ar', ar);
-const tileIO = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => {
-  if (isIntersecting) { if (!v.src) v.src = `${B}img/page-bg-${cut}.mp4`; if (!still) v.play().catch(() => {}); } else v.pause();
-}), { rootMargin: '150% 0px' });
+// the lace mask needs the events' place on the page (main.js sets it whenever the page changes size)
 const lace = $('.lace'), evs = $('#events');
 const layLace = () => {
-  const t = lace.getBoundingClientRect().top, e = evs.getBoundingClientRect(), st = $('#story').getBoundingClientRect();
-  for (const [k, v] of [['--ev', e.top], ['--ee', e.bottom], ['--st', st.top], ['--se', st.bottom]]) lace.style.setProperty(k, v - t + 'px');
+  if (!lace.clientWidth) return;   // hidden until the doors open; the ResizeObserver calls again once shown
+  const t = lace.getBoundingClientRect().top, e = evs.getBoundingClientRect();
+  for (const [k, v] of [['--ev', e.top], ['--ee', e.bottom]]) lace.style.setProperty(k, v - t + 'px');
 };
-const layTiles = () => {
-  if (!tiles.clientWidth) return;   // hidden until the doors open; the ResizeObserver calls again once shown
-  layLace();
-  const m = $('#story');
-  const sTop = stage.getBoundingClientRect().top + scrollY, r = m.getBoundingClientRect();
-  const top = r.top + scrollY - 200, h = r.height + 320, n = Math.ceil(h / (tiles.clientWidth / ar));
-  tiles.style.top = top + 'px'; tiles.style.height = h + 'px';
-  stage.style.setProperty('--cut', top - sTop + 'px'); stage.style.setProperty('--end', top - sTop + h + 'px');
-  while (tiles.children.length < n) {
-    const v = document.createElement('video');
-    v.muted = v.loop = v.playsInline = true; v.preload = 'none'; v.poster = `${B}img/page-bg-${cut}.webp`;
-    tiles.append(v); tileIO.observe(v);
-  }
-};
-new ResizeObserver(layTiles).observe(stage);   // fires on real size changes only, not on the address bar
+new ResizeObserver(layLace).observe($('.stage'));   // fires on real size changes only, not on the address bar
 watch($$('.rv:not(#events .rv)'));
 
