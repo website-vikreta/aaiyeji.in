@@ -1,0 +1,28 @@
+# When code lands on main, every invite that uses the RSVP system is added to the
+# "Aaiyeji RSVP clients" sheet (and gets its RSVP sheet if it has none yet).
+# Safe to re-run: the registry skips slugs it already has. Never blocks a merge or a deploy.
+name: rsvp-registry
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add invites that use RSVP to the client list
+        env:
+          RSVP_SCRIPT_URL: ${{ secrets.RSVP_SCRIPT_URL }}
+          RSVP_SCRIPT_SECRET: ${{ secrets.RSVP_SCRIPT_SECRET }}
+          REGISTRY_SCRIPT_URL: ${{ secrets.REGISTRY_SCRIPT_URL }}
+          REGISTRY_SCRIPT_SECRET: ${{ secrets.REGISTRY_SCRIPT_SECRET }}
+        run: |
+          set -u
+          for dir in $(grep -rl "api/rsvp/send" public --include=*.js --include=*.html | grep -E '^public/to-[a-z0-9-]+/' | cut -d/ -f2 | sort -u); do
+            slug="${dir#to-}"
+            echo "RSVP invite: $slug"
+            scripts/rsvp-sheet.sh "$slug" | sed -E 's#https://docs.google.com/spreadsheets/d/[^"]+#<sheet link hidden>#g'
+          done
