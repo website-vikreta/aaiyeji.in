@@ -34,7 +34,7 @@ window.WeddingApp.CONFIG = {
     eyebrow: "Together with their families",
     subtitle: "Request the honor of your presence at the celebration of their marriage",
     locationShort: "Villa Aurelia · Lake Como, Italy",
-    heroImage: "assets/images/hero-romance.webp",
+    heroImage: "/to-elena-julian-wedding/assets/images/hero-romance.webp",
   },
 
   quote: {
@@ -51,7 +51,7 @@ window.WeddingApp.CONFIG = {
       title: "A Rainy Evening in Paris",
       description:
         "What began as a shared shelter beneath a café awning on Rue Saint-Honoré turned into four hours of espresso, laughter, and the uncanny feeling that we had known each other in another life.",
-      image: "assets/images/details-rings.webp",
+      image: "/to-elena-julian-wedding/assets/images/details-rings.webp",
       caption: "Where quiet moments became timeless promises",
     },
     {
@@ -60,7 +60,7 @@ window.WeddingApp.CONFIG = {
       title: "Across Oceans & Seasons",
       description:
         "From misty Sunday walks in London to late-summer evenings cooking by candlelight, every city felt like home the moment we were in the same room.",
-      image: "assets/images/ceremony-arch.webp",
+      image: "/to-elena-julian-wedding/assets/images/ceremony-arch.webp",
       caption: "Dreaming of sunlit gardens and forever",
     },
     {
@@ -69,7 +69,7 @@ window.WeddingApp.CONFIG = {
       title: "Sunset on the Terrace",
       description:
         "On a quiet cliffside terrace above the Tyrrhenian Sea, surrounded by warm lantern light and white rose petals, Julian knelt as the sky turned rose-gold, and Elena said yes before he could finish asking.",
-      image: "assets/images/story-proposal.webp",
+      image: "/to-elena-julian-wedding/assets/images/story-proposal.webp",
       caption: "The evening everything changed",
     },
   ],
@@ -95,7 +95,7 @@ window.WeddingApp.CONFIG = {
       attire: "Black Tie Optional",
       description:
         "Please arrive by 4:00 PM to take your seat along the candlelit stone aisle. A string quartet will prelude as we exchange vows beneath the floral arch.",
-      image: "assets/images/ceremony-arch.webp",
+      image: "/to-elena-julian-wedding/assets/images/ceremony-arch.webp",
       featured: true,
     },
     {
@@ -107,7 +107,7 @@ window.WeddingApp.CONFIG = {
       attire: "Black Tie Optional",
       description:
         "Champagne towers on the terrace followed by a seasonal five-course Lombard dinner beneath twinkling fairy lights, heartfelt toasts, and dancing under the stars.",
-      image: "assets/images/reception-dinner.webp",
+      image: "/to-elena-julian-wedding/assets/images/reception-dinner.webp",
       featured: true,
     },
     {
@@ -128,7 +128,7 @@ window.WeddingApp.CONFIG = {
     address: "Via Regina 42, 22021 Bellagio CO, Italy",
     description:
       "Perched above the shimmering waters of Lake Como, Villa Aurelia is a 17th-century stone estate framed by terraced rose gardens, ancient cypresses, and panoramic Alpine vistas.",
-    image: "assets/images/venue-estate.webp",
+    image: "/to-elena-julian-wedding/assets/images/venue-estate.webp",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Bellagio+Lake+Como+Italy",
     dressCodeTitle: "Black Tie Optional · Royal Velvet Palette",
     dressCodeNote:
@@ -161,32 +161,32 @@ window.WeddingApp.CONFIG = {
 
   gallery: [
     {
-      src: "assets/images/hero-romance.webp",
+      src: "/to-elena-julian-wedding/assets/images/hero-romance.webp",
       caption: "Golden hour through the cypress gardens",
       span: "tall",
     },
     {
-      src: "assets/images/details-rings.webp",
+      src: "/to-elena-julian-wedding/assets/images/details-rings.webp",
       caption: "Heirloom gold bands & white ranunculus",
       span: "normal",
     },
     {
-      src: "assets/images/story-proposal.webp",
+      src: "/to-elena-julian-wedding/assets/images/story-proposal.webp",
       caption: "Lantern-lit terrace proposal at dusk",
       span: "normal",
     },
     {
-      src: "assets/images/ceremony-arch.webp",
+      src: "/to-elena-julian-wedding/assets/images/ceremony-arch.webp",
       caption: "Where we say 'I do' beneath garden roses",
       span: "wide",
     },
     {
-      src: "assets/images/reception-dinner.webp",
+      src: "/to-elena-julian-wedding/assets/images/reception-dinner.webp",
       caption: "Candlelit banquet beneath the olive grove",
       span: "normal",
     },
     {
-      src: "assets/images/venue-estate.webp",
+      src: "/to-elena-julian-wedding/assets/images/venue-estate.webp",
       caption: "Villa Aurelia stone courtyard, Lake Como",
       span: "normal",
     },
