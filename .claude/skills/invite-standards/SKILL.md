@@ -5,6 +5,8 @@ description: Checklist every developer and AI agent must pass before raising a P
 
 # Invite standards
 
+Starting a new invite? Use the `new-invite` skill (`.ai/commands/new-invite.md`); this is the check at the end.
+
 Read `.ai/standards/invites.md` and `.ai/standards/designs.md` too. No PR until `scripts/check-invite.sh <slug>` prints `OK`.
 
 ## 1. URL
@@ -14,7 +16,7 @@ Read `.ai/standards/invites.md` and `.ai/standards/designs.md` too. No PR until 
 ## 2. Language (Hindi / English)
 - Default page in the couple's language, plus `/en/` English page. Two-language invites commit `en/index.html` with `git add -f`.
 - Set `<html lang>` correctly on each page (`hi`, `mr`, `en`...). Same content, dates and names on both.
-- TODO confirm with owner: which languages are mandatory per invite.
+- New invites need both. An English-only invite serves the same page at `/en/`.
 
 ## 3. Footer
 - Footer credit: **Made with love by [Aaiyeji.in](https://aaiyeji.in)** (as in Sakshi & Nikhil), on every page, plus separate language links (`English` and `हिन्दी` / the couple's language) to the other page. Never the couple's emblem as branding.

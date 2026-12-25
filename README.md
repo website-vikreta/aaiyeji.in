@@ -129,9 +129,9 @@ with `sharp` at quality 80 before a build; only the Next.js metadata icons in
 `app/(site)/` remain PNG. Keep the source and built copies in sync when
 replacing an image.
 
-Run builds inside `standalone/{slug}/`. New invite: copy the closest app, change
-`base`/`basePath` and `outDir` to the new slug, build, and add its rewrites in
-`next.config.ts`. `lib/demos.ts` feeds the design cards on `/demo` and
+Run builds inside `standalone/{slug}/`. New invite: follow
+`.ai/commands/new-invite.md`, which starts with
+`scripts/new-invite.sh <slug> <language>`. `lib/demos.ts` feeds the design cards on `/demo` and
 `/demo/{slug}`; `lib/client-sites.ts` feeds the sitemap and legacy sample
 library. RSVP requests from the prototypes and demo library are handled by the
 shared `/api/rsvp` route, which keeps each prototype’s seed data and accepts only

@@ -1,0 +1,53 @@
+{
+  "dateISO": "TODO 2027-02-14T18:30:00+05:30",
+  "languages": {
+    "__LANG__": {
+      "languageName": "__LANGNAME__",
+      "title": "TODO couple · wedding invitation",
+      "description": "TODO one line: who, when, where",
+      "blessing": "TODO",
+      "couple": "TODO",
+      "invitation": "TODO",
+      "date": "TODO",
+      "daysToGo": "TODO",
+      "eventsTitle": "TODO",
+      "events": [
+        {
+          "name": "TODO",
+          "date": "TODO",
+          "time": "TODO",
+          "place": "TODO"
+        }
+      ],
+      "venueTitle": "TODO",
+      "venue": "TODO",
+      "address": "TODO",
+      "mapUrl": "TODO",
+      "mapLabel": "TODO"
+    },
+    "en": {
+      "languageName": "English",
+      "title": "TODO couple · wedding invitation",
+      "description": "TODO one line: who, when, where",
+      "blessing": "TODO",
+      "couple": "TODO",
+      "invitation": "TODO",
+      "date": "TODO",
+      "daysToGo": "TODO",
+      "eventsTitle": "TODO",
+      "events": [
+        {
+          "name": "TODO",
+          "date": "TODO",
+          "time": "TODO",
+          "place": "TODO"
+        }
+      ],
+      "venueTitle": "TODO",
+      "venue": "TODO",
+      "address": "TODO",
+      "mapUrl": "TODO",
+      "mapLabel": "TODO"
+    }
+  }
+}
