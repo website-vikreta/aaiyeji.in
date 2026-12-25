@@ -6,6 +6,7 @@ Every invite that has an RSVP section saves responses to **its own Google Sheet*
 - The invite form POSTs JSON to `/api/rsvp/send` (same origin). Body: `{ slug, name, attending: boolean, guests, phone?, message?, website }`. `website` is a hidden honeypot, always send it.
 - `app/api/rsvp/send/route.ts` validates and forwards to the Apps Script web app (`apps-script/rsvp.gs`, account `aaiyeji.in@gmail.com`). Env: `RSVP_SCRIPT_URL`, `RSVP_SCRIPT_SECRET` (server only, never in client code).
 - The script creates the sheet `RSVPs: <slug>` on the first RSVP, or when you ask for it (below). Columns: `time | name | phone | attending | guests | message`, and a `TOTAL COMING` row always at the end.
+- Registry: the script also keeps a private sheet "Aaiyeji RSVP clients" (only `aaiyeji.in@gmail.com`): one row per invite with slug, invite link, sheet link, responses, people coming, last RSVP. It updates itself; never record sheet links in the repo (they hold guest names and phones). `scripts/rsvp-sheet.sh` prints the registry link too.
 - Sharing: owned and editable only by `aaiyeji.in@gmail.com`. Everyone else (client, developers) opens the link as viewer. Never share edit access.
 
 ## Steps for a new invite

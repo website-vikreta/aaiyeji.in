@@ -10,6 +10,7 @@
  * 4. Deploy > New deployment > Web app: Execute as Me, Who has access: Anyone. Copy the /exec URL to RSVP_SCRIPT_URL.
  * 5. After editing this code later: Deploy > Manage deployments > edit > New version (the URL stays the same).
  *
+ * A registry sheet "Aaiyeji RSVP clients" (private to this account) lists every invite: slug, invite link, sheet link, responses, people coming, last RSVP.
  * A new invite needs nothing here. Its first RSVP, or  scripts/rsvp-sheet.sh <slug>  , creates its sheet.
  * Each sheet: header, one row per response, and a TOTAL COMING row kept at the very end.
  */
@@ -39,6 +40,29 @@ function sheetFor_(slug) {
   return sh;
 }
 
+/** Private registry of every invite that has RSVPs. Created on first use, id kept in script property REGISTRY_ID. */
+function registry_() {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty("REGISTRY_ID");
+  if (id) return SpreadsheetApp.openById(id).getSheets()[0];
+  const ss = SpreadsheetApp.create("Aaiyeji RSVP clients");
+  const sh = ss.getSheets()[0].setName("Clients");
+  sh.appendRow(["created", "slug", "invite", "rsvp sheet", "responses", "people coming", "last rsvp"]);
+  sh.getRange(1, 1, 1, 7).setFontWeight("bold");
+  sh.setFrozenRows(1);
+  props.setProperty("REGISTRY_ID", ss.getId());
+  return sh;
+}
+
+/** Row number of this invite in the registry (added if missing). */
+function track_(slug, sheetUrl) {
+  const reg = registry_();
+  const i = reg.getDataRange().getValues().findIndex((r, n) => n > 0 && r[1] === slug);
+  if (i > 0) return i + 1;
+  reg.appendRow([new Date(), slug, "https://aaiyeji.in/to-" + slug, sheetUrl, 0, 0, ""]);
+  return reg.getLastRow();
+}
+
 function reply_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
@@ -57,7 +81,8 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const sh = sheetFor_(b.slug);
-    if (b.action === "sheet") return reply_({ ok: true, url: sh.getParent().getUrl() });
+    const row = track_(b.slug, sh.getParent().getUrl());
+    if (b.action === "sheet") return reply_({ ok: true, url: sh.getParent().getUrl(), registry: registry_().getParent().getUrl() });
 
     // keep the total row last: drop it, add the response, write it again
     const last = sh.getLastRow();
@@ -66,6 +91,10 @@ function doPost(e) {
     const n = sh.getLastRow();
     sh.appendRow([TOTAL, "", "", "", '=SUMIF(D2:D' + n + ',"yes",E2:E' + n + ')', ""]);
     sh.getRange(n + 1, 1, 1, HEADERS.length).setFontWeight("bold").setBackground("#fff2cc");
+
+    const rows = sh.getRange(2, 4, n - 1, 2).getValues(); // attending, guests
+    const people = rows.reduce((s, r) => s + (r[0] === "yes" ? Number(r[1]) || 0 : 0), 0);
+    registry_().getRange(row, 5, 1, 3).setValues([[n - 1, people, new Date()]]);
   } finally {
     lock.releaseLock();
   }
