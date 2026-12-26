@@ -21,9 +21,9 @@ body.locked{overflow:hidden;height:100dvh}
 /* ---------- hero: painted palace courtyard + the couple's logo in the sky ---------- */
 .hero{position:relative;z-index:1;height:100svh;min-height:600px;overflow:hidden;text-align:center;background:var(--paper)}
 /* art fits the width. It is placed so the palace roofline (41% down the art) lands at 47% of the screen, but never
-   higher than flush with the bottom; the art's top edge (warm left, cool right) is continued above it */
+   higher than its painted bottom (row 1250 of 1344; below that it is plain paper, left hanging under the hero so tall phones show no gap); the art's top edge (warm left, cool right) is continued above it */
 .garden{position:absolute;inset:0;transform:scale(1.06);transform-origin:50% 55%;will-change:transform;
-  background:url(/img/garden.webp) center max(max(100svh,600px) * .47 - var(--w) * 1344 / 756 * .41, max(100svh,600px) - var(--w) * 1344 / 756)/100% auto no-repeat,
+  background:url(/img/garden.webp) center max(max(100svh,600px) * .47 - var(--w) * 1344 / 756 * .41, max(100svh,600px) - var(--w) * 1250 / 756)/100% auto no-repeat,
     #f7f0dd;   /* the painted sky's top edge (flat cream paper) */
   -webkit-mask:linear-gradient(#000 0,#000 97%,transparent 100%);mask:linear-gradient(#000 0,#000 97%,transparent 100%)}
 body.opening .garden{transform:scale(1);transition:transform 4.2s cubic-bezier(.25,.6,.25,1) .4s}
@@ -35,12 +35,11 @@ body.opening .garden{transform:scale(1);transition:transform 4.2s cubic-bezier(.
   border-block:1px solid;border-image:linear-gradient(90deg,transparent,var(--gold),transparent) 1}
 /* the couple's PT monogram (with its crown) closes the thank-you, under the thanks text */
 .mono{display:block;width:auto;height:96px;margin:18px auto 10px;filter:drop-shadow(0 2px 3px rgba(90,50,20,.25))}
-/* the petal shower: real rose petals fall inside the
-   courtyard once the doors have opened and the whole hero is showing: a heavy first burst from above the top edge, then a
-   gentle fall. Each piece: the <i> falls at terminal velocity (linear), its <b> sways side to side and tumbles in 3D like a
-   real petal */
-.petals{position:absolute;top:0;left:50%;width:var(--w);margin-left:calc(var(--w) / -2);height:max(100svh,600px);
-  pointer-events:none;z-index:2;overflow:hidden;perspective:500px}
+/* the petal shower: real rose petals start falling once the doors have opened and the whole hero is showing (a heavy
+   first burst from above the top edge, then a gentle fall) and keep falling over the whole page as the guest scrolls.
+   Each piece: the <i> falls at terminal velocity (linear), its <b> sways side to side and tumbles in 3D like a real petal */
+.petals{position:fixed;top:0;left:50%;width:var(--w);margin-left:calc(var(--w) / -2);height:100lvh;
+  pointer-events:none;z-index:90;overflow:hidden;perspective:500px}   /* over the whole page as you scroll, under the music button */
 .petals i{position:absolute;top:0;will-change:transform;animation:pfall var(--t) linear var(--d) var(--n) both;animation-play-state:paused}
 .petals b{display:block;width:var(--s);height:var(--s);will-change:transform;
   background:url(/img/shower.webp) var(--bx) var(--by)/600% 400% no-repeat;   /* real rose petals: a 6x4 sprite sheet (prep.py) */
@@ -58,6 +57,13 @@ html{-webkit-tap-highlight-color:transparent}
 body:not(.opening) .lace,body:not(.opening) .inv{display:none}
 #intro{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:fixed;z-index:100;top:0;bottom:0;left:50%;width:var(--w);transform:translateX(-50%);overflow:hidden;cursor:pointer;background:var(--paper)}
 #intro:not(.ready) .medal{opacity:0}
+/* first visit: until the gate's pictures and fonts are in (main.js adds .ready), nothing of the gate shows, only a short
+   gold line sliding to and fro inside a faint track in the middle of the screen; then the whole gate appears at once */
+#intro:not(.ready)>*{visibility:hidden}
+#intro:not(.ready)::before,#intro:not(.ready)::after{content:'';position:absolute;top:50%;left:50%;height:2px;margin:-1px 0 0 -70px;border-radius:2px}
+#intro:not(.ready)::before{width:140px;background:rgba(201,162,74,.22)}
+#intro:not(.ready)::after{width:38px;background:var(--gold);animation:loadbar 1.1s ease-in-out infinite alternate}
+@keyframes loadbar{to{transform:translateX(102px)}}
 #intro.done{display:none}   /* gone from layout, so the address bar moving never re-lays the 3D gate */
 body.opening #intro{animation:fadeout .12s linear 3.95s forwards;cursor:default;background:none}
 @keyframes fadeout{to{opacity:0}}
@@ -78,7 +84,7 @@ body.opening .near{animation:near 3.7s .25s forwards}
 /* the palace gate opens straight onto the courtyard (the hero picture, same place and size as .garden),
    and you walk into it: it eases from 1.3x to the hero's own scale, so the hand-over to the hero is seamless */
 .court{position:absolute;inset:0;text-align:center;transform:scale(1.3);transform-origin:50% 55%;will-change:transform;
-  background:url(/img/garden.webp) center max(max(100svh,600px) * .47 - var(--w) * 1344 / 756 * .41, max(100svh,600px) - var(--w) * 1344 / 756)/100% auto no-repeat,
+  background:url(/img/garden.webp) center max(max(100svh,600px) * .47 - var(--w) * 1344 / 756 * .41, max(100svh,600px) - var(--w) * 1250 / 756)/100% auto no-repeat,
     #f7f0dd}
 body.opening .court{animation:court 3.7s .25s forwards}
 @keyframes court{
@@ -512,6 +518,7 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
   .ev.wed{grid-column:1 / -1;justify-self:center;--w:640px;padding-left:calc(var(--c) * 206);padding-right:calc(var(--c) * 301)}   /* the wedding closes the events: centred, bigger, driving left to right */
   .ev.wed:not(.in){transform:translateY(40px)}
   .ev.wed::before{transform:scaleX(-1)}
+  .petals{left:0;width:100%;margin-left:0}   /* petals fall across the whole screen, not just the column */
   .ev.in{transform:none}
   /* countdown: one wide band */
   .forever{padding-bottom:120px}
