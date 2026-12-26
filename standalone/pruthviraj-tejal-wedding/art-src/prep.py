@@ -6,17 +6,17 @@
 # Run: python3 art-src/prep.py [name ...]
 import os, sys
 from pathlib import Path
-from PIL import Image, ImageOps, ImageFilter, ImageChops
+from PIL import Image, ImageOps, ImageFilter, ImageChops, ImageDraw
 
 SRC = Path(__file__).parent
 OUT = Path(os.environ.get('OUT', SRC.parent / 'public' / 'img'))
-KEY = {'tutari', 'mirror', 'carriage', 'card-frame', 'fn-mehendi', 'fn-haldi', 'fn-shaadi', 'gate-outer', 'inv-frame', 'blind', 'blind-roll', 'ganesh', 'gate-inner', 'card-arch', 'crest-sm', 'gate-outer-wide', 'gate-inner-wide', 'arch-crown', 'arch-pillar', 'arch-base', 'venue-arch', 'arch-crown-wide', 'elephant', 'lotus', 'ledge-tile', 'wed-garland'}
+KEY = {'tutari', 'mirror', 'carriage', 'card-frame', 'fn-mehendi', 'fn-haldi', 'gate-outer', 'inv-frame', 'blind', 'blind-roll', 'ganesh', 'gate-inner', 'card-arch', 'crest-sm', 'gate-outer-wide', 'gate-inner-wide', 'arch-crown', 'arch-pillar', 'arch-base', 'venue-arch', 'arch-crown-wide', 'elephant', 'lotus', 'ledge-tile'}
 # cutouts generated with margin around them: crop to the art and scale it to fill the canvas (cover)
 FILL = set()
 # cutouts cropped to the art (no green margin left around them)
 TRIM = {'tutari', 'monogram', 'inv-lantern', 'inv-pavilion', 'inv-couple', 'arch-crown', 'arch-pillar', 'arch-crown-wide', 'elephant', 'lotus', 'wed-garland', 'blind', 'blind-roll', 'ganesh', 'fn-mehendi', 'fn-haldi', 'fn-shaadi'}
 # the carriage is not left-right symmetric, so the mirrored-patch trick would paint the horse onto the wheel
-NO_MARK = {'inv-bg', 'inv-lantern', 'inv-pavilion', 'inv-couple', 'tutari', 'thanks', 'monogram', 'garden', 'garden-wide', 'gate-outer', 'carriage', 'doors', 'doors-wide', 'page-bg', 'page-tile', 'jharokha-card', 'gate-outer-wide', 'gate-inner-wide', 'arch-crown', 'arch-pillar', 'arch-base', 'venue-arch', 'thanks-wide', 'arch-crown-wide', 'elephant', 'lotus', 'ledge-tile', 'wed-garland'}   # doors: the mark sits on the jamb, which gate-outer covers; the patch would darken the door corner
+NO_MARK = {'carriage-wed', 'fn-shaadi', 'wed-garland', 'inv-bg', 'inv-lantern', 'inv-pavilion', 'inv-couple', 'tutari', 'thanks', 'monogram', 'garden', 'garden-wide', 'gate-outer', 'carriage', 'doors', 'doors-wide', 'page-bg', 'page-tile', 'jharokha-card', 'gate-outer-wide', 'gate-inner-wide', 'arch-crown', 'arch-pillar', 'arch-base', 'venue-arch', 'thanks-wide', 'arch-crown-wide', 'elephant', 'lotus', 'ledge-tile', 'wed-garland'}   # doors: the mark sits on the jamb, which gate-outer covers; the patch would darken the door corner
 
 
 def paper_fill(im, seed):
@@ -87,14 +87,15 @@ def lengthen_blind(im, period=186, extra=600, y0=12, blend=28):
     return out
 
 
-def desparkle(im, cx, cy, r=28, alpha=.28, dx=0, edge=12):
+def desparkle(im, cx, cy, r=28, alpha=.28, dx=0, edge=12, ry=None, pw=2 / 3):
     # Gemini's sparkle is a white 4-point star (astroid) laid over the picture at ~28% opacity: undo that blend
     # exactly, pixel = (seen - a*255) / (1 - a), so the carving under it comes back instead of being painted over
     import numpy as np
-    box = (cx - r - 12, cy - r - 12, cx + r + 13, cy + r + 13)
+    ry = ry or r      # some stars come out taller than wide
+    box = (cx - r - 12, cy - ry - 12, cx + r + 13, cy + ry + 13)
     px = np.asarray(im.crop(box)).astype(float)
     y, x = np.mgrid[box[1]:box[3], box[0]:box[2]]
-    d = (np.abs(x - cx) / r) ** (2 / 3) + (np.abs(y - cy) / r) ** (2 / 3)
+    d = (np.abs(x - cx) / r) ** pw + (np.abs(y - cy) / ry) ** pw     # pw 2/3 = thin astroid, nearer 1 = fatter diamond
     a = alpha * np.clip((1 - d) * edge, 0, 1)[..., None]          # soft 1-2 px edge
     if dx:      # a nearly solid star hides what is under it: paint in the texture from dx px beside it instead
         src = np.asarray(im.crop((box[0] + dx, box[1], box[2] + dx, box[3]))).astype(float)
@@ -150,11 +151,30 @@ if not sys.argv[1:] or 'inv-bg' in sys.argv[1:]:
         c.putalpha(a)
         c.save(OUT / f'inv-{name}.webp', quality=80, method=6)
 
+if not sys.argv[1:] or 'shower' in sys.argv[1:]:
+    # petal shower: the 5x5 blue-screen sheet of rose petals -> one 6x4 sprite atlas of 80 px cells (the last cell,
+    # where Gemini's mark sits, is skipped: 24 petals)
+    import numpy as np
+    C = 80; atlas = Image.new('RGBA', (6 * C, 4 * C)); k = 0
+    for sheet in ('shower-rose',):
+        im = Image.open(SRC / f'{sheet}.png').convert('RGB'); w = im.width / 5
+        for i in range(24):
+            cell = np.asarray(im.crop((round(i % 5 * w), round(i // 5 * w), round((i % 5 + 1) * w), round((i // 5 + 1) * w)))).astype(float)
+            r, g, b = cell[..., 0], cell[..., 1], cell[..., 2]
+            d = b - np.maximum(r, g)                                  # how blue: background ~250, its soft shadow ~150+
+            a = np.clip((170 - d) / 110, 0, 1)
+            cell[..., 2] = np.minimum(b, np.maximum(r, g) + 12)       # no blue spill on the edges
+            pc = Image.fromarray(np.dstack([cell, a * 255]).astype('uint8'), 'RGBA')
+            pc = pc.crop(pc.getchannel('A').point(lambda v: 255 if v > 60 else 0).getbbox())
+            pc.thumbnail((C - 4, C - 4), Image.LANCZOS)
+            atlas.alpha_composite(pc, (k % 6 * C + (C - pc.width) // 2, k // 6 * C + (C - pc.height) // 2)); k += 1
+    atlas.save(OUT / 'shower.webp', quality=82, method=6)
+
 for p in sorted(SRC.glob('*.png')):
     n = p.stem
     if sys.argv[1:] and n not in sys.argv[1:]:
         continue
-    if n in ('jharokha-card', 'inv-card', 'arch-base', 'inv-bg'):     # sources only, or replaced (arch-base: now ledge-tile + elephant + lotus)
+    if n in ('jharokha-card', 'inv-card', 'arch-base', 'inv-bg') or n.startswith('shower'):     # sources only, or replaced (arch-base: now ledge-tile + elephant + lotus)
         continue
     im = Image.open(p).convert('RGB')
     if n == 'blind':
@@ -178,9 +198,15 @@ for p in sorted(SRC.glob('*.png')):
         im = desparkle(im, 636, 980, 27)
     if n == 'thanks-wide':
         im = desparkle(im, 1373, 519, 27, .3, edge=6)
+    if n == 'fn-shaadi':
+        im = desparkle(im, 904, 904, 21, .25, edge=5, ry=24, pw=.85)
+    if n == 'wed-garland':
+        im = desparkle(im, 1607, 455, 24, .3)
+    if n == 'carriage-wed':
+        im = desparkle(im, 782, 1000, 20, .25, edge=5, ry=22, pw=.85)
     if n in KEY:
         im = key(im)
-    if n in ('monogram', 'inv-lantern', 'inv-pavilion', 'inv-couple'):
+    if n in ('monogram', 'inv-lantern', 'inv-pavilion', 'inv-couple', 'fn-shaadi', 'wed-garland', 'carriage-wed'):
         # BLUE screen (green leaves and emerald would be eaten by a green key): hide the sparkle in the empty margin,
         # then key with blue and green swapped so the same key() works
         for box in {'monogram': [(850, 850, 960, 960)], 'inv-lantern': [(680, 1095, 745, 1160)],
@@ -198,6 +224,13 @@ for p in sorted(SRC.glob('*.png')):
         im.putalpha(hole)
     if n == 'carriage':
         im = paper_fill(im, (495, 500))
+    if n == 'carriage-wed':
+        # the wedding carriage's window gets the same ivory paper as the everyday carriage's window
+        a2 = im.getchannel('A').point(lambda v: 255 if v >= 200 else 0)
+        ImageDraw.floodfill(a2, (500, 650), 128)
+        hole = a2.point(lambda v: 255 if v == 128 else 0).filter(ImageFilter.MaxFilter(3))
+        paper = Image.open(OUT / 'carriage.webp').convert('RGB').crop((340, 300, 650, 800)).resize(im.size)
+        im = Image.alpha_composite(Image.composite(paper.convert('RGBA'), Image.new('RGBA', im.size), hole), im)
     if n == 'card-frame':
         im = frame_parts(im)
     if n in TRIM:
