@@ -112,6 +112,7 @@ const WEDDING_EVENT = EVENTS_BY_ID.wedding;
 export default function VerticalInvitation({ t, language = 'hi' }) {
   const [lightbox, setLightbox] = useState(null);
   const [hasScrolled, setHasScrolled] = useState(false);
+  const [isNearBottom, setIsNearBottom] = useState(false);
   const [inactivityTriggered, setInactivityTriggered] = useState(false);
   const inactivityHandledRef = useRef(false);
   const closeLightbox = useCallback(() => setLightbox(null), []);
@@ -121,13 +122,17 @@ export default function VerticalInvitation({ t, language = 'hi' }) {
   // never auto-scrolls and never interrupts if the visitor scrolls early.
   useEffect(() => {
     const onScroll = () => {
-      if (window.scrollY > 36) {
+      const y = window.scrollY;
+      if (y > 36) {
         setHasScrolled(true);
         if (!inactivityHandledRef.current) {
           inactivityHandledRef.current = true;
           window.clearTimeout(timer);
         }
       }
+      const docHeight = document.documentElement.scrollHeight;
+      const nearEnd = docHeight - y - window.innerHeight < 140;
+      setIsNearBottom((prev) => (prev === nearEnd ? prev : nearEnd));
     };
 
     const timer = window.setTimeout(() => {
@@ -947,6 +952,17 @@ export default function VerticalInvitation({ t, language = 'hi' }) {
           </footer>
         </section>
       </main>
+
+      {/* Persistent 50%-transparent royal scroll line hovering cleanly over each section */}
+      <div
+        className={`vi-hover-scroll-hint ${isHi ? 'vi-hover-scroll-hint--hi' : ''} ${
+          isNearBottom ? 'is-hidden' : ''
+        }`}
+        aria-hidden="true"
+      >
+        <span>{isHi ? 'आमंत्रण देखने के लिए स्क्रॉल करें' : 'Scroll to see invite'}</span>
+        <ChevronDown size={14} strokeWidth={2} className="vi-hover-scroll-hint__arrow" />
+      </div>
 
       {/* Authentic High-Res Portrait Lightbox */}
       <AnimatePresence>
