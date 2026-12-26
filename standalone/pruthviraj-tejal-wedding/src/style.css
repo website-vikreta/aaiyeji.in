@@ -21,9 +21,9 @@ body.locked{overflow:hidden;height:100dvh}
 /* ---------- hero: painted palace courtyard + the couple's logo in the sky ---------- */
 .hero{position:relative;z-index:1;height:100svh;min-height:600px;overflow:hidden;text-align:center;background:var(--paper)}
 /* art fits the width. It is placed so the palace roofline (41% down the art) lands at 47% of the screen, but never
-   higher than flush with the bottom; the art's top edge (warm left, cool right) is continued above it */
+   higher than its painted bottom (row 1250 of 1344; below that it is plain paper, left hanging under the hero so tall phones show no gap); the art's top edge (warm left, cool right) is continued above it */
 .garden{position:absolute;inset:0;transform:scale(1.06);transform-origin:50% 55%;will-change:transform;
-  background:url(/img/garden.webp) center max(max(100svh,600px) * .47 - var(--w) * 1344 / 756 * .41, max(100svh,600px) - var(--w) * 1344 / 756)/100% auto no-repeat,
+  background:url(/img/garden.webp) center max(max(100svh,600px) * .47 - var(--w) * 1344 / 756 * .41, max(100svh,600px) - var(--w) * 1250 / 756)/100% auto no-repeat,
     #f7f0dd;   /* the painted sky's top edge (flat cream paper) */
   -webkit-mask:linear-gradient(#000 0,#000 97%,transparent 100%);mask:linear-gradient(#000 0,#000 97%,transparent 100%)}
 body.opening .garden{transform:scale(1);transition:transform 4.2s cubic-bezier(.25,.6,.25,1) .4s}
@@ -58,6 +58,12 @@ html{-webkit-tap-highlight-color:transparent}
 body:not(.opening) .lace,body:not(.opening) .inv{display:none}
 #intro{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:fixed;z-index:100;top:0;bottom:0;left:50%;width:var(--w);transform:translateX(-50%);overflow:hidden;cursor:pointer;background:var(--paper)}
 #intro:not(.ready) .medal{opacity:0}
+/* first visit: until the gate's pictures and fonts are in (main.js adds .ready), nothing of the gate shows, only a short
+   gold line running edge to edge; then the whole gate appears at once */
+#intro:not(.ready)>*{visibility:hidden}
+#intro:not(.ready)::after{content:'';position:absolute;top:50%;left:0;width:38px;height:2px;margin-top:-1px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold) 70%,transparent);animation:loadbar 1.3s ease-in-out infinite alternate}
+@keyframes loadbar{to{transform:translateX(calc(var(--w) - 38px))}}
 #intro.done{display:none}   /* gone from layout, so the address bar moving never re-lays the 3D gate */
 body.opening #intro{animation:fadeout .12s linear 3.95s forwards;cursor:default;background:none}
 @keyframes fadeout{to{opacity:0}}
@@ -78,7 +84,7 @@ body.opening .near{animation:near 3.7s .25s forwards}
 /* the palace gate opens straight onto the courtyard (the hero picture, same place and size as .garden),
    and you walk into it: it eases from 1.3x to the hero's own scale, so the hand-over to the hero is seamless */
 .court{position:absolute;inset:0;text-align:center;transform:scale(1.3);transform-origin:50% 55%;will-change:transform;
-  background:url(/img/garden.webp) center max(max(100svh,600px) * .47 - var(--w) * 1344 / 756 * .41, max(100svh,600px) - var(--w) * 1344 / 756)/100% auto no-repeat,
+  background:url(/img/garden.webp) center max(max(100svh,600px) * .47 - var(--w) * 1344 / 756 * .41, max(100svh,600px) - var(--w) * 1250 / 756)/100% auto no-repeat,
     #f7f0dd}
 body.opening .court{animation:court 3.7s .25s forwards}
 @keyframes court{

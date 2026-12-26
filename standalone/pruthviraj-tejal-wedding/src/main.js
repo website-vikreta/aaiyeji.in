@@ -106,7 +106,7 @@ intro.addEventListener('click', () => intro.classList.contains('ready') && open(
 {
   const sfx = matchMedia('(min-width: 1024px) and (min-aspect-ratio: 1/1)').matches ? '-wide' : '';
   const load = ['gate-outer', 'doors', 'garden'].map((n) => { const i = new Image(); i.src = `${B}img/${n}${sfx}.webp`; return i.decode().catch(() => {}); });
-  { const t = new Image(); t.src = `${B}img/tutari.webp`; load.push(t.decode().catch(() => {})); }
+  for (const n of ['tutari', 'hero-logo']) { const t = new Image(); t.src = `${B}img/${n}.webp`; load.push(t.decode().catch(() => {})); }
   // every face the page uses, Latin and Devanagari both, so no text ever redraws in a late font
   for (const f of ['400', '500', '600', 'italic 400', 'italic 500'].map((w) => `${w} 1em "Cormorant Garamond"`)
     .concat('400 1em "Great Vibes"', '400 1em "Tiro Devanagari Hindi"', 'italic 400 1em "Tiro Devanagari Hindi"'))
