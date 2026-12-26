@@ -44,11 +44,10 @@ function setLang(l) {
   $('#vName').textContent = vPlace; $('#vAddr').textContent = vAddr; $('#mapBtn').href = C.venueMap;
   $('#events').innerHTML = `<header class="sec-head"><p class="eyebrow rv">${t.celebE}</p><h2 class="h rv">${t.celebH}</h2><div class="orn rv" aria-hidden="true"></div></header>` + C.events.map(({ key, img, map }, i) => {
     const [name, day, date, time, place, addr] = t[key];
-    // the wedding itself: a warm glow behind the carriage, rose petals drifting down over it, a garland across its arch
+    // the wedding itself: its own flower-covered carriage, a warm glow behind it, rose petals drifting down over it
     const wed = key === 'shaadi' ? `<i class="halo" aria-hidden="true"></i>` + Array.from({ length: 9 }, (_, j) =>
       `<i class="wp" aria-hidden="true" style="left:${8 + j * 10 + Math.random() * 6}%;--d:${-Math.random() * 7}s;--t:${6 + Math.random() * 3}s;--x:${Math.random() * 40 - 20}px"></i>`).join('') : '';
     return `<article class="ev${i % 2 ? ' flip' : ''}${wed ? ' wed' : ''}">${wed}<div>
-      ${wed ? `<img class="garland" src="${B}img/wed-garland.webp" loading="lazy" decoding="async" alt="" onerror="this.style.display='none'">` : ''}
       <img class="fn" src="${img}" loading="lazy" decoding="async" alt="" onerror="this.style.visibility='hidden'">
       <h3>${name}</h3><div class="orn" aria-hidden="true"></div>
       <p class="ev-date">${date}</p><p class="ev-day">${day}${time ? ' · ' + time : ''}</p>
@@ -59,12 +58,18 @@ function setLang(l) {
 }
 
 // ---------------- intro ----------------
-// rose petals over the garden: each falls at its own pace and sways its own way
-$('#petals').innerHTML = Array.from({ length: 14 }, () =>
-  `<i style="left:${Math.random() * 100}%;--s:${8 + Math.random() * 6}px;--dx:${Math.random() * 80 - 40}px;--t:${11 + Math.random() * 8}s;animation-delay:${-Math.random() * 18}s"></i>`).join('');
+// the petal shower (style.css): 24 real rose petals in one sprite (prep.py). 60 pour down once when the hero shows,
+// 30 keep falling gently after; each flutters down slowly, swaying and tumbling in 3D
+const R = (a, b) => a + Math.random() * (b - a);
+$('#petals').innerHTML = Array.from({ length: 90 }, (_, j) => {
+  const k = Math.floor(Math.random() * 24), burst = j < 60;
+  return `<i style="left:${R(1, 97).toFixed(1)}%;--d:${(burst ? R(0, 1.4) : R(1.5, 12)).toFixed(2)}s;--n:${burst ? 1 : 'infinite'};` +
+    `--t:${R(6, 9.5).toFixed(2)}s;--s:${R(14, 24).toFixed(0)}px;--dx:${R(16, 44).toFixed(0)}px;--sw:${R(1.2, 2.4).toFixed(2)}s;` +
+    `--r:${R(0, 360).toFixed(0)}deg;--bx:${k % 6 * 20}%;--by:${(Math.floor(k / 6) * 100 / 3).toFixed(3)}%"><b></b></i>`;
+}).join('');
 
 // timeline (t=0 at tap), copied from the reel: seam light 0-.4s, doors swing in .3-2.4s while the camera pushes in,
-// camera flies through the passage 2.2-3.9s, names write from 4.2s
+// camera flies through the passage 2.2-3.9s, the hero takes over at 4.2s
 const T = [], at = (ms, fn) => T.push(setTimeout(fn, ms));
 function unlock() { scrollTo(0, 0); intro.classList.add('done'); body.classList.remove('locked'); }
 function syncMusicButton() {
