@@ -34,7 +34,7 @@ body.opening .garden{transform:scale(1);transition:transform 4.2s cubic-bezier(.
 .htag{display:inline-block;margin:2px 0 10px;padding:3px 14px;font:italic 600 20px/1.3 'Cormorant Garamond',serif;letter-spacing:.02em;color:#1f4d36;
   border-block:1px solid;border-image:linear-gradient(90deg,transparent,var(--gold),transparent) 1}
 /* the couple's PT monogram (with its crown) closes the thank-you, under the thanks text */
-.mono{display:block;width:auto;height:96px;margin:18px auto 10px;filter:drop-shadow(0 2px 3px rgba(90,50,20,.25))}
+.mono{display:block;width:auto;height:150px;margin:18px auto 10px;filter:drop-shadow(0 2px 3px rgba(90,50,20,.25))}
 /* the petal shower: real rose petals start falling once the doors have opened and the whole hero is showing (a heavy
    first burst from above the top edge, then a gentle fall) and keep falling over the whole page as the guest scrolls.
    Each piece: the <i> falls at terminal velocity (linear), its <b> sways side to side and tumbles in 3D like a real petal */
@@ -171,9 +171,9 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
   transition:opacity .55s ease,filter .55s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.05s + var(--i) * .08s)}
 .h.in .wd{opacity:1;filter:none;transform:none}
 /* names written by hand: a soft-edged mask wipes left to right */
-.couple-c.rv,.couple.rv,.inv-card .nm{-webkit-mask:linear-gradient(90deg,#000 42%,transparent 58%) 100% 0/250% 100% no-repeat;mask:linear-gradient(90deg,#000 42%,transparent 58%) 100% 0/250% 100% no-repeat;
+.couple.rv,.inv-card .nm{-webkit-mask:linear-gradient(90deg,#000 42%,transparent 58%) 100% 0/250% 100% no-repeat;mask:linear-gradient(90deg,#000 42%,transparent 58%) 100% 0/250% 100% no-repeat;
   transition:opacity .5s ease,transform .55s ease,-webkit-mask-position 1s ease-in-out .15s,mask-position 1s ease-in-out .15s}
-.couple-c.in,.couple.in,.inv-card.in .nm{-webkit-mask-position:0 0;mask-position:0 0}
+.couple.in,.inv-card.in .nm{-webkit-mask-position:0 0;mask-position:0 0}
 .inv-card.in .nm~.nm{transition-delay:0s,0s,.65s,.65s}
 /* cards swing up into place as they scroll in (like the Jitesh & Khushbu invite); browsers without scroll timelines
    just show them */
@@ -294,12 +294,22 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 .ev .wp:nth-child(3n){background:linear-gradient(135deg,#f6e3a6,#c9a24a)}
 @keyframes wp{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:.9}85%{opacity:.8}100%{opacity:0;transform:translate(var(--x),calc(var(--w) * .95)) rotate(320deg)}}
 .ev>div{position:relative}
-/* the wedding card: its own flower-covered carriage (window x 308-702, y 448-810; rows 624-656 are plain pillars, above the horse's plume, so that
-   band is the one that stretches), text starts under the marigold swags */
-.ev.wed{padding-top:calc(var(--c) * 455)}
-.ev.wed::before{border-width:calc(var(--c) * 624) calc(var(--c) * 194) calc(var(--c) * 464) calc(var(--c) * 308);
-  border-image:url(/img/carriage-wed.webp) 624 194 464 308 fill / 1 / 0 stretch}
-.ev.wed .fn{width:84%;height:calc(var(--c) * 215)}   /* the chanwari mandap: more detail than the other pictures, so a little larger */
+/* the wedding card: a painted card (vivah-card.webp 756x1344: Ganeshji under the arch, palace + mandap + elephants
+   at the bottom) instead of a carriage. The text sits in its blank cream middle, 26% to 62% of the height
+   (padding in card widths: .46 = 26% of the height, .67 = 38%) */
+.ev.wed{aspect-ratio:756/1344;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--w) * .56) calc(var(--w) * .12) calc(var(--w) * .62)}
+.ev.wed::before{border:0;border-image:none;background:url(/img/vivah-card.webp) 0 0/100% 100%;transform:none}
+.ev.wed::after{display:none}
+/* no drive-in for the vivah card: it stays put and only rises in softly, like every other section (.rv) */
+.ev.wed{transform:translateY(22px);transition:opacity .5s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.ev.wed.in{transform:none}
+.ev.wed h3{font-size:calc(var(--c) * 112)}
+:lang(hi) .ev.wed h3{font-size:calc(var(--c) * 86)}
+.ev.wed .ev-date{font-size:calc(var(--c) * 42)}
+:lang(hi) .ev.wed .ev-date{font-size:calc(var(--c) * 50)}
+.ev.wed .ev-day{font-size:calc(var(--c) * 44)}
+.ev.wed h3{color:#7a1f2b}
+.ev.wed .orn.end{width:56%;margin:10px auto 0}
 .ev h3{font:400 calc(var(--c) * 76)/1.05 'Great Vibes',cursive;color:var(--ink);padding:0 6%;text-wrap:balance}
 :lang(hi) .ev h3{padding:0 14%}
 :lang(hi) .ev h3{font:400 calc(var(--c) * 58)/1.3 'Tiro Devanagari Hindi',serif}
@@ -325,18 +335,6 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 .tiles span{font:600 clamp(7px,2vw,9px)/1.6 'Cormorant Garamond',serif;letter-spacing:.16em;text-transform:uppercase;color:#8c6a24}
 :lang(hi) .tiles span{letter-spacing:0;font-size:11px}
 .until{margin-top:18px;font-style:italic;font-size:18px;color:var(--soft)}
-/* our moments: photos in the shape of a heart (625x556 board), grey blocks until they come */
-.collage{position:relative;width:min(92vw,460px);aspect-ratio:625/556;margin:0 auto}
-.cph{position:absolute;overflow:hidden;background:linear-gradient(110deg,#ddd6cb 30%,#e8e2d8 50%,#ddd6cb 70%) 0 0/300% 100%;
-  box-shadow:0 4px 10px rgba(62,23,32,.18);animation:ph 2.4s linear infinite}
-.cph:has(img){animation:none}
-.cph img{width:100%;height:100%;object-fit:cover;display:block}
-@keyframes ph{to{background-position:-300% 0}}
-.couple-c{margin-top:26px;font-size:46px;line-height:1.1;color:var(--burg)}
-.couple-c i{font-style:normal;font-size:.5em;vertical-align:middle;color:#c32148}
-:lang(hi) .couple-c{font:400 34px/1.3 'Tiro Devanagari Hindi',serif}
-.c-date{margin-top:8px;font:600 13px/1.4 'Cormorant Garamond','Tiro Devanagari Hindi',serif;letter-spacing:.18em;text-transform:uppercase;color:#92774f}
-:lang(hi) .c-date{letter-spacing:.02em;font-size:16px}
 /* glimpses: a polaroid stack; the front card shows one photo, two tilted cards sit behind it */
 .glimpses{text-align:center;padding:0 16px 90px}
 .stack{position:relative;width:min(86vw,400px);margin:0 auto;touch-action:pan-y;user-select:none}
@@ -346,16 +344,23 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 .pol.b2{transform:rotate(3deg) translate(2%,3%);box-shadow:0 8px 18px rgba(62,23,32,.14)}
 .pol.front{position:relative;transform:rotate(-1deg)}
 .shots{position:relative;aspect-ratio:4/3;overflow:hidden;background:#ddd6cb}
-.shot{position:absolute;inset:0;opacity:0;transform:translateX(calc(var(--dir,1) * 8%));transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.3,1);
-  background:linear-gradient(110deg,#ddd6cb 30%,#e8e2d8 50%,#ddd6cb 70%) 0 0/300% 100%;animation:ph 2.4s linear infinite}
+.shot{position:absolute;inset:0;opacity:0;transform:translateX(calc(var(--dir,1) * 8%));transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.3,1)}
 .shot.on{opacity:1;transform:none}
-.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.shot .bg{object-fit:cover;filter:blur(14px) brightness(.85);transform:scale(1.15)}
+.shot .fg{object-fit:contain}
+.shot.on .fg{animation:kb 6s ease-out both}
+@keyframes kb{from{transform:scale(1.07)}}
+/* the two back cards fan out the first time the stack comes on screen; the front card lifts a little on every change */
+.pol.back{transition:transform 1s cubic-bezier(.2,.7,.3,1) .1s}
+.stack:not(.open) .pol.back{transform:rotate(-1deg)}
+.pol.front.flip{animation:lift .65s cubic-bezier(.2,.7,.3,1)}
+@keyframes lift{40%{transform:rotate(.8deg) translateY(-8px) scale(1.02)}}
 .pcap{position:absolute;left:0;right:0;bottom:3%;font-size:26px;color:var(--burg)}
 .snav{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:28px}
 .sbtn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(201,162,74,.7);background:#fffdf8;color:var(--burg);font:400 28px/1 'Cormorant Garamond',serif;
   cursor:pointer;box-shadow:0 4px 10px rgba(110,31,46,.14)}
 #scount{min-width:4em;font:500 18px/1 'Cormorant Garamond',serif;letter-spacing:.2em;color:#92774f}
-.moments{text-align:center;padding:0 16px 90px}
 /* the venue: jaali arch frame (venue-arch.webp 895x1120, inside already marble). border-image keeps the arch + lanterns
    (top 710) and the roses (bottom 330) whole; only the plain stretch between them grows. The text runs from under the
    hanging ornament (y 440) to the gold line (y 1040), so .vin reaches 270 up into the top slice and 250 into the bottom */
@@ -418,6 +423,7 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 @media (prefers-reduced-motion:reduce){
   .heart .sheen,.heart .tw,.ev .wp{display:none}
   .lamp{animation:none}
+  .pol.front.flip,.shot.on .fg{animation:none}
   .h .wd{transition:none;opacity:1;filter:none;transform:none}
   .ev .halo{animation:none}
   .garden{transition-duration:.01s!important}
@@ -488,7 +494,7 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
   .garden{background:url(/img/garden-wide.webp) center 62%/cover no-repeat}
   .hero-t{top:6%}
   .htag{font-size:26px}
-  .mono{height:130px}
+  .mono{height:190px}
   /* invitation: wider paper, corners smaller so the flowers stay in the corners, chhatri at a fixed size */
   .inv{padding:110px 0 50px;background-size:min(30%,460px) auto,min(30%,460px) auto,auto}
   .inv::after{height:min(39vw,590px);background-size:min(30%,460px) auto,min(30%,460px) auto;--c:min(30%,460px);   /* the two washes melt at their inner edges too */
@@ -515,9 +521,9 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
   .ev:not(.flip)::before{transform:scaleX(-1)}
   .ev.flip{padding-left:calc(var(--c) * 301);padding-right:calc(var(--c) * 206);transform:translateX(60%)}
   .ev.flip::before{transform:none}
-  .ev.wed{grid-column:1 / -1;justify-self:center;--w:640px;padding-left:calc(var(--c) * 206);padding-right:calc(var(--c) * 301)}   /* the wedding closes the events: centred, bigger, driving left to right */
-  .ev.wed:not(.in){transform:translateY(40px)}
-  .ev.wed::before{transform:scaleX(-1)}
+  .ev.wed{grid-column:1 / -1;justify-self:center;--w:460px;padding-left:calc(var(--w) * .12);padding-right:calc(var(--w) * .12)}   /* the wedding closes the events: centred */
+  .ev.wed:not(.in){transform:translateY(22px)}
+  .ev:has(+ .ev.wed){grid-column:1 / -1;justify-self:center}   /* haldi sits alone on its row: centre it (ponytail: assumes an odd count of cards before the wedding) */
   .petals{left:0;width:100%;margin-left:0}   /* petals fall across the whole screen, not just the column */
   .ev.in{transform:none}
   /* countdown: one wide band */
@@ -541,9 +547,7 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
   .story .tag{font-size:19px;margin-top:6px}
   .tag{font-size:30px}
   :lang(hi) .tag{font-size:24px}
-  /* photos: a bigger heart, a wide polaroid */
-  .collage{width:625px}
-  .couple-c{font-size:64px}
+  /* photos: a wide polaroid */
   .stack{width:640px}
   /* thank you: the same garden at dusk, lamps lit, closes the page edge to edge */
   .thanks .lead{max-width:620px}

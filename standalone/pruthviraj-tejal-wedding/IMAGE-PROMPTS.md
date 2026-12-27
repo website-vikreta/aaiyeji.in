@@ -8,14 +8,10 @@ Client reference (attach it as the style reference to every prompt): `art-src/cl
 
 ## How to use
 
-- Attach `art-src/client/poster-reference.png` and say "match the painting style of this image".
+- Attach **two** images to every prompt: `art-src/client/poster-reference.png` (client style) and `art-src/vivah-card.png` (the approved vivah card, so the arch, stone colour and painting style match). Say "match the painting style, colours and stone of these images exactly".
 - **Download the full-size image** (not a screenshot or the chat preview).
-- Save into `art-src/` with the exact file name in the heading, then tell me. I run `python3 art-src/prep.py`.
-- Phone first. Each prompt says what to attach.
-
-## Files
-
-See **Pending** below.
+- Save into `art-src/` with the exact file name below, then tell me. I run `python3 art-src/prep.py` (it keys out the green and hides the Gemini mark).
+- Generate in the order below: the arch first, because every other piece is sized to sit inside it.
 
 ## Palette (taken from the client poster)
 
