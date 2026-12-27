@@ -16,7 +16,7 @@ FILL = set()
 # cutouts cropped to the art (no green margin left around them)
 TRIM = {'tutari', 'monogram', 'inv-lantern', 'inv-pavilion', 'inv-couple', 'arch-crown', 'arch-pillar', 'arch-crown-wide', 'elephant', 'lotus', 'wed-garland', 'blind', 'blind-roll', 'ganesh', 'fn-mehendi', 'fn-haldi', 'fn-shaadi'}
 # the carriage is not left-right symmetric, so the mirrored-patch trick would paint the horse onto the wheel
-NO_MARK = {'carriage-wed', 'fn-shaadi', 'wed-garland', 'inv-bg', 'inv-lantern', 'inv-pavilion', 'inv-couple', 'tutari', 'thanks', 'monogram', 'garden', 'garden-wide', 'gate-outer', 'carriage', 'doors', 'doors-wide', 'page-bg', 'page-tile', 'jharokha-card', 'gate-outer-wide', 'gate-inner-wide', 'arch-crown', 'arch-pillar', 'arch-base', 'venue-arch', 'thanks-wide', 'arch-crown-wide', 'elephant', 'lotus', 'ledge-tile', 'wed-garland'}   # doors: the mark sits on the jamb, which gate-outer covers; the patch would darken the door corner
+NO_MARK = {'vivah-card', 'carriage-wed', 'fn-shaadi', 'wed-garland', 'inv-bg', 'inv-lantern', 'inv-pavilion', 'inv-couple', 'tutari', 'thanks', 'monogram', 'garden', 'garden-wide', 'gate-outer', 'carriage', 'doors', 'doors-wide', 'page-bg', 'page-tile', 'jharokha-card', 'gate-outer-wide', 'gate-inner-wide', 'arch-crown', 'arch-pillar', 'arch-base', 'venue-arch', 'thanks-wide', 'arch-crown-wide', 'elephant', 'lotus', 'ledge-tile', 'wed-garland'}   # doors: the mark sits on the jamb, which gate-outer covers; the patch would darken the door corner
 
 
 def paper_fill(im, seed):
@@ -132,6 +132,53 @@ def key(im):
     return im
 
 
+# vivah card: five painted layers stacked into one 756x1344 card (same size the CSS expects). Bottom to top: the view
+# (sky, fort, palace, floor) clipped to the arch opening, the gold Ganesh at the arch tip, the mandap, the arch on
+# its pillars, the two elephants (one painting, mirrored) in front of the pillar bases, the flower bed along the bottom.
+# Outside the arch stays transparent so the page's lace tile shows around it.
+if not sys.argv[1:] or 'vivah-card' in sys.argv[1:]:
+    import numpy as np
+    from scipy import ndimage
+    W, H = 756, 1344
+    load = lambda n: Image.open(SRC / f'vivah-{n}.png').convert('RGB')
+    trim = lambda im: im.crop(im.getchannel('A').point(lambda a: 255 if a > 40 else 0).getbbox())
+    fit = lambda im, w: im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+
+    def clear_star(im, box):                     # Gemini's mark sitting on the green: paint it back to green
+        a = np.asarray(im).copy(); x0, y0, x1, y1 = box; c = a[y0:y1, x0:x1].astype(int)
+        c[(c[..., 1] > 150) & (c[..., 1] - np.maximum(c[..., 0], c[..., 2]) > 25)] = (0, 255, 0)
+        a[y0:y1, x0:x1] = c; return Image.fromarray(a.astype('uint8'))
+
+    def soft_unmark(im, box):                    # Gemini's mark over flowers: a feathered patch from the mirrored side
+        x0, y0, x1, y1 = box; w = im.width
+        m = Image.new('L', (x1 - x0, y1 - y0)); ImageDraw.Draw(m).ellipse((4, 4, x1 - x0 - 4, y1 - y0 - 4), fill=255)
+        im.paste(ImageOps.mirror(im.crop((w - x1, y0, w - x0, y1))), (x0, y0), m.filter(ImageFilter.GaussianBlur(8))); return im
+
+    arch = load('arch'); unmark(arch); arch = fit(trim(key(arch)), W)     # symmetric, so the mirrored patch is exact
+    ele = fit(trim(key(clear_star(load('elephant'), (860, 860, 950, 950)))), 250)
+    man = fit(trim(key(load('mandap'))), 300)
+    bed = fit(trim(key(soft_unmark(load('flowerbed'), (1190, 600, 1265, 685)))), W)
+    at = H - arch.height - 14                                              # arch top
+    solid = np.asarray(arch.getchannel('A')) > 40
+    lab, _ = ndimage.label(~solid); hole = lab == lab[solid.shape[0] // 2, W // 2]   # the arch opening
+    span = np.zeros_like(hole)                                             # filled row by row, so hanging flowers leave no holes
+    for y in range(hole.shape[0]):
+        if len(r := np.nonzero(hole[y])[0]): span[y, r.min():r.max() + 1] = True
+    span = ndimage.binary_dilation(span, iterations=6)                     # tuck under the stone: no gap at the edges
+    xs = np.nonzero(span)[1]
+    view = fit(Image.open(SRC / 'vivah-scene.png').convert('RGBA'), xs.max() - xs.min() + 20)
+    vx, vy = (W - view.width) // 2, H - 14 - view.height
+    back = Image.new('RGBA', (W, H)); back.paste(view.crop((0, 0, view.width, 1)).resize((view.width, vy)), (vx, 0)); back.paste(view, (vx, vy))
+    clip = Image.new('L', (W, H)); clip.paste(Image.fromarray((span * 255).astype('uint8')), (0, at))
+    card = Image.new('RGBA', (W, H)); card.paste(back, (0, 0), clip)
+    g = fit(Image.open(OUT / 'ganesh.webp').convert('RGBA'), 74); card.alpha_composite(g, ((W - g.width) // 2, at + 205))
+    card.alpha_composite(man, ((W - man.width) // 2, H - 30 - man.height))
+    card.alpha_composite(arch, (0, at))
+    feet = H - 62
+    card.alpha_composite(ele, (-12, feet - ele.height)); card.alpha_composite(ImageOps.mirror(ele), (W - ele.width + 12, feet - ele.height))
+    card.alpha_composite(bed, (0, H - bed.height + 95))
+    card.save(OUT / 'vivah-card.webp', quality=82, method=6)
+
 # plain marble behind the arch card's text: the empty marble of the first jharokha card
 if not sys.argv[1:] or 'arch-marble' in sys.argv[1:]:
     Image.open(SRC / 'jharokha-card.png').convert('RGB').crop((165, 380, 590, 980)).save(OUT / 'arch-marble.webp', quality=86, method=6)
@@ -174,7 +221,7 @@ for p in sorted(SRC.glob('*.png')):
     n = p.stem
     if sys.argv[1:] and n not in sys.argv[1:]:
         continue
-    if n in ('jharokha-card', 'inv-card', 'arch-base', 'inv-bg') or n.startswith('shower'):     # sources only, or replaced (arch-base: now ledge-tile + elephant + lotus)
+    if n in ('jharokha-card', 'inv-card', 'arch-base', 'inv-bg') or n.startswith(('shower', 'vivah')):     # sources only, or replaced (arch-base: now ledge-tile + elephant + lotus)
         continue
     im = Image.open(p).convert('RGB')
     if n == 'blind':
@@ -297,6 +344,8 @@ for p in sorted(SRC.glob('*.png')):
     if n == 'page-tile':
         im = im.resize((720, 720), Image.LANCZOS)     # shown at 360 px (style.css): 2x is plenty
     # 78: no visible difference on a phone, about a third lighter than 88
+    if n == 'ganesh':
+        im = im.crop((0, 0, im.width, round(im.height * 565 / 690)))   # no lotus under him (pujan card, invitation)
     if n == 'monogram':
         im = im.resize((round(im.width * 400 / im.height), 400), Image.LANCZOS)   # shown at most 130 px tall
     im.save(OUT / f'{n}.webp', quality=int(os.environ.get('Q', 78)), method=6)

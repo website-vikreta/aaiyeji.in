@@ -44,11 +44,11 @@ function setLang(l) {
   $('#vName').textContent = vPlace; $('#vAddr').textContent = vAddr; $('#mapBtn').href = C.venueMap;
   $('#events').innerHTML = `<header class="sec-head"><p class="eyebrow rv">${t.celebE}</p><h2 class="h rv">${t.celebH}</h2><div class="orn rv" aria-hidden="true"></div></header>` + C.events.map(({ key, img, map }, i) => {
     const [name, day, date, time, place, addr] = t[key];
-    // the wedding itself: its own flower-covered carriage, a warm glow behind it, rose petals drifting down over it
+    // the wedding itself: its own painted card (no carriage), a warm glow behind it, rose petals drifting down over it
     const wed = key === 'shaadi' ? `<i class="halo" aria-hidden="true"></i>` + Array.from({ length: 9 }, (_, j) =>
       `<i class="wp" aria-hidden="true" style="left:${8 + j * 10 + Math.random() * 6}%;--d:${-Math.random() * 7}s;--t:${6 + Math.random() * 3}s;--x:${Math.random() * 40 - 20}px"></i>`).join('') : '';
     return `<article class="ev${i % 2 ? ' flip' : ''}${wed ? ' wed' : ''}">${wed}<div>
-      <img class="fn" src="${img}" loading="lazy" decoding="async" alt="" onerror="this.style.visibility='hidden'">
+      ${img ? `<img class="fn" src="${img}" loading="lazy" decoding="async" alt="" onerror="this.style.visibility='hidden'">` : ''}
       <h3>${name}</h3><div class="orn" aria-hidden="true"></div>
       <p class="ev-date">${date}</p><p class="ev-day">${day}${time ? ' · ' + time : ''}</p>
       ${oneVenue ? '' : `<p class="ev-place"><b>${place}</b><br>${addr}</p>`}
@@ -188,31 +188,27 @@ function tick() {
 }
 tick(); setInterval(tick, 1000);
 
-// ---------------- moments ----------------
-// heart collage (same shape as the Jitesh & Khushbu invite) on a 625x556 board: [x, y, w, h]; C.collage fills it in
-// this order, an empty slot stays a grey block
-const COLLAGE = [[70, 0, 97, 81], [175, 40, 96, 71], [354, 40, 97, 71], [459, 0, 97, 81], [0, 90, 165, 130], [459, 90, 166, 130],
-  [48, 229, 118, 148], [459, 229, 118, 148], [175, 120, 276, 336], [259, 465, 107, 91]];
-$('#collage').innerHTML = COLLAGE.map(([x, y, w, h], i) => `<div class="cph" style="left:${x / 6.25}%;top:${y / 5.56}%;width:${w / 6.25}%;height:${h / 5.56}%">${
-  C.collage[i] ? `<img src="${C.collage[i]}" alt="" loading="lazy" decoding="async">` : ''}</div>`).join('');
-
-// glimpses: one polaroid at a time over two tilted ones, arrows + swipe + auto-advance; no photos yet = grey polaroids
-const GLIMPSE_SLOTS = 10;
-const P = C.photos.length ? C.photos.map((p) => (typeof p === 'string' ? { src: p } : p)) : Array.from({ length: GLIMPSE_SLOTS }, () => ({}));
-$('#shots').innerHTML = P.map((p) => `<div class="shot">${p.src ? `<img src="${p.src}" alt="" loading="lazy" decoding="async">` : ''}</div>`).join('');
+// ---------------- glimpses ----------------
+// glimpses: one polaroid at a time over two tilted ones, arrows + swipe; always opens on photo 1 and only
+// auto-advances while the stack is on screen (it used to run from page load and be on photo 6 by the time you got there)
+const P = C.photos.map((p) => (typeof p === 'string' ? { src: p } : p));
+$('#shots').innerHTML = P.map((p) => `<div class="shot"><img class="bg" src="${p.src}" alt="" loading="lazy" decoding="async"><img class="fg" src="${p.src}" alt="" loading="lazy" decoding="async"></div>`).join('');
 {
-  const shots = $$('#shots .shot'); let cur = 0, timer;
+  const shots = $$('#shots .shot'), st = $('#stack'), front = $('.pol.front'); let cur = 0, timer, onScreen = false;
+  const auto = () => { clearInterval(timer); if (onScreen) timer = setInterval(() => show(cur + 1), 5000); };
   const show = (n, dir = 1) => {
     cur = (n + P.length) % P.length;
     shots.forEach((el, i) => { el.classList.toggle('on', i === cur); el.style.setProperty('--dir', dir); });
     $('#scount').textContent = `${cur + 1} / ${P.length}`;
     $('#pcap').textContent = P[cur][lang] || '';
-    clearInterval(timer); timer = setInterval(() => show(cur + 1), 5000);
+    front.classList.toggle('flip', false); void front.offsetWidth; front.classList.toggle('flip', true);
+    auto();
   };
   $('.sbtn.prev').onclick = () => show(cur - 1, -1); $('.sbtn.next').onclick = () => show(cur + 1);
-  let x0 = null; const st = $('#stack');
+  let x0 = null;
   st.addEventListener('pointerdown', (e) => (x0 = e.clientX));
   st.addEventListener('pointerup', (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) show(cur + (e.clientX < x0 ? 1 : -1), e.clientX < x0 ? 1 : -1); x0 = null; });
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen) st.classList.add('open'); auto(); }, { threshold: 0.4 }).observe(st);
   show(0);
 }
 

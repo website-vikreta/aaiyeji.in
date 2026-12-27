@@ -6,20 +6,16 @@ const B = import.meta.env.BASE_URL;
 export const C = {
   shaadi: '2027-02-16T17:31:00+05:30',   // countdown + calendar file use this
   whatsapp: '',                            // RSVP + blessings go here: digits with country code. Empty = WhatsApp asks whom to send to
-  // "Our Moments" heart collage: 10 photos, in this order (shape on a 625x556 board, see COLLAGE in main.js):
-  //   1-4 the four small top ones (left to right), 5-6 the wide ones at the sides, 7-8 the tall ones under them,
-  //   9 the big centre portrait (4:5), 10 the small one at the bottom tip. Empty slots show as grey blocks.
-  collage: [],
-  // "Glimpses" polaroid slider: { src, en, hi } (caption optional) or just a path, landscape 4:3 looks best.
-  // Empty until the family sends them: GLIMPSE_SLOTS grey polaroids show instead
-  photos: [],
+  // "Glimpses" polaroid slider, shown in this order (the family's Drive folder 01 to 11): { src, en, hi } or just a path.
+  // Portrait and landscape both fit: the photo sits whole on a blurred copy of itself
+  photos: Array.from({ length: 11 }, (_, i) => `${B}img/g${String(i + 1).padStart(2, '0')}.webp`),
   // the venue section's button: a Google Maps search for the resort (swap for the family's pin link when they send one)
   venueMap: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('The Backwoods Emerald Resort, Jamner, Jalgaon'),
   events: [
     { key: 'pujan',   img: B + 'img/ganesh.webp',     map: '' },
     { key: 'mehendi', img: B + 'img/fn-mehendi.webp', map: '' },
     { key: 'haldi',   img: B + 'img/fn-haldi.webp',   map: '' },
-    { key: 'shaadi',  img: B + 'img/fn-shaadi.webp',  map: '' }
+    { key: 'shaadi',  img: '',                       map: '' }   // its painted card already has the mandap
   ],
   en: {
     tap: 'Tap to open', skip: 'Skip intro', scroll: 'Scroll',
@@ -41,7 +37,7 @@ export const C = {
     venueE: 'Where we celebrate', venueH: 'The Venue', venueNote: 'Every celebration takes place here', venueBtn: 'Open in Google Maps',
     storyE: 'Meet the couple', storyH: 'Our Story', tag: '#pruTej_ki_shadi',   // story: the couple's own words (Hindi), English is a translation
     story: 'Some bonds are not born of chance but of God’s beautiful plan. Erasing the distance between two towns and weaving two families into one thread, a new story has begun, from Aundha to Bodwad. With our parents’ blessings, this story now becomes a promise for seven lifetimes.',
-    momentsE: 'Captured with love', momentsH: 'Our Moments', glimpsesE: 'Moments to treasure', glimpsesH: 'Glimpses',
+    glimpsesE: 'Memories from our engagement ceremony', glimpsesH: 'Glimpses',
     rsvpE: 'Kindly reply', rsvpH: 'Will You Join Us?', rsvpP: 'Your presence would make our day complete',
     fName: 'Your name', fPhone: 'Phone number', fAtt: 'Will you be there?', fYes: 'Joyfully accept', fNo: 'Regretfully decline',
     fGuests: 'Number of guests', fMsg: 'A message for the couple', fMsgPh: 'Your blessings & wishes…', fSend: 'Send RSVP',
@@ -51,7 +47,7 @@ export const C = {
   },
   hi: {
     tap: 'टैप करें', skip: 'आगे बढ़ें', scroll: 'नीचे देखें',
-    together: 'पधारो सा, अपने परिवारों के आशीर्वाद से', n1: 'पृथ्वीराज', n2: 'तेजल', h1: 'चि.', nm1: 'पृथ्वीराज सिंह', h2: 'चि.सौ.का.', nm2: 'तेजल', married: 'विवाह के पवित्र बंधन में बंधने जा रहे हैं',
+    together: 'पधारो सा, अपने परिवारों के आशीर्वाद से', n1: 'पृथ्वीराज', n2: 'तेजल', h1: 'चि.', nm1: 'पृथ्वीराजसिंह', h2: 'चि.सौ.का.', nm2: 'तेजल', married: 'विवाह के पवित्र बंधन में बंधने जा रहे हैं',
     shri: '॥ श्री गणेशाय नमः ॥',
     shlok: 'वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥',
     p1: 'सुपुत्र श्री रमेशसिंह एवं सौ. मीरा ठाकुर\nनिवासी औंढा (ना.), जि. हिंगोली',
@@ -69,7 +65,7 @@ export const C = {
     venueE: 'जहाँ उत्सव होगा', venueH: 'समारोह स्थल', venueNote: 'सभी समारोह यहीं होंगे', venueBtn: 'गूगल मैप पर देखें',
     storyE: 'मिलिए हमसे', storyH: 'हमारी कहानी', tag: '#pruTej_ki_shadi',   // story: the couple's own words
     story: 'कुछ रिश्ते संयोग से नहीं, बल्कि ईश्वर की खूबसूरत योजना से बनते हैं। दो शहरों की दूरियाँ मिटाकर, दो परिवारों को एक सूत्र में पिरोकर, औंढा से बोदवड तक एक नई कहानी ने जन्म लिया है। माता पिता के आशीर्वाद से अब यह कहानी सात जन्मों के वादे में बदलने जा रही है।',
-    momentsE: 'प्यार से सँजोए', momentsH: 'हमारे पल', glimpsesE: 'यादों के पन्ने', glimpsesH: 'झलकियाँ',
+    glimpsesE: 'सगाई समारोह की यादों के पन्ने', glimpsesH: 'झलकियाँ',
     rsvpE: 'कृपया बताएँ', rsvpH: 'क्या आप आएँगे?', rsvpP: 'आपकी उपस्थिति से हमारा दिन पूरा होगा',
     fName: 'आपका नाम', fPhone: 'फ़ोन नंबर', fAtt: 'क्या आप आएँगे?', fYes: 'सहर्ष स्वीकार', fNo: 'खेद सहित असमर्थ',
     fGuests: 'अतिथियों की संख्या', fMsg: 'जोड़े के लिए संदेश', fMsgPh: 'आपका आशीर्वाद और शुभकामनाएँ…', fSend: 'RSVP भेजें',
