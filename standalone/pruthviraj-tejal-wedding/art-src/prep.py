@@ -177,6 +177,11 @@ if not sys.argv[1:] or 'vivah-card' in sys.argv[1:]:
     feet = H - 62
     card.alpha_composite(ele, (-12, feet - ele.height)); card.alpha_composite(ImageOps.mirror(ele), (W - ele.width + 12, feet - ele.height))
     card.alpha_composite(bed, (0, H - bed.height + 95))
+    # no hard cut at the bottom: the flowers and floor melt into the page's lace tile (and the elephants into the sides)
+    yy, xx = np.mgrid[0:H, 0:W].astype(float)
+    ss = lambda t: (t := np.clip(t, 0, 1)) * t * (3 - 2 * t)
+    fade = ss((H - yy) / 60) * np.maximum(ss(np.minimum(xx, W - 1 - xx) / 40), 1 - ss((yy - 1020) / 120))
+    card.putalpha(Image.fromarray((np.asarray(card.getchannel('A')) * fade).astype('uint8')))
     card.save(OUT / 'vivah-card.webp', quality=82, method=6)
 
 # plain marble behind the arch card's text: the empty marble of the first jharokha card
