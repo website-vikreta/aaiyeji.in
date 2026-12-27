@@ -154,13 +154,14 @@ if not sys.argv[1:] or 'vivah-card' in sys.argv[1:]:
         m = Image.new('L', (x1 - x0, y1 - y0)); ImageDraw.Draw(m).ellipse((4, 4, x1 - x0 - 4, y1 - y0 - 4), fill=255)
         im.paste(ImageOps.mirror(im.crop((w - x1, y0, w - x0, y1))), (x0, y0), m.filter(ImageFilter.GaussianBlur(8))); return im
 
-    arch = load('arch'); unmark(arch); arch = fit(trim(key(arch)), W)     # symmetric, so the mirrored patch is exact
+    arch = load('arch'); unmark(arch); arch = fit(trim(key(arch)), round(W * .88))   # symmetric, so the mirrored patch is exact; 88% wide so the lace shows around it
+    ax = (W - arch.width) // 2
     ele = fit(trim(key(clear_star(load('elephant'), (860, 860, 950, 950)))), 250)
     man = fit(trim(key(load('mandap'))), 300)
     bed = fit(trim(key(soft_unmark(load('flowerbed'), (1190, 600, 1265, 685)))), W)
     at = H - arch.height - 14                                              # arch top
     solid = np.asarray(arch.getchannel('A')) > 40
-    lab, _ = ndimage.label(~solid); hole = lab == lab[solid.shape[0] // 2, W // 2]   # the arch opening
+    lab, _ = ndimage.label(~solid); hole = lab == lab[solid.shape[0] // 2, arch.width // 2]   # the arch opening
     span = np.zeros_like(hole)                                             # filled row by row, so hanging flowers leave no holes
     for y in range(hole.shape[0]):
         if len(r := np.nonzero(hole[y])[0]): span[y, r.min():r.max() + 1] = True
@@ -169,13 +170,16 @@ if not sys.argv[1:] or 'vivah-card' in sys.argv[1:]:
     view = fit(Image.open(SRC / 'vivah-scene.png').convert('RGBA'), xs.max() - xs.min() + 20)
     vx, vy = (W - view.width) // 2, H - 14 - view.height
     back = Image.new('RGBA', (W, H)); back.paste(view.crop((0, 0, view.width, 1)).resize((view.width, vy)), (vx, 0)); back.paste(view, (vx, vy))
-    clip = Image.new('L', (W, H)); clip.paste(Image.fromarray((span * 255).astype('uint8')), (0, at))
+    clip = Image.new('L', (W, H)); clip.paste(Image.fromarray((span * 255).astype('uint8')), (ax, at))
     card = Image.new('RGBA', (W, H)); card.paste(back, (0, 0), clip)
-    g = fit(Image.open(OUT / 'ganesh.webp').convert('RGBA'), 74); card.alpha_composite(g, ((W - g.width) // 2, at + 205))
+    g = fit(Image.open(OUT / 'ganesh.webp').convert('RGBA'), 76); gy = at + round(196 * arch.width / W)
+    glow = Image.new('RGBA', (W, H)); ImageDraw.Draw(glow).ellipse((W // 2 - 62, gy - 30, W // 2 + 62, gy + g.height + 30), fill=(241, 213, 138, 150))
+    card.alpha_composite(glow.filter(ImageFilter.GaussianBlur(22)))      # a soft gold aura behind Ganeshji
+    card.alpha_composite(g, ((W - g.width) // 2, gy))
     card.alpha_composite(man, ((W - man.width) // 2, H - 30 - man.height))
-    card.alpha_composite(arch, (0, at))
+    card.alpha_composite(arch, (ax, at))
     feet = H - 62
-    card.alpha_composite(ele, (0, feet - ele.height)); card.alpha_composite(ImageOps.mirror(ele), (W - ele.width, feet - ele.height))
+    ex = max(0, ax - 14); card.alpha_composite(ele, (ex, feet - ele.height)); card.alpha_composite(ImageOps.mirror(ele), (W - ele.width - ex, feet - ele.height))
     card.alpha_composite(bed, (0, H - bed.height + 95))
     # no hard cut at the bottom: the flowers and floor melt into the page's lace tile; the elephants stay whole
     yy = np.mgrid[0:H, 0:W][0].astype(float)

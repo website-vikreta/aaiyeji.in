@@ -50,7 +50,7 @@ function setLang(l) {
     return `<article class="ev${i % 2 ? ' flip' : ''}${wed ? ' wed' : ''}">${wed}<div>
       ${img ? `<img class="fn" src="${img}" loading="lazy" decoding="async" alt="" onerror="this.style.visibility='hidden'">` : ''}
       <h3>${name}</h3><div class="orn" aria-hidden="true"></div>
-      <p class="ev-date">${date}</p><p class="ev-day">${day}${time ? ' · ' + time : ''}</p>
+      <p class="ev-date">${date}</p><p class="ev-day">${day}${time ? ' · ' + time : ''}</p>${wed ? '<div class="orn end" aria-hidden="true"></div>' : ''}
       ${oneVenue ? '' : `<p class="ev-place"><b>${place}</b><br>${addr}</p>`}
       ${map ? `<a class="btn pill-btn" href="${map}" target="_blank" rel="noopener">${t.map}</a>` : ''}</div></article>`;
   }).join('');

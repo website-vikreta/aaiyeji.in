@@ -297,7 +297,7 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 /* the wedding card: a painted card (vivah-card.webp 756x1344: Ganeshji under the arch, palace + mandap + elephants
    at the bottom) instead of a carriage. The text sits in its blank cream middle, 26% to 62% of the height
    (padding in card widths: .46 = 26% of the height, .67 = 38%) */
-.ev.wed{aspect-ratio:756/1344;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--w) * .46) calc(var(--w) * .12) calc(var(--w) * .67)}
+.ev.wed{aspect-ratio:756/1344;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--w) * .56) calc(var(--w) * .12) calc(var(--w) * .62)}
 .ev.wed::before{border:0;border-image:none;background:url(/img/vivah-card.webp) 0 0/100% 100%;transform:none}
 .ev.wed::after{display:none}
 /* no drive-in for the vivah card: it stays put and only rises in softly, like every other section (.rv) */
@@ -308,6 +308,8 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 .ev.wed .ev-date{font-size:calc(var(--c) * 42)}
 :lang(hi) .ev.wed .ev-date{font-size:calc(var(--c) * 50)}
 .ev.wed .ev-day{font-size:calc(var(--c) * 44)}
+.ev.wed h3{color:#7a1f2b}
+.ev.wed .orn.end{width:56%;margin:10px auto 0}
 .ev h3{font:400 calc(var(--c) * 76)/1.05 'Great Vibes',cursive;color:var(--ink);padding:0 6%;text-wrap:balance}
 :lang(hi) .ev h3{padding:0 14%}
 :lang(hi) .ev h3{font:400 calc(var(--c) * 58)/1.3 'Tiro Devanagari Hindi',serif}
