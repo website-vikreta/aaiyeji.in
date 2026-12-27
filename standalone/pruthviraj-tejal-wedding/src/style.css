@@ -133,17 +133,17 @@ body.opening .seamlight{animation:seam 1.3s cubic-bezier(.3,0,.2,1) forwards}
 body.opening .medal{opacity:0}
 
 /* ---------- sections ---------- */
-.scroll-pill{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);z-index:4;opacity:0;transition:opacity .6s ease 2.3s;
-  display:flex;flex-direction:column;align-items:center;padding:6px 14px;text-decoration:none}
-/* label stays for screen readers only: on screen it is just three chevrons that light up one after another, top to bottom */
+.scroll-pill{position:relative;margin:20px auto 0;z-index:4;opacity:0;transition:opacity .6s ease 2.3s;
+  display:flex;flex-direction:column;align-items:center;width:40px;padding:4px 0;text-decoration:none;animation:pill-bob 2s ease-in-out infinite}
+/* label stays for screen readers only: on screen it is two chevrons that light up one after the other, top to bottom */
 .scroll-pill span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.scroll-pill i{width:14px;height:14px;margin-top:-5px;border:solid var(--burg);border-width:0 2.5px 2.5px 0;border-radius:1px;transform:rotate(45deg);
-  filter:drop-shadow(0 0 3px rgba(251,243,228,.95));opacity:.2;animation:chev 1.6s ease-in-out infinite}
-.scroll-pill i:nth-of-type(2){animation-delay:.2s}
-.scroll-pill i:nth-of-type(3){animation-delay:.4s}
-@keyframes chev{0%,100%{opacity:.2;translate:0 -3px}40%{opacity:1;translate:0 0}}
+.scroll-pill i{width:12px;height:12px;margin-top:-5px;border:solid var(--burg);border-width:0 2px 2px 0;border-radius:1px;transform:rotate(45deg);
+  filter:drop-shadow(0 0 3px rgba(251,243,228,.95));opacity:.25;animation:chev 1.4s ease-in-out infinite}
+.scroll-pill i:nth-of-type(2){animation-delay:.25s}
+@keyframes chev{0%,100%{opacity:.25;translate:0 -3px}40%{opacity:1;translate:0 2px}}
+@keyframes pill-bob{50%{translate:0 5px}}
 body.go .scroll-pill{opacity:1}
-body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s ease}
+body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .12s linear}   /* gone on the first bit of scroll */
 .paper{position:relative;z-index:1;padding:60px 0 0;text-shadow:0 0 10px #fbf5ec,0 0 4px #fbf5ec,0 0 1px #fbf5ec}
 /* one page, not sections: the lace-damask tile (page-tile.webp, seamless) runs under everything from the invitation to
    the thank-you. Faint (30%) behind text, full behind the events.
@@ -421,6 +421,7 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 @keyframes music-note{from{transform:rotate(-8deg) translateY(1px)}to{transform:rotate(8deg) translateY(-1px)}}
 
 @media (prefers-reduced-motion:reduce){
+  .scroll-pill,.scroll-pill i{animation:none}.scroll-pill i{opacity:1}
   .heart .sheen,.heart .tw,.ev .wp{display:none}
   .lamp{animation:none}
   .pol.front.flip,.shot.on .fg{animation:none}
