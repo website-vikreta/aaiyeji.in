@@ -178,6 +178,9 @@ if not sys.argv[1:] or 'vivah-card' in sys.argv[1:]:
     card.alpha_composite(g, ((W - g.width) // 2, gy))
     card.alpha_composite(man, ((W - man.width) // 2, H - 30 - man.height))
     card.alpha_composite(arch, (ax, at))
+    # bougainvillea trailing down the outside of each pillar from its capital (one painting, mirrored for the right)
+    vine = fit(trim(key(clear_star(load('vine'), (600, 1190, 670, 1260)))), 130); vy = at + round(500 * arch.width / W)
+    card.alpha_composite(vine, (0, vy)); card.alpha_composite(ImageOps.mirror(vine), (W - vine.width, vy))
     feet = H - 62
     ex = max(0, ax - 14); card.alpha_composite(ele, (ex, feet - ele.height)); card.alpha_composite(ImageOps.mirror(ele), (W - ele.width - ex, feet - ele.height))
     card.alpha_composite(bed, (0, H - bed.height + 95))
