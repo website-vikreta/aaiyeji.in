@@ -521,6 +521,7 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
   .ev.flip::before{transform:none}
   .ev.wed{grid-column:1 / -1;justify-self:center;--w:460px;padding-left:calc(var(--w) * .12);padding-right:calc(var(--w) * .12)}   /* the wedding closes the events: centred */
   .ev.wed:not(.in){transform:translateY(22px)}
+  .ev:has(+ .ev.wed){grid-column:1 / -1;justify-self:center}   /* haldi sits alone on its row: centre it (ponytail: assumes an odd count of cards before the wedding) */
   .petals{left:0;width:100%;margin-left:0}   /* petals fall across the whole screen, not just the column */
   .ev.in{transform:none}
   /* countdown: one wide band */
