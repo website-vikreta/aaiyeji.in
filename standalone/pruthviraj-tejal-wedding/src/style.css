@@ -297,7 +297,7 @@ body.scrolled .scroll-pill{opacity:0;pointer-events:none;transition:opacity .25s
 /* the wedding card: a painted card (vivah-card.webp 756x1344: Ganeshji under the arch, palace + mandap + elephants
    at the bottom) instead of a carriage. The text sits in its blank cream middle, 26% to 62% of the height
    (padding in card widths: .46 = 26% of the height, .67 = 38%) */
-.ev.wed{aspect-ratio:756/1344;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--w) * .56) calc(var(--w) * .12) calc(var(--w) * .62)}
+.ev.wed{aspect-ratio:756/1344;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--w) * .66) calc(var(--w) * .12) calc(var(--w) * .52)}   /* text block sits under Ganeshji with room to breathe */
 .ev.wed::before{border:0;border-image:none;background:url(/img/vivah-card.webp) 0 0/100% 100%;transform:none}
 .ev.wed::after{display:none}
 /* no drive-in for the vivah card: it stays put and only rises in softly, like every other section (.rv) */

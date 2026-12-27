@@ -172,7 +172,7 @@ if not sys.argv[1:] or 'vivah-card' in sys.argv[1:]:
     back = Image.new('RGBA', (W, H)); back.paste(view.crop((0, 0, view.width, 1)).resize((view.width, vy)), (vx, 0)); back.paste(view, (vx, vy))
     clip = Image.new('L', (W, H)); clip.paste(Image.fromarray((span * 255).astype('uint8')), (ax, at))
     card = Image.new('RGBA', (W, H)); card.paste(back, (0, 0), clip)
-    g = fit(Image.open(OUT / 'ganesh.webp').convert('RGBA'), 76); gy = at + round(196 * arch.width / W)
+    g = fit(Image.open(OUT / 'ganesh.webp').convert('RGBA'), 76); gy = at + round(196 * arch.width / W) + 45
     glow = Image.new('RGBA', (W, H)); ImageDraw.Draw(glow).ellipse((W // 2 - 62, gy - 30, W // 2 + 62, gy + g.height + 30), fill=(241, 213, 138, 150))
     card.alpha_composite(glow.filter(ImageFilter.GaussianBlur(22)))      # a soft gold aura behind Ganeshji
     card.alpha_composite(g, ((W - g.width) // 2, gy))
