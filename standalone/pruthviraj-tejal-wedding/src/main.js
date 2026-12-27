@@ -98,7 +98,9 @@ function warmImages() {
     walk(rules);
   }
   $$('img[src]').forEach((i) => urls.add(i.getAttribute('src')));
-  const q = [...urls], idle = window.requestIdleCallback || ((f) => setTimeout(f, 50));
+  // event card art (carriages, mandap) first so the vivah card is ready when reached; phones skip the desktop -wide art
+  const wide = matchMedia('(min-width:1024px) and (min-aspect-ratio:1/1)').matches;
+  const q = [...urls].filter((u) => wide || !/-wide\.webp$/.test(u)).sort((a, b) => /carriage|fn-/.test(b) - /carriage|fn-/.test(a)), idle = window.requestIdleCallback || ((f) => setTimeout(f, 50));
   const next = () => { const u = q.shift(); if (!u) return; const i = new Image(); i.src = u; warm.push(i); i.decode().catch(() => {}).finally(() => idle(next)); };
   next(); next();
 }

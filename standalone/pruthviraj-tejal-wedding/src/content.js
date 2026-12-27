@@ -39,8 +39,8 @@ export const C = {
     when: 'When', where: 'Where', dress: 'Dress code', map: 'View on map',
     foreverE: 'Counting down to', foreverH: 'Our Forever', d: 'Days', h: 'Hours', m: 'Minutes', s: 'Seconds', until: 'until we say “I do”',
     venueE: 'Where we celebrate', venueH: 'The Venue', venueNote: 'Every celebration takes place here', venueBtn: 'Open in Google Maps',
-    storyE: 'Meet the couple', storyH: 'Our Story', tag: '#pruTej_ki_shadi',   // story: SAMPLE until the couple sends theirs
-    story: 'Two families, two hometowns, one beautiful beginning. From Aundha to Bodwad our paths found each other, and with the blessings of our elders we now begin a lifetime together.',
+    storyE: 'Meet the couple', storyH: 'Our Story', tag: '#pruTej_ki_shadi',   // story: the couple's own words (Hindi), English is a translation
+    story: 'Some bonds are not born of chance but of God’s beautiful plan. Erasing the distance between two towns and weaving two families into one thread, a new story has begun, from Aundha to Bodwad. With our parents’ blessings, this story now becomes a promise for seven lifetimes.',
     momentsE: 'Captured with love', momentsH: 'Our Moments', glimpsesE: 'Moments to treasure', glimpsesH: 'Glimpses',
     rsvpE: 'Kindly reply', rsvpH: 'Will You Join Us?', rsvpP: 'Your presence would make our day complete',
     fName: 'Your name', fPhone: 'Phone number', fAtt: 'Will you be there?', fYes: 'Joyfully accept', fNo: 'Regretfully decline',
@@ -65,10 +65,10 @@ export const C = {
     haldi: ['हल्दी', 'शनिवार', '13 फ़रवरी 2027', '', 'द बैकवुड्स एमराल्ड रिज़ॉर्ट', 'जामनेर, जि. जळगाव', 'पीले रंग'],
     shaadi: ['विवाह', 'मंगलवार', '16 फ़रवरी 2027', 'शाम 5:31 बजे से', 'द बैकवुड्स एमराल्ड रिज़ॉर्ट', 'जामनेर, जि. जळगाव', 'राजस्थानी: साफ़ा, बांधणी, लहरिया'],
     when: 'कब', where: 'कहाँ', dress: 'परिधान', map: 'मैप पर देखें',
-    foreverE: 'उलटी गिनती', foreverH: 'हमारा हमेशा', d: 'दिन', h: 'घंटे', m: 'मिनट', s: 'सेकंड', until: 'सात फेरों तक',
+    foreverE: 'उलटी गिनती', foreverH: 'हमारी हमेशा', d: 'दिन', h: 'घंटे', m: 'मिनट', s: 'सेकंड', until: 'सात फेरों तक',
     venueE: 'जहाँ उत्सव होगा', venueH: 'समारोह स्थल', venueNote: 'सभी समारोह यहीं होंगे', venueBtn: 'गूगल मैप पर देखें',
-    storyE: 'मिलिए हमसे', storyH: 'हमारी कहानी', tag: '#pruTej_ki_shadi',   // story: SAMPLE
-    story: 'दो परिवार, दो शहर और एक सुंदर शुरुआत। औंढा से बोदवड तक हमारी राहें एक-दूसरे से मिलीं, और बड़ों के आशीर्वाद से अब हम जीवन भर का साथ शुरू कर रहे हैं।',
+    storyE: 'मिलिए हमसे', storyH: 'हमारी कहानी', tag: '#pruTej_ki_shadi',   // story: the couple's own words
+    story: 'कुछ रिश्ते संयोग से नहीं, बल्कि ईश्वर की खूबसूरत योजना से बनते हैं। दो शहरों की दूरियाँ मिटाकर, दो परिवारों को एक सूत्र में पिरोकर, औंढा से बोदवड तक एक नई कहानी ने जन्म लिया है। माता पिता के आशीर्वाद से अब यह कहानी सात जन्मों के वादे में बदलने जा रही है।',
     momentsE: 'प्यार से सँजोए', momentsH: 'हमारे पल', glimpsesE: 'यादों के पन्ने', glimpsesH: 'झलकियाँ',
     rsvpE: 'कृपया बताएँ', rsvpH: 'क्या आप आएँगे?', rsvpP: 'आपकी उपस्थिति से हमारा दिन पूरा होगा',
     fName: 'आपका नाम', fPhone: 'फ़ोन नंबर', fAtt: 'क्या आप आएँगे?', fYes: 'सहर्ष स्वीकार', fNo: 'खेद सहित असमर्थ',
