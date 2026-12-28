@@ -1,0 +1,1060 @@
+@media (max-width: 1240px) {
+  .hero__title {
+    font-size: clamp(4.2rem, 9.8vw, 9rem);
+  }
+
+  .hero__copy {
+    padding-right: clamp(1.3rem, 2.7vw, 2.7rem);
+  }
+
+  .hero__lemon {
+    right: -64px;
+    width: clamp(132px, 13.5vw, 188px);
+  }
+
+  .weekend__layout {
+    grid-template-columns: minmax(235px, 0.34fr) minmax(0, 0.66fr);
+  }
+
+  .weekend__panel {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    min-height: 565px;
+  }
+
+  .weekend__detail {
+    padding: clamp(1.6rem, 3vw, 2.8rem);
+  }
+
+  .weekend__detail h3 {
+    font-size: clamp(2.2rem, 3.3vw, 3.25rem);
+  }
+
+  .weekend__foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .gallery-card {
+    flex-basis: clamp(250px, 26vw, 320px);
+  }
+
+  .gallery-card--wide {
+    flex-basis: clamp(360px, 40vw, 520px);
+  }
+}
+
+@media (max-width: 1120px) {
+  .weekend__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .weekend__sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .weekend__tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .weekend__side-note {
+    display: none;
+  }
+
+  .weekend-tab {
+    grid-template-columns: 27px minmax(0, 1fr) 8px;
+    gap: 8px;
+    padding: 16px 15px;
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
+  .weekend-tab:last-child {
+    border-right: 0;
+  }
+
+  .weekend-tab__numeral {
+    font-size: 1.28rem;
+  }
+
+  .weekend-tab__day {
+    font-size: clamp(1.22rem, 1.9vw, 1.6rem);
+  }
+
+  .weekend-tab__date {
+    margin-top: 4px;
+    font-size: 0.52rem;
+  }
+
+  .weekend-tab__short {
+    display: none;
+  }
+
+  .weekend__panel {
+    min-height: 540px;
+  }
+
+  .weekend__foot {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .intro__grid {
+    gap: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .gallery__head,
+  .travel__head,
+  .weekend__head,
+  .story__head {
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+}
+
+@media (max-width: 1040px) {
+  .nav-links {
+    display: none;
+  }
+
+  .menu-button {
+    display: flex;
+  }
+
+  .site-nav__inner {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .nav-actions {
+    grid-column: 3;
+  }
+
+  .hero__grid {
+    grid-template-columns: minmax(0, 1.04fr) minmax(330px, 0.96fr);
+  }
+
+  .hero__title {
+    font-size: clamp(4rem, 9.3vw, 8rem);
+  }
+
+  .hero__lemon {
+    display: none;
+  }
+
+  .travel__grid {
+    gap: 3rem;
+  }
+
+  .story-card {
+    flex-basis: clamp(280px, 35vw, 410px);
+  }
+}
+
+@media (max-width: 940px) {
+  .hero {
+    min-height: auto;
+  }
+
+  .hero__grid {
+    min-height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .hero__copy {
+    min-height: auto;
+    padding: clamp(2.8rem, 5.5vw, 4.4rem) var(--gutter);
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero__title {
+    font-size: clamp(4.1rem, 16vw, 9rem);
+    line-height: 0.78;
+  }
+
+  .hero__line--last {
+    padding-left: clamp(0.4rem, 2.8vw, 2rem);
+  }
+
+  .hero__deck {
+    max-width: 44ch;
+  }
+
+  .hero__meta {
+    max-width: 720px;
+  }
+
+  .hero__media {
+    height: 62svh;
+    min-height: 460px;
+  }
+
+  .hero__stamp {
+    top: 28px;
+    left: clamp(5rem, 8vw, 7rem);
+  }
+
+  .hero__caption {
+    left: clamp(5rem, 8vw, 7rem);
+  }
+
+  .intro__grid {
+    grid-template-columns: 1fr;
+    gap: clamp(3rem, 7vw, 5rem);
+  }
+
+  .intro__visual {
+    width: min(100%, 540px);
+    justify-self: start;
+  }
+
+  .intro__copy {
+    max-width: 680px;
+  }
+
+  .intro__title {
+    max-width: 14ch;
+  }
+
+  .story__head,
+  .weekend__head,
+  .gallery__head,
+  .travel__head {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .story__aside,
+  .gallery__aside {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .story__aside p,
+  .gallery__aside p {
+    max-width: 48ch;
+  }
+
+  .weekend__intro,
+  .travel__intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+  }
+
+  .weekend__intro p,
+  .travel__intro p {
+    max-width: 53ch;
+  }
+
+  .weekend__note {
+    margin-top: 0;
+    max-width: 32ch;
+  }
+
+  .travel__coords {
+    margin-top: 0;
+  }
+
+  .gallery__head {
+    margin-bottom: 2.4rem;
+  }
+
+  .travel__grid {
+    grid-template-columns: 1fr;
+    gap: clamp(2.7rem, 6vw, 4rem);
+  }
+
+  .travel__map-panel {
+    width: 100%;
+  }
+
+  .field-notes__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rsvp__grid {
+    grid-template-columns: 1fr;
+    gap: clamp(2.5rem, 6vw, 3.5rem);
+  }
+
+  .rsvp__copy {
+    max-width: 670px;
+  }
+
+  .rsvp__card-wrap {
+    width: 100%;
+    max-width: 780px;
+  }
+
+  .closing__main {
+    grid-template-columns: minmax(0, 1.25fr) minmax(180px, 0.45fr);
+    gap: 2.5rem;
+  }
+
+  .closing__title {
+    font-size: clamp(4rem, 10.7vw, 8.5rem);
+  }
+
+  .site-footer {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .site-footer__contact {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 22px;
+  }
+}
+
+@media (max-width: 800px) {
+  .nav-cta {
+    display: none;
+  }
+
+  .story__title,
+  .weekend .section-title,
+  .gallery .section-title,
+  .travel .section-title {
+    font-size: clamp(2.9rem, 8.4vw, 5rem);
+  }
+
+  .weekend__panel {
+    min-height: 0;
+    grid-template-columns: 1fr;
+  }
+
+  .weekend__media {
+    height: clamp(290px, 58vw, 450px);
+    min-height: 0;
+  }
+
+  .weekend__detail {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .weekend__foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .closing__main {
+    grid-template-columns: 1fr;
+    gap: 2.4rem;
+  }
+
+  .closing__sun-wrap {
+    align-items: flex-start;
+    justify-self: start;
+  }
+
+  .closing__sun {
+    width: clamp(145px, 24vw, 200px);
+  }
+
+  .closing__note {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 680px) {
+  .brand__sub {
+    display: none;
+  }
+
+  .theme-toggle {
+    width: 38px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .theme-toggle__text {
+    display: none;
+  }
+
+  .hero__copy {
+    padding-top: clamp(2.4rem, 7vw, 3.4rem);
+  }
+
+  .hero__eyebrow {
+    margin-bottom: 1.7rem;
+    font-size: 0.51rem;
+  }
+
+  .hero__title {
+    font-size: clamp(4rem, 18.5vw, 7rem);
+  }
+
+  .hero__deck {
+    font-size: 1rem;
+  }
+
+  .hero__actions {
+    align-items: stretch;
+  }
+
+  .hero__actions .button {
+    flex: 1 1 auto;
+    padding-inline: 17px;
+    font-size: 0.57rem;
+  }
+
+  .hero__meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 18px;
+    margin-top: 2.3rem;
+  }
+
+  .hero__meta > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .hero__media {
+    height: 56svh;
+    min-height: 400px;
+  }
+
+  .hero__rail {
+    width: 38px;
+  }
+
+  .hero__stamp {
+    width: 94px;
+    top: 22px;
+    left: 60px;
+    font-size: 0.44rem;
+  }
+
+  .hero__stamp strong {
+    font-size: 1.05rem;
+  }
+
+  .hero__caption {
+    right: 15px;
+    bottom: 15px;
+    left: 55px;
+    font-size: 0.48rem;
+  }
+
+  .marquee__run {
+    padding-block: 11px;
+  }
+
+  .intro__title {
+    font-size: clamp(2.9rem, 9.7vw, 4.4rem);
+  }
+
+  .intro__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .intro__facts li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .intro__visual {
+    padding: 1.2rem;
+  }
+
+  .intro__branch {
+    top: -8%;
+    right: -5%;
+    width: 52%;
+  }
+
+  .intro__postcard {
+    box-shadow: 11px 11px 0 rgba(10, 29, 52, 0.23);
+  }
+
+  .intro__coords {
+    margin-top: 1.5rem;
+  }
+
+  .story__aside,
+  .gallery__aside {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .story__aside {
+    padding-top: 0;
+  }
+
+  .weekend__intro,
+  .travel__intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .weekend__note {
+    margin-top: 0;
+  }
+
+  .story__track {
+    padding-bottom: 20px;
+  }
+
+  .story-card {
+    flex-basis: clamp(278px, 77vw, 390px);
+  }
+
+  .story-card__body h3 {
+    font-size: clamp(1.75rem, 6.6vw, 2.2rem);
+  }
+
+  .weekend-tab {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 6px;
+    padding: 13px 11px;
+  }
+
+  .weekend-tab__numeral {
+    font-size: 1.08rem;
+  }
+
+  .weekend-tab__day {
+    font-size: 1.12rem;
+  }
+
+  .weekend-tab__date {
+    font-size: 0.5rem;
+  }
+
+  .weekend-tab__dot {
+    display: none;
+  }
+
+  .weekend__media {
+    height: 330px;
+  }
+
+  .weekend__media-badge {
+    width: 63px;
+    height: 63px;
+    font-size: 1.5rem;
+  }
+
+  .weekend__detail h3 {
+    font-size: clamp(2.1rem, 7.8vw, 3rem);
+  }
+
+  .schedule li {
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .weekend__location {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .weekend__location a {
+    margin-left: 0;
+    margin-top: 4px;
+  }
+
+  .gallery-card {
+    flex-basis: clamp(260px, 74vw, 340px);
+  }
+
+  .gallery-card--wide {
+    flex-basis: clamp(310px, 88vw, 430px);
+  }
+
+  .gallery-card__frame {
+    height: clamp(270px, 71vw, 350px);
+  }
+
+  .gallery-card__meta {
+    font-size: 0.52rem;
+  }
+
+  .travel__map-head span:last-child {
+    display: none;
+  }
+
+  .travel__map-foot {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .field-notes {
+    margin-top: 4.5rem;
+  }
+
+  .field-notes__head {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .field-note {
+    min-height: 235px;
+  }
+
+  .rsvp__grid {
+    gap: 2.4rem;
+  }
+
+  .rsvp__title {
+    font-size: clamp(3rem, 10.2vw, 4.8rem);
+  }
+
+  .rsvp__card-wrap {
+    max-width: none;
+  }
+
+  .rsvp-card {
+    box-shadow: 9px 9px 0 rgba(17, 43, 74, 0.88);
+  }
+
+  .form-row--two {
+    grid-template-columns: 1fr;
+  }
+
+  .rsvp-choices {
+    grid-template-columns: 1fr;
+  }
+
+  .rsvp-form__submit {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rsvp-form__submit > p {
+    max-width: 100%;
+  }
+
+  .rsvp-form__submit .button {
+    width: 100%;
+  }
+
+  .rsvp-success__stamp {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 92px;
+    height: 92px;
+    margin-bottom: 14px;
+    font-size: 0.94rem;
+  }
+
+  .rsvp-success h3 {
+    max-width: 100%;
+    padding-right: 0;
+  }
+
+  .rsvp-success__details div {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  .rsvp__card-note {
+    text-align: left;
+  }
+
+  .closing__eyebrow {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .closing__title {
+    font-size: clamp(3.3rem, 13vw, 6rem);
+  }
+
+  .closing__note p {
+    font-size: 1rem;
+  }
+
+  .site-footer {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .site-footer__contact {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .site-footer__nav {
+    gap: 10px 17px;
+  }
+
+  .lightbox {
+    padding: 12px 14px 18px;
+  }
+
+  .lightbox__hint {
+    display: none;
+  }
+
+  .lightbox__top {
+    padding-bottom: 11px;
+  }
+
+  .lightbox__close {
+    width: 42px;
+    height: 42px;
+  }
+
+  .lightbox__stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lightbox__figure img {
+    max-height: calc(100vh - 205px);
+  }
+
+  .lightbox__figure figcaption {
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 0.48rem;
+    padding-bottom: 62px;
+  }
+
+  .lightbox__arrow {
+    position: absolute;
+    z-index: 4;
+    bottom: 45px;
+    width: 42px;
+    height: 42px;
+    background: rgba(7, 19, 34, 0.65);
+    backdrop-filter: blur(6px);
+  }
+
+  .lightbox__arrow--prev {
+    left: 4px;
+  }
+
+  .lightbox__arrow--next {
+    right: 4px;
+  }
+}
+
+@media (max-width: 560px) {
+  .menu-button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hero__title {
+    font-size: clamp(3.8rem, 20vw, 6rem);
+  }
+
+  .hero__line--last {
+    padding-left: 0.15rem;
+  }
+
+  .hero__eyebrow {
+    font-size: 0.55rem;
+    letter-spacing: 0.11em;
+  }
+
+  .hero__deck {
+    max-width: 37ch;
+    font-size: 0.98rem;
+  }
+
+  .hero__actions .button {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .hero__media {
+    height: 51svh;
+    min-height: 350px;
+  }
+
+  .hero__stamp {
+    width: 84px;
+    top: 17px;
+    left: 53px;
+    font-size: 0.42rem;
+  }
+
+  .hero__stamp strong {
+    font-size: 0.93rem;
+  }
+
+  .hero__caption {
+    left: 48px;
+    font-size: 0.46rem;
+  }
+
+  .intro__text p {
+    font-size: 0.96rem;
+  }
+
+  .intro__facts {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .intro__facts li:last-child {
+    grid-column: auto;
+  }
+
+  .intro__coords {
+    justify-content: flex-start;
+  }
+
+  .intro__postage {
+    width: 51px;
+    height: 59px;
+  }
+
+  .story__hint {
+    display: none;
+  }
+
+  .gallery__footer > span {
+    display: none;
+  }
+
+  .weekend__media {
+    height: 290px;
+  }
+
+  .weekend__media-badge {
+    top: 15px;
+    right: 15px;
+    width: 56px;
+    height: 56px;
+    font-size: 1.35rem;
+  }
+
+  .weekend__media figcaption {
+    right: 16px;
+    bottom: 14px;
+    left: 16px;
+  }
+
+  .event-picks {
+    grid-template-columns: 1fr;
+  }
+
+  .event-pick__box {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .event-pick__day {
+    min-width: 48px;
+  }
+
+  .field-notes__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field-note {
+    min-height: 0;
+  }
+
+  .travel__contact {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .travel__contact .button {
+    margin-left: 28px;
+  }
+
+  .rsvp-card {
+    padding: 1.15rem;
+    box-shadow: 6px 6px 0 rgba(17, 43, 74, 0.88);
+  }
+
+  .rsvp-card__top {
+    margin-bottom: 1.2rem;
+  }
+
+  .rsvp-card__postmark {
+    width: 49px;
+    height: 56px;
+    margin-top: -9px;
+  }
+
+  .rsvp__facts li {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .rsvp__aside {
+    font-size: 0.55rem;
+  }
+
+  .rsvp-success__details div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  .closing__sun {
+    width: 135px;
+  }
+
+  .closing__sun-hint {
+    margin-top: 20px;
+  }
+
+  .site-footer__fine {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  :root {
+    --gutter: 1.15rem;
+    --nav-h: 64px;
+  }
+
+  .brand__monogram {
+    font-size: 1.4rem;
+  }
+
+  .hero__copy {
+    padding-top: 2rem;
+  }
+
+  .hero__eyebrow {
+    max-width: 27ch;
+    line-height: 1.5;
+  }
+
+  .hero__title {
+    font-size: clamp(3.55rem, 20vw, 4.9rem);
+  }
+
+  .hero__meta {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__meta > div:last-child {
+    grid-column: auto;
+  }
+
+  .hero__media {
+    min-height: 330px;
+  }
+
+  .hero__stamp {
+    width: 76px;
+    height: 76px;
+    left: 49px;
+  }
+
+  .hero__stamp span:first-child {
+    display: none;
+  }
+
+  .hero__stamp strong {
+    font-size: 0.85rem;
+  }
+
+  .hero__caption span:first-child {
+    max-width: 22ch;
+    line-height: 1.5;
+  }
+
+  .section-label {
+    font-size: 0.6rem;
+  }
+
+  .section-label > span {
+    width: 24px;
+    height: 24px;
+    font-size: 0.55rem;
+  }
+
+  .section-title {
+    font-size: clamp(2.6rem, 11vw, 3.5rem);
+  }
+
+  .button {
+    min-height: 49px;
+  }
+
+  .weekend-tab {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 11px 8px;
+  }
+
+  .weekend-tab__numeral {
+    font-size: 1rem;
+  }
+
+  .weekend-tab__day {
+    font-size: 1rem;
+  }
+
+  .weekend-tab__date {
+    font-size: 0.5rem;
+    letter-spacing: 0.04em;
+  }
+
+  .schedule li {
+    grid-template-columns: 68px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .closing__title {
+    font-size: clamp(2.9rem, 12.7vw, 4rem);
+  }
+
+  .closing__signature {
+    font-size: 2.45rem;
+  }
+
+  .lightbox__figure figcaption {
+    padding-bottom: 57px;
+  }
+
+  .lightbox__arrow {
+    bottom: 41px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero__title {
+    font-size: 3.35rem;
+  }
+
+  .hero__stamp {
+    display: none;
+  }
+
+  .hero__caption {
+    left: 46px;
+  }
+
+  .intro__postcard-foot {
+    gap: 10px;
+  }
+
+  .intro__postcard-foot strong {
+    font-size: 1rem;
+  }
+
+  .rsvp-card__postmark {
+    display: none;
+  }
+}
