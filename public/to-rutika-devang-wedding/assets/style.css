@@ -32,6 +32,7 @@
   --title: "Rozha One", "Tiro Devanagari Marathi", Georgia, serif;
   --serif: "Cormorant Garamond", "Tiro Devanagari Marathi", Georgia, serif;
   --script: "Great Vibes", cursive;
+  --editorial: "Playfair Display", "Cormorant Garamond", Georgia, serif;
   --sans: "Montserrat", var(--deva), system-ui, sans-serif;
   --night: 0;
 }
@@ -400,7 +401,7 @@ body:not(.opened) .petals { display: none; }
   display: grid;
   align-content: start;
   justify-items: center;
-  padding: clamp(148px, 37vw, 198px) 28px clamp(260px, 66vw, 350px);
+  padding: clamp(134px, 34vw, 178px) 28px clamp(260px, 66vw, 350px);
   background: #1B4E66;
 }
 .hero-bg {
@@ -412,13 +413,13 @@ body:not(.opened) .petals { display: none; }
 }
 .hero-frame {
   position: absolute;
-  top: 0;
+  top: clamp(-44px, -9vw, -28px);
   left: 50%;
   translate: -50% 0;
   width: 102%;
   max-width: none;
   height: auto;
-  min-height: 100%;
+  min-height: calc(100% + 44px);
   object-fit: cover;
   object-position: center top;
   z-index: 2;
@@ -429,25 +430,31 @@ body:not(.opened) .petals { display: none; }
   bottom: 0;
   left: 50%;
   translate: -50% 0;
-  width: min(82%, 340px);
+  width: min(92%, 380px);
   height: auto;
-  max-height: 46svh;
+  max-height: 50svh;
   object-fit: contain;
   z-index: 3;
   pointer-events: none;
   filter: drop-shadow(0 8px 22px rgba(10, 26, 36, .34));
 }
-/* Whisper-thin bottom seam so trees, cottage & Sahyadri hills stay crisp and visible */
+/* Smooth eased mist fade so hero melts gently without hiding trees, cottage or hills */
 .hero::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 4.5%;
+  height: 6%;
   z-index: 4;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(244, 239, 227, 0) 0%, #F4EFE3 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(244, 239, 227, 0) 0%,
+    rgba(244, 239, 227, .22) 38%,
+    rgba(244, 239, 227, .68) 72%,
+    #F4EFE3 100%
+  );
 }
 
 .hero .txt {
@@ -469,8 +476,9 @@ body:not(.opened) .petals { display: none; }
   font-weight: 500;
   font-size: .98em;
   line-height: 1.5;
-  color: #163847;
-  max-width: 22em;
+  color: #FFFFFF;
+  text-shadow: 0 2px 10px rgba(14, 42, 60, .62), 0 0 18px rgba(14, 42, 60, .38);
+  max-width: 24em;
   margin: 2px auto 0;
 }
 html:lang(mr) .hero .lede { font-style: normal; }
@@ -523,11 +531,13 @@ body:not(.opened) .hero .hero-couple { opacity: 0; }
    ============================================================================ */
 .sec.invite {
   position: relative;
+  z-index: 6;
   padding: 58px 18px 0;
   background:
     linear-gradient(180deg, rgba(244, 239, 227, .96) 0%, rgba(244, 239, 227, .74) 40%, rgba(244, 239, 227, .82) 100%),
     url("/to-rutika-devang-wedding/img/web/chira-tile.webp") repeat center top / 420px auto;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 /* Classic Konkan greenery & red-earth courtyard scenery behind Tulsi & palms (mobile art) */
 .sec.invite::before {
@@ -540,8 +550,21 @@ body:not(.opened) .hero .hero-couple { opacity: 0; }
   z-index: 0;
   pointer-events: none;
   background: url("/to-rutika-devang-wedding/img/web/courtyard-bg-mobile.webp") center bottom / 100% auto no-repeat;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 32%, #000 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 32%, #000 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.35) 14%, rgba(0,0,0,.8) 28%, #000 40%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.35) 14%, rgba(0,0,0,.8) 28%, #000 40%, #000 100%);
+}
+/* Seamless watercolor chafa & jasmine floral garland straddling the courtyard → countdown seam */
+.sec.invite::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -23px;
+  height: 46px;
+  z-index: 10;
+  pointer-events: none;
+  background: url("/to-rutika-devang-wedding/img/web/chafa-garland-border.webp") center center / auto 100% repeat-x;
+  filter: drop-shadow(0 5px 10px rgba(68, 36, 16, .22));
 }
 .samai {
   position: absolute;
@@ -628,6 +651,7 @@ html:lang(en) .invite h2.sv {
 }
 .invite .who { display: grid; gap: 2px; color: var(--ink); }
 .invite .tag { font-size: 14px; color: var(--terracotta); }
+html:lang(en) .invite .tag { font-size: 16px; margin: 4px 0 2px; }
 .invite .nm {
   font: 600 clamp(30px, calc(var(--col) * .08), 42px)/1.15 var(--deva);
   color: var(--wood);
@@ -653,11 +677,11 @@ html:lang(en) .invite .nm { font: 400 clamp(44px, calc(var(--col) * .115), 58px)
   justify-content: center;
   align-items: flex-end;
   margin: 26px auto 0;
-  padding-bottom: clamp(18px, 6.2vw, 34px);
+  padding-bottom: clamp(28px, 7.5vw, 38px);
   pointer-events: none;
 }
 .tulsi-img {
-  width: clamp(150px, 40vw, 198px);
+  width: clamp(122px, 32vw, 158px);
   height: auto;
   filter: drop-shadow(0 14px 16px rgba(58, 28, 12, .38));
 }
@@ -665,7 +689,7 @@ html:lang(en) .invite .nm { font: 400 clamp(44px, calc(var(--col) * .115), 58px)
   position: absolute;
   bottom: -6px;
   z-index: 4;
-  width: clamp(150px, 39vw, 210px);
+  width: clamp(178px, 46vw, 240px);
   height: auto;
   pointer-events: none;
   filter: drop-shadow(0 12px 24px rgba(24, 38, 22, .24));
@@ -684,16 +708,22 @@ html:lang(en) .invite .nm { font: 400 clamp(44px, calc(var(--col) * .115), 58px)
 @keyframes palm-sway-r { from { rotate: 1.3deg; } to { rotate: -1.5deg; } }
 
 /* ============================================================================
-   5. COUNTDOWN BANNER — Ornate Coastal Veranda Sunset
+   5. COUNTDOWN BANNER — Misty Morning Konkan Countryside Retreat
    ============================================================================ */
 .sec.save-date {
   position: relative;
   min-height: 540px;
-  padding: 126px 22px 84px;
+  padding: 78px 22px 156px;
   overflow: hidden;
   display: grid;
   place-items: center;
-  background: #1B4E66;
+  background: #EDE7D9;
+}
+.veranda-picture {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
 }
 .veranda-bg {
   position: absolute;
@@ -701,14 +731,20 @@ html:lang(en) .invite .nm { font: 400 clamp(44px, calc(var(--col) * .115), 58px)
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center bottom;
   z-index: 0;
 }
 .veranda-scrim {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(180deg, rgba(138, 72, 42, .22) 0%, rgba(20, 62, 82, 0) 14%, rgba(16, 48, 66, 0) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(243, 237, 225, 0) 0%,
+    rgba(243, 237, 225, 0) 80%,
+    rgba(243, 237, 225, .44) 91%,
+    #F3EDE1 100%
+  );
 }
 .countdown-card {
   position: relative;
@@ -716,11 +752,11 @@ html:lang(en) .invite .nm { font: 400 clamp(44px, calc(var(--col) * .115), 58px)
   width: min(100%, 340px);
   padding: 24px 18px 22px;
   border-radius: 16px;
-  background: rgba(251, 248, 242, .68);
-  border: 1px solid rgba(255, 244, 218, .78);
+  background: rgba(251, 248, 242, .72);
+  border: 1px solid rgba(168, 108, 68, .28);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  box-shadow: 0 18px 42px -18px rgba(10, 32, 46, .42);
+  box-shadow: 0 18px 40px -18px rgba(72, 46, 26, .26);
 }
 .countdown-card h2 {
   font-size: clamp(23px, calc(var(--col) * .06), 30px);
@@ -796,11 +832,134 @@ html:lang(mr) .btn { font: 500 16.5px/1 var(--deva); letter-spacing: .02em; text
 .events {
   position: relative;
   background:
-    linear-gradient(180deg, rgba(244, 239, 227, .92) 0%, rgba(238, 232, 221, .76) 100%),
+    linear-gradient(180deg, rgba(244, 239, 227, .92) 0%, rgba(238, 232, 221, .76) 84%, #F1E8DC 100%),
     url("/to-rutika-devang-wedding/img/web/chira-tile.webp") repeat center top / 420px auto;
   padding-top: 28px;
 }
 .events-head { padding: 12px 24px 10px; }
+
+/* Circular-Arc 5-Card Photo Carousel (Full Color, Smooth Curved Wheel) */
+.arc-carousel {
+  position: relative;
+  z-index: 3;
+  padding: 18px 0 38px;
+  overflow: hidden;
+  outline: none;
+}
+.arc-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(470px, 120vw, 520px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 20px;
+}
+.arc-card {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: min(72vw, 290px);
+  transform-origin: center bottom;
+  transform:
+    translateX(calc(-50% + var(--arc-x, 0px)))
+    translateY(var(--arc-y, 0px))
+    rotate(var(--arc-rot, 0deg))
+    scale(var(--arc-scale, 1));
+  opacity: var(--arc-op, 1);
+  filter: blur(var(--arc-blur, 0px));
+  z-index: var(--arc-z, 1);
+  transition:
+    transform .62s cubic-bezier(.22, .85, .28, 1),
+    opacity .48s ease,
+    filter .48s ease;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  will-change: transform, opacity, filter;
+}
+.arc-card.is-active {
+  cursor: pointer;
+}
+.arc-card .event-card {
+  width: 100%;
+  max-width: none;
+  min-height: 396px;
+  padding: 60px 20px 44px;
+  justify-content: center;
+}
+.arc-card .event-badge { margin-bottom: 5px; }
+.arc-card .event-card h3 { font-size: clamp(23px, 6vw, 28px); margin-bottom: 8px; }
+html:lang(en) .arc-card .event-card h3 { font-size: clamp(28px, 7.2vw, 33px); white-space: nowrap; }
+.arc-card .framed-shot.couple-shot { aspect-ratio: 1 / 1; margin: 2px 0 10px; }
+.arc-card .photo-pair { margin: 2px 0 10px; gap: 8px; }
+.arc-card .photo-cap { font-size: .84em; line-height: 1.42; }
+.arc-card:not(.is-active):hover {
+  opacity: 0.98;
+}
+.arc-card .ev-bell {
+  top: -12px;
+  width: 54px;
+}
+.arc-card .bell-l { left: -6px; }
+.arc-card .bell-r { right: -6px; }
+.framed-shot.extra-shot img { object-position: center 22%; }
+
+.arc-controls {
+  position: relative;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 10px;
+}
+.arc-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--brass);
+  background: rgba(251, 248, 242, .92);
+  color: var(--terracotta-d);
+  font: 600 24px/1 var(--serif);
+  display: grid;
+  place-items: center;
+  padding-bottom: 3px;
+  cursor: pointer;
+  box-shadow: 0 10px 22px -12px rgba(62, 34, 18, .38);
+  transition: background .2s, transform .2s, color .2s;
+}
+.arc-btn:hover { background: var(--terracotta-d); color: #FFF8EE; transform: scale(1.06); }
+.arc-btn:active { transform: scale(.96); }
+.arc-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.arc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  border: 0;
+  padding: 0;
+  background: rgba(125, 47, 30, .26);
+  cursor: pointer;
+  transition: width .3s ease, background .3s ease;
+}
+.arc-dot.active {
+  width: 24px;
+  background: var(--terracotta-d);
+}
+.arc-hint {
+  margin-top: 8px;
+  text-align: center;
+  font: 500 12.5px/1.4 var(--sans);
+  letter-spacing: .04em;
+  color: var(--mist-grey);
+}
+html:lang(mr) .arc-hint { font: 500 14.5px/1.4 var(--deva); letter-spacing: .01em; }
+
 .sec.event {
   position: relative;
   padding: 22px 18px;
@@ -987,61 +1146,136 @@ html:lang(mr) .photo-cap { font-style: normal; font-size: .95em; }
   pointer-events: none;
   z-index: 2;
 }
-.scene.wadi { margin-top: 16px; background: #E9E2D7; }
-.scene.wadi::after {
-  background: linear-gradient(180deg, #EEE7DC 0%, rgba(238, 231, 220, 0) 18%, rgba(238, 231, 220, 0) 84%, #E7ECEB 100%);
+/* Divider 1: Sacred Maharashtrian Wedding Knot (Gathbandhan) directly beneath photo cards */
+.scene.knot-intro {
+  position: relative;
+  z-index: 1;
+  margin-top: 0;
+  background: #F1E8DC;
+}
+.scene.knot-intro .scene-picture {
+  position: relative;
+  width: 100%;
+}
+.scene.knot-intro::after {
+  background: linear-gradient(
+    180deg,
+    #F1E8DC 0%,
+    rgba(241, 232, 220, .86) 4%,
+    rgba(241, 232, 220, .46) 10%,
+    rgba(241, 232, 220, 0) 18%,
+    rgba(242, 235, 224, 0) 80%,
+    rgba(242, 235, 224, .44) 91%,
+    #F2EBE0 100%
+  );
 }
 
-.scene.coast { background: #144459; }
-.scene.coast::after {
-  background: linear-gradient(180deg, #E7ECEB 0%, rgba(231, 236, 235, 0) 18%, rgba(20, 68, 89, 0) 78%, #144459 100%);
+/* Divider 2: Wedding & Reception heading band cleanly above Konkan Wadi House Scenery */
+.scene.coast.wadi-venues {
+  display: flex;
+  flex-direction: column;
+  background: #F2EBE0;
 }
-.scene.coast .cap {
-  grid-area: 1 / 1;
+.scene.coast.wadi-venues .cap {
+  position: relative;
   z-index: 3;
-  align-self: start;
-  justify-self: end;
-  width: 63%;
-  padding: clamp(50px, 14vw, 86px) 18px 0 8px;
+  align-self: stretch;
+  justify-self: stretch;
+  width: 100%;
+  padding: 58px 22px 26px;
   text-align: center;
+  background: linear-gradient(180deg, #F2EBE0 0%, #F4EDE2 72%, #F3ECE0 100%);
+  overflow: hidden;
 }
-.scene.coast .eyebrow { color: var(--terracotta-d); }
+.scene.coast.wadi-venues .cap::before,
+.scene.coast.wadi-venues .cap::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  width: clamp(136px, 38vw, 190px);
+  height: clamp(42px, 12vw, 60px);
+  background: center / contain no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+.scene.coast.wadi-venues .cap::before { left: 0; background-image: url("/to-rutika-devang-wedding/img/web/heading-vine-l.webp"); }
+.scene.coast.wadi-venues .cap::after { right: 0; background-image: url("/to-rutika-devang-wedding/img/web/heading-vine-r.webp"); }
+.scene.coast.wadi-venues .cap > * { position: relative; z-index: 2; }
+.scene.coast.wadi-venues .scene-picture {
+  position: relative;
+  width: 100%;
+}
+.scene.coast.wadi-venues .scene-picture::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 16%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, #F3ECE0 0%, rgba(243, 236, 224, .52) 45%, rgba(243, 236, 224, 0) 100%);
+}
+.scene.coast.wadi-venues .scene-picture::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(168, 79, 44, 0) 0%, rgba(168, 79, 44, .55) 100%);
+}
+.scene.coast.wadi-venues::after { display: none; }
+.scene.coast .eyebrow { color: #9E4618; }
 .scene.coast h2 {
-  font-size: clamp(25px, 6.6vw, 34px);
+  font-size: clamp(27px, 7vw, 38px);
   line-height: 1.22;
-  color: var(--sea);
-  text-shadow: 0 1px 16px rgba(255, 252, 245, .94);
+  color: #522312;
+  text-shadow: 0 1px 14px rgba(255, 250, 240, .85);
 }
 
 /* ============================================================================
-   8. VENUES & RSVP — Shimmering Arabian Sea Ripples & Terracotta Rangoli
+   8. VENUES & RSVP — Seamless Red-Earth Courtyard & White Lotus Rangoli
    ============================================================================ */
 .sec.venues {
-  padding: 36px 20px 84px;
+  padding: 40px 16px 86px;
   background:
-    linear-gradient(180deg, #144459 0%, rgba(16, 56, 74, .22) 20%, rgba(10, 34, 48, .54) 100%),
-    url("/to-rutika-devang-wedding/img/web/sea-water-mobile.webp") center top / cover no-repeat,
-    #103A4D;
+    linear-gradient(
+      180deg,
+      rgba(166, 80, 44, .44) 0%,
+      rgba(166, 80, 44, 0) 6%,
+      rgba(166, 80, 44, 0) 86%,
+      rgba(172, 70, 29, .52) 93%,
+      #AC461D 100%
+    ),
+    url("/to-rutika-devang-wedding/img/web/yard-continue-mobile.webp") center top / cover no-repeat,
+    #A6502C;
   color: #F4EFE7;
 }
-.vcards { display: grid; gap: 24px; align-items: stretch; }
+.vcards { display: grid; gap: 18px; align-items: stretch; }
 .vcard {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 16px 18px 28px;
+  width: 100%;
+  max-width: 292px;
+  margin: 0 auto;
+  padding: 12px 13px 18px;
   background: var(--paper);
   color: var(--ink);
   border: 1.5px solid var(--brass);
-  border-radius: 18px;
-  box-shadow: 0 24px 48px -20px rgba(4, 18, 28, .62);
+  border-radius: 14px;
+  box-shadow: 0 20px 40px -18px rgba(42, 16, 6, .52);
 }
-.vcard .addr { color: var(--dim); line-height: 1.6; margin-bottom: 18px; }
-.vcard .btn { margin-top: auto; align-self: center; }
+.vcard .addr { color: var(--dim); font-size: .88em; line-height: 1.5; margin-bottom: 10px; }
+.vcard .btn { margin-top: auto; align-self: center; padding: 9px 18px; font-size: 10.5px; }
+html:lang(mr) .vcard .btn { font-size: 14.5px; }
 .vcard-media {
   overflow: hidden;
-  border-radius: 11px;
-  margin-bottom: 16px;
+  border-radius: 9px;
+  margin-bottom: 10px;
   border: 1px solid rgba(197, 155, 78, .5);
 }
 .vcard-thumb {
@@ -1052,49 +1286,62 @@ html:lang(mr) .photo-cap { font-style: normal; font-size: .95em; }
 }
 @media (hover: hover) { .vcard:hover .vcard-thumb { scale: 1.04; } }
 .vfor {
-  font: 600 10.5px/1.6 var(--sans);
-  letter-spacing: .2em;
+  font: 600 9.5px/1.5 var(--sans);
+  letter-spacing: .18em;
   text-transform: uppercase;
   color: var(--terracotta);
 }
-html:lang(mr) .vfor { font: 500 14.5px/1.6 var(--deva); letter-spacing: .04em; text-transform: none; }
+html:lang(mr) .vfor { font: 500 13.5px/1.5 var(--deva); letter-spacing: .04em; text-transform: none; }
 .vcard h3 {
-  font: clamp(26px, calc(var(--col) * .068), 34px)/1.2 var(--title);
+  font: clamp(22px, 6vw, 27px)/1.18 var(--title);
   color: var(--wood);
-  margin: 6px 0 8px;
+  margin: 3px 0 5px;
 }
-html:lang(en) .vcard h3 { font: 400 clamp(36px, calc(var(--col) * .092), 44px)/1.12 var(--script); }
-.addr { color: var(--dim); line-height: 1.6; }
+html:lang(en) .vcard h3 { font: 400 clamp(28px, 7.6vw, 34px)/1.1 var(--script); }
+.addr { color: var(--dim); line-height: 1.55; }
 
-/* WhatsApp RSVP Panel — Warm Konkani Chira Terracotta & Ivory Rangoli */
+/* WhatsApp RSVP Panel — Red-Earth Continuation & Vertical White Lotus Rangoli (mobile) */
 .sec.rsvp {
+  --rsvp-h: clamp(680px, 177.78vw, 853px);
   position: relative;
-  padding: 68px 20px 78px;
+  min-height: var(--rsvp-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--rsvp-h) * .142) 16px calc(var(--rsvp-h) * .195);
   background:
-    linear-gradient(180deg, rgba(64, 22, 10, .28) 0%, rgba(56, 18, 10, .14) 50%, rgba(64, 22, 10, .32) 100%),
-    url("/to-rutika-devang-wedding/img/web/rsvp-rangoli-bg.webp") center center / cover no-repeat,
-    #A64B26;
-  border-block: 2px solid rgba(231, 201, 131, .58);
-  box-shadow: inset 0 0 60px rgba(42, 14, 6, .35);
+    linear-gradient(
+      180deg,
+      #AC461D 0%,
+      rgba(172, 70, 29, .52) 3.5%,
+      rgba(172, 70, 29, 0) 9%,
+      rgba(139, 61, 24, 0) 86%,
+      rgba(139, 61, 24, .50) 93%,
+      #8B3D18 100%
+    ),
+    url("/to-rutika-devang-wedding/img/web/rsvp-rangoli-floor-mobile.webp") center center / cover no-repeat,
+    #9E431E;
+  box-shadow: none;
 }
 .rsvp-card {
   position: relative;
   z-index: 2;
-  max-width: 500px;
+  width: min(76%, 318px);
+  max-width: 318px;
   margin: 0 auto;
-  padding: 36px 24px 30px;
+  padding: 22px 16px 18px;
   background: rgba(54, 18, 10, .54);
   border: 1px solid rgba(255, 238, 206, .52);
-  border-radius: 18px;
+  border-radius: 16px;
   color: #FFF8EE;
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   box-shadow: 0 24px 52px -18px rgba(34, 10, 4, .58);
 }
 .rsvp-card .eyebrow { color: #F7DEB0; }
-.rsvp-card h2 { color: #FFF9EF; text-shadow: 0 2px 12px rgba(40, 12, 4, .45); }
-.rsvp-lead { color: rgba(255, 246, 230, .9); font-size: .95em; margin-bottom: 18px; }
-.rsvp-form { display: grid; gap: 14px; text-align: left; }
+.rsvp-card h2 { font-size: clamp(22px, 5.8vw, 28px); color: #FFF9EF; text-shadow: 0 2px 12px rgba(40, 12, 4, .45); }
+.rsvp-lead { color: rgba(255, 246, 230, .9); font-size: .88em; margin-bottom: 12px; }
+.rsvp-form { display: grid; gap: 10px; text-align: left; }
 .rsvp-label {
   display: grid;
   gap: 6px;
@@ -1142,76 +1389,77 @@ html:lang(mr) .rsvp-choice { font: 500 14.5px/1.3 var(--deva); }
 .rsvp-note { margin-top: 10px; font-size: 13px; color: rgba(255, 246, 230, .78); text-align: center; }
 
 /* ============================================================================
-   9. CLOSING — Moonlit Arabian Sea Ripples & Painted Lantern Boat
+   9. CLOSING — Sunlit Konkan Beach Shore & Painted Boat on Pastel Sea
    ============================================================================ */
 .sec.close {
   position: relative;
-  padding: 64px 22px 48px;
-  color: #F4EFE7;
+  padding: 46px 22px 44px;
+  color: #2A1912;
   background:
-    radial-gradient(58% 24% at 50% 72%, rgba(255, 200, 108, .24), transparent 72%),
-    linear-gradient(180deg, rgba(6, 22, 32, .84) 0%, rgba(7, 28, 40, .38) 44%, rgba(4, 15, 22, .76) 100%),
-    url("/to-rutika-devang-wedding/img/web/sea-water-mobile.webp") center bottom / cover no-repeat,
-    #071A26;
+    linear-gradient(
+      180deg,
+      #8B3D18 0%,
+      rgba(139, 61, 24, .48) 4%,
+      rgba(139, 61, 24, 0) 11%,
+      rgba(22, 68, 78, 0) 78%,
+      rgba(22, 68, 78, .66) 100%
+    ),
+    url("/to-rutika-devang-wedding/img/web/beach-footer-mobile.webp") center top / cover no-repeat,
+    #2E767E;
   overflow: hidden;
 }
-.sec.close::before, .sec.close::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 38%;
-  pointer-events: none;
-  background:
-    radial-gradient(1.4px 1.4px at 26px 40px, #FFE8C2 50%, transparent),
-    radial-gradient(1px 1px at 120px 18px, #fff 50%, transparent),
-    radial-gradient(1.6px 1.6px at 176px 128px, #FFD89A 50%, transparent),
-    radial-gradient(1px 1px at 74px 158px, #fff 50%, transparent),
-    radial-gradient(1.2px 1.2px at 208px 80px, #F4EFE7 50%, transparent);
-  background-size: 230px 190px;
-  -webkit-mask: linear-gradient(#000 38%, transparent);
-  mask: linear-gradient(#000 38%, transparent);
-  animation: twinkle 3.2s ease-in-out infinite alternate;
-}
-.sec.close::after {
-  background-size: 170px 235px;
-  background-position: 60px 88px;
-  animation-delay: -1.6s;
-  animation-duration: 4.1s;
-}
-@keyframes twinkle { from { opacity: .26; } to { opacity: .94; } }
+.sec.close::before, .sec.close::after { display: none; }
 
 .close-plaque {
   position: relative;
   z-index: 2;
-  max-width: 560px;
+  max-width: 332px;
   margin: 0 auto;
-  padding: 34px 22px 28px;
-  border: 1px solid rgba(231, 201, 131, .34);
-  border-radius: 18px;
-  background: rgba(16, 48, 66, .34);
+  padding: 18px 16px 16px;
+  border: 1.5px solid rgba(197, 155, 78, .58);
+  border-radius: 16px;
+  background: rgba(255, 250, 240, .64);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 18px 42px -20px rgba(72, 34, 14, .28);
+  color: #3B2418;
 }
-.close-plaque .om { color: var(--brass-l); font: 32px/1 var(--deva); margin-bottom: 6px; }
-.close-plaque .eyebrow { color: var(--brass-l); }
-.close-plaque h2 { color: #FFF8EE; }
+.close-plaque .om { color: #B47E28; font: 20px/1 var(--deva); margin-bottom: 4px; }
+.close-plaque .eyebrow { color: #9E4618; font-size: .7em; letter-spacing: .2em; }
+.close-plaque h2 {
+  color: #4E2312;
+  font: 400 clamp(21px, 5.2vw, 25px)/1.25 var(--title);
+  margin: 2px 0 4px;
+}
+html:lang(en) .close-plaque h2 {
+  font: 500 clamp(22px, 5.4vw, 27px)/1.22 var(--editorial);
+  letter-spacing: .01em;
+}
+.close-plaque p:not(.om):not(.eyebrow) { font-size: .8em; line-height: 1.48; }
+.close-plaque .lotus-sep { margin: 8px auto; max-width: 150px; }
 .close-plaque .fam {
   display: grid;
-  gap: 2px;
-  margin-top: 14px;
-  font: clamp(24px, calc(var(--col) * .065), 32px)/1.35 var(--title);
-  color: #FCE9C8;
+  gap: 0;
+  margin-top: 6px;
+  font: 600 clamp(17px, 4.4vw, 20px)/1.3 var(--deva);
+  color: #4E2312;
 }
-html:lang(en) .close-plaque .fam { font: 600 clamp(26px, calc(var(--col) * .07), 32px)/1.3 var(--serif); }
-.fam-dot { color: var(--brass-l); font-size: 16px; margin: 4px 0; }
+html:lang(en) .close-plaque .fam {
+  font: 500 clamp(17px, 4.3vw, 20px)/1.32 var(--editorial);
+  letter-spacing: .02em;
+}
+.fam-dot { color: #B47E28; font-size: 11px; margin: 1px 0; }
 
 .boat-wrap {
   position: relative;
   z-index: 2;
   max-width: 520px;
-  margin: 26px auto 0;
+  margin: 56px auto 0;
 }
 .khadi-boat {
   width: min(94%, 440px);
   margin: 0 auto;
-  filter: drop-shadow(0 8px 26px rgba(255, 198, 108, .22));
+  filter: drop-shadow(0 12px 20px rgba(18, 62, 68, .28));
   animation: boat-rock 5.4s ease-in-out infinite alternate;
 }
 @keyframes boat-rock { from { transform: translateY(0) rotate(-1deg); } to { transform: translateY(-5px) rotate(1deg); } }
@@ -1222,31 +1470,33 @@ html:lang(en) .close-plaque .fam { font: 600 clamp(26px, calc(var(--col) * .07),
   display: grid;
   gap: 8px;
   justify-items: center;
-  margin-top: 20px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(231, 201, 131, .2);
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 246, 226, .28);
   font: 15px/1.5 var(--serif);
-  color: rgba(244, 239, 231, .72);
+  color: rgba(255, 248, 236, .92);
+  text-shadow: 0 1px 6px rgba(10, 42, 48, .55);
 }
 .credit .switch {
   display: inline-block;
   padding: 7px 18px;
   border-radius: 99px;
-  border: 1px solid rgba(231, 201, 131, .52);
-  color: #F6DFB0;
+  border: 1px solid rgba(255, 236, 196, .68);
+  background: rgba(16, 56, 66, .32);
+  color: #FFF6E2;
   text-decoration: none;
   font: 600 15px/1.3 var(--serif);
   transition: background .2s;
 }
-.credit .switch:hover { background: rgba(231, 201, 131, .16); }
+.credit .switch:hover { background: rgba(16, 56, 66, .52); }
 .credit .credit-link {
-  color: var(--brass-l);
+  color: #FFE4A8;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 4px;
-  text-decoration-color: rgba(231, 201, 131, .55);
+  text-decoration-color: rgba(255, 228, 168, .65);
 }
-.credit .credit-link:hover { color: #FFF8EE; text-decoration-color: #FFF8EE; }
+.credit .credit-link:hover { color: #FFFFFF; text-decoration-color: #FFFFFF; }
 
 /* Scroll reveal & reduced motion */
 .js .r { opacity: 0; translate: 0 26px; transition: opacity .88s ease, translate .88s cubic-bezier(.2, .7, .2, 1); }
@@ -1327,83 +1577,138 @@ html:lang(en) .close-plaque .fam { font: 600 clamp(26px, calc(var(--col) * .07),
   .sec.invite::before {
     height: clamp(460px, 46vw, 720px);
     background: url("/to-rutika-devang-wedding/img/web/courtyard-bg-wide.webp") center bottom / cover no-repeat;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.3) 14%, rgba(0,0,0,.78) 28%, #000 42%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.3) 14%, rgba(0,0,0,.78) 28%, #000 42%, #000 100%);
   }
-  .invite-courtyard { margin: 38px auto 0; padding-bottom: clamp(32px, 3vw, 52px); }
+  .invite-courtyard { margin: 38px auto 0; padding-bottom: clamp(46px, 3.8vw, 66px); }
+  .sec.invite::after { height: 68px; bottom: -34px; }
   .tulsi-img { width: clamp(205px, 17vw, 260px); }
   .courtyard-palm { width: clamp(270px, 27vw, 420px); bottom: -8px; }
   .palm-left { left: 0; }
   .palm-right { right: 0; }
 
-  /* Countdown — taller panoramic coastal veranda with compact frosted card */
-  .sec.save-date { min-height: clamp(560px, 50vw, 760px); padding: 136px 40px 104px; }
+  /* Countdown — misty morning Konkan countryside with frosted card floating in the airy sky */
+  .sec.save-date { min-height: clamp(560px, 50vw, 760px); padding: 92px 40px 136px; }
   .veranda-bg { object-position: center center; }
   .countdown-card { width: min(100%, 430px); padding: 28px 28px 26px; }
   .countdown-card h2 { font-size: clamp(26px, 2.2vw, 33px); }
   .count { max-width: 370px; gap: 9px; }
 
-  /* Events 3-column showcase with swaying bells flanking the featured wedding card */
-  .events-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 28px 34px 48px;
-    align-items: center;
-  }
-  .events-grid .sec.event { padding: 0; display: flex; }
-  .events-grid .event-card { width: 100%; max-width: none; min-height: 540px; padding: 108px 44px 86px; }
-  .events-grid .event-card.photo-card { padding: 88px 34px 70px; justify-content: center; }
-  .events-grid .event-card.featured { transform: scale(1.04); }
-  .ev-bell { top: -32px; width: 70px; }
-  .bell-l { left: -24px; }
-  .bell-r { right: -24px; }
+  /* Desktop 5-Card Circular-Arc Photo Carousel */
+  .arc-carousel { padding: 26px 0 58px; }
+  .arc-stage { height: 635px; padding-top: 32px; }
+  .arc-card { top: 32px; width: 342px; }
+  .arc-card .event-card { min-height: 492px; padding: 74px 30px 54px; }
+  .arc-card .event-badge { margin-bottom: 6px; }
+  .arc-card .event-card h3 { font-size: 32px; margin-bottom: 10px; }
+  html:lang(en) .arc-card .event-card h3 { font-size: 38px; white-space: nowrap; }
+  .arc-card .framed-shot.couple-shot { aspect-ratio: 1 / 1; margin: 4px 0 12px; }
+  .arc-card .photo-pair { margin: 4px 0 12px; gap: 10px; }
+  .arc-card .photo-cap { font-size: .9em; line-height: 1.5; }
+  .arc-card .ev-bell { top: -24px; width: 66px; }
+  .arc-card .bell-l { left: -20px; }
+  .arc-card .bell-r { right: -20px; }
+  .arc-controls { margin-top: 24px; gap: 20px; }
+  .arc-btn { width: 46px; height: 46px; font-size: 26px; }
 
-  .scene.wadi .scene-photo { height: 520px; object-fit: cover; }
-  .scene.coast .scene-photo { height: 580px; object-fit: cover; object-position: center 42%; }
-  .scene.coast .cap { justify-self: center; width: min(100%, 760px); padding: 48px 24px 0; }
+  .scene.knot-intro .scene-photo { width: 100%; height: auto; max-height: none; display: block; }
+  .scene.coast.wadi-venues .cap { padding: 56px 24px 30px; }
+  .scene.coast.wadi-venues .cap::before,
+  .scene.coast.wadi-venues .cap::after {
+    top: 50%;
+    transform: translateY(-48%);
+    width: clamp(290px, 31vw, 440px);
+    height: clamp(92px, 9.6vw, 138px);
+  }
+  .scene.coast.wadi-venues .scene-photo { height: 540px; object-fit: cover; object-position: center center; }
   .scene.coast h2 { font-size: clamp(38px, 3.2vw, 48px); }
 
-  /* Override base .wrap { width: min(100%, 560px) } so desktop venue cards spread wide */
+  /* Laptop seamless red-earth courtyard continuation below Golden Courtyard */
   .sec.venues {
-    padding: 52px 40px 104px;
+    padding: 58px 40px 118px;
     background:
-      linear-gradient(180deg, #144459 0%, rgba(16, 56, 74, .2) 20%, rgba(10, 34, 48, .52) 100%),
-      url("/to-rutika-devang-wedding/img/web/sea-water-wide.webp") center center / cover no-repeat,
-      #103A4D;
+      linear-gradient(
+        180deg,
+        rgba(166, 80, 44, .44) 0%,
+        rgba(166, 80, 44, 0) 6%,
+        rgba(166, 80, 44, 0) 86%,
+        rgba(172, 70, 29, .52) 93%,
+        #AC461D 100%
+      ),
+      url("/to-rutika-devang-wedding/img/web/yard-continue.webp") center top / cover no-repeat,
+      #A6502C;
   }
   .venues > .wrap { width: min(100%, 1040px); max-width: none; }
   .vcards { grid-template-columns: 1fr 1fr; gap: 36px; }
-  .vcard { padding: 20px 22px 32px; }
-  .vcard h3 { font-size: 34px; }
+  .vcard { max-width: none; padding: 20px 22px 32px; border-radius: 18px; }
+  .vcard-media { margin-bottom: 16px; border-radius: 11px; }
+  .vcard .addr { font-size: 1em; margin-bottom: 18px; }
+  .vcard .btn { padding: 12px 24px; font-size: 11.5px; }
+  html:lang(mr) .vcard .btn { font-size: 16.5px; }
+  .vfor { font-size: 10.5px; }
+  html:lang(mr) .vfor { font-size: 14.5px; }
+  .vcard h3 { font-size: 34px; margin: 6px 0 8px; }
   html:lang(en) .vcard h3 { font-size: 46px; }
 
-  /* Desktop RSVP — generous breathing room so all 4 ivory rangoli corners & lotuses show */
-  .sec.rsvp { padding: 108px 40px 116px; }
-  .rsvp-card { max-width: 540px; padding: 42px 36px 36px; }
-
-  /* Desktop moonlit wide Arabian Sea water behind the lantern-lit boat */
-  .sec.close {
-    padding: 78px 40px 56px;
+  /* Desktop RSVP — exact 16:9 courtyard floor with compact wide card centered inside the white lotus rangoli */
+  .sec.rsvp {
+    --rsvp-h: max(56.25vw, 680px);
+    min-height: var(--rsvp-h);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--rsvp-h) * .158) 40px calc(var(--rsvp-h) * .242);
     background:
-      radial-gradient(52% 24% at 50% 72%, rgba(255, 200, 108, .26), transparent 72%),
-      linear-gradient(180deg, rgba(6, 22, 32, .84) 0%, rgba(7, 28, 40, .36) 44%, rgba(4, 15, 22, .74) 100%),
-      url("/to-rutika-devang-wedding/img/web/sea-water-wide.webp") center bottom / cover no-repeat,
-      #071A26;
+      linear-gradient(
+        180deg,
+        #AC461D 0%,
+        rgba(172, 70, 29, .50) 3.5%,
+        rgba(172, 70, 29, 0) 9%,
+        rgba(139, 61, 24, 0) 84%,
+        rgba(139, 61, 24, .50) 92%,
+        #8B3D18 100%
+      ),
+      url("/to-rutika-devang-wedding/img/web/rsvp-rangoli-floor-wide.webp") center center / cover no-repeat,
+      #9E431E;
+    box-shadow: none;
   }
-  .close-plaque { max-width: 680px; padding: 44px 42px 36px; }
-  .khadi-boat { width: 540px; }
-}
+  .rsvp-card {
+    width: min(56vw, 680px);
+    max-width: none;
+    margin: 0;
+    padding: 26px 34px 22px;
+  }
+  .rsvp-card h2 { font-size: clamp(26px, 2.35vw, 34px); margin-bottom: 4px; }
+  .rsvp-lead { font-size: .92em; margin-bottom: 12px; }
+  .rsvp-form { gap: 10px; }
+  .rsvp-label { gap: 4px; }
+  .rsvp-input { padding: 9px 14px; font-size: 16px; }
+  .rsvp-choice { padding: 8px 6px; }
+  .stepper button { height: 36px; }
+  .rsvp-form .btn { margin-top: 2px; padding: 11px 20px; }
+  .rsvp-note { margin-top: 8px; font-size: 12.5px; }
 
-.rsvp-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.rsvp-status { min-height: 1.4em; margin-top: 10px; text-align: center; font-size: 14px; color: #FFF3DC; }
-.rsvp-status.err { color: #FFB4A8; }
-.rsvp-form .btn.busy { pointer-events: none; opacity: .85; }
-.rsvp-form .btn.busy::after {
-  content: ""; width: 16px; height: 16px; margin-left: 10px; flex-shrink: 0;
-  border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
-  animation: rsvp-spin .7s linear infinite;
+  /* Desktop sunlit Konkan beach shore transitioning from terracotta earth into pastel sea behind the boat */
+  .sec.close {
+    padding: 48px 40px 52px;
+    background:
+      linear-gradient(
+        180deg,
+        #8B3D18 0%,
+        rgba(139, 61, 24, .48) 4%,
+        rgba(139, 61, 24, 0) 11%,
+        rgba(22, 68, 78, 0) 78%,
+        rgba(22, 68, 78, .62) 100%
+      ),
+      url("/to-rutika-devang-wedding/img/web/beach-footer-wide.webp") center top / cover no-repeat,
+      #2E767E;
+  }
+  .close-plaque { max-width: 460px; padding: 22px 26px 18px; }
+  .close-plaque h2 { font-size: clamp(23px, 2vw, 27px); }
+  html:lang(en) .close-plaque h2 { font-size: clamp(24px, 2vw, 28px); }
+  .close-plaque p:not(.om):not(.eyebrow) { font-size: .82em; }
+  .close-plaque .fam { font-size: 20px; }
+  html:lang(en) .close-plaque .fam { font-size: 20px; }
+  .boat-wrap { margin-top: 96px; }
+  .khadi-boat { width: 520px; }
 }
-@keyframes rsvp-spin { to { transform: rotate(360deg); } }
