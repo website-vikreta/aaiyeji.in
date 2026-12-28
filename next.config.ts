@@ -15,6 +15,7 @@ const twoLanguageInvites = [
   "ajinkya-sakshi-wedding",
   "rutika-devang-wedding",
   "ishani-aryaman-wedding",
+  "pruthviraj-tejal-wedding",
 ];
 
 // Invites with their own generated language pages (index.html, mr/index.html, en/index.html)
@@ -34,7 +35,6 @@ const singlePageInvites = [
   "kiara-rohan-jaipur-wedding",
   "aarya-siddharth-wedding",
   "chintan-aishwarya-wedding",
-  "pruthviraj-tejal-wedding",
   "aarav-ananya-wedding",
   "vineeta-paresh-wedding",
   "ira-arjun-wedding",

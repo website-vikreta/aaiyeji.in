@@ -2,10 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useAnimate } from 'framer-motion';
 import { ROYAL_ASSETS } from '../../data/royalAssets';
 import {
-  fadeOutEnvelopeAudio,
+  finishEnvelopeTransition,
   preloadWeddingAudio,
   startEnvelopeAudio,
-  startPadharoSegment,
 } from '../../utils/weddingAudio';
 import WaxSeal from './WaxSeal';
 
@@ -39,17 +38,12 @@ export default function RoyalEnvelope({ onOpened, language = 'hi' }) {
   const [busy, setBusy] = useState(false);
   const startedRef = useRef(false);
   const mountedRef = useRef(true);
-  const fadeTimerRef = useRef(null);
 
   useEffect(() => {
     mountedRef.current = true;
     preloadWeddingAudio();
     return () => {
       mountedRef.current = false;
-      if (fadeTimerRef.current) {
-        window.clearTimeout(fadeTimerRef.current);
-        fadeTimerRef.current = null;
-      }
     };
   }, []);
 
@@ -120,12 +114,8 @@ export default function RoyalEnvelope({ onOpened, language = 'hi' }) {
       if (!mountedRef.current) return;
 
       // Stage 5 — Expand the vertical paper into the matching warm sandstone Hero backdrop.
-      //           Smoothly fade out Reel over the final 0.46s so it finishes before padharo starts.
-      fadeTimerRef.current = window.setTimeout(() => {
-        fadeTimerRef.current = null;
-        fadeOutEnvelopeAudio(0.46);
-      }, 340);
-
+      //           Keep the full opening chant (`Reel`, 7.46s) playing cleanly into the Hero
+      //           rather than cutting it off mid-chant when the envelope finishes opening.
       await animate([
         ['.env-flaps-group', { opacity: 0 }, { duration: 0.34, ease }],
         ['.env-body-frame', { opacity: 0 }, { duration: 0.34, at: '<', ease }],
@@ -141,21 +131,13 @@ export default function RoyalEnvelope({ onOpened, language = 'hi' }) {
         ],
         ['.env-bridge-canvas', { opacity: 1 }, { duration: 0.54, at: 0.3, ease }],
       ]);
-      if (fadeTimerRef.current) {
-        window.clearTimeout(fadeTimerRef.current);
-        fadeTimerRef.current = null;
-      }
       if (!mountedRef.current) return;
 
-      // Stage 2 — Automatically stop Reel completely & start padharo (00:56 -> 01:25)
-      startPadharoSegment();
+      // Stage 2 — Automatically transition to padharo (00:56 -> 01:25) once Reel concludes
+      finishEnvelopeTransition();
       onOpened?.();
     } catch {
-      if (fadeTimerRef.current) {
-        window.clearTimeout(fadeTimerRef.current);
-        fadeTimerRef.current = null;
-      }
-      startPadharoSegment();
+      finishEnvelopeTransition();
       if (mountedRef.current) onOpened?.();
     }
   };

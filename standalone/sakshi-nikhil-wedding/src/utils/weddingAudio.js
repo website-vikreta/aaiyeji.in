@@ -1,20 +1,21 @@
 /**
  * Coordinated Two-Part Wedding Audio Controller
  *
- * Stage 1 (`Reel`): `/assets/audio/reel-intro.m4a` (initial opening chant from Reel)
+ * Stage 1 (`Reel`): `/assets/audio/reel-intro.m4a?v=mangalam-074` (full opening Mangalam chant, 7.46s, trimmed 0.74s lead-in)
  *   - Begins immediately on the visitor's click/tap on the envelope wax seal / button.
- *   - Accompanies the envelope-opening animation and smoothly fades out & stops completely
- *     as the envelope transition completes — never overlaps with Stage 2.
+ *   - Continues seamlessly across the envelope-opening animation and into the opening Hero
+ *     until the full chant naturally finishes (~7.46s) — never cut off mid-chant and never
+ *     overlapping with Stage 2.
  *
  * Stage 2 (`padharo`): `/assets/audio/padharo-segment.m4a`
  *   - Pre-trimmed sample-accurately to the exact 00:56.000 -> 01:25.000 (29.000s) segment.
- *   - Begins automatically right after the envelope-opening animation completes and `Reel`
- *     has fully stopped.
+ *   - Begins automatically right after BOTH the envelope-opening animation and `Reel`
+ *     have finished cleanly.
  *   - Continuously loops the exact 29.000s segment with a smooth 450ms crossfade between
  *     the end (01:25) and beginning (00:56) so there is zero click, silence, or abrupt jump.
  *
  * Uses Web Audio API (single AudioContext unlocked synchronously on the click gesture) so
- * iOS Safari & Android Chrome never block Stage 2 after the ~5s envelope animation and real
+ * iOS Safari & Android Chrome never block Stage 2 after the opening sequence and real
  * gain fades work even where HTMLAudioElement.volume is read-only. Falls back cleanly to
  * HTMLAudioElement if Web Audio decoding is unavailable.
  */
@@ -22,18 +23,21 @@
 const BASE = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.BASE_URL) || '/';
 
 export const WEDDING_AUDIO_URLS = {
-  reel: `${BASE}assets/audio/reel-intro.m4a`,
+  reel: `${BASE}assets/audio/reel-intro.m4a?v=mangalam-074`,
   padharo: `${BASE}assets/audio/padharo-segment.m4a`,
 };
 
 const PADHARO_DURATION_SEC = 29.0;
 const REEL_FADE_OUT_SEC = 0.48;
+const REEL_HANDOFF_SAFETY_MS = 9500;
 const PADHARO_INITIAL_FADE_IN_SEC = 0.24;
 const PADHARO_CROSSFADE_SEC = 0.45; // Smooth 450ms loop crossfade (01:25 -> 00:56)
 const SCHEDULE_AHEAD_SEC = 1.2;
 
 let state = 'idle'; // 'idle' | 'reel' | 'fading' | 'padharo' | 'ended'
 let muted = false;
+let envelopeCompleted = false;
+let reelCompleted = false;
 const muteListeners = new Set();
 let audioCtx = null;
 let masterGain = null;
@@ -44,12 +48,17 @@ let padharoArrayBufferPromise = null;
 
 let activeReelSource = null;
 let activeReelGain = null;
+let reelStartCtxTime = 0;
+let reelBufferDuration = 7.46;
 const activePadharoNodes = new Set();
 let activeReelEl = null;
 let activePadharoEl = null;
 let fallbackFadeTimer = null;
+let reelSafetyTimer = null;
 let loopTimer = null;
 let fallbackEndedHandler = null;
+let reelFallbackEndedHandler = null;
+let reelFallbackErrorHandler = null;
 let padharoBufferCached = null;
 let nextCycleStartTime = 0;
 let usingFallback = false;
@@ -213,9 +222,25 @@ function clearTimers() {
     window.clearInterval(fallbackFadeTimer);
     fallbackFadeTimer = null;
   }
+  if (reelSafetyTimer) {
+    window.clearTimeout(reelSafetyTimer);
+    reelSafetyTimer = null;
+  }
   if (loopTimer) {
     window.clearTimeout(loopTimer);
     loopTimer = null;
+  }
+}
+
+function clearReelFallbackListeners() {
+  if (!activeReelEl) return;
+  if (reelFallbackEndedHandler) {
+    activeReelEl.removeEventListener('ended', reelFallbackEndedHandler);
+    reelFallbackEndedHandler = null;
+  }
+  if (reelFallbackErrorHandler) {
+    activeReelEl.removeEventListener('error', reelFallbackErrorHandler);
+    reelFallbackErrorHandler = null;
   }
 }
 
@@ -224,6 +249,11 @@ function stopReelImmediately() {
     window.clearInterval(fallbackFadeTimer);
     fallbackFadeTimer = null;
   }
+  if (reelSafetyTimer) {
+    window.clearTimeout(reelSafetyTimer);
+    reelSafetyTimer = null;
+  }
+  clearReelFallbackListeners();
   if (activeReelSource) {
     try {
       activeReelSource.onended = null;
@@ -311,17 +341,56 @@ function ensureFallbackElements() {
   }
 }
 
+function maybeStartPadharo() {
+  if (state === 'padharo' || state === 'ended' || state === 'idle') return;
+  if (envelopeCompleted && reelCompleted) {
+    startPadharoSegment();
+  }
+}
+
+function markReelCompleted() {
+  if (reelCompleted) return;
+  reelCompleted = true;
+  if (reelSafetyTimer) {
+    window.clearTimeout(reelSafetyTimer);
+    reelSafetyTimer = null;
+  }
+  clearReelFallbackListeners();
+  maybeStartPadharo();
+}
+
+function scheduleReelSafetyTimer(delayMs) {
+  if (reelSafetyTimer) window.clearTimeout(reelSafetyTimer);
+  reelSafetyTimer = window.setTimeout(() => {
+    reelSafetyTimer = null;
+    if (state === 'reel' || state === 'fading') {
+      markReelCompleted();
+    }
+  }, Math.max(500, delayMs));
+}
+
 function playReelFallback() {
   usingFallback = true;
   ensureFallbackElements();
-  if (!activeReelEl || state !== 'reel') return;
+  if (!activeReelEl || state !== 'reel') {
+    markReelCompleted();
+    return;
+  }
   try {
+    clearReelFallbackListeners();
+    reelFallbackEndedHandler = () => markReelCompleted();
+    reelFallbackErrorHandler = () => markReelCompleted();
+    activeReelEl.addEventListener('ended', reelFallbackEndedHandler);
+    activeReelEl.addEventListener('error', reelFallbackErrorHandler);
     activeReelEl.currentTime = 0;
     activeReelEl.volume = 1;
+    scheduleReelSafetyTimer(REEL_HANDOFF_SAFETY_MS);
     const p = activeReelEl.play();
-    if (p && typeof p.catch === 'function') p.catch(() => {});
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => markReelCompleted());
+    }
   } catch {
-    // Non-fatal
+    markReelCompleted();
   }
 }
 
@@ -379,6 +448,8 @@ export function preloadWeddingAudio() {
 export function startEnvelopeAudio() {
   if (state !== 'idle') return;
   state = 'reel';
+  envelopeCompleted = false;
+  reelCompleted = false;
 
   enablePlaybackAudioSession();
   const ctx = ensureAudioContext();
@@ -398,7 +469,7 @@ export function startEnvelopeAudio() {
   }
 
   unlockContextSync(ctx);
-  // Kick off padharo decoding right away so it is ready before Stage 5 ends
+  // Kick off padharo decoding right away so it is ready when Reel concludes
   decodeBufferOnce(ctx, WEDDING_AUDIO_URLS.padharo, 'padharo');
 
   decodeBufferOnce(ctx, WEDDING_AUDIO_URLS.reel, 'reel').then((buffer) => {
@@ -414,8 +485,10 @@ export function startEnvelopeAudio() {
       source.buffer = buffer;
 
       const now = ctx.currentTime;
+      reelStartCtxTime = now;
+      reelBufferDuration = buffer.duration || 7.46;
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(1.0, now + 0.04);
+      gain.gain.linearRampToValueAtTime(1.0, now + 0.012);
 
       source.connect(gain);
       gain.connect(getMasterDestination(ctx));
@@ -423,16 +496,41 @@ export function startEnvelopeAudio() {
         if (activeReelSource === source) {
           activeReelSource = null;
           activeReelGain = null;
+          markReelCompleted();
         }
       };
 
       activeReelSource = source;
       activeReelGain = gain;
       source.start(now, 0);
+      scheduleReelSafetyTimer((reelBufferDuration + 1.2) * 1000);
     } catch {
       playReelFallback();
     }
   });
+}
+
+/**
+ * Called when the envelope-opening visual animation completes.
+ * Does NOT cut off `Reel` early — allows the full opening Mangalam chant (~7.46s)
+ * to play cleanly into the Hero screen before automatically starting `padharo`.
+ */
+export function finishEnvelopeTransition() {
+  envelopeCompleted = true;
+  if (state === 'idle') {
+    startPadharoSegment();
+    return;
+  }
+  if (state === 'padharo' || state === 'ended') return;
+  if (reelCompleted) {
+    startPadharoSegment();
+    return;
+  }
+  // Ensure handoff fires even if a backgrounded tab stalled `onended`
+  if (audioCtx && activeReelSource && !usingFallback) {
+    const remainingSec = Math.max(0.25, reelStartCtxTime + reelBufferDuration - audioCtx.currentTime);
+    scheduleReelSafetyTimer((remainingSec + 1.2) * 1000);
+  }
 }
 
 /**
@@ -585,6 +683,8 @@ export function disposeWeddingAudio() {
   stopReelImmediately();
   stopPadharoImmediately();
   padharoBufferCached = null;
+  envelopeCompleted = false;
+  reelCompleted = false;
   state = 'idle';
   muted = false;
   usingFallback = false;

@@ -26,3 +26,6 @@ Every invite shows the Aaiyeji icon in the browser tab, never the couple's own e
 ## Before you raise a PR
 
 Run the `invite-standards` skill (`.claude/skills/invite-standards/SKILL.md`) and `scripts/check-invite.sh <slug>`. No PR until it passes.
+
+## RSVP
+An invite with an RSVP form saves to its own Google Sheet. Follow `.ai/standards/rsvp.md` (skill `rsvp-invite`) and hand the sheet link to the user.

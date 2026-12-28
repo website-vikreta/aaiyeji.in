@@ -166,7 +166,7 @@ export const TRANSLATIONS = {
       heading: 'हमारी विवाह तिथि',
       tapHint: 'तिथि देखने के लिए टैप करें',
       revealedDate: 'बुधवार, 27 जनवरी 2027',
-      revealedTime: 'शाम 4:00 बजे · संस्क्रिती गार्डन, ग्वालियर',
+      revealedTime: 'शाम 4:00 बजे · संस्कृति गार्डन, ग्वालियर',
       days: 'दिन',
       hours: 'घंटे',
       mins: 'मिनट',

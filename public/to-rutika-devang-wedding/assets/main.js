@@ -270,28 +270,43 @@ if (rsvpForm) {
     renderGuests();
   });
 
-  rsvpForm.addEventListener("submit", (e) => {
+  const statusEl = document.getElementById("rsvp-status");
+  const sendBtn = rsvpForm.querySelector("button[type='submit']");
+  const T = isEnglish
+    ? { sending: "Sending...", done: "Thank you! Your RSVP has been received.", err: "Could not send. Please try again." }
+    : { sending: "पाठवत आहे...", done: "धन्यवाद! आपली उपस्थिती कळवली गेली आहे.", err: "पाठवता आले नाही. कृपया पुन्हा प्रयत्न करा." };
+  const say = (msg, err) => {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    statusEl.classList.toggle("err", !!err);
+  };
+
+  rsvpForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const guestName = (nameInput?.value || "").trim() || (isEnglish ? "Guest" : "पाहुणे");
-    const couple = isEnglish ? SITE_CONFIG.rsvpCoupleEn : SITE_CONFIG.rsvpCoupleMr;
-
-    const lines = isEnglish
-      ? [
-          `Namaskar! RSVP for ${couple}'s Wedding`,
-          `Guest Name: ${guestName}`,
-          `Response: ${attending ? "Attending" : "Not Attending"}`,
-          `Number of Guests Attending: ${attending ? guests : 0}`,
-        ]
-      : [
-          `नमस्कार! ${couple} यांच्या शुभविवाहासाठी उपस्थिती संदेश`,
-          `पाहुण्यांचे नाव: ${guestName}`,
-          `उपस्थिती: ${attending ? "येणार आहोत" : "येणे शक्य नाही"}`,
-          `येणाऱ्या पाहुण्यांची संख्या: ${toMarathiDigits(String(attending ? guests : 0))}`,
-        ];
-
-    const text = encodeURIComponent(lines.join("\n"));
-    const phone = (SITE_CONFIG.rsvpPhone || "").replace(/\D/g, "");
-    const url = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
-    window.open(url, "_blank", "noopener,noreferrer");
+    if (sendBtn?.classList.contains("busy")) return;
+    sendBtn?.classList.add("busy");
+    sendBtn?.setAttribute("aria-busy", "true");
+    say(T.sending);
+    try {
+      const res = await fetch("/api/rsvp/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          slug: "rutika-devang-wedding",
+          name: (nameInput?.value || "").trim(),
+          attending,
+          guests,
+          website: rsvpForm.elements.website?.value || "",
+        }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      say(T.done);
+      rsvpForm.reset();
+    } catch {
+      say(T.err, true);
+    } finally {
+      sendBtn?.classList.remove("busy");
+      sendBtn?.removeAttribute("aria-busy");
+    }
   });
 }

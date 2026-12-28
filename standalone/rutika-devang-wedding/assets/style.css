@@ -1396,3 +1396,14 @@ html:lang(en) .close-plaque .fam { font: 600 clamp(26px, calc(var(--col) * .07),
   .close-plaque { max-width: 680px; padding: 44px 42px 36px; }
   .khadi-boat { width: 540px; }
 }
+
+.rsvp-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.rsvp-status { min-height: 1.4em; margin-top: 10px; text-align: center; font-size: 14px; color: #FFF3DC; }
+.rsvp-status.err { color: #FFB4A8; }
+.rsvp-form .btn.busy { pointer-events: none; opacity: .85; }
+.rsvp-form .btn.busy::after {
+  content: ""; width: 16px; height: 16px; margin-left: 10px; flex-shrink: 0;
+  border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
+  animation: rsvp-spin .7s linear infinite;
+}
+@keyframes rsvp-spin { to { transform: rotate(360deg); } }
