@@ -33,7 +33,7 @@ export const C = {
     haldi: ['Haldi', 'Saturday', '13 February 2027', '', 'The Backwoods Emerald Resort', 'Jamner, Dist. Jalgaon', 'Shades of yellow'],
     shaadi: ['Shaadi', 'Tuesday', '16 February 2027', '5:31 PM onwards', 'The Backwoods Emerald Resort', 'Jamner, Dist. Jalgaon', 'Rajasthani: safa, bandhani, leheriya'],
     when: 'When', where: 'Where', dress: 'Dress code', map: 'View on map',
-    foreverE: 'Counting down to', foreverH: 'Our Forever', d: 'Days', h: 'Hours', m: 'Minutes', s: 'Seconds', until: 'until we say “I do”',
+    foreverH: 'Our Forever', d: 'Days', h: 'Hours', m: 'Minutes', s: 'Seconds', until: 'until we say “I do”',
     venueE: 'Where we celebrate', venueH: 'The Venue', venueNote: 'Every celebration takes place here', venueBtn: 'Open in Google Maps',
     storyE: 'Meet the couple', storyH: 'Our Story', tag: '#pruTej_ki_shadi',   // story: the couple's own words (Hindi), English is a translation
     story: 'Some bonds are not born of chance but of God’s beautiful plan. Erasing the distance between two towns and weaving two families into one thread, a new story has begun, from Aundha to Bodwad. With our parents’ blessings, this story now becomes a promise for seven lifetimes.',
@@ -61,7 +61,7 @@ export const C = {
     haldi: ['हल्दी', 'शनिवार', '13 फ़रवरी 2027', '', 'द बैकवुड्स एमराल्ड रिज़ॉर्ट', 'जामनेर, जि. जळगाव', 'पीले रंग'],
     shaadi: ['विवाह', 'मंगलवार', '16 फ़रवरी 2027', 'शाम 5:31 बजे से', 'द बैकवुड्स एमराल्ड रिज़ॉर्ट', 'जामनेर, जि. जळगाव', 'राजस्थानी: साफ़ा, बांधणी, लहरिया'],
     when: 'कब', where: 'कहाँ', dress: 'परिधान', map: 'मैप पर देखें',
-    foreverE: 'उलटी गिनती', foreverH: 'प्रतीक्षा के पल', d: 'दिन', h: 'घंटे', m: 'मिनट', s: 'सेकंड', until: 'सात फेरों तक',
+    foreverH: 'प्रतीक्षा के पल', d: 'दिन', h: 'घंटे', m: 'मिनट', s: 'सेकंड', until: 'सात फेरों तक',
     venueE: 'जहाँ उत्सव होगा', venueH: 'समारोह स्थल', venueNote: 'सभी समारोह यहीं होंगे', venueBtn: 'गूगल मैप पर देखें',
     storyE: 'मिलिए हमसे', storyH: 'हमारी कहानी', tag: '#pruTej_ki_shadi',   // story: the couple's own words
     story: 'कुछ रिश्ते संयोग से नहीं, बल्कि ईश्वर की खूबसूरत योजना से बनते हैं। दो शहरों की दूरियाँ मिटाकर, दो परिवारों को एक सूत्र में पिरोकर, औंढा से बोदवड तक एक नई कहानी ने जन्म लिया है। माता पिता के आशीर्वाद से अब यह कहानी सात जन्मों के वादे में बदलने जा रही है।',
