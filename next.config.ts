@@ -34,6 +34,7 @@ const singlePageInvites = [
   "aarya-siddharth-wedding",
   "chintan-aishwarya-wedding",
   "pruthviraj-tejal-wedding",
+  "sodi-roshan-wedding",
   "aarav-ananya-wedding",
   "vineeta-paresh-wedding",
   "ira-arjun-wedding",
