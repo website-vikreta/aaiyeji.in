@@ -20,7 +20,7 @@ export const WEDDING_DATA = {
     hi: '20 जनवरी 2027',
   },
   // Groom's WhatsApp number in international format (no +, spaces, or brackets)
-  rsvpWhatsappNumber: '917499854106',
+  rsvpWhatsappNumber: '917224926194',
   location: {
     city: 'Gwalior',
     state: 'Madhya Pradesh',
