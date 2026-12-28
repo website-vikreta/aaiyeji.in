@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Phone } from "@/components/site/ui";
-import { heroDemos as demos, demoHref } from "@/lib/demos";
+import { heroDemos as demos, demoHref, demoOccasion } from "@/lib/demos";
 import { openEnquiry } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -239,7 +239,7 @@ export function Hero() {
                 <div className="h-in" style={{ "--i": near } as React.CSSProperties}>
                   <Phone bg={d.bg} light={d.light}>
                     {/* eslint-disable-next-line @next/next/no-img-element -- static screenshot, already sized */}
-                    <img src={`/site/demos/${d.slug}.webp`} alt={`${d.name}: ${d.culture} digital wedding invitation website (${d.lang})`} draggable={false} fetchPriority={near === 0 ? "high" : "auto"} loading={near <= 1 ? "eager" : "lazy"} className="h-full w-full object-cover object-top" />
+                    <img src={`/site/demos/${d.slug}.webp`} alt={`${d.name}: ${d.culture} digital ${demoOccasion(d)} invitation website (${d.lang})`} draggable={false} fetchPriority={near === 0 ? "high" : "auto"} loading={near <= 1 ? "eager" : "lazy"} className="h-full w-full object-cover object-top" />
                   </Phone>
                 </div>
               </button>
