@@ -47,6 +47,8 @@ One entry in `lib/demos.ts` shows up everywhere on its own: the `/demo` grid and
 | `bg` | The invite's main background colour, as hex; it frames the phone. | `"#2c3a5c"` |
 | `light` | `true` if `bg` is dark (white status bar on the phone), `false` if light. | `true` |
 | `kind` | `"demo"` or `"client"` (with permission). | `"demo"` |
+| `occasion` | Only if it is not a wedding, in Title Case; it replaces the word "wedding" everywhere. | `"Jawal (First Haircut)"` |
+| `noindex` | `true` keeps `/demo/<slug>` out of Google and the sitemap. Use it when a child is named. | `true` |
 | `href` | Only if the link is not `/to-<slug>-wedding/`, for example the English page. | `"/to-rutika-abhishek-wedding/en/"` |
 
 The price on every design page is Signature ₹1,999 and comes from `lib/pricing.ts`; never write a price in a design entry.

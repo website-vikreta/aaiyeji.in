@@ -6,7 +6,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowRight, ArrowUpRight, Eye } from "lucide-react";
-import { demos, demoHref, demoTier, designLabel, type Demo } from "@/lib/demos";
+import { demos, demoHref, demoOccasion, demoTier, designLabel, type Demo } from "@/lib/demos";
 import { packages } from "@/lib/pricing";
 import { openEnquiry } from "@/lib/site";
 import { Phone } from "@/components/site/ui";
@@ -31,7 +31,7 @@ export function ChooseDesign({ d, className = "h-10 px-4 text-sm" }: { d: Demo; 
 /** Mobile: just the phone view, big and centred. sm and up: laptop with the phone resting in front of it. */
 export function Devices({ d, eager = false }: { d: Demo; eager?: boolean }) {
   const load = eager ? "eager" : "lazy";
-  const label = `${d.kind === "client" ? d.couple : d.name}: ${d.culture} digital wedding invitation (${d.lang})`;
+  const label = `${d.kind === "client" ? d.couple : d.name}: ${d.culture} digital ${demoOccasion(d)} invitation (${d.lang})`;
   return (
     <>
       <div className="px-[18%] pb-8 pt-14 sm:hidden">

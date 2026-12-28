@@ -7,6 +7,10 @@ export type Demo = {
   lang: string;
   /** Which wedding culture the design is for, e.g. "Marathi". */
   culture: string;
+  /** Only when it is not a wedding, in Title Case, e.g. "Jawal (First Haircut)". */
+  occasion?: string;
+  /** Keep /demo/<slug> out of Google and the sitemap (e.g. a child's name is on it). */
+  noindex?: boolean;
   description: string;
   features: string[];
   bg: string;
@@ -129,6 +133,57 @@ export const demos: Demo[] = [
     light: false,
     kind: "client",
     href: "/to-ajinkya-sakshi-wedding/en/",
+  },
+  {
+    slug: "dhurya-jawal",
+    name: "Little Kanha",
+    couple: "Dhurya",
+    lang: "Marathi",
+    culture: "Marathi",
+    occasion: "Jawal (First Haircut)",
+    description: "Two peacock feathers open to a flute-playing baby Krishna among watercolour lotuses, then the family's invitation, photos of the little one growing up, a live countdown and the venue map.",
+    features: ["Peacock feather reveal", "Photo story", "Live countdown", "Venue map"],
+    bg: "#fbfcf8",
+    light: false,
+    kind: "client",
+    href: "/to-dhurya-jawal/",
+    noindex: true,
+  },
+  {
+    slug: "pruthviraj-tejal",
+    name: "Palace Courtyard",
+    couple: "Pruthviraj & Tejal",
+    lang: "Hindi + English",
+    culture: "Rajasthani",
+    description: "Tutari players at a carved haveli gate, painted doors that open onto a palace courtyard with a peacock monogram, then a scratch-to-reveal date, the venue and the couple's story.",
+    features: ["Haveli door reveal", "Scratch-to-reveal date", "Our story", "Venue map"],
+    bg: "#f6e8d0",
+    light: false,
+    kind: "client",
+  },
+  {
+    slug: "sakshi-nikhil",
+    name: "Gwalior Royal Letter",
+    couple: "Sakshi & Nikhil",
+    lang: "Hindi + English",
+    culture: "Hindi",
+    description: "A maroon envelope with a gold wax seal opens into a long royal letter: a scratch-to-reveal date, the couple and their families, then mehendi, sangeet, haldi and the wedding in Gwalior.",
+    features: ["Wax-seal envelope", "Scratch-to-reveal date", "Four functions"],
+    bg: "#efe0c4",
+    light: false,
+    kind: "client",
+  },
+  {
+    slug: "rutika-devang",
+    name: "Konkan Sunset",
+    couple: "Rutika & Devang",
+    lang: "Marathi + English",
+    culture: "Marathi",
+    description: "Carved wooden doors open onto a Konkan verandah at sunset, followed by a countdown, the couple's story from Pune to Mumbai, wedding and reception cards and an RSVP.",
+    features: ["Carved door reveal", "Live countdown", "Wedding + reception", "RSVP"],
+    bg: "#8a3f22",
+    light: true,
+    kind: "client",
   },
   {
     slug: "ananya-kabir",
@@ -268,7 +323,7 @@ export const demos: Demo[] = [
     couple: "Aarav & Ananya",
     lang: "English",
     culture: "Marathi",
-    description: "A palace-gate opening into Swarg's four garden worlds — the couple's story, haldi, mehendi, wedding and reception, a venue map and a guest RSVP.",
+    description: "A palace-gate opening into Swarg's four garden worlds: the couple's story, haldi, mehendi, wedding and reception, a venue map and a guest RSVP.",
     features: ["Palace gates", "Four garden worlds", "Couple story", "Venue map"],
     bg: "#080808",
     light: true,
@@ -320,7 +375,7 @@ export const demos: Demo[] = [
     couple: "Rohan & Ananya",
     lang: "English",
     culture: "Japanese",
-    description: "A sumi-e Japanese garden dream of torii gates, falling sakura, lanterns and quiet vows — Rohan and Ananya's story told across seven painted scenes.",
+    description: "A sumi-e Japanese garden dream of torii gates, falling sakura, lanterns and quiet vows: Rohan and Ananya's story told across seven painted scenes.",
     features: ["Torii gateway", "Sakura petals", "Sumi-e scenes", "Lantern wishes"],
     bg: "#f8c8c8",
     light: false,
@@ -737,11 +792,14 @@ export const demoHref = (d: { slug: string; href?: string }) => d.href ?? `/to-$
 /** How a design is named in the enquiry form. */
 export const designLabel = (d: Demo) => (d.kind === "client" ? `Like ${d.couple}'s invite` : d.name);
 
+/** "wedding", or the lower-case occasion for anything else, e.g. "jawal (first haircut)". */
+export const demoOccasion = (d: Demo) => (d.occasion ?? "Wedding").toLowerCase();
+
 /** Package tier a design is built on ("royal" or "signature"). */
 export const demoTier = (d: Demo): PackageId => d.tier ?? "signature";
 
-/** Featured 8 invitations (Jitesh & Khushbu first, then remaining clients + Chintan & Aishwarya) shown in the homepage hero and #designs. */
-export const heroDemos = demos.slice(0, 8);
+/** Featured 12 invitations (Jitesh & Khushbu first, then remaining clients + Chintan & Aishwarya) shown in the homepage hero and #designs. */
+export const heroDemos = demos.slice(0, 12);
 
 /** Fictional samples only: footer and "How it works" reel. */
 export const samples = demos.filter((d) => d.kind === "demo");

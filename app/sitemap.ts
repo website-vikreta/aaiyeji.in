@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/contact"), changeFrequency: "monthly", priority: 0.8 },
     { url: url("/get-in-touch"), changeFrequency: "monthly", priority: 0.7 },
     { url: url("/demo"), changeFrequency: "weekly", priority: 0.8 },
-    ...demos.map((d) => ({
+    ...demos.filter((d) => !d.noindex).map((d) => ({
       url: url(`/demo/${d.slug}`),
       changeFrequency: "monthly" as const,
       priority: 0.7,

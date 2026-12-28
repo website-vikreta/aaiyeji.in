@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { Heart } from "lucide-react";
 import { DesignGrid } from "@/components/site/design-grid";
+import { heroDemos } from "@/lib/demos";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -36,7 +37,7 @@ export function Designs({ initialFilter }: { initialFilter?: string } = {}) {
           </h2>
           <p className="max-w-sm text-ink-soft">Every design below is a live invitation you can open right now, on your laptop or your phone. Pick one and we&apos;ll make it yours.</p>
         </div>
-        <DesignGrid limit={initialFilter ? 6 : 8} initialFilter={initialFilter} showFilters={false} />
+        <DesignGrid limit={initialFilter ? 6 : heroDemos.length} initialFilter={initialFilter} showFilters={false} />
       </div>
     </section>
   );
