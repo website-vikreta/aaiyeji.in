@@ -181,16 +181,16 @@ tick(); setInterval(tick, 1000);
 
 // ---------------- moments ----------------
 // heart collage (same shape as the Jitesh & Khushbu invite) on a 625x556 board: [x, y, w, h]; C.collage fills it in
-// this order, an empty slot stays a grey block labelled img1..img10 (the glimpses go on from img11)
+// this order, an empty slot stays a grey block
 const COLLAGE = [[70, 0, 97, 81], [175, 40, 96, 71], [354, 40, 97, 71], [459, 0, 97, 81], [0, 90, 165, 130], [459, 90, 166, 130],
   [48, 229, 118, 148], [459, 229, 118, 148], [175, 120, 276, 336], [259, 465, 107, 91]];
 $('#collage').innerHTML = COLLAGE.map(([x, y, w, h], i) => `<div class="cph" style="left:${x / 6.25}%;top:${y / 5.56}%;width:${w / 6.25}%;height:${h / 5.56}%">${
-  C.collage[i] ? `<img src="${C.collage[i]}" alt="" loading="lazy" decoding="async">` : `<span class="ph">img${i + 1}</span>`}</div>`).join('');
+  C.collage[i] ? `<img src="${C.collage[i]}" alt="" loading="lazy" decoding="async">` : ''}</div>`).join('');
 
 // glimpses: one polaroid at a time over two tilted ones, arrows + swipe + auto-advance; no photos yet = grey polaroids
 const GLIMPSE_SLOTS = 10;
 const P = C.photos.length ? C.photos.map((p) => (typeof p === 'string' ? { src: p } : p)) : Array.from({ length: GLIMPSE_SLOTS }, () => ({}));
-$('#shots').innerHTML = P.map((p, i) => `<div class="shot">${p.src ? `<img src="${p.src}" alt="" loading="lazy" decoding="async">` : `<span class="ph">img${COLLAGE.length + i + 1}</span>`}</div>`).join('');
+$('#shots').innerHTML = P.map((p, i) => `<div class="shot">${p.src ? `<img src="${p.src}" alt="" loading="lazy" decoding="async">` : ''}</div>`).join('');
 {
   const shots = $$('#shots .shot'); let cur = 0, timer;
   const show = (n, dir = 1) => {
