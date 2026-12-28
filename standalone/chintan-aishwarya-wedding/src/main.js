@@ -251,10 +251,22 @@ if (C.photos.length) {
 
 // ---------------- RSVP + blessing via WhatsApp ----------------
 $$('.stepper button').forEach((b) => (b.onclick = () => { const i = b.parentNode.querySelector('input'); i.value = Math.min(20, Math.max(1, +i.value + +b.dataset.step)); }));
-$('#form').addEventListener('submit', (e) => {
+$('#form').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const f = new FormData(e.target), t = C[lang];
-  wa(`${t.n1} & ${t.n2} · RSVP\n${t.fName}: ${f.get('n')}\n${t.fPhone}: ${f.get('p') || '-'}\n${f.get('a') === 'yes' ? t.fYes : t.fNo}\n${t.fGuests}: ${f.get('g')}\n${f.get('m') || ''}`);
+  const f = new FormData(e.target), t = C[lang], btn = e.target.querySelector('button[type=submit]'), st = $('#fstatus');
+  btn.disabled = true; btn.classList.add('busy'); btn.setAttribute('aria-busy', 'true'); st.className = 'small fstatus'; st.textContent = t.fSending;
+  try {
+    const res = await fetch('/api/rsvp/send', {
+      method: 'POST',
+      body: JSON.stringify({ slug: 'chintan-aishwarya-wedding', name: f.get('n'), phone: f.get('p'), attending: f.get('a') === 'yes', guests: +f.get('g'), message: f.get('m'), website: f.get('website') }),
+    });
+    if (!res.ok) throw new Error(res.status);
+    st.textContent = t.fDone; e.target.reset();
+  } catch {
+    st.className = 'small fstatus err'; st.textContent = t.fErr;
+  }
+  btn.disabled = false; btn.classList.remove('busy'); btn.removeAttribute('aria-busy');
+  st.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 });
 
 setLang(lang);

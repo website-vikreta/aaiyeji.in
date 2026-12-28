@@ -1,19 +1,21 @@
 /**
  * Coordinated Two-Part Wedding Audio Controller
  *
- * Stage 1 (`Reel`): `/assets/audio/reel-intro.m4a` (initial opening chant from Reel)
+ * Stage 1 (`Reel`): `/assets/audio/reel-intro.m4a?v=mangalam-074` (full opening Mangalam chant, 7.46s, trimmed 0.74s lead-in)
  *   - Begins immediately on the visitor's click/tap on the envelope wax seal / button.
- *   - Accompanies the envelope-opening animation and smoothly fades out & stops completely
- *     as the envelope transition completes — never overlaps with Stage 2.
+ *   - Continues seamlessly across the envelope-opening animation and into the opening Hero
+ *     until the full chant naturally finishes (~7.46s) — never cut off mid-chant and never
+ *     overlapping with Stage 2.
  *
  * Stage 2 (`padharo`): `/assets/audio/padharo-segment.m4a`
  *   - Pre-trimmed sample-accurately to the exact 00:56.000 -> 01:25.000 (29.000s) segment.
- *   - Begins automatically right after the envelope-opening animation completes and `Reel`
- *     has fully stopped.
- *   - Plays exactly once (29.000s) with gentle edge fades and stops cleanly.
+ *   - Begins automatically right after BOTH the envelope-opening animation and `Reel`
+ *     have finished cleanly.
+ *   - Continuously loops the exact 29.000s segment with a smooth 450ms crossfade between
+ *     the end (01:25) and beginning (00:56) so there is zero click, silence, or abrupt jump.
  *
  * Uses Web Audio API (single AudioContext unlocked synchronously on the click gesture) so
- * iOS Safari & Android Chrome never block Stage 2 after the ~5s envelope animation and real
+ * iOS Safari & Android Chrome never block Stage 2 after the opening sequence and real
  * gain fades work even where HTMLAudioElement.volume is read-only. Falls back cleanly to
  * HTMLAudioElement if Web Audio decoding is unavailable.
  */
@@ -21,17 +23,21 @@
 const BASE = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.BASE_URL) || '/';
 
 export const WEDDING_AUDIO_URLS = {
-  reel: `${BASE}assets/audio/reel-intro.m4a`,
+  reel: `${BASE}assets/audio/reel-intro.m4a?v=mangalam-074`,
   padharo: `${BASE}assets/audio/padharo-segment.m4a`,
 };
 
 const PADHARO_DURATION_SEC = 29.0;
 const REEL_FADE_OUT_SEC = 0.48;
-const PADHARO_FADE_IN_SEC = 0.2;
-const PADHARO_FADE_OUT_SEC = 0.7;
+const REEL_HANDOFF_SAFETY_MS = 9500;
+const PADHARO_INITIAL_FADE_IN_SEC = 0.24;
+const PADHARO_CROSSFADE_SEC = 0.45; // Smooth 450ms loop crossfade (01:25 -> 00:56)
+const SCHEDULE_AHEAD_SEC = 1.2;
 
 let state = 'idle'; // 'idle' | 'reel' | 'fading' | 'padharo' | 'ended'
 let muted = false;
+let envelopeCompleted = false;
+let reelCompleted = false;
 const muteListeners = new Set();
 let audioCtx = null;
 let masterGain = null;
@@ -42,12 +48,19 @@ let padharoArrayBufferPromise = null;
 
 let activeReelSource = null;
 let activeReelGain = null;
-let activePadharoSource = null;
-let activePadharoGain = null;
+let reelStartCtxTime = 0;
+let reelBufferDuration = 7.46;
+const activePadharoNodes = new Set();
 let activeReelEl = null;
 let activePadharoEl = null;
 let fallbackFadeTimer = null;
-let padharoStopTimer = null;
+let reelSafetyTimer = null;
+let loopTimer = null;
+let fallbackEndedHandler = null;
+let reelFallbackEndedHandler = null;
+let reelFallbackErrorHandler = null;
+let padharoBufferCached = null;
+let nextCycleStartTime = 0;
 let usingFallback = false;
 
 function getAudioContextConstructor() {
@@ -209,9 +222,25 @@ function clearTimers() {
     window.clearInterval(fallbackFadeTimer);
     fallbackFadeTimer = null;
   }
-  if (padharoStopTimer) {
-    window.clearTimeout(padharoStopTimer);
-    padharoStopTimer = null;
+  if (reelSafetyTimer) {
+    window.clearTimeout(reelSafetyTimer);
+    reelSafetyTimer = null;
+  }
+  if (loopTimer) {
+    window.clearTimeout(loopTimer);
+    loopTimer = null;
+  }
+}
+
+function clearReelFallbackListeners() {
+  if (!activeReelEl) return;
+  if (reelFallbackEndedHandler) {
+    activeReelEl.removeEventListener('ended', reelFallbackEndedHandler);
+    reelFallbackEndedHandler = null;
+  }
+  if (reelFallbackErrorHandler) {
+    activeReelEl.removeEventListener('error', reelFallbackErrorHandler);
+    reelFallbackErrorHandler = null;
   }
 }
 
@@ -220,6 +249,11 @@ function stopReelImmediately() {
     window.clearInterval(fallbackFadeTimer);
     fallbackFadeTimer = null;
   }
+  if (reelSafetyTimer) {
+    window.clearTimeout(reelSafetyTimer);
+    reelSafetyTimer = null;
+  }
+  clearReelFallbackListeners();
   if (activeReelSource) {
     try {
       activeReelSource.onended = null;
@@ -253,33 +287,35 @@ function stopReelImmediately() {
 }
 
 function stopPadharoImmediately() {
-  if (padharoStopTimer) {
-    window.clearTimeout(padharoStopTimer);
-    padharoStopTimer = null;
+  if (loopTimer) {
+    window.clearTimeout(loopTimer);
+    loopTimer = null;
   }
-  if (activePadharoSource) {
+  activePadharoNodes.forEach(({ source, gain }) => {
     try {
-      activePadharoSource.onended = null;
-      activePadharoSource.stop();
+      source.onended = null;
+      source.stop();
     } catch {
       // Already stopped
     }
     try {
-      activePadharoSource.disconnect();
+      source.disconnect();
     } catch {
       // Ignore
     }
-    activePadharoSource = null;
-  }
-  if (activePadharoGain) {
     try {
-      activePadharoGain.disconnect();
+      gain.disconnect();
     } catch {
       // Ignore
     }
-    activePadharoGain = null;
-  }
+  });
+  activePadharoNodes.clear();
+  nextCycleStartTime = 0;
   if (activePadharoEl) {
+    if (fallbackEndedHandler) {
+      activePadharoEl.removeEventListener('ended', fallbackEndedHandler);
+      fallbackEndedHandler = null;
+    }
     try {
       activePadharoEl.pause();
       activePadharoEl.currentTime = 0;
@@ -305,17 +341,56 @@ function ensureFallbackElements() {
   }
 }
 
+function maybeStartPadharo() {
+  if (state === 'padharo' || state === 'ended' || state === 'idle') return;
+  if (envelopeCompleted && reelCompleted) {
+    startPadharoSegment();
+  }
+}
+
+function markReelCompleted() {
+  if (reelCompleted) return;
+  reelCompleted = true;
+  if (reelSafetyTimer) {
+    window.clearTimeout(reelSafetyTimer);
+    reelSafetyTimer = null;
+  }
+  clearReelFallbackListeners();
+  maybeStartPadharo();
+}
+
+function scheduleReelSafetyTimer(delayMs) {
+  if (reelSafetyTimer) window.clearTimeout(reelSafetyTimer);
+  reelSafetyTimer = window.setTimeout(() => {
+    reelSafetyTimer = null;
+    if (state === 'reel' || state === 'fading') {
+      markReelCompleted();
+    }
+  }, Math.max(500, delayMs));
+}
+
 function playReelFallback() {
   usingFallback = true;
   ensureFallbackElements();
-  if (!activeReelEl || state !== 'reel') return;
+  if (!activeReelEl || state !== 'reel') {
+    markReelCompleted();
+    return;
+  }
   try {
+    clearReelFallbackListeners();
+    reelFallbackEndedHandler = () => markReelCompleted();
+    reelFallbackErrorHandler = () => markReelCompleted();
+    activeReelEl.addEventListener('ended', reelFallbackEndedHandler);
+    activeReelEl.addEventListener('error', reelFallbackErrorHandler);
     activeReelEl.currentTime = 0;
     activeReelEl.volume = 1;
+    scheduleReelSafetyTimer(REEL_HANDOFF_SAFETY_MS);
     const p = activeReelEl.play();
-    if (p && typeof p.catch === 'function') p.catch(() => {});
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => markReelCompleted());
+    }
   } catch {
-    // Non-fatal
+    markReelCompleted();
   }
 }
 
@@ -323,18 +398,26 @@ function playPadharoFallback() {
   ensureFallbackElements();
   if (!activePadharoEl || state !== 'padharo') return;
   try {
+    if (fallbackEndedHandler) {
+      activePadharoEl.removeEventListener('ended', fallbackEndedHandler);
+    }
+    // Loop continuously across the pre-trimmed 00:56 -> 01:25 segment
+    activePadharoEl.loop = false;
     activePadharoEl.currentTime = 0;
     activePadharoEl.volume = 1;
-    activePadharoEl.onended = () => {
-      state = 'ended';
+    fallbackEndedHandler = () => {
+      if (state !== 'padharo' || !activePadharoEl) return;
+      try {
+        activePadharoEl.currentTime = 0;
+        const retry = activePadharoEl.play();
+        if (retry && typeof retry.catch === 'function') retry.catch(() => {});
+      } catch {
+        // Non-fatal
+      }
     };
+    activePadharoEl.addEventListener('ended', fallbackEndedHandler);
     const p = activePadharoEl.play();
     if (p && typeof p.catch === 'function') p.catch(() => {});
-    // Hard cap at exactly 29.000s (00:56 -> 01:25)
-    padharoStopTimer = window.setTimeout(() => {
-      stopPadharoImmediately();
-      state = 'ended';
-    }, PADHARO_DURATION_SEC * 1000);
   } catch {
     state = 'ended';
   }
@@ -365,6 +448,8 @@ export function preloadWeddingAudio() {
 export function startEnvelopeAudio() {
   if (state !== 'idle') return;
   state = 'reel';
+  envelopeCompleted = false;
+  reelCompleted = false;
 
   enablePlaybackAudioSession();
   const ctx = ensureAudioContext();
@@ -384,7 +469,7 @@ export function startEnvelopeAudio() {
   }
 
   unlockContextSync(ctx);
-  // Kick off padharo decoding right away so it is ready before Stage 5 ends
+  // Kick off padharo decoding right away so it is ready when Reel concludes
   decodeBufferOnce(ctx, WEDDING_AUDIO_URLS.padharo, 'padharo');
 
   decodeBufferOnce(ctx, WEDDING_AUDIO_URLS.reel, 'reel').then((buffer) => {
@@ -400,8 +485,10 @@ export function startEnvelopeAudio() {
       source.buffer = buffer;
 
       const now = ctx.currentTime;
+      reelStartCtxTime = now;
+      reelBufferDuration = buffer.duration || 7.46;
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(1.0, now + 0.04);
+      gain.gain.linearRampToValueAtTime(1.0, now + 0.012);
 
       source.connect(gain);
       gain.connect(getMasterDestination(ctx));
@@ -409,16 +496,41 @@ export function startEnvelopeAudio() {
         if (activeReelSource === source) {
           activeReelSource = null;
           activeReelGain = null;
+          markReelCompleted();
         }
       };
 
       activeReelSource = source;
       activeReelGain = gain;
       source.start(now, 0);
+      scheduleReelSafetyTimer((reelBufferDuration + 1.2) * 1000);
     } catch {
       playReelFallback();
     }
   });
+}
+
+/**
+ * Called when the envelope-opening visual animation completes.
+ * Does NOT cut off `Reel` early — allows the full opening Mangalam chant (~7.46s)
+ * to play cleanly into the Hero screen before automatically starting `padharo`.
+ */
+export function finishEnvelopeTransition() {
+  envelopeCompleted = true;
+  if (state === 'idle') {
+    startPadharoSegment();
+    return;
+  }
+  if (state === 'padharo' || state === 'ended') return;
+  if (reelCompleted) {
+    startPadharoSegment();
+    return;
+  }
+  // Ensure handoff fires even if a backgrounded tab stalled `onended`
+  if (audioCtx && activeReelSource && !usingFallback) {
+    const remainingSec = Math.max(0.25, reelStartCtxTime + reelBufferDuration - audioCtx.currentTime);
+    scheduleReelSafetyTimer((remainingSec + 1.2) * 1000);
+  }
 }
 
 /**
@@ -473,9 +585,63 @@ export function fadeOutEnvelopeAudio(durationSec = REEL_FADE_OUT_SEC) {
   stopReelImmediately();
 }
 
+function schedulePadharoCycle(ctx, buffer, startAt, isFirstCycle) {
+  if (state !== 'padharo' || !ctx || !buffer) return;
+  try {
+    const playDur = Math.min(buffer.duration, PADHARO_DURATION_SEC);
+    const fadeIn = isFirstCycle ? PADHARO_INITIAL_FADE_IN_SEC : PADHARO_CROSSFADE_SEC;
+    const fadeOut = PADHARO_CROSSFADE_SEC;
+    const effectiveStart = Math.max(startAt, ctx.currentTime + 0.01);
+
+    const source = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    source.buffer = buffer;
+
+    gain.gain.setValueAtTime(0.0001, effectiveStart);
+    gain.gain.linearRampToValueAtTime(1.0, effectiveStart + fadeIn);
+    if (playDur > fadeIn + fadeOut) {
+      gain.gain.setValueAtTime(1.0, effectiveStart + playDur - fadeOut);
+      gain.gain.linearRampToValueAtTime(0.0001, effectiveStart + playDur);
+    }
+
+    source.connect(gain);
+    gain.connect(getMasterDestination(ctx));
+
+    const entry = { source, gain };
+    activePadharoNodes.add(entry);
+    source.onended = () => {
+      activePadharoNodes.delete(entry);
+      try {
+        source.disconnect();
+        gain.disconnect();
+      } catch {
+        // Ignore
+      }
+    };
+
+    source.start(effectiveStart, 0, playDur);
+
+    // Next overlapping cycle starts exactly PADHARO_CROSSFADE_SEC before this one ends
+    nextCycleStartTime = effectiveStart + Math.max(1, playDur - PADHARO_CROSSFADE_SEC);
+    const delayMs = Math.max(
+      250,
+      (nextCycleStartTime - ctx.currentTime - SCHEDULE_AHEAD_SEC) * 1000
+    );
+    if (loopTimer) window.clearTimeout(loopTimer);
+    loopTimer = window.setTimeout(() => {
+      loopTimer = null;
+      if (state === 'padharo' && padharoBufferCached) {
+        schedulePadharoCycle(ctx, padharoBufferCached, nextCycleStartTime, false);
+      }
+    }, delayMs);
+  } catch {
+    playPadharoFallback();
+  }
+}
+
 /**
- * Stage 2 — Automatically stop/clean up `Reel` completely and start the exact
- * `padharo` segment (00:56.000 -> 01:25.000, 29.000s total).
+ * Stage 2 — Automatically stop/clean up `Reel` completely and smoothly crossfade-loop
+ * the exact `padharo` segment (00:56.000 -> 01:25.000, 29.000s total).
  */
 export function startPadharoSegment() {
   if (state === 'padharo' || state === 'ended') return;
@@ -503,37 +669,9 @@ export function startPadharoSegment() {
       playPadharoFallback();
       return;
     }
-    try {
-      stopPadharoImmediately();
-      const source = ctx.createBufferSource();
-      const gain = ctx.createGain();
-      source.buffer = buffer;
-
-      const playDur = Math.min(buffer.duration, PADHARO_DURATION_SEC);
-      const now = ctx.currentTime;
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(1.0, now + PADHARO_FADE_IN_SEC);
-      if (playDur > PADHARO_FADE_IN_SEC + PADHARO_FADE_OUT_SEC) {
-        gain.gain.setValueAtTime(1.0, now + playDur - PADHARO_FADE_OUT_SEC);
-        gain.gain.linearRampToValueAtTime(0.0001, now + playDur);
-      }
-
-      source.connect(gain);
-      gain.connect(getMasterDestination(ctx));
-      source.onended = () => {
-        if (activePadharoSource === source) {
-          activePadharoSource = null;
-          activePadharoGain = null;
-          if (state === 'padharo') state = 'ended';
-        }
-      };
-
-      activePadharoSource = source;
-      activePadharoGain = gain;
-      source.start(now, 0, playDur);
-    } catch {
-      playPadharoFallback();
-    }
+    stopPadharoImmediately();
+    padharoBufferCached = buffer;
+    schedulePadharoCycle(ctx, buffer, ctx.currentTime, true);
   });
 }
 
@@ -544,6 +682,9 @@ export function disposeWeddingAudio() {
   clearTimers();
   stopReelImmediately();
   stopPadharoImmediately();
+  padharoBufferCached = null;
+  envelopeCompleted = false;
+  reelCompleted = false;
   state = 'idle';
   muted = false;
   usingFallback = false;
@@ -560,7 +701,8 @@ export function getWeddingAudioState() {
     muted,
     contextState: audioCtx ? audioCtx.state : 'none',
     reelPlaying: Boolean(activeReelSource || (activeReelEl && !activeReelEl.paused)),
-    padharoPlaying: Boolean(activePadharoSource || (activePadharoEl && !activePadharoEl.paused)),
+    padharoPlaying: Boolean(activePadharoNodes.size > 0 || (activePadharoEl && !activePadharoEl.paused)),
+    activePadharoCount: activePadharoNodes.size,
     usingFallback,
   };
 }

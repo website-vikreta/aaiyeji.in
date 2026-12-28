@@ -21,7 +21,7 @@ export function downloadEventCalendar(event, title) {
     `DTEND:${times.end}`,
     `SUMMARY:Sakshi & Nikhil — ${title}`,
     `LOCATION:${location}`,
-    `DESCRIPTION:${event.descriptionEn || 'Wedding celebration of Sakshi Jain & Nikhil Jain in Gwalior.'}`,
+    `DESCRIPTION:${event.descriptionEn || 'Wedding celebration of Sakshi & Nikhil in Gwalior.'}`,
     'END:VEVENT',
     'END:VCALENDAR',
   ].join('\r\n');

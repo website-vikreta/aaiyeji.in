@@ -1,12 +1,12 @@
 export const WEDDING_DATA = {
   bride: {
     firstName: 'Sakshi',
-    fullName: 'Sakshi Jain',
+    fullName: 'Sakshi',
     family: 'Sumat Kumar Jain & Krishna Jain',
   },
   groom: {
     firstName: 'Nikhil',
-    fullName: 'Nikhil Jain',
+    fullName: 'Nikhil',
     family: 'Late Dr. Sunil Kumar Jain & Madhu Jain',
   },
   date: {
@@ -40,19 +40,19 @@ export const WEDDING_DATA = {
     couple: [
       {
         src: '/assets/couple/sakshi-nikhil-couple.webp',
-        alt: 'Sakshi Jain & Nikhil Jain',
+        alt: 'Sakshi & Nikhil',
       },
     ],
     bride: [
       {
         src: '/assets/bride/sakshi-jain-bride.webp',
-        alt: 'Sakshi Jain — The Bride',
+        alt: 'Sakshi — The Bride',
       },
     ],
     groom: [
       {
         src: '/assets/groom/nikhil-jain-groom.webp',
-        alt: 'Nikhil Jain — The Groom',
+        alt: 'Nikhil — The Groom',
       },
     ],
   },
@@ -81,8 +81,8 @@ export const WEDDING_DATA = {
       dateHi: '26 जनवरी 2027',
       timeEn: '6:00 PM',
       timeHi: 'शाम 6:00 बजे',
-      venueEn: 'Sanskrit Banquet Hall',
-      venueHi: 'संस्कृत बैंक्वेट हॉल',
+      venueEn: 'Sanskriti Banquet Hall',
+      venueHi: 'संस्कृति बैंक्वेट हॉल',
       addressEn: 'Mela Ground Road,\nGwalior, Madhya Pradesh.',
       addressHi: 'मेला ग्राउंड रोड,\nग्वालियर, मध्य प्रदेश।',
       mapsUrl: 'https://maps.app.goo.gl/F4e6iJiyWxPSuuQc7',
@@ -98,8 +98,8 @@ export const WEDDING_DATA = {
       dateHi: '27 जनवरी 2027',
       timeEn: '10:00 AM',
       timeHi: 'सुबह 10:00 बजे',
-      venueEn: 'Sanskrit Garden',
-      venueHi: 'संस्कृत गार्डन',
+      venueEn: 'Sanskriti Garden',
+      venueHi: 'संस्कृति गार्डन',
       addressEn: 'Mela Ground Road,\nGwalior, Madhya Pradesh.',
       addressHi: 'मेला ग्राउंड रोड,\nग्वालियर, मध्य प्रदेश।',
       mapsUrl: 'https://maps.app.goo.gl/F4e6iJiyWxPSuuQc7',
@@ -115,8 +115,8 @@ export const WEDDING_DATA = {
       dateHi: '27 जनवरी 2027',
       timeEn: '4:00 PM',
       timeHi: 'शाम 4:00 बजे',
-      venueEn: 'Sanskrit Garden',
-      venueHi: 'संस्कृत गार्डन',
+      venueEn: 'Sanskriti Garden',
+      venueHi: 'संस्कृति गार्डन',
       addressEn: 'Mela Ground Road,\nGwalior, Madhya Pradesh.',
       addressHi: 'मेला ग्राउंड रोड,\nग्वालियर, मध्य प्रदेश।',
       mapsUrl: 'https://maps.app.goo.gl/F4e6iJiyWxPSuuQc7',
@@ -129,8 +129,8 @@ export const WEDDING_DATA = {
   venues: [
     {
       id: 'sanskrit-garden',
-      nameEn: 'Sanskrit Garden',
-      nameHi: 'संस्कृत गार्डन',
+      nameEn: 'Sanskriti Garden',
+      nameHi: 'संस्कृति गार्डन',
       addressEn: 'Mela Ground Road, Gwalior, Madhya Pradesh.',
       addressHi: 'मेला ग्राउंड रोड, ग्वालियर, मध्य प्रदेश।',
       eventsEn: 'Haldi & Wedding',
@@ -139,8 +139,8 @@ export const WEDDING_DATA = {
     },
     {
       id: 'sanskrit-banquet',
-      nameEn: 'Sanskrit Banquet Hall',
-      nameHi: 'संस्कृत बैंक्वेट हॉल',
+      nameEn: 'Sanskriti Banquet Hall',
+      nameHi: 'संस्कृति बैंक्वेट हॉल',
       addressEn: 'Mela Ground Road, Gwalior, Madhya Pradesh.',
       addressHi: 'मेला ग्राउंड रोड, ग्वालियर, मध्य प्रदेश।',
       eventsEn: 'Sangeet',
