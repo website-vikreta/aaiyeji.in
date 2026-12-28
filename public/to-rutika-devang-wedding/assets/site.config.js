@@ -31,8 +31,8 @@ export const SITE_CONFIG = {
   rsvpDeadlineMr: "१० फेब्रुवारी २०२७",
   rsvpDeadlineEn: "10 February 2027",
 
-  // Optional background music path inside this folder (e.g. "audio/music.mp3").
-  musicSrc: null,
+  // Background music shared by Marathi and English invitations (50% volume).
+  musicSrc: "/to-rutika-devang-wedding/audio/niroop.mp3",
   maxVolume: 0.5,
 
   // Optimized WebP assets (paths relative to the site root)
@@ -48,14 +48,18 @@ export const SITE_CONFIG = {
     heroWide: "/to-rutika-devang-wedding/img/web/hero-wide.webp",
 
     coastVeranda: "/to-rutika-devang-wedding/img/web/coast-veranda.webp",
+    coastVerandaMobile: "/to-rutika-devang-wedding/img/web/coast-veranda-mobile.webp",
     invitePortrait: "/to-rutika-devang-wedding/img/web/invite-portrait.webp",
     chiraTile: "/to-rutika-devang-wedding/img/web/chira-tile.webp",
     eventFrame: "/to-rutika-devang-wedding/img/web/event-frame.webp",
 
     sceneWadi: "/to-rutika-devang-wedding/img/web/scene-wadi.webp",
     sceneWadiMobile: "/to-rutika-devang-wedding/img/web/scene-wadi-mobile.webp",
-    sceneCoast: "/to-rutika-devang-wedding/img/web/scene-coast.webp",
-    sceneCoastMobile: "/to-rutika-devang-wedding/img/web/scene-coast-mobile.webp",
+    courtyardVenuesWide: "/to-rutika-devang-wedding/img/web/courtyard-venues-wide.webp",
+    yardContinueWide: "/to-rutika-devang-wedding/img/web/yard-continue.webp",
+    yardContinueMobile: "/to-rutika-devang-wedding/img/web/yard-continue-mobile.webp",
+    ritualKnotWide: "/to-rutika-devang-wedding/img/web/ritual-knot-wide.webp",
+    ritualKnotMobile: "/to-rutika-devang-wedding/img/web/ritual-knot-mobile.webp",
 
     venueReception: "/to-rutika-devang-wedding/img/web/venue-reception.webp",
     venueWedding: "/to-rutika-devang-wedding/img/web/venue-wedding.webp",
@@ -66,6 +70,9 @@ export const SITE_CONFIG = {
     courtyardBgWide: "/to-rutika-devang-wedding/img/web/courtyard-bg-wide.webp",
     courtyardBgMobile: "/to-rutika-devang-wedding/img/web/courtyard-bg-mobile.webp",
     toran: "/to-rutika-devang-wedding/img/web/toran.webp",
+    chafaGarlandBorder: "/to-rutika-devang-wedding/img/web/chafa-garland-border.webp",
+    headingVineL: "/to-rutika-devang-wedding/img/web/heading-vine-l.webp",
+    headingVineR: "/to-rutika-devang-wedding/img/web/heading-vine-r.webp",
     samai: "/to-rutika-devang-wedding/img/web/samai.webp",
     bell: "/to-rutika-devang-wedding/img/web/bell.webp",
     lotusDivider: "/to-rutika-devang-wedding/img/web/lotus-divider.webp",
@@ -73,7 +80,11 @@ export const SITE_CONFIG = {
     swastikSeal: "/to-rutika-devang-wedding/img/web/swastik-seal.webp",
     seaWaterWide: "/to-rutika-devang-wedding/img/web/sea-water-wide.webp",
     seaWaterMobile: "/to-rutika-devang-wedding/img/web/sea-water-mobile.webp",
+    beachFooterWide: "/to-rutika-devang-wedding/img/web/beach-footer-wide.webp",
+    beachFooterMobile: "/to-rutika-devang-wedding/img/web/beach-footer-mobile.webp",
     rsvpRangoliBg: "/to-rutika-devang-wedding/img/web/rsvp-rangoli-bg.webp",
+    rsvpRangoliFloorWide: "/to-rutika-devang-wedding/img/web/rsvp-rangoli-floor-wide.webp",
+    rsvpRangoliFloorMobile: "/to-rutika-devang-wedding/img/web/rsvp-rangoli-floor-mobile.webp",
 
     // Real client photography
     bridePhoto: "/to-rutika-devang-wedding/img/web/bride.webp",
@@ -81,5 +92,7 @@ export const SITE_CONFIG = {
     groomPhoto: "/to-rutika-devang-wedding/img/web/groom.webp",
     groomLocation: "/to-rutika-devang-wedding/img/web/groom_location.webp",
     togetherPhoto: "/to-rutika-devang-wedding/img/web/them_together.webp",
+    extraPhoto1: "/to-rutika-devang-wedding/img/web/extra1.webp",
+    extraPhoto2: "/to-rutika-devang-wedding/img/web/extra2.webp",
   },
 };
