@@ -139,7 +139,7 @@ body.opening .medal{opacity:0}
 .scroll-pill span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .scroll-pill i{width:12px;height:12px;margin-top:-5px;border:solid var(--burg);border-width:0 2px 2px 0;border-radius:1px;transform:rotate(45deg);
   filter:drop-shadow(0 0 3px rgba(251,243,228,.95));opacity:.25;animation:chev 1.4s ease-in-out infinite}
-.scroll-pill i:nth-of-type(2){animation-delay:.25s}
+.scroll-pill i:nth-of-type(2){animation-delay:.2s}.scroll-pill i:nth-of-type(3){animation-delay:.4s}.scroll-pill i:nth-of-type(4){animation-delay:.6s}
 @keyframes chev{0%,100%{opacity:.25;translate:0 -3px}40%{opacity:1;translate:0 2px}}
 @keyframes pill-bob{50%{translate:0 5px}}
 body.go .scroll-pill{opacity:1}
