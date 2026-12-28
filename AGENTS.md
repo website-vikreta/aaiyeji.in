@@ -15,6 +15,10 @@ Read by every AI agent and tool working in this repo (Claude Code, Codex, Cursor
 - GitHub enforcement: the repo ruleset "No Merge" (PR required, no force push, no deletion) must target these branches. Until it does, this file is the only guard.
 - Tool-specific notes: `.claude/rules/protected-branches.md` (Claude Code).
 
+## New invites
+
+Asked to build or start a wedding invitation? Use the `new-invite` skill: Claude loads it on its own, other agents read `.claude/skills/new-invite/SKILL.md` and follow it. The route `/to-<slug>-wedding/` always comes first. Every invite has the Aaiyeji favicon and the footer credit "Made with love by Aaiyeji.in".
+
 ## Real weddings & `/demo`
 
 Whenever a real client wedding invite is ready (and approved for showcase by the user/couple), append it at the **end of the client entries** in `lib/demos.ts` (`kind: "client"`, right after the last existing client wedding, before the `kind: "demo"` entries). Keep **Jitesh & Khushbu (`khushbu-jitesh`) first** so it stays the opening card in `heroDemos`, homepage `#designs` (`Find your perfect invite`), and `/demo`. Follow `.ai/standards/designs.md` (and `.claude/rules/designs.md`).

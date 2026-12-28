@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="{{lang}}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <link rel="canonical" href="{{url}}" />
+    <link rel="icon" href="/brand-assets/aaiyeji-favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{url}}" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:image" content="https://aaiyeji.in{{base}}og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <section id="hero">
+        <p>{{blessing}}</p>
+        <h1>{{couple}}</h1>
+        <p>{{invitation}}</p>
+        <p>{{date}}</p>
+        <p id="countdown" data-date="{{dateISO}}" data-unit="{{daysToGo}}" hidden></p>
+      </section>
+
+      <section id="events">
+        <h2>{{eventsTitle}}</h2>
+        <ul>
+          {{events}}
+        </ul>
+      </section>
+
+      <section id="venue">
+        <h2>{{venueTitle}}</h2>
+        <p>{{venue}}</p>
+        <p>{{address}}</p>
+        <a href="{{mapUrl}}" target="_blank" rel="noopener">{{mapLabel}}</a>
+      </section>
+    </main>
+
+    <!-- Fixed for every invite: language link and Aaiyeji credit. Style them to match the design, keep the words. -->
+    <footer>
+      <p>{{couple}}</p>
+      <p>{{otherLanguage}}</p>
+      <p>Made with love by <a href="https://aaiyeji.in" target="_blank" rel="noopener">Aaiyeji.in</a></p>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
