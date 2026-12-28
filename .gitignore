@@ -41,6 +41,7 @@ graphify-out/
 /public/to-*/en/index.html
 !/public/to-aditya-sayali-wedding/en/index.html
 !/public/to-ajinkya-sakshi-wedding/en/index.html
+!/public/to-pruthviraj-tejal-wedding/en/index.html
 /public/preview/to-*/en/index.html
 
 # standalone invite apps (built output is committed in public/)
