@@ -31,8 +31,8 @@ export const SITE_CONFIG = {
   rsvpDeadlineMr: "१० फेब्रुवारी २०२७",
   rsvpDeadlineEn: "10 February 2027",
 
-  // Optional background music path inside this folder (e.g. "audio/music.mp3").
-  musicSrc: null,
+  // Background music shared by Marathi and English invitations (50% volume).
+  musicSrc: "audio/niroop.mp3",
   maxVolume: 0.5,
 
   // Optimized WebP assets (paths relative to the site root)
@@ -48,14 +48,18 @@ export const SITE_CONFIG = {
     heroWide: "img/web/hero-wide.webp",
 
     coastVeranda: "img/web/coast-veranda.webp",
+    coastVerandaMobile: "img/web/coast-veranda-mobile.webp",
     invitePortrait: "img/web/invite-portrait.webp",
     chiraTile: "img/web/chira-tile.webp",
     eventFrame: "img/web/event-frame.webp",
 
     sceneWadi: "img/web/scene-wadi.webp",
     sceneWadiMobile: "img/web/scene-wadi-mobile.webp",
-    sceneCoast: "img/web/scene-coast.webp",
-    sceneCoastMobile: "img/web/scene-coast-mobile.webp",
+    courtyardVenuesWide: "img/web/courtyard-venues-wide.webp",
+    yardContinueWide: "img/web/yard-continue.webp",
+    yardContinueMobile: "img/web/yard-continue-mobile.webp",
+    ritualKnotWide: "img/web/ritual-knot-wide.webp",
+    ritualKnotMobile: "img/web/ritual-knot-mobile.webp",
 
     venueReception: "img/web/venue-reception.webp",
     venueWedding: "img/web/venue-wedding.webp",
@@ -66,6 +70,9 @@ export const SITE_CONFIG = {
     courtyardBgWide: "img/web/courtyard-bg-wide.webp",
     courtyardBgMobile: "img/web/courtyard-bg-mobile.webp",
     toran: "img/web/toran.webp",
+    chafaGarlandBorder: "img/web/chafa-garland-border.webp",
+    headingVineL: "img/web/heading-vine-l.webp",
+    headingVineR: "img/web/heading-vine-r.webp",
     samai: "img/web/samai.webp",
     bell: "img/web/bell.webp",
     lotusDivider: "img/web/lotus-divider.webp",
@@ -73,7 +80,11 @@ export const SITE_CONFIG = {
     swastikSeal: "img/web/swastik-seal.webp",
     seaWaterWide: "img/web/sea-water-wide.webp",
     seaWaterMobile: "img/web/sea-water-mobile.webp",
+    beachFooterWide: "img/web/beach-footer-wide.webp",
+    beachFooterMobile: "img/web/beach-footer-mobile.webp",
     rsvpRangoliBg: "img/web/rsvp-rangoli-bg.webp",
+    rsvpRangoliFloorWide: "img/web/rsvp-rangoli-floor-wide.webp",
+    rsvpRangoliFloorMobile: "img/web/rsvp-rangoli-floor-mobile.webp",
 
     // Real client photography
     bridePhoto: "img/web/bride.webp",
@@ -81,5 +92,7 @@ export const SITE_CONFIG = {
     groomPhoto: "img/web/groom.webp",
     groomLocation: "img/web/groom_location.webp",
     togetherPhoto: "img/web/them_together.webp",
+    extraPhoto1: "img/web/extra1.webp",
+    extraPhoto2: "img/web/extra2.webp",
   },
 };

@@ -2,7 +2,7 @@
  * Konkan Wedding Invitation — Main Interactivity
  * Wires all optimized painted WebP images, 3D teakwood door gate,
  * parallax sky, scroll reveals, live countdown, .ics calendar download,
- * optional music player, and WhatsApp RSVP.
+ * optional music player, and RSVP (saved to Google Sheet).
  */
 import { SITE_CONFIG } from "./site.config.js";
 
@@ -232,7 +232,7 @@ if (calBtn) {
   });
 }
 
-// ---- WhatsApp RSVP ----
+// ---- RSVP ----
 const rsvpForm = document.querySelector(".rsvp-form");
 if (rsvpForm) {
   let attending = true;
@@ -310,3 +310,118 @@ if (rsvpForm) {
     }
   });
 }
+
+// ---- Circular-Arc 5-Card Photo Carousel (Full Color, Smooth Wheel Spin) ----
+document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+  const cards = Array.from(carousel.querySelectorAll(".arc-card"));
+  const dots = Array.from(carousel.querySelectorAll("[data-arc-dot]"));
+  const prevBtn = carousel.querySelector("[data-arc-prev]");
+  const nextBtn = carousel.querySelector("[data-arc-next]");
+  const count = cards.length;
+  if (!count) return;
+
+  let active = Math.floor(count / 2); // Start centered on couple spotlight (index 2)
+
+  const layout = () => {
+    const desk = isDesktop();
+    cards.forEach((card, i) => {
+      // Shortest signed circular distance in [-floor(n/2), +floor(n/2)]
+      let d = ((i - active) % count + count) % count;
+      if (d > count / 2) d -= count;
+      const abs = Math.abs(d);
+
+      const x = desk
+        ? (abs === 2 ? Math.sign(d) * 620 : d * 340)
+        : (abs === 2 ? Math.sign(d) * 430 : d * 238);
+      const y = desk ? abs * abs * 38 : abs * abs * 28;
+      const rot = desk ? d * 12 : d * 10;
+      const scale = abs === 0 ? (desk ? 1.04 : 1) : abs === 1 ? (desk ? 0.89 : 0.85) : (desk ? 0.76 : 0.72);
+      const blur = abs === 0 ? 0 : abs === 1 ? (desk ? 1.4 : 1.2) : (desk ? 2.8 : 2.4);
+      const opacity = abs === 0 ? 1 : abs === 1 ? 0.92 : 0.62;
+      const z = 10 - abs;
+
+      card.style.setProperty("--arc-x", `${x}px`);
+      card.style.setProperty("--arc-y", `${y}px`);
+      card.style.setProperty("--arc-rot", `${rot}deg`);
+      card.style.setProperty("--arc-scale", String(scale));
+      card.style.setProperty("--arc-blur", `${blur}px`);
+      card.style.setProperty("--arc-op", String(opacity));
+      card.style.setProperty("--arc-z", String(z));
+      card.classList.toggle("is-active", abs === 0);
+      card.setAttribute("aria-hidden", abs === 0 ? "false" : "true");
+    });
+
+    dots.forEach((dot, i) => {
+      const on = i === active;
+      dot.classList.toggle("active", on);
+      dot.setAttribute("aria-selected", on ? "true" : "false");
+    });
+  };
+
+  const go = (idx) => {
+    active = ((idx % count) + count) % count;
+    layout();
+  };
+
+  prevBtn?.addEventListener("click", () => go(active - 1));
+  nextBtn?.addEventListener("click", () => go(active + 1));
+  dots.forEach((dot, i) => dot.addEventListener("click", () => go(i)));
+  cards.forEach((card, i) => {
+    card.querySelectorAll("img").forEach((img) => {
+      img.draggable = false;
+    });
+    card.addEventListener("click", () => {
+      if (justDragged) return;
+      if (i !== active) {
+        go(i);
+      } else {
+        go(active + 1);
+      }
+    });
+  });
+
+  // Unified pointer swipe / mouse drag support (laptop & mobile)
+  let startX = 0;
+  let startY = 0;
+  let dragging = false;
+  let justDragged = false;
+
+  carousel.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".arc-controls")) return;
+    dragging = true;
+    justDragged = false;
+    startX = e.clientX;
+    startY = e.clientY;
+  });
+  addEventListener("pointerup", (e) => {
+    if (!dragging) return;
+    dragging = false;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+      justDragged = true;
+      go(dx < 0 ? active + 1 : active - 1);
+      setTimeout(() => {
+        justDragged = false;
+      }, 80);
+    }
+  });
+  addEventListener("pointercancel", () => {
+    dragging = false;
+  });
+
+  // Keyboard support when focused
+  carousel.setAttribute("tabindex", "0");
+  carousel.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      go(active - 1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      go(active + 1);
+    }
+  });
+
+  addEventListener("resize", layout, { passive: true });
+  layout();
+});
