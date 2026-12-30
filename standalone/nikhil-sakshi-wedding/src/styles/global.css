@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sakshi Jain & Nikhil Jain — Royal Gwalior Wedding Invitation
+   Nikhil & Sakshi — Royal Gwalior Wedding Invitation
    Information First · Photography Second · Decoration Third
    ========================================================================== */
 
@@ -161,7 +161,7 @@ figure { margin: 0; }
   z-index: 1;
   pointer-events: none;
   opacity: 0.14;
-  background-image: url('/to-sakshi-nikhil-wedding/assets/textures/stone-grain.webp');
+  background-image: url('/to-nikhil-sakshi-wedding/assets/textures/stone-grain.webp');
   background-size: 160px 160px;
 }
 
@@ -170,7 +170,7 @@ figure { margin: 0; }
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url('/to-sakshi-nikhil-wedding/assets/backgrounds/man-mandir-jaali.webp');
+  background-image: url('/to-nikhil-sakshi-wedding/assets/backgrounds/man-mandir-jaali.webp');
   background-size: 520px auto;
   background-position: center;
   opacity: 0.04;
@@ -1675,7 +1675,7 @@ figure { margin: 0; }
   inset: 22% 10% 0;
   border-radius: 26px 26px 0 0;
   background:
-    url('/to-sakshi-nikhil-wedding/assets/backgrounds/man-mandir-jaali.webp') center / 340px auto repeat,
+    url('/to-nikhil-sakshi-wedding/assets/backgrounds/man-mandir-jaali.webp') center / 340px auto repeat,
     linear-gradient(180deg, rgba(168, 124, 72, 0.34) 0%, rgba(196, 154, 98, 0.46) 58%, rgba(122, 82, 42, 0.5) 100%);
   background-blend-mode: soft-light, normal;
   box-shadow: inset 0 18px 34px rgba(56, 30, 14, 0.26);
@@ -1780,7 +1780,7 @@ figure { margin: 0; }
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url('/to-sakshi-nikhil-wedding/assets/backgrounds/man-mandir-jaali.webp');
+  background-image: url('/to-nikhil-sakshi-wedding/assets/backgrounds/man-mandir-jaali.webp');
   background-size: 460px auto;
   background-position: center;
   opacity: 0.04;
@@ -1864,7 +1864,7 @@ figure { margin: 0; }
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url('/to-sakshi-nikhil-wedding/assets/backgrounds/man-mandir-jaali.webp');
+  background-image: url('/to-nikhil-sakshi-wedding/assets/backgrounds/man-mandir-jaali.webp');
   background-size: 520px auto;
   background-position: center;
   opacity: 0.04;

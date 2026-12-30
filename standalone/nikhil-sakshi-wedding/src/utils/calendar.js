@@ -14,14 +14,14 @@ export function downloadEventCalendar(event, title) {
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Sakshi & Nikhil Wedding//EN',
+    'PRODID:-//Nikhil & Sakshi Wedding//EN',
     'BEGIN:VEVENT',
-    `UID:${event.id}@sakshi-nikhil-wedding`,
+    `UID:${event.id}@nikhil-sakshi-wedding`,
     `DTSTART:${times.start}`,
     `DTEND:${times.end}`,
-    `SUMMARY:Sakshi & Nikhil — ${title}`,
+    `SUMMARY:Nikhil & Sakshi — ${title}`,
     `LOCATION:${location}`,
-    `DESCRIPTION:${event.descriptionEn || 'Wedding celebration of Sakshi & Nikhil in Gwalior.'}`,
+    `DESCRIPTION:${event.descriptionEn || 'Wedding celebration of Nikhil & Sakshi in Gwalior.'}`,
     'END:VEVENT',
     'END:VCALENDAR',
   ].join('\r\n');
@@ -30,7 +30,7 @@ export function downloadEventCalendar(event, title) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `sakshi-nikhil-${event.id}.ics`;
+  a.download = `nikhil-sakshi-${event.id}.ics`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

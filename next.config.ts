@@ -68,7 +68,7 @@ const singlePageInvites = [
   "khushbu-jitesh-wedding",
   "dhurya-jawal",
   "raghav-dhani-wedding",
-  "sakshi-nikhil-wedding",
+  "nikhil-sakshi-wedding",
   "elena-julian-wedding",
   "ranveer-meher-wedding",
   "vivaan-aanya-wedding",
@@ -125,6 +125,10 @@ const nextConfig: NextConfig = {
       // 307 (not 308), so browsers never cache a redirect that points the other way.
       { source: "/to-vijay-leena-wedding", destination: "/to-leena-vijay-wedding", permanent: false },
       { source: "/to-vijay-leena-wedding/:path*", destination: "/to-leena-vijay-wedding/:path*", permanent: false },
+      // Keep previously shared /to-sakshi-nikhil-wedding links working after swapping to groom-first slug.
+      { source: "/to-sakshi-nikhil-wedding", destination: "/to-nikhil-sakshi-wedding", permanent: false },
+      { source: "/to-sakshi-nikhil-wedding/:path*", destination: "/to-nikhil-sakshi-wedding/:path*", permanent: false },
+      { source: "/demo/sakshi-nikhil", destination: "/demo/nikhil-sakshi", permanent: false },
     ];
   },
   async rewrites() {
@@ -142,7 +146,7 @@ const nextConfig: NextConfig = {
         ...page(`/to-${slug}`, `/to-${slug}/index.html`),
         ...page(`/to-${slug}/en`, `/to-${slug}/index.html`),
       ]),
-      ...page("/to-sakshi-nikhil-wedding/hi", "/to-sakshi-nikhil-wedding/index.html"),
+      ...page("/to-nikhil-sakshi-wedding/hi", "/to-nikhil-sakshi-wedding/index.html"),
       ...page("/to-rukmini-aritra-wedding/bn", "/to-rukmini-aritra-wedding/bn/index.html"),
       // Private preview (Next static export with basePath /preview/to-ragi-saurabh-wedding)
       ...page("/preview/to-ragi-saurabh-wedding", "/preview/to-ragi-saurabh-wedding/index.html"),

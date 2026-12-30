@@ -15,7 +15,7 @@ import WaxSeal from './WaxSeal';
  *    physical ivory card sheet + antique-gold borders. ONLY Layer A rotates -90deg during
  *    the horizontal-to-vertical transformation!
  *  - Layer B (`.env-layer-typography`): Independent upright sibling DOM layer containing
- *    "The Jain Family Cordially Invites You to the Wedding Ceremony of", "Sakshi & Nikhil", and
+ *    "The Jain Family Cordially Invites You to the Wedding Ceremony of", "Nikhil & Sakshi", and
  *    "Gwalior, Madhya Pradesh" (date intentionally concealed until the scratch-to-reveal
  *    plaque in the Hero!). Never inherits rotation (`0deg` at every frame!).
  *  - Layer C (`.env-layer-decor`): Upright ornamental hairline, diamond, and S & N monogram.
@@ -26,8 +26,8 @@ export default function RoyalEnvelope({ onOpened, language = 'hi' }) {
   const isHi = language === 'hi';
   const envCopy = {
     eyebrow: isHi ? 'शाही विवाह निमंत्रण' : 'A Royal Wedding Invitation',
-    bride: isHi ? 'साक्षी' : 'Sakshi',
     groom: isHi ? 'निखिल' : 'Nikhil',
+    bride: isHi ? 'साक्षी' : 'Sakshi',
     kicker: isHi
       ? 'जैन परिवार का स्नेहिल आमंत्रण'
       : 'The Jain Family Cordially Invites You to the Wedding Ceremony of',
@@ -156,7 +156,7 @@ export default function RoyalEnvelope({ onOpened, language = 'hi' }) {
       <div className="env-header">
         <p className="env-header__eyebrow">{envCopy.eyebrow}</p>
         <h1 className="env-header__names">
-          {envCopy.bride} &amp; {envCopy.groom}
+          {envCopy.groom} &amp; {envCopy.bride}
         </h1>
       </div>
 
@@ -340,9 +340,9 @@ export default function RoyalEnvelope({ onOpened, language = 'hi' }) {
             <div className="env-layer-typography">
               <span className="env-card__kicker">{envCopy.kicker}</span>
               <span className="env-card__couple env-card__couple--stacked">
-                <span>{envCopy.bride}</span>
-                <em>&amp;</em>
                 <span>{envCopy.groom}</span>
+                <em>&amp;</em>
+                <span>{envCopy.bride}</span>
               </span>
             </div>
 

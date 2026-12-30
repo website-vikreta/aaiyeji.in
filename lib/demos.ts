@@ -174,9 +174,9 @@ export const demos: Demo[] = [
     kind: "client",
   },
   {
-    slug: "sakshi-nikhil",
+    slug: "nikhil-sakshi",
     name: "Gwalior Royal Letter",
-    couple: "Sakshi & Nikhil",
+    couple: "Nikhil & Sakshi",
     lang: "Hindi + English",
     culture: "Hindi",
     description: "A maroon envelope with a gold wax seal opens into a long royal letter: a scratch-to-reveal date, the couple and their families, then mehendi, sangeet, haldi and the wedding in Gwalior.",
