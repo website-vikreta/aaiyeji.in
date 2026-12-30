@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --cream: #f5ebdd;
+  --terracotta: #bd6048;
+  --cobalt: #304fad;
+  --butter: #ebcb79;
+  --rose: #d69b9a;
+  --forest: #455a43;
+  --ink: #231e1a;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--cream);
+  color: var(--ink);
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tactile handmade paper overlay */
+.handmade-cream {
+  background-color: #f5ebdd;
+  background-image:
+    radial-gradient(rgba(189, 96, 72, 0.05) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(48, 79, 173, 0.04) 0.6px, transparent 0.6px);
+  background-size: 26px 26px, 38px 38px;
+  background-position: 0 0, 13px 16px;
+}
+
+.cutout-shadow {
+  filter: drop-shadow(0 16px 24px rgba(35, 30, 26, 0.2));
+}
+
+.postcard-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    #bd6048,
+    #bd6048 12px,
+    #f5ebdd 12px,
+    #f5ebdd 22px,
+    #304fad 22px,
+    #304fad 34px,
+    #f5ebdd 34px,
+    #f5ebdd 44px
+  );
+}
+
+.mag-link {
+  position: relative;
+}
+.mag-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mag-link:hover::after,
+.mag-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+::selection {
+  background: rgba(235, 203, 121, 0.55);
+  color: #231e1a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-bob-gentle,
+  .animate-sun-turn,
+  .animate-glide-bird,
+  .animate-fan-breath,
+  .animate-swing-bell {
+    animation: none !important;
+  }
+}
