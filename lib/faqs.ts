@@ -62,6 +62,16 @@ export const faqs: Faq[] = [
     a: "Signature and Royal include background music that starts only when the guest taps play. It never autoplays. Share a track you have the rights to use and we’ll set it up gently in the background.",
   },
   {
+    id: "invitation-video",
+    q: "Do I also get an invitation video?",
+    a: "Yes. Both Signature and Royal include a vertical invitation video styled in the same theme as your website, ready to share on WhatsApp Status, Instagram and family groups.",
+  },
+  {
+    id: "invitation-card",
+    q: "Do I also get a shareable invitation card?",
+    a: "Yes. Both Signature and Royal include a high-resolution invitation card matching your website, so you can save it, send it on WhatsApp or print copies for family and elders.",
+  },
+  {
     id: "live-after",
     q: "Can the invitation remain live after the wedding?",
     a: "Your invitation stays live through the celebration and for 60 days after the wedding. To keep it open longer as a keepsake, the add-on is ₹299 per year.",

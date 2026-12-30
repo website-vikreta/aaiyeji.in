@@ -53,7 +53,7 @@ export function JournalOpener() {
             <p className="max-w-md font-sans text-sm leading-[1.8] text-ink-muted sm:text-[15px]">
               Together with their families, <strong>{journalData.couple.brideFull}</strong> and{" "}
               <strong>{journalData.couple.groomFull}</strong> invite you to a winter weekend at{" "}
-              <strong>{journalData.details.venueName}</strong>, Udaipur — printed here as a keepsake
+              <strong>{journalData.details.venueName}</strong>, Udaipur, printed here as a keepsake
               of every colour, meal, and song ahead.
             </p>
 
@@ -104,7 +104,7 @@ export function JournalOpener() {
               />
               <div className="mt-3 flex items-center justify-between px-1">
                 <span className="font-script text-xl text-terracotta">
-                  fig. 01 — beneath the arches
+                  fig. 01 · beneath the arches
                 </span>
                 <span className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-ink-soft">
                   {journalData.dates.city}

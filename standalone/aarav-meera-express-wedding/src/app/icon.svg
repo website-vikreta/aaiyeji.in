@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#234A3A"/>
-  <rect x="4" y="4" width="56" height="56" rx="8" fill="none" stroke="#B18A50" stroke-width="1.6"/>
-  <text x="32" y="38" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="18" fill="#F3E9D5">IR</text>
-  <text x="32" y="51" text-anchor="middle" font-family="sans-serif" font-size="7" letter-spacing="1.5" fill="#B18A50">1802</text>
-</svg>

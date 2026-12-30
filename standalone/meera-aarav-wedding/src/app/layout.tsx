@@ -33,11 +33,13 @@ const lato = Lato({
   display: "swap",
 });
 
-const title = `${weddingConfig.couple.bride} & ${weddingConfig.couple.groom} — ${weddingConfig.invitation.headline}`;
-const description = `Join us at ${weddingConfig.venue.name}, ${weddingConfig.dates.city}, from ${weddingConfig.dates.displayRange} for three days of royal garden celebrations — Haldi, Mehendi, Sangeet & Pheras.`;
+const title = `${weddingConfig.couple.bride} & ${weddingConfig.couple.groom} | ${weddingConfig.invitation.headline}`;
+const description = `Join us at ${weddingConfig.venue.name}, ${weddingConfig.dates.city}, from ${weddingConfig.dates.displayRange} for three days of royal garden celebrations · Haldi, Mehendi, Sangeet & Pheras.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aaiyeji.in"),
+  alternates: { canonical: "https://aaiyeji.in/to-meera-aarav-wedding" },
+  icons: { icon: "/brand-assets/aaiyeji-favicon.svg" },
   robots: { index: false, follow: true },
   title,
   description,

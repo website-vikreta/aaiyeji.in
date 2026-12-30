@@ -119,6 +119,7 @@ export default function FinalInvitationSection() {
           <span>{weddingData.closing.footer}</span>
         </div>
       </div>
+      <p className="relative z-10 mt-8 px-4 text-center text-xs normal-case tracking-wide opacity-80">Made with love by{" "}<a href="https://aaiyeji.in" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Aaiyeji.in</a></p>
     </footer>
   );
 }

@@ -175,7 +175,7 @@ export function MagazineCover({ opened, onOpen }: MagazineCoverProps) {
               &amp; {journalData.couple.groom}
             </span>
           </div>
-          <p className="cover-line ml-auto mt-5 max-w-xs font-sans text-xs font-medium leading-relaxed text-ink/90 sm:text-sm">
+          <p className="cover-line ml-auto mt-5 max-w-xs rounded-md bg-cream/85 px-3 py-2 font-sans text-xs font-medium leading-relaxed text-ink/90 sm:text-sm">
             {journalData.cover.tagline}
           </p>
 

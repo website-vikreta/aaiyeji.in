@@ -60,6 +60,7 @@ export function FinalScene({ onReplay }: { onReplay: () => void }) {
           {premiereData.studio} · Fin.
         </p>
       </div>
+      <p className="absolute inset-x-0 bottom-4 z-20 px-4 text-center text-xs tracking-wide opacity-80">Made with love by{" "}<a href="https://aaiyeji.in" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Aaiyeji.in</a></p>
     </footer>
   );
 }

@@ -328,7 +328,7 @@ export const dictionaries: Record<Lang, WeddingDictionary> = {
         },
         {
           q: 'ਸੰਪਰਕ',
-          a: 'ਗਿੱਲ ਪਰਿਵਾਰ: +91 98765 01010 · ਸੰਧੂ ਪਰਿਵਾਰ: +91 98765 02020',
+          a: 'ਗਿੱਲ ਪਰਿਵਾਰ: +91 00000 00000 · ਸੰਧੂ ਪਰਿਵਾਰ: +91 00000 00000',
         },
       ],
     },
@@ -377,7 +377,7 @@ export const dictionaries: Record<Lang, WeddingDictionary> = {
       blessings: [
         { from: 'Dadi Ji', text: 'May your bond stay blessed and your home always shine.' },
         { from: 'Nani Ji', text: 'May every morning bring you laughter, warmth, and peace.' },
-        { from: 'Bua Ji', text: 'Forever happy together — sending all our love.' },
+        { from: 'Bua Ji', text: 'Forever happy together, sending all our love.' },
       ],
     },
     wishes: {
@@ -542,7 +542,7 @@ export const dictionaries: Record<Lang, WeddingDictionary> = {
         },
         {
           q: 'Contact',
-          a: 'Gill Family: +91 98765 01010 · Sandhu Family: +91 98765 02020',
+          a: 'Gill Family: +91 00000 00000 · Sandhu Family: +91 00000 00000',
         },
       ],
     },
@@ -563,7 +563,7 @@ export function createIcsContent(events: EventItem[]): string {
       `UID:${ev.id}-simran-arjun-2027@wedding`,
       `DTSTART;TZID=Asia/Kolkata:${ev.startIso}`,
       `DTEND;TZID=Asia/Kolkata:${ev.endIso}`,
-      `SUMMARY:${ev.name} — Simran & Arjun`,
+      `SUMMARY:${ev.name} · Simran & Arjun`,
       `LOCATION:${ev.venue}`,
       `DESCRIPTION:Dress Code: ${ev.dressCode}`,
       'END:VEVENT',

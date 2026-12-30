@@ -12,7 +12,7 @@ export function downloadPremiereICS(ev: MovieChapter) {
     "DTSTAMP:20261223T063000Z",
     `DTSTART:${ev.isoStart}`,
     `DTEND:${ev.isoEnd}`,
-    `SUMMARY:${ev.title} (${ev.tagline}) — ${premiereData.couple.groom} & ${premiereData.couple.bride}`,
+    `SUMMARY:${ev.title} (${ev.tagline}) · ${premiereData.couple.groom} & ${premiereData.couple.bride}`,
     `LOCATION:${ev.venue}, ${premiereData.venue.name}, ${premiereData.venue.address}`,
     `DESCRIPTION:${ev.description} Dress code: ${ev.dressCode}`,
     "END:VEVENT",

@@ -58,6 +58,8 @@ export default function HomePage() {
     const initial: Lang =
       urlLang === 'en' || urlLang === 'pa'
         ? urlLang
+        : /\/en\/?$/.test(window.location.pathname)
+        ? 'en'
         : saved === 'en' || saved === 'pa'
         ? saved
         : weddingConfig.defaultLang;
@@ -742,6 +744,7 @@ export default function HomePage() {
                 {copy.closing.madeWithLove}
               </p>
             </div>
+            <p className="relative z-10 py-5 px-4 text-center text-xs text-emerald">Made with love by{" "}<a href="https://aaiyeji.in" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Aaiyeji.in</a>{" · "}<a href="/to-simran-arjun-wedding/en" className="underline underline-offset-4">English</a>{" · "}<a href="/to-simran-arjun-wedding/?lang=pa" lang="pa" className="underline underline-offset-4">ਪੰਜਾਬੀ</a></p>
           </footer>
         </motion.div>
       </AnimatePresence>

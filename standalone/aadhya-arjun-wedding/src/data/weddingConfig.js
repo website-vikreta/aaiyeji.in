@@ -161,7 +161,7 @@ export const weddingConfig = {
   },
   contact: {
     email: "celebrations@aadhyafoundherarjun.com",
-    phone: "+91 98200 12345",
+    phone: "+91 00000 00000",
   },
   audio: {
     // Web Audio API gentle ambient chime synthesizer fallback when no mp3 is supplied

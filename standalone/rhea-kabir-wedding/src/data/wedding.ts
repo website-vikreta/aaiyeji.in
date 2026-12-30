@@ -51,7 +51,7 @@ export const weddingData = {
     message:
       "When dusk settles over Lake Pichola and a hundred brass lanterns awaken along the carved marble arches, we invite you to gather with us for three luminous evenings of heritage, music, and sacred vows.",
     rsvpDeadline: "Kindly confirm your presence by 10 October 2027",
-    closingLine: "Until the lanterns are lit again — thank you for being part of our story.",
+    closingLine: "Until the lanterns are lit again, thank you for being part of our story.",
     hashtag: "#RheaAndKabir",
   },
   venue: {
@@ -61,7 +61,7 @@ export const weddingData = {
       "Floating like sculpted ivory across midnight waters, the historic island palace glows solely by brass lamps, rose-filled marble urns, and the quiet reflection of the Aravalli hills.",
     mapsUrl: "https://maps.google.com/?q=Taj+Lake+Palace+Udaipur+Rajasthan",
     embedUrl: "https://www.google.com/maps?q=Taj+Lake+Palace,+Udaipur,+Rajasthan&output=embed",
-    conciergePhone: "+91 294 242 8800",
+    conciergePhone: "+91 00000 00000",
     conciergeEmail: "concierge@rheaandkabir.in",
     image: "/to-rhea-kabir-wedding/assets/courtyard-fountain.webp",
     travel: [
@@ -92,7 +92,7 @@ export const weddingData = {
       location: "Udaipur",
       title: "The First Evening",
       caption:
-        "Across a quiet fountain courtyard after a winter rain, two strangers lingered until every brass lantern burned low — neither ready to say goodnight.",
+        "Across a quiet fountain courtyard after a winter rain, two strangers lingered until every brass lantern burned low, neither ready to say goodnight.",
       image: "/to-rhea-kabir-wedding/assets/courtyard-fountain.webp",
       imageAlt: "Illuminated Rajasthan palace courtyard with marble fountain and lanterns at night",
       objectPosition: "center center",
@@ -114,7 +114,7 @@ export const weddingData = {
       location: "Jodhpur",
       title: "A Song Beneath the Arches",
       caption:
-        "As classical tabla echoed across velvet-curtained colonnades, we realised home was never a city — it was the stillness we found beside one another.",
+        "As classical tabla echoed across velvet-curtained colonnades, we realised home was never a city, it was the stillness we found beside one another.",
       image: "/to-rhea-kabir-wedding/assets/sangeet.webp",
       imageAlt: "Grand palace sangeet stage with deep teal curtains, brass lanterns, tabla, and sitar",
       objectPosition: "center center",
@@ -125,7 +125,7 @@ export const weddingData = {
       location: "Lake Pichola",
       title: "Under a Thousand Lamps",
       caption:
-        "Returning to the waters where it all began, Kabir knelt beneath a canopy of white roses and candlelight — and the next chapter opened in gold.",
+        "Returning to the waters where it all began, Kabir knelt beneath a canopy of white roses and candlelight, and the next chapter opened in gold.",
       image: "/to-rhea-kabir-wedding/assets/wedding-mandap.webp",
       imageAlt: "Candlelit floral wedding mandap inside a midnight palace courtyard",
       objectPosition: "center center",
@@ -145,7 +145,7 @@ export const weddingData = {
       venue: "East Sandstone Colonnade",
       dressCode: "Warm Ochre, Marigold & Unbleached Silk",
       description:
-        "Before midnight descends, the palace wakes in sunlit gold — cascades of marigold garlands, brass urlis brimming with turmeric water, temple bells, and joyful morning melodies.",
+        "Before midnight descends, the palace wakes in sunlit gold, cascades of marigold garlands, brass urlis brimming with turmeric water, temple bells, and joyful morning melodies.",
       image: "/to-rhea-kabir-wedding/assets/haldi.webp",
       imageAlt: "Sunlit palace veranda draped in golden marigold garlands and brass urli bowls for Haldi",
       toneOverlay: "linear-gradient(180deg, rgba(8,14,28,0.52) 0%, rgba(20,16,8,0.35) 45%, rgba(8,14,28,0.92) 100%)",
@@ -202,7 +202,7 @@ export const weddingData = {
       venue: "Jagmandir Central Courtyard",
       dressCode: "Royal Heritage Formals · Ivory, Gold & Deep Jewel Tones",
       description:
-        "A torch-lit boat procession leads to a marble mandap overflowing with ivory roses and shimmering sheer curtains — where seven sacred vows seal a lifetime beneath the midnight sky.",
+        "A torch-lit boat procession leads to a marble mandap overflowing with ivory roses and shimmering sheer curtains, where seven sacred vows seal a lifetime beneath the midnight sky.",
       image: "/to-rhea-kabir-wedding/assets/wedding-mandap.webp",
       imageAlt: "Candlelit wedding mandap covered in blush and ivory roses beneath a deep midnight navy sky",
       toneOverlay: "linear-gradient(180deg, rgba(8,14,28,0.45) 0%, rgba(8,14,28,0.28) 42%, rgba(8,14,28,0.95) 100%)",

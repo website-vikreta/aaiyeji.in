@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Rukmini and Aritra//Shubho Bibaho 2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Rukmini & Aritra · Shubho Bibaho
+X-WR-CALDESC:Wedding celebrations of Rukmini Chatterjee and Aritra Mukhopadhyay, 5-7 February 2027, Chandrachur Rajbari, Bishnupur.
+BEGIN:VEVENT
+UID:holud-rukmini-aritra-2027@shubho-bibaho
+DTSTAMP:20261215T000000Z
+DTSTART:20270205T043000Z
+DTEND:20270205T083000Z
+SUMMARY:Gaye Holud · Rukmini & Aritra
+LOCATION:Lawn, Chandrachur Rajbari, Bishnupur, Bankura, West Bengal 722122
+DESCRIPTION:Turmeric, dhol beats and marigold showers. Dress code: yellow and marigold.
+END:VEVENT
+BEGIN:VEVENT
+UID:sangeet-rukmini-aritra-2027@shubho-bibaho
+DTSTAMP:20261215T000000Z
+DTSTART:20270205T130000Z
+DTEND:20270205T173000Z
+SUMMARY:Mehendi & Sangeet · Rukmini & Aritra
+LOCATION:Terracotta Courtyard, Chandrachur Rajbari, Bishnupur, Bankura, West Bengal 722122
+DESCRIPTION:Mehendi, fairy lights and a family dance-off. Dress code: emerald, teal and gold.
+END:VEVENT
+BEGIN:VEVENT
+UID:wedding-rukmini-aritra-2027@shubho-bibaho
+DTSTAMP:20261215T000000Z
+DTSTART:20270206T140000Z
+DTEND:20270206T190000Z
+SUMMARY:Shubho Bibaho · Rukmini & Aritra
+LOCATION:Mandap, Chandrachur Rajbari, Bishnupur, Bankura, West Bengal 722122
+DESCRIPTION:Subho Drishti, Mala Bodol, Saat Paak and Sindoor Daan. Muhurat 8:15 PM IST. Dress code: laal-shada, traditional Bengali finery.
+END:VEVENT
+BEGIN:VEVENT
+UID:boubhaat-rukmini-aritra-2027@shubho-bibaho
+DTSTAMP:20261215T000000Z
+DTSTART:20270207T070000Z
+DTEND:20270207T110000Z
+SUMMARY:Bou Bhaat & Reception · Rukmini & Aritra
+LOCATION:Rajbari Banquet Hall, Chandrachur Rajbari, Bishnupur, Bankura, West Bengal 722122
+DESCRIPTION:A leisurely Bengali feast to welcome the new bride. Dress code: pastels and festive best.
+END:VEVENT
+END:VCALENDAR

@@ -98,6 +98,7 @@ export function ClosingSection({ onReplayGate }: { onReplayGate?: () => void }) 
           Crafted by {weddingConfig.brand} · Royal Garden Collection
         </p>
       </div>
+      <p className="relative z-10 mt-8 px-4 text-center text-xs normal-case tracking-wide opacity-80">Made with love by{" "}<a href="https://aaiyeji.in" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Aaiyeji.in</a></p>
     </footer>
   );
 }

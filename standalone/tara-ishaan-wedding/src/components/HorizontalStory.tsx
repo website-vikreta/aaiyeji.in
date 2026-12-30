@@ -76,7 +76,7 @@ export function HorizontalStory() {
               </h2>
             </EditorialReveal>
             <p className="mt-6 max-w-sm font-sans text-sm leading-[1.8] text-cream/85">
-              From a crowded kala-ghoda risograph print fair to an eighteenth-century hilltop fort —
+              From a crowded kala-ghoda risograph print fair to an eighteenth-century hilltop fort , 
               scroll right to flip through our favourite pages together.
             </p>
           </div>

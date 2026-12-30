@@ -26,11 +26,13 @@ const caveat = Caveat({
   display: "swap",
 });
 
-const title = `${journalData.couple.bride} & ${journalData.couple.groom} — ${journalData.publication}`;
+const title = `${journalData.couple.bride} & ${journalData.couple.groom} | ${journalData.publication}`;
 const description = `${journalData.issue}: Join us at ${journalData.details.venueName}, ${journalData.dates.city} (${journalData.dates.range}) for three vibrant days of art, craft, music, and vows.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aaiyeji.in"),
+  alternates: { canonical: "https://aaiyeji.in/to-tara-ishaan-wedding" },
+  icons: { icon: "/brand-assets/aaiyeji-favicon.svg" },
   robots: { index: false, follow: true },
   title,
   description,

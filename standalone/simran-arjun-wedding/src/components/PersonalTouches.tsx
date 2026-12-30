@@ -186,7 +186,7 @@ export function CoupleNote({
             lang === 'pa' ? 'font-handwritten-pa text-lg' : 'font-script text-3xl'
           }`}
         >
-          — {signature}
+          {signature}
         </p>
       </div>
     </motion.div>
@@ -238,7 +238,7 @@ export function EldersBlessings({
               >
                 “{b.text}”
               </p>
-              <p className="mt-2.5 text-xs text-magenta font-semibold">— {b.from}</p>
+              <p className="mt-2.5 text-xs text-magenta font-semibold">{b.from}</p>
             </div>
           </div>
         ))}
@@ -296,7 +296,7 @@ export function WishesWall({
             >
               “{w.text}”
             </p>
-            <p className="mt-1 text-[11px] text-emerald font-semibold">— {w.name}</p>
+            <p className="mt-1 text-[11px] text-emerald font-semibold">{w.name}</p>
           </div>
         ))}
       </div>

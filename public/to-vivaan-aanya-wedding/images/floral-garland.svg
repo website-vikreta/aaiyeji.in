@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 780" fill="none">
+  <defs>
+    <radialGradient id="marigoldGrad" cx="35%" cy="28%" r="75%">
+      <stop offset="0" stop-color="#ffe6a3"/>
+      <stop offset=".45" stop-color="#f6b04d"/>
+      <stop offset="1" stop-color="#c7621d"/>
+    </radialGradient>
+    <radialGradient id="marigoldCoreGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0" stop-color="#ffd782"/>
+      <stop offset="1" stop-color="#d8781f"/>
+    </radialGradient>
+    <radialGradient id="roseGrad" cx="35%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#ffe4de"/>
+      <stop offset=".48" stop-color="#efa8a4"/>
+      <stop offset="1" stop-color="#b64f54"/>
+    </radialGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f7b54"/>
+      <stop offset="1" stop-color="#1d4634"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2db9b"/>
+      <stop offset=".45" stop-color="#cf9d4b"/>
+      <stop offset="1" stop-color="#966424"/>
+    </linearGradient>
+    <linearGradient id="string" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c6a165"/>
+      <stop offset="1" stop-color="#8b6734"/>
+    </linearGradient>
+
+    <g id="marigold">
+      <circle r="20" fill="url(#marigoldGrad)" opacity=".55"/>
+      <g fill="#dd8a2a">
+        <circle cx="0" cy="-11" r="7.2"/>
+        <circle cx="8" cy="-7" r="7.6"/>
+        <circle cx="12" cy="1" r="7"/>
+        <circle cx="9" cy="9" r="7.4"/>
+        <circle cx="0" cy="13" r="7"/>
+        <circle cx="-9" cy="9" r="7.5"/>
+        <circle cx="-12" cy="0" r="7"/>
+        <circle cx="-8" cy="-8" r="7.4"/>
+        <circle cx="0" cy="0" r="11" fill="#e79a37"/>
+        <circle cx="0" cy="0" r="8" fill="#f0ac49"/>
+        <circle cx="0" cy="0" r="4" fill="#f8c36d"/>
+      </g>
+      <g fill="#b9631f" opacity=".38">
+        <circle cx="-8" cy="-6" r="1.4"/>
+        <circle cx="3" cy="-11" r="1.2"/>
+        <circle cx="11" cy="2" r="1.3"/>
+        <circle cx="5" cy="10" r="1.1"/>
+        <circle cx="-6" cy="10" r="1.3"/>
+        <circle cx="-12" cy="1" r="1.1"/>
+      </g>
+      <circle r="3.4" fill="url(#marigoldCoreGrad)"/>
+    </g>
+
+    <g id="rose">
+      <circle r="13" fill="#f8d6cf"/>
+      <path d="M-11-3C-17-15-5-23 2-18 10-27 22-16 17-6 25 1 19 14 8 13 1 22-13 17-13 7-22 3-19-8-11-3Z" fill="#eab0ad"/>
+      <path d="M-6-6C-13-14-1-19 3-12 10-16 17-7 11-2 16 5 7 13 1 8-5 14-15 7-9 1-14-2-11-9-6-6Z" fill="#cb7172"/>
+      <path d="M-3-4C-7-8-1-11 2-7 7-10 10-3 5-1 7 3 1 7-2 3-5 6-9 1-5-1-7-3-5-5-3-4Z" fill="#a8444c"/>
+      <circle cy="-2" r="2.2" fill="#f6d7c3"/>
+    </g>
+
+    <g id="roseSmall">
+      <circle r="8.5" fill="#f8d6cf"/>
+      <path d="M-7-2C-11-10-3-15 1-11 6-17 14-10 11-4 16 0 12 9 5 8 0 14-9 11-8 4-14 2-12-4-7-2Z" fill="#dc9290"/>
+      <circle cy="-1" r="2.7" fill="#ad4d55"/>
+    </g>
+
+    <g id="leaf">
+      <path d="M0 0C8-16 24-21 38-17 34-2 19 9 0 0Z" fill="url(#leafGrad)"/>
+      <path d="M3-1C13-7 23-12 34-15" stroke="#8ab08c" stroke-width=".7" opacity=".55"/>
+    </g>
+
+    <g id="leafSmall">
+      <path d="M0 0C5-10 15-14 23-11 20-1 10 6 0 0Z" fill="url(#leafGrad)"/>
+      <path d="M2-1C8-4 14-8 20-10" stroke="#8ab08c" stroke-width=".6" opacity=".5"/>
+    </g>
+
+    <g id="bell">
+      <path d="M-14-1C-14-13-9-21 0-21S14-13 14-1Z" fill="url(#gold)" stroke="#9d6c2c" stroke-width=".8"/>
+      <path d="M-17 0C-10 3 10 3 17 0" stroke="#b98435" stroke-width="2" stroke-linecap="round"/>
+      <circle cy="4" r="3.2" fill="#c79746"/>
+      <circle cy="8" r="1.5" fill="#8f622d"/>
+      <path d="M0 9v15" stroke="#a77a3b" stroke-width="1"/>
+      <path d="M-7 34C-5 26-1 22 0 17 1 22 5 26 7 34" fill="url(#gold)" opacity=".9"/>
+      <path d="M-5 35h10" stroke="#9d6c2c" stroke-width=".8"/>
+    </g>
+
+    <g id="bead">
+      <circle r="4" fill="url(#gold)" stroke="#f2db9b" stroke-width=".5"/>
+    </g>
+  </defs>
+
+  <g>
+    <path d="M105-10C103 80 72 132 78 205c5 65 4 132-9 200-12 63-12 122 2 183" stroke="url(#string)" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M188-10C190 84 211 142 198 218c-11 63-17 127-8 196 8 64 3 119-11 181" stroke="url(#string)" stroke-width="1.2" stroke-linecap="round" opacity=".75"/>
+    <path d="M148 0v92M148 188v90M148 370v84M148 544v76" stroke="#c7a367" stroke-width=".8" stroke-dasharray="1 7" opacity=".8"/>
+
+    <g transform="translate(78 64) rotate(-12) scale(1.28)"><use href="#marigold"/></g>
+    <g transform="translate(108 92) rotate(16) scale(.82)"><use href="#marigold"/></g>
+    <g transform="translate(54 106) rotate(6) scale(.72)"><use href="#rose"/></g>
+    <path d="M74 68C58 54 40 52 26 60c12 8 30 13 48 8Z" fill="url(#leafGrad)" opacity=".95"/>
+    <path d="M87 74C104 58 124 55 140 62c-12 10-31 16-53 12Z" fill="url(#leafGrad)" opacity=".85"/>
+
+    <g transform="translate(69 154) rotate(-22) scale(1.05)"><use href="#marigold"/></g>
+    <g transform="translate(103 140) rotate(12) scale(.75)"><use href="#rose"/></g>
+    <g transform="translate(44 188) rotate(24) scale(.65)"><use href="#marigold"/></g>
+    <path d="M67 158C48 144 31 146 19 157c14 7 33 9 48 1Z" fill="url(#leafGrad)"/>
+    <path d="M83 151C100 137 119 137 133 146c-12 9-32 12-50 5Z" fill="url(#leafGrad)" opacity=".8"/>
+
+    <g transform="translate(92 226) rotate(10) scale(1.02)"><use href="#marigold"/></g>
+    <g transform="translate(57 246) rotate(-15) scale(.72)"><use href="#roseSmall"/></g>
+    <g transform="translate(117 260) rotate(22) scale(.64)"><use href="#marigold"/></g>
+    <path d="M95 231C110 218 128 215 141 222c-11 10-29 15-46 9Z" fill="url(#leafGrad)" opacity=".9"/>
+    <path d="M78 246C63 237 47 239 35 249c13 5 30 5 43-3Z" fill="url(#leafGrad)" opacity=".8"/>
+
+    <g transform="translate(66 308) rotate(-8) scale(1.12)"><use href="#marigold"/></g>
+    <g transform="translate(106 326) rotate(14) scale(.88)"><use href="#rose"/></g>
+    <g transform="translate(40 345) rotate(28) scale(.58)"><use href="#marigold"/></g>
+    <path d="M65 309C47 297 32 299 20 310c14 7 32 8 45-1Z" fill="url(#leafGrad)"/>
+    <path d="M82 329C99 316 118 318 131 327c-11 9-30 11-49 2Z" fill="url(#leafGrad)" opacity=".85"/>
+
+    <g transform="translate(86 400) rotate(16) scale(.98)"><use href="#marigold"/></g>
+    <g transform="translate(52 425) rotate(-12) scale(.75)"><use href="#marigold"/></g>
+    <g transform="translate(114 447) rotate(20) scale(.7)"><use href="#roseSmall"/></g>
+    <path d="M86 407C101 393 120 392 134 400c-12 9-29 13-48 7Z" fill="url(#leafGrad)"/>
+    <path d="M72 421C56 410 39 413 28 424c14 5 31 4 44-3Z" fill="url(#leafGrad)" opacity=".85"/>
+
+    <g transform="translate(62 486) rotate(-20) scale(.88)"><use href="#marigold"/></g>
+    <g transform="translate(101 507) rotate(12) scale(.68)"><use href="#roseSmall"/></g>
+    <path d="M62 491C48 477 30 477 18 487c13 8 31 10 44 4Z" fill="url(#leafGrad)"/>
+    <path d="M78 503C94 492 110 493 122 501c-10 8-28 10-44 2Z" fill="url(#leafGrad)" opacity=".8"/>
+
+    <g transform="translate(77 572) rotate(5) scale(1.1)"><use href="#bell"/></g>
+    <g transform="translate(42 520) rotate(-18) scale(.72)"><use href="#marigold"/></g>
+    <g transform="translate(34 562) scale(.5)"><use href="#bead"/></g>
+    <g transform="translate(20 586) scale(.45)"><use href="#bead"/></g>
+    <g transform="translate(10 610) scale(.4)"><use href="#bead"/></g>
+
+    <g transform="translate(158 280) rotate(12) scale(.72)"><use href="#roseSmall"/></g>
+    <g transform="translate(178 350) rotate(-10) scale(.6)"><use href="#marigold"/></g>
+    <g transform="translate(188 402) scale(.48)"><use href="#bead"/></g>
+    <g transform="translate(191 436) scale(.42)"><use href="#bead"/></g>
+
+    <g transform="translate(156 620) rotate(-6) scale(.82)"><use href="#bell"/></g>
+    <g transform="translate(124 536) rotate(18) scale(.55)"><use href="#marigold"/></g>
+    <g transform="translate(150 560) rotate(-8) scale(.5)"><use href="#roseSmall"/></g>
+  </g>
+</svg>
+

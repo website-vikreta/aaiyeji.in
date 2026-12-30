@@ -3,11 +3,13 @@ import "./globals.css";
 import { MotionProvider } from "@/components/MotionProvider";
 import { railwayData } from "@/data/railway";
 
-const title = `${railwayData.couple.groom} & ${railwayData.couple.bride} — The Indian Railway Love Express`;
+const title = `${railwayData.couple.groom} & ${railwayData.couple.bride} | The Indian Railway Love Express`;
 const description = `${railwayData.tagline} Board ${railwayData.trainName} to ${railwayData.destination.venue}, ${railwayData.dates.destination} on ${railwayData.dates.weddingDate}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aaiyeji.in"),
+  alternates: { canonical: "https://aaiyeji.in/to-aarav-meera-express-wedding" },
+  icons: { icon: "/brand-assets/aaiyeji-favicon.svg" },
   robots: { index: false, follow: true },
   title,
   description,

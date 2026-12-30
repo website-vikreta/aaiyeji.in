@@ -12,7 +12,7 @@ export function downloadChapterICS(event: EventChapter) {
     "DTSTAMP:20261222T063000Z",
     `DTSTART:${event.isoStart}`,
     `DTEND:${event.isoEnd}`,
-    `SUMMARY:${event.title} — ${weddingData.couple.bride} & ${weddingData.couple.groom}`,
+    `SUMMARY:${event.title} · ${weddingData.couple.bride} & ${weddingData.couple.groom}`,
     `LOCATION:${event.venue}, ${weddingData.venue.name}, ${weddingData.venue.address}`,
     `DESCRIPTION:${event.description} Dress Code: ${event.dressCode}`,
     "END:VEVENT",

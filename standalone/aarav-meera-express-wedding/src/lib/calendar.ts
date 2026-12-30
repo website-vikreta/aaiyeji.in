@@ -12,7 +12,7 @@ export function downloadStationICS(st: StationStop) {
     "DTSTAMP:20261223T120000Z",
     `DTSTART:${st.isoStart}`,
     `DTEND:${st.isoEnd}`,
-    `SUMMARY:${st.title} (${st.stopNo}) — ${railwayData.couple.groom} & ${railwayData.couple.bride}`,
+    `SUMMARY:${st.title} (${st.stopNo}) · ${railwayData.couple.groom} & ${railwayData.couple.bride}`,
     `LOCATION:${st.venue}, ${railwayData.destination.venue}, ${railwayData.destination.address}`,
     `DESCRIPTION:${st.description} Dress code: ${st.dressCode}`,
     "END:VEVENT",

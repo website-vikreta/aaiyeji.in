@@ -78,7 +78,7 @@ export function TitlePoster() {
           </p>
 
           <CreditReveal>
-            <h2 className="marquee-gold-text mt-4 font-serif text-6xl font-semibold leading-[0.94] tracking-tight sm:text-7xl xl:text-[88px]">
+            <h2 className="marquee-gold-text mt-4 font-serif text-[clamp(2.75rem,13.5vw,3.75rem)] font-semibold leading-[0.94] tracking-tight sm:text-7xl xl:text-[88px]">
               {premiereData.couple.groom}
               <span className="mx-3 font-normal italic text-champagne/80">&amp;</span>
               <br className="hidden lg:block" />

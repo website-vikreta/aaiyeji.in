@@ -3,11 +3,13 @@ import "./globals.css";
 import { MotionProvider } from "@/components/MotionProvider";
 import { premiereData } from "@/data/wedding";
 
-const title = `${premiereData.couple.groom} & ${premiereData.couple.bride} — The Bollywood Wedding Premiere`;
+const title = `${premiereData.couple.groom} & ${premiereData.couple.bride} | The Bollywood Wedding Premiere`;
 const description = `${premiereData.presentsLine}: ${premiereData.tagline} Coming together on ${premiereData.dates.weddingDate} in ${premiereData.dates.city}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aaiyeji.in"),
+  alternates: { canonical: "https://aaiyeji.in/to-aarav-meera-bollywood-wedding" },
+  icons: { icon: "/brand-assets/aaiyeji-favicon.svg" },
   robots: { index: false, follow: true },
   title,
   description,

@@ -7,6 +7,10 @@ export type Demo = {
   lang: string;
   /** Which wedding culture the design is for, e.g. "Marathi". */
   culture: string;
+  /** Only when it is not a wedding, in Title Case, e.g. "Jawal (First Haircut)". */
+  occasion?: string;
+  /** Keep /demo/<slug> out of Google and the sitemap (e.g. a child's name is on it). */
+  noindex?: boolean;
   description: string;
   features: string[];
   bg: string;
@@ -26,17 +30,16 @@ export type Demo = {
  */
 export const demos: Demo[] = [
   {
-    slug: "ajinkya-sakshi",
-    name: "Kailash Blessings",
-    couple: "Ajinkya & Sakshi",
+    slug: "rutika-devang",
+    name: "Konkan Sunset",
+    couple: "Rutika & Devang",
     lang: "Marathi + English",
     culture: "Marathi",
-    description: "Hand-painted Mahadev and Parvati watercolours on warm ivory stationery: lotus cover, temple hero, scratch-to-reveal date, three celebration plaques and an arched wedding album.",
-    features: ["Watercolor cover", "Scratch-to-reveal date", "Marathi + English", "Calendar export"],
-    bg: "#fdf6ec",
-    light: false,
+    description: "Carved wooden doors open onto a Konkan verandah at sunset, followed by a countdown, the couple's story from Pune to Mumbai, wedding and reception cards and an RSVP.",
+    features: ["Carved door reveal", "Live countdown", "Wedding + reception", "RSVP"],
+    bg: "#8a3f22",
+    light: true,
     kind: "client",
-    href: "/to-ajinkya-sakshi-wedding/en/",
   },
   {
     slug: "khushbu-jitesh",
@@ -129,6 +132,58 @@ export const demos: Demo[] = [
     light: false,
     kind: "client",
     href: "/preview/to-ragi-saurabh-wedding",
+  },
+  {
+    slug: "ajinkya-sakshi",
+    name: "Kailash Blessings",
+    couple: "Ajinkya & Sakshi",
+    lang: "Marathi + English",
+    culture: "Marathi",
+    description: "Hand-painted Mahadev and Parvati watercolours on warm ivory stationery: lotus cover, temple hero, scratch-to-reveal date, three celebration plaques and an arched wedding album.",
+    features: ["Watercolor cover", "Scratch-to-reveal date", "Marathi + English", "Calendar export"],
+    bg: "#fdf6ec",
+    light: false,
+    kind: "client",
+    href: "/to-ajinkya-sakshi-wedding/en/",
+  },
+  {
+    slug: "dhurya-jawal",
+    name: "Little Kanha",
+    couple: "Dhurya",
+    lang: "Marathi",
+    culture: "Marathi",
+    occasion: "Jawal (First Haircut)",
+    description: "Two peacock feathers open to a flute-playing baby Krishna among watercolour lotuses, then the family's invitation, photos of the little one growing up, a live countdown and the venue map.",
+    features: ["Peacock feather reveal", "Photo story", "Live countdown", "Venue map"],
+    bg: "#fbfcf8",
+    light: false,
+    kind: "client",
+    href: "/to-dhurya-jawal/",
+    noindex: true,
+  },
+  {
+    slug: "pruthviraj-tejal",
+    name: "Palace Courtyard",
+    couple: "Pruthviraj & Tejal",
+    lang: "Hindi + English",
+    culture: "Rajasthani",
+    description: "Tutari players at a carved haveli gate, painted doors that open onto a palace courtyard with a peacock monogram, then a scratch-to-reveal date, the venue and the couple's story.",
+    features: ["Haveli door reveal", "Scratch-to-reveal date", "Our story", "Venue map"],
+    bg: "#f6e8d0",
+    light: false,
+    kind: "client",
+  },
+  {
+    slug: "nikhil-sakshi",
+    name: "Gwalior Royal Letter",
+    couple: "Nikhil & Sakshi",
+    lang: "Hindi + English",
+    culture: "Hindi",
+    description: "A maroon envelope with a gold wax seal opens into a long royal letter: a scratch-to-reveal date, the couple and their families, then mehendi, sangeet, haldi and the wedding in Gwalior.",
+    features: ["Wax-seal envelope", "Scratch-to-reveal date", "Four functions"],
+    bg: "#efe0c4",
+    light: false,
+    kind: "client",
   },
   {
     slug: "ananya-kabir",
@@ -268,7 +323,7 @@ export const demos: Demo[] = [
     couple: "Aarav & Ananya",
     lang: "English",
     culture: "Marathi",
-    description: "A palace-gate opening into Swarg's four garden worlds — the couple's story, haldi, mehendi, wedding and reception, a venue map and a guest RSVP.",
+    description: "A palace-gate opening into Swarg's four garden worlds: the couple's story, haldi, mehendi, wedding and reception, a venue map and a guest RSVP.",
     features: ["Palace gates", "Four garden worlds", "Couple story", "Venue map"],
     bg: "#080808",
     light: true,
@@ -320,7 +375,7 @@ export const demos: Demo[] = [
     couple: "Rohan & Ananya",
     lang: "English",
     culture: "Japanese",
-    description: "A sumi-e Japanese garden dream of torii gates, falling sakura, lanterns and quiet vows — Rohan and Ananya's story told across seven painted scenes.",
+    description: "A sumi-e Japanese garden dream of torii gates, falling sakura, lanterns and quiet vows: Rohan and Ananya's story told across seven painted scenes.",
     features: ["Torii gateway", "Sakura petals", "Sumi-e scenes", "Lantern wishes"],
     bg: "#f8c8c8",
     light: false,
@@ -653,6 +708,84 @@ export const demos: Demo[] = [
     href: "/to-aarav-meera-wedding/en/",
   },
   {
+    slug: "elena-julian",
+    name: "Lake Como Velvet",
+    couple: "Elena & Julian",
+    lang: "English",
+    culture: "Christian",
+    description: "A wax-sealed velvet opening leads to the couple, their love story, a three-day Lake Como weekend, the villa, a photo gallery, guest information and an RSVP form.",
+    features: ["Wax seal opening", "Love story", "Weekend schedule", "RSVP"],
+    bg: "#593c3a",
+    light: true,
+    kind: "demo",
+    href: "/to-elena-julian-wedding/en/",
+  },
+  {
+    slug: "ranveer-meher",
+    name: "Patiala Palace",
+    couple: "Ranveer & Meher",
+    lang: "English",
+    culture: "Punjabi",
+    description: "A burgundy envelope opens onto a Patiala palace garden, then the couple, their celebrations, a dhol you can play, a page-turning album, the venue map and an RSVP.",
+    features: ["Envelope opening", "Playable dhol", "Page-turning album", "RSVP"],
+    bg: "#695141",
+    light: true,
+    kind: "demo",
+    href: "/to-ranveer-meher-wedding/en/",
+  },
+  {
+    slug: "vivaan-aanya",
+    name: "English Garden",
+    couple: "Vivaan & Aanya",
+    lang: "English",
+    culture: "Hindi",
+    description: "Press and hold a wax seal to open this deep green garden invite: the invitation card, a garden blessing, their story, the celebrations, a gallery, the manor and an RSVP.",
+    features: ["Press-and-hold seal", "Love story", "Photo gallery", "RSVP"],
+    bg: "#0b1a12",
+    light: true,
+    kind: "demo",
+    href: "/to-vivaan-aanya-wedding/en/",
+  },
+  {
+    slug: "kian-zara",
+    name: "Amalfi Weekend",
+    couple: "Kian & Zara",
+    lang: "English",
+    culture: "Hindi",
+    description: "A bright Amalfi Coast weekend in lemon yellow and sea blue: how they met, the three-day plan, a photo gallery, a travel map, practical notes and a reply card.",
+    features: ["Three-day plan", "Travel map", "Dusk colour mode", "Reply card"],
+    bg: "#f7f1e5",
+    light: false,
+    kind: "demo",
+    href: "/to-kian-zara-wedding/en/",
+  },
+  {
+    slug: "rukmini-aritra",
+    name: "Terracotta Rajbari",
+    couple: "Rukmini & Aritra",
+    lang: "English + Bengali",
+    culture: "Bengali",
+    description: "A red seal opens a cream and sindoor invite: a countdown, a letter from the families, their story, the seven steps, four celebrations, an illustrated map and an RSVP.",
+    features: ["Seven steps wheel", "English + Bengali", "Illustrated map", "RSVP"],
+    bg: "#f7efe1",
+    light: false,
+    kind: "demo",
+    href: "/to-rukmini-aritra-wedding/",
+  },
+  {
+    slug: "ishani-aryaman",
+    name: "Royal Cooch Behar",
+    couple: "Ishani & Aryaman",
+    lang: "Bengali + English",
+    culture: "Bengali",
+    description: "A gold-sealed envelope opens a royal Bengali invite: the invitation, their story, three days of events, the feast menu, a palace map, a gallery, blessing cards and an RSVP.",
+    features: ["Gold seal opening", "Bengali + English", "Feast menu", "Blessing cards"],
+    bg: "#2a0711",
+    light: true,
+    kind: "demo",
+    href: "/to-ishani-aryaman-wedding/en/",
+  },
+  {
     slug: "simran-arjun",
     name: "Phulwari Haveli",
     couple: "Simran & Arjun",
@@ -763,11 +896,14 @@ export const demoHref = (d: { slug: string; href?: string }) => d.href ?? `/to-$
 /** How a design is named in the enquiry form. */
 export const designLabel = (d: Demo) => (d.kind === "client" ? `Like ${d.couple}'s invite` : d.name);
 
+/** "wedding", or the lower-case occasion for anything else, e.g. "jawal (first haircut)". */
+export const demoOccasion = (d: Demo) => (d.occasion ?? "Wedding").toLowerCase();
+
 /** Package tier a design is built on ("royal" or "signature"). */
 export const demoTier = (d: Demo): PackageId => d.tier ?? "signature";
 
-/** Handpicked 8 featured invitations (6 real client weddings + Chintan & Aishwarya + Ananya & Kabir) shown in the homepage hero. */
-export const heroDemos = demos.slice(0, 8);
+/** Featured 12 invitations (Rutika & Devang first, then remaining clients + Chintan & Aishwarya) shown in the homepage hero and #designs. */
+export const heroDemos = demos.slice(0, 12);
 
 /** Fictional samples only: footer and "How it works" reel. */
 export const samples = demos.filter((d) => d.kind === "demo");
@@ -814,5 +950,13 @@ export const linkPreviews = [
     cover: "/site/clients/dhaval-vaishali/og.jpg",
     href: "/to-dhaval-vaishali-wedding/en/",
     path: "aaiyeji.in/to-dhaval-vaishali-wedding",
+  },
+  {
+    couple: "Chintan & Aishwarya",
+    title: "Chintan & Aishwarya · Lavender Garden Doors | Aaiyeji demo",
+    description: "Carved doors that swing open in 3D, silk curtains that part onto a rose garden, a scratch-to-reveal date, event cards, a live countdown and a WhatsApp RSVP, in Hindi and English.",
+    cover: "/to-chintan-aishwarya-wedding/img/og-en.jpg",
+    href: "/to-chintan-aishwarya-wedding/",
+    path: "aaiyeji.in/to-chintan-aishwarya-wedding",
   },
 ];

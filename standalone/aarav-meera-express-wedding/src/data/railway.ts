@@ -55,10 +55,10 @@ export const railwayData = {
     stationCode: "JP · PLATFORM 01",
     address: "Jacob Road, Civil Lines, Jaipur, Rajasthan 302006, India",
     description:
-      "A restored 18th-century Indo-Saracenic palace surrounded by eighteen acres of Mughal gardens, just ten minutes from Jaipur Junction — our final stop for three unforgettable days.",
+      "A restored 18th-century Indo-Saracenic palace surrounded by eighteen acres of Mughal gardens, just ten minutes from Jaipur Junction, our final stop for three unforgettable days.",
     mapsUrl: "https://maps.google.com/?q=Jai+Mahal+Palace+Jaipur+Rajasthan",
     embedUrl: "https://www.google.com/maps?q=Jai+Mahal+Palace,+Jaipur,+Rajasthan&output=embed",
-    conciergePhone: "+91 141 660 1111",
+    conciergePhone: "+91 00000 00000",
     conciergeEmail: "stationmaster@loveexpress.in",
     image: "/to-aarav-meera-express-wedding/assets/station-hero.webp",
   },
@@ -91,7 +91,7 @@ export const railwayData = {
       title: "When We Fell in Love",
       milepost: "KM 788 · JODHPUR",
       caption:
-        "Somewhere between golden sunset plains and quiet hill-station platforms, Aarav asked one simple question — turning a shared trip into forever.",
+        "Somewhere between golden sunset plains and quiet hill-station platforms, Aarav asked one simple question, turning a shared trip into forever.",
       image: "/to-aarav-meera-express-wedding/assets/steam-train.webp",
       position: "40% 35%",
       filter: "brightness-95 contrast-108 saturate-110",
@@ -102,7 +102,7 @@ export const railwayData = {
       title: "Forever Together",
       milepost: "KM 1,148 · JAIPUR",
       caption:
-        "Now the signal turns green for Jaipur — where our families wait on Platform 01 to celebrate the arrival of our greatest chapter.",
+        "Now the signal turns green for Jaipur, where our families wait on Platform 01 to celebrate the arrival of our greatest chapter.",
       image: "/to-aarav-meera-express-wedding/assets/compartment.webp",
       position: "22% 45%",
       filter: "brightness-100 contrast-105",
@@ -193,7 +193,7 @@ export const railwayData = {
   compartment: {
     heading: "The Compartment",
     subheading: "A quiet corner reserved for two",
-    note: "We wanted our wedding to feel less like a schedule and more like a scenic train ride with the people we love most — full of conversation, shared snacks from steel tiffins, warm sunlight through brass railings, and nowhere else to rush.",
+    note: "We wanted our wedding to feel less like a schedule and more like a scenic train ride with the people we love most, full of conversation, shared snacks from steel tiffins, warm sunlight through brass railings, and nowhere else to rush.",
     signature: "With love, Aarav & Meera",
   },
   assets: {

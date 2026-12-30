@@ -44,7 +44,7 @@ export const weddingData = {
     eyebrow: "The Celebrations",
     title: "Three Days of Royal Festivities",
     subtitle:
-      "Each gathering unfolds in a different corner of the palace gardens—from sunlit turmeric mornings to starlit vows.",
+      "Each gathering unfolds in a different corner of the palace gardens, from sunlit turmeric mornings to starlit vows.",
     items: [
       {
         id: "haldi",
@@ -134,7 +134,7 @@ export const weddingData = {
     quote: "Two souls, one timeless courtyard, and a lifetime beginning with you.",
     rsvpNote: "Kindly share your presence and blessings by 15th January 2027.",
     whatsappUrl:
-      "https://wa.me/919876543210?text=Warm%20wishes!%20We%20are%20delighted%20to%20celebrate%20Ananya%20%26%20Devansh%20in%20Jaipur.",
+      "https://wa.me/?text=Warm%20wishes!%20We%20are%20delighted%20to%20celebrate%20Ananya%20%26%20Devansh%20in%20Jaipur.",
     footer: "Ananya & Devansh • February 2027 • Jaipur",
   },
 };

@@ -1,0 +1,8 @@
+/* Only a readable base. The design is yours: colours, fonts, opening, art. */
+* { box-sizing: border-box; margin: 0; }
+body { font-family: system-ui, sans-serif; line-height: 1.6; text-align: center; }
+section, footer { padding: 4rem 1.25rem; }
+#hero { min-height: 100svh; display: grid; place-content: center; gap: 1rem; }
+ul { list-style: none; padding: 0; display: grid; gap: 2rem; }
+img { max-width: 100%; height: auto; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

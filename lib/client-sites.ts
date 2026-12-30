@@ -1,4 +1,4 @@
-// Metadata shown on the /demo library for the forty-three demo invitations.
+// Metadata shown on the /demo library for the forty-nine demo invitations.
 // Each invitation is its own standalone app in standalone/{slug}, built into public/to-{slug}.
 
 export interface ClientSite {
@@ -667,6 +667,96 @@ export const clientSites: ClientSite[] = [
     imageAlt: "Aarav and Meera in royal wedding attire at Surya Mahal Heritage Haveli",
     features: ["3D doli opening", "Palace garden", "Live countdown", "RSVP"],
     languages: "English",
+  },
+  {
+    slug: "elena-julian-wedding",
+    styleName: "Lake Como Velvet",
+    couple: "Elena & Julian",
+    dateLabel: "17 – 19 September 2027",
+    venue: "Villa Aurelia, Lake Como",
+    description:
+      "A wax-sealed velvet opening leads to the couple, their love story, a three-day Lake Como weekend, the villa, a photo gallery, guest information and an RSVP form.",
+    href: "/to-elena-julian-wedding/en",
+    pathLabel: "aaiyeji.in/to-elena-julian-wedding/en",
+    image: "/to-elena-julian-wedding/assets/images/hero-romance.webp",
+    imageAlt: "Elena and Julian walking hand in hand through a garden at golden hour",
+    features: ["Wax seal opening", "Love story", "Weekend schedule", "RSVP"],
+    languages: "English",
+  },
+  {
+    slug: "ranveer-meher-wedding",
+    styleName: "Patiala Palace",
+    couple: "Ranveer & Meher",
+    dateLabel: "19 – 21 February 2027",
+    venue: "The Baradari Heritage Palace, Patiala",
+    description:
+      "A burgundy envelope opens onto a Patiala palace garden, then the couple, their celebrations, a dhol you can play, a page-turning album, the venue map and an RSVP.",
+    href: "/to-ranveer-meher-wedding/en",
+    pathLabel: "aaiyeji.in/to-ranveer-meher-wedding/en",
+    image: "/to-ranveer-meher-wedding/photos/hero-garden.webp",
+    imageAlt: "Ranveer and Meher in the palace gardens at golden hour",
+    features: ["Envelope opening", "Playable dhol", "Page-turning album", "RSVP"],
+    languages: "English",
+  },
+  {
+    slug: "vivaan-aanya-wedding",
+    styleName: "English Garden",
+    couple: "Vivaan & Aanya",
+    dateLabel: "19 June 2027",
+    venue: "Euridge Manor, Cotswolds",
+    description:
+      "Press and hold a wax seal to open this deep green garden invite: the invitation card, a garden blessing, their story, the celebrations, a gallery, the manor and an RSVP.",
+    href: "/to-vivaan-aanya-wedding/en",
+    pathLabel: "aaiyeji.in/to-vivaan-aanya-wedding/en",
+    image: "/to-vivaan-aanya-wedding/images/03-couple-sunset-toran.webp",
+    imageAlt: "Vivaan and Aanya beneath a marigold toran at sunset",
+    features: ["Press-and-hold seal", "Love story", "Photo gallery", "RSVP"],
+    languages: "English",
+  },
+  {
+    slug: "kian-zara-wedding",
+    styleName: "Amalfi Weekend",
+    couple: "Kian & Zara",
+    dateLabel: "11 – 13 June 2027",
+    venue: "Villa Cimbrone, Ravello",
+    description:
+      "A bright Amalfi Coast weekend in lemon yellow and sea blue: how they met, the three-day plan, a photo gallery, a travel map, practical notes and a reply card.",
+    href: "/to-kian-zara-wedding/en",
+    pathLabel: "aaiyeji.in/to-kian-zara-wedding/en",
+    image: "/to-kian-zara-wedding/images/hero-positano.webp",
+    imageAlt: "A flower-filled balcony in Positano overlooking the sea",
+    features: ["Three-day plan", "Travel map", "Dusk colour mode", "Reply card"],
+    languages: "English",
+  },
+  {
+    slug: "rukmini-aritra-wedding",
+    styleName: "Terracotta Rajbari",
+    couple: "Rukmini & Aritra",
+    dateLabel: "5 – 7 February 2027",
+    venue: "Chandrachur Rajbari, Bishnupur",
+    description:
+      "A red seal opens a cream and sindoor invite: a countdown, a letter from the families, their story, the seven steps, four celebrations, an illustrated map and an RSVP.",
+    href: "/to-rukmini-aritra-wedding",
+    pathLabel: "aaiyeji.in/to-rukmini-aritra-wedding",
+    image: "/to-rukmini-aritra-wedding/og-image.jpg",
+    imageAlt: "Rukmini and Aritra's Bengali wedding invitation in cream and sindoor red",
+    features: ["Seven steps wheel", "English + Bengali", "Illustrated map", "RSVP"],
+    languages: "English + Bengali",
+  },
+  {
+    slug: "ishani-aryaman-wedding",
+    styleName: "Royal Cooch Behar",
+    couple: "Ishani & Aryaman",
+    dateLabel: "11 – 13 February 2027",
+    venue: "Cooch Behar Palace, West Bengal",
+    description:
+      "A gold-sealed envelope opens a royal Bengali invite: the invitation, their story, three days of events, the feast menu, a palace map, a gallery, blessing cards and an RSVP.",
+    href: "/to-ishani-aryaman-wedding/en",
+    pathLabel: "aaiyeji.in/to-ishani-aryaman-wedding/en",
+    image: "/to-ishani-aryaman-wedding/og-image.jpg",
+    imageAlt: "Ishani and Aryaman's royal Bengali wedding invitation in green and gold",
+    features: ["Gold seal opening", "Bengali + English", "Feast menu", "Blessing cards"],
+    languages: "Bengali + English",
   },
 ];
 

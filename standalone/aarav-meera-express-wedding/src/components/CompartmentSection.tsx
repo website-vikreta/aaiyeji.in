@@ -57,7 +57,7 @@ export function CompartmentSection() {
               “{railwayData.compartment.note}”
             </p>
             <p className="mt-6 font-sign text-xs font-semibold uppercase tracking-[0.28em] text-brass-bright">
-              — {railwayData.compartment.signature}
+              {railwayData.compartment.signature}
             </p>
           </div>
         </div>

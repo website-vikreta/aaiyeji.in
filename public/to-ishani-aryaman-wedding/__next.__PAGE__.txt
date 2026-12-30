@@ -1,0 +1,33 @@
+1:"$Sreact.fragment"
+2:"/to-ishani-aryaman-wedding/_next/static/chunks/17nrwpa2mf_1b.js"
+3:I[18162,["$2"],"default"]
+4:I[49694,["$2"],"default"]
+8:"/to-ishani-aryaman-wedding/_next/static/chunks/0yopp13nsna4z.js"
+9:I[74806,["$2","$8"],"default"]
+a:I[99195,["$2"],"OutletBoundary"]
+b:"$Sreact.suspense"
+e:"ViewportBoundary"
+f:I[99195,["$2"],"$e"]
+10:"MetadataBoundary"
+11:I[99195,["$2"],"$10"]
+:HL["/to-ishani-aryaman-wedding/_next/static/chunks/1o2h2vz49kjf8.css","style"]
+:HL["/to-ishani-aryaman-wedding/_next/static/chunks/1rwnz-sxe4q8-.css","style"]
+6:X
+7:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L9",null,{"locale":"bn"}],[["$","script","script-0",{"src":"/to-ishani-aryaman-wedding/_next/static/chunks/0yopp13nsna4z.js","async":true}]],["$","$La",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@c"}]}]]}],"p":"$@d","v":null,"s":"$6"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/to-ishani-aryaman-wedding/_next/static/chunks/1o2h2vz49kjf8.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/to-ishani-aryaman-wedding/_next/static/chunks/1rwnz-sxe4q8-.css","precedence":"next"}],["$","script","script-0",{"src":"/to-ishani-aryaman-wedding/_next/static/chunks/17nrwpa2mf_1b.js","async":true}]],["$","html",null,{"lang":"bn","suppressHydrationWarning":true,"className":"dt2Pva_variable _0sUdxG_variable o_tQTG_variable SlqJ6W_variable","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{if(sessionStorage.getItem('royal-bibaho-gate-v1')==='1'){document.documentElement.classList.add('royal-invite-opened')}}catch(e){}"}}]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$Lf",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#2a0711"}]]}],["$","$L11",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ইশানী ও আর্যমান · রাজকীয় শুভ বিবাহ"}],["$","meta","1",{"name":"description","content":"রাজকীয় বাংলা বিয়ের নিমন্ত্রণপত্র, ইশানী সেনগুপ্ত ও আর্যমান ঠাকুরের শুভ পরিণয়, ১১–১৩ ফেব্রুয়ারি ২০২৭, কোচবিহার রাজপ্রাসাদ।"}],["$","meta","2",{"name":"application-name","content":"Royal Shubho Bibaho · Ishani & Aryaman"}],["$","meta","3",{"name":"author","content":"Ishani & Aryaman"}],["$","meta","4",{"name":"keywords","content":"Bengali wedding,royal Bengali wedding,Shubho Bibaho,Cooch Behar Palace wedding,Ishani and Aryaman,রাজকীয় শুভ বিবাহ,বাংলা বিয়ের নিমন্ত্রণপত্র"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","link","6",{"rel":"canonical","href":"https://aaiyeji.in/to-ishani-aryaman-wedding/"}],["$","link","7",{"rel":"alternate","hrefLang":"bn","href":"https://aaiyeji.in/to-ishani-aryaman-wedding/"}],["$","link","8",{"rel":"alternate","hrefLang":"en","href":"https://aaiyeji.in/to-ishani-aryaman-wedding/en/"}],["$","link","9",{"rel":"alternate","hrefLang":"x-default","href":"https://aaiyeji.in/to-ishani-aryaman-wedding/"}],["$","meta","10",{"property":"og:title","content":"ইশানী ও আর্যমান · রাজকীয় শুভ বিবাহ"}],["$","meta","11",{"property":"og:description","content":"রাজকীয় বাংলা বিয়ের নিমন্ত্রণপত্র, ইশানী সেনগুপ্ত ও আর্যমান ঠাকুরের শুভ পরিণয়, ১১–১৩ ফেব্রুয়ারি ২০২৭, কোচবিহার রাজপ্রাসাদ।"}],["$","meta","12",{"property":"og:url","content":"https://aaiyeji.in/to-ishani-aryaman-wedding/"}],["$","meta","13",{"property":"og:locale","content":"bn_IN"}],["$","meta","14",{"property":"og:image","content":"https://aaiyeji.in/to-ishani-aryaman-wedding/og-image.jpg"}],["$","meta","15",{"property":"og:image:width","content":"1200"}],["$","meta","16",{"property":"og:image:height","content":"630"}],["$","meta","17",{"property":"og:type","content":"website"}],["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}],"$L12","$L13","$L14","$L15","$L16","$L17","$L18"]}]}],null]}],"$L19"]}],"p":"$@1a","v":null,"s":"$6"}},"u":"$@1b","b":"Z-mgQQD0hUD4kwQvjiBsK"}
+1c:I[71632,["$2"],"IconMark"]
+c:null
+12:["$","meta","19",{"name":"twitter:title","content":"ইশানী ও আর্যমান · রাজকীয় শুভ বিবাহ"}]
+13:["$","meta","20",{"name":"twitter:description","content":"রাজকীয় বাংলা বিয়ের নিমন্ত্রণপত্র, ইশানী সেনগুপ্ত ও আর্যমান ঠাকুরের শুভ পরিণয়, ১১–১৩ ফেব্রুয়ারি ২০২৭, কোচবিহার রাজপ্রাসাদ।"}]
+14:["$","meta","21",{"name":"twitter:image","content":"https://aaiyeji.in/to-ishani-aryaman-wedding/og-image.jpg"}]
+15:["$","meta","22",{"name":"twitter:image:width","content":"1200"}]
+16:["$","meta","23",{"name":"twitter:image:height","content":"630"}]
+17:["$","link","24",{"rel":"icon","href":"/brand-assets/aaiyeji-favicon.svg"}]
+18:["$","$L1c","25",{}]
+19:["$","meta",null,{"name":"next-size-adjust","content":""}]
+6:300
+1b:true
+6:C
+5:"$undefined"
+1a:"$undefined"
+d:"$undefined"

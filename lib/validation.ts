@@ -30,7 +30,12 @@ export function combinePhone(dial: string, local: string): string {
 /** Accept 10–15 digits (Indian mobile or international format). */
 export function isValidWhatsAppNumber(value: string): boolean {
   const digits = normalizePhone(value);
-  return digits.length >= 10 && digits.length <= 15;
+  if (digits.length < 10 || digits.length > 15) return false;
+  // Indian numbers (+91 or bare 10 digits) must be 10 digits starting 6-9.
+  const trimmed = value.trim();
+  if (trimmed.startsWith("+91")) return /^[6-9]\d{9}$/.test(digits.slice(2));
+  if (!trimmed.startsWith("+") && digits.length === 10) return /^[6-9]/.test(digits);
+  return true;
 }
 
 /** Optional date in dd/mm/yyyy format. */

@@ -72,7 +72,7 @@ export const weddingConfig = {
     mapsUrl: "https://maps.google.com/?q=Samode+Palace+Jaipur+Rajasthan",
     embedUrl:
       "https://www.google.com/maps?q=Samode+Palace,+Jaipur,+Rajasthan&output=embed",
-    conciergePhone: "+91 98290 00421",
+    conciergePhone: "+91 00000 00000",
     conciergeEmail: "concierge@meeraandaarav.in",
     travel: [
       {
@@ -121,7 +121,7 @@ export const weddingConfig = {
       location: "Jodhpur",
       title: "Lanterns & Music Under the Sky",
       narrative:
-        "On a winter evening soundtracked by distant tabla and desert wind, Aarav brought out a ring wrapped in ivory silk inside a vintage brass keepsake box — and Meera said yes before he finished asking.",
+        "On a winter evening soundtracked by distant tabla and desert wind, Aarav brought out a ring wrapped in ivory silk inside a vintage brass keepsake box, and Meera said yes before he finished asking.",
       artwork: "/to-meera-aarav-wedding/assets/events/sangeet_02.webp",
       artworkAlt: "Watercolor palace terrace glowing with evening lanterns, sitar, and tabla",
       quote: "The whole courtyard held its breath while the sky filled with warm light.",
@@ -131,7 +131,7 @@ export const weddingConfig = {
       location: "Samode",
       title: "Returning to the Gardens",
       narrative:
-        "Now we bring both our families back to the hills of Rajasthan — to gather beneath scalloped arches, marigolds, and roses for the celebration we have quietly dreamed of for years.",
+        "Now we bring both our families back to the hills of Rajasthan, to gather beneath scalloped arches, marigolds, and roses for the celebration we have quietly dreamed of for years.",
       artwork: "/to-meera-aarav-wedding/assets/events/mandap_05.webp",
       artworkAlt: "Watercolor floral wedding mandap dome crowned with a golden kalash finial",
       quote: "Come hungry for joy, ready to dance, and dressed in the warmth of the season.",

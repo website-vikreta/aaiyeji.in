@@ -54,6 +54,35 @@ Then: ask for any role term the user did not give (stipend, duration, location, 
 
 Remove the closed role from `careers` in `lib/careers.ts`. Keep `careers` as `[]` if no roles are open — `/careers` and the empty state handle zero roles cleanly, and `app/api/careers/route.ts` rejects submissions for removed slugs.
 
+## Exporting applicants (for shortlisting)
+
+Applications arrive by email at the company inbox (via a dedicated EmailJS template configured with `EMAILJS_CAREERS_SERVICE_ID` and `EMAILJS_CAREERS_TEMPLATE_ID`), which most of the team cannot open. **EmailJS history is the source of truth:** every send keeps its full `template_params` (name, email, phone, notes and the resume link). Resume PDFs live in Netlify Blobs and open publicly at their `https://aaiyeji.in/api/careers/resume/<uuid>` link, so the export never needs Gmail.
+
+1. **Get the JSON:** open `dashboard.emailjs.com/admin/history` → DevTools → **Network** → **Fetch/XHR** → tick **Disable cache** → reload. Open the `history/?user_id=…` request → **Response** → copy it into `~/Downloads/emailjs-history-1.json`. If `is_last_page` is `false`, open the next page in the dashboard and save each page to its own file. Copy the response only, never "Copy as cURL" (it carries the login cookie).
+2. **Run:** `python3 scripts/export-applicants.py ~/Downloads/emailjs-history-*.json --exclude <team emails>`. Pass the team's own emails to `--exclude` and keep them out of the repo.
+3. **Output** (in `~/Downloads/aaiyeji-applicants/`):
+   - `applicants.csv`: one row per real applicant, newest first, with `Status` and `Owner` columns for splitting the shortlist. Import it with **Google Sheets → File → Import**.
+   - `Aaiyeji-Applicants-Table.pdf`: a landscape table with a clickable **Open resume** link, phone → WhatsApp and email → mailto.
+4. **Check by hand** before sharing: obvious typos in email or phone (put a fix in `Notes`), candidates who applied by email outside the form (add them by hand), and any test row the filter missed.
+
+What the script drops automatically: invitation enquiries, resume links that are not on `aaiyeji.in` (localhost and deploy-preview tests), `@example.com` emails, names containing "test" or "claude", and repeat applications from the same email (it keeps the newest).
+
+Rules for every export:
+
+- **Share it as a table with resume links.** Don't merge resume PDFs into one big PDF; the team wants a table it can scan.
+- **Keep it inside the team.** The file holds applicants' phone numbers and emails, so share only in the team group or a restricted Google Sheet. Never commit exports or EmailJS JSON to the repo.
+- **Don't spend EmailJS sends on tests.** The free plan allows 200 sends a month, and the careers form shares that quota with invitation enquiries.
+
+## Applications to a Google Sheet via Make.com (built, off until the env is set)
+
+The step-by-step guide is [careers-make-google-sheet.pdf](careers-make-google-sheet.pdf) (same folder). The code is in place (`sendToSheet()` in `app/api/careers/route.ts`); it does nothing until `MAKE_CAREERS_WEBHOOK_URL` is set. Summary:
+
+- Flow: careers form → `/api/careers` → Make.com custom webhook → Google Sheet row. Make provides the webhook URL; the website posts to it. Never call `/api/careers` from Make.
+- Code: `app/api/careers/route.ts` reads `MAKE_CAREERS_WEBHOOK_URL` and `MAKE_CAREERS_API_KEY` and calls `sendToSheet()` after the EmailJS send succeeds. It never throws (5 s timeout) because the email stays the source of truth. Both variables are in `.env.example`, empty.
+- Sheet columns: Submitted At, Role, Name, Email, Phone, Resume, Notes, Status (filled by the team).
+- Never put the key in chat or git. Add the two variables on the hosting, redeploy, then submit one test application and check the email, the row and the resume link.
+- Keep the Sheet private: anyone with a resume link can open the PDF.
+
 ## Before you push
 
 1. `npm run typecheck`, `npm run lint` and `npm run build` pass.

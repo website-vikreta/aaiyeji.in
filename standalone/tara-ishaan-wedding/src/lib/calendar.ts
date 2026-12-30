@@ -12,7 +12,7 @@ export function downloadJournalICS(ev: CelebrationSpread) {
     "DTSTAMP:20261222T070000Z",
     `DTSTART:${ev.isoStart}`,
     `DTEND:${ev.isoEnd}`,
-    `SUMMARY:${ev.title} — ${journalData.couple.bride} & ${journalData.couple.groom}`,
+    `SUMMARY:${ev.title} · ${journalData.couple.bride} & ${journalData.couple.groom}`,
     `LOCATION:${ev.venue}, ${journalData.details.venueName}, ${journalData.details.address}`,
     `DESCRIPTION:${ev.description} Dress code: ${ev.dressCode}`,
     "END:VEVENT",

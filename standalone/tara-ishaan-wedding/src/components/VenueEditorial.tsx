@@ -99,7 +99,7 @@ export function VenueEditorial() {
               </div>
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1">
                 <span className="font-script text-xl text-forest">
-                  map plate — {journalData.dates.city}
+                  map plate · {journalData.dates.city}
                 </span>
                 <span className="font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-ink-soft">
                   {journalData.details.address}

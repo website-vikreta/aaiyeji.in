@@ -13,7 +13,7 @@ export function downloadEventICS(event: WeddingEvent) {
     `DTSTAMP:20261222T060000Z`,
     `DTSTART:${event.isoStart}`,
     `DTEND:${event.isoEnd}`,
-    `SUMMARY:${event.title} — ${weddingConfig.couple.bride} & ${weddingConfig.couple.groom}`,
+    `SUMMARY:${event.title} · ${weddingConfig.couple.bride} & ${weddingConfig.couple.groom}`,
     `LOCATION:${event.venue}, ${weddingConfig.venue.name}, ${weddingConfig.venue.address}`,
     `DESCRIPTION:${event.description.replace(/\n/g, " ")} Dress Code: ${event.dressCode}`,
     "END:VEVENT",

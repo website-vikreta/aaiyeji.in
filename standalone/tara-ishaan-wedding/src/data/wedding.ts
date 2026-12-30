@@ -111,7 +111,7 @@ export const journalData = {
       place: "Devigarh",
       headline: "Our Favourite Edition Yet",
       annotation: "come dressed in colour",
-      body: "Now we gather everyone we love inside an 18th-century hill palace — to paint hands in henna, throw marigolds in the sun, dance beneath cobalt arches, and begin this next chapter together.",
+      body: "Now we gather everyone we love inside an 18th-century hill palace, to paint hands in henna, throw marigolds in the sun, dance beneath cobalt arches, and begin this next chapter together.",
       paperBg: "/to-tara-ishaan-wedding/assets/papers/paper-petal.webp",
       image: "/to-tara-ishaan-wedding/assets/cover-palace.webp",
       imageAlt: "Rajput-inspired illustrated palace terrace overlooking lake chhatris and hills",
@@ -219,7 +219,7 @@ export const journalData = {
     address: "Village Delwara, Tehsil Nathdwara, District Rajsamand, Udaipur, Rajasthan 313202",
     mapsUrl: "https://maps.google.com/?q=RAAS+Devigarh+Delwara+Rajasthan",
     embedUrl: "https://www.google.com/maps?q=RAAS+Devigarh,+Delwara,+Rajasthan&output=embed",
-    conciergePhone: "+91 2953 289 211",
+    conciergePhone: "+91 00000 00000",
     conciergeEmail: "journal@taraandishaan.in",
     description:
       "Perched above the historic village of Delwara in the Aravalli hills, this restored 18th-century fort marries raw sandstone craftsmanship with minimalist contemporary Indian design.",

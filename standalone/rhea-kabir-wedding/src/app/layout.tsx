@@ -26,11 +26,13 @@ const inter = Inter({
   display: "swap",
 });
 
-const title = `${weddingData.couple.bride} & ${weddingData.couple.groom} — The Cinematic Indian Fairytale`;
+const title = `${weddingData.couple.bride} & ${weddingData.couple.groom} | The Cinematic Indian Fairytale`;
 const description = `Enter ${weddingData.venue.name}, ${weddingData.dates.city}, from ${weddingData.dates.range} for a three-night royal wedding celebration beneath a thousand palace lanterns.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aaiyeji.in"),
+  alternates: { canonical: "https://aaiyeji.in/to-rhea-kabir-wedding" },
+  icons: { icon: "/brand-assets/aaiyeji-favicon.svg" },
   robots: { index: false, follow: true },
   title,
   description,

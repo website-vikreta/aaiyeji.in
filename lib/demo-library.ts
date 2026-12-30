@@ -2,7 +2,7 @@
  * The public demo library - every invitation experience Aaiyeji can show.
  * Template demos come from lib/invitation-demos.ts; the Rutika & Abhishek
  * site is the real client build served at /to-rutika-abhishek-wedding.
- * The forty-three demo invitations are standalone apps (standalone/{slug}), built
+ * The forty-nine demo invitations are standalone apps (standalone/{slug}), built
  * into public/to-{slug} and served by the rewrites in next.config.ts.
  */
 

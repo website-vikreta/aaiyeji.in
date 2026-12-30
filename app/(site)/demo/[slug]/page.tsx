@@ -11,7 +11,7 @@ import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { ChooseDesign, Devices } from "@/components/site/design-grid";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
-import { demos, demoHref, demoTier } from "@/lib/demos";
+import { demos, demoHref, demoOccasion, demoTier } from "@/lib/demos";
 import { packages } from "@/lib/pricing";
 import { getLandingPageForCulture } from "@/lib/landing-pages";
 import { pageMetadata, graph, webPageNode, serviceNode, breadcrumbNode } from "@/lib/seo";
@@ -45,20 +45,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
   const label = d.kind === "client" ? d.couple : d.name;
-  const title = `${label}: ${d.culture} Digital Wedding Invite (${d.lang})`;
+  const title = `${label}: ${d.culture} Digital ${d.occasion ?? "Wedding"} Invite (${d.lang})`;
   const pkg = pkgForDemo(d);
-  return pageMetadata({
+  const metadata = pageMetadata({
     title,
     description: `${d.description} Available in ${d.lang} from ${pkg.priceLabel}, ready in ${pkg.deliveryHours} hours on WhatsApp.`,
     path: `/demo/${d.slug}`,
     keywords: [
-      `${d.culture.toLowerCase()} wedding invitation`,
-      `${d.culture.toLowerCase()} wedding e-invite`,
-      "digital wedding invitation website",
-      "WhatsApp wedding invite",
+      `${d.culture.toLowerCase()} ${demoOccasion(d)} invitation`,
+      `${d.culture.toLowerCase()} ${demoOccasion(d)} e-invite`,
+      `digital ${demoOccasion(d)} invitation website`,
+      `WhatsApp ${demoOccasion(d)} invite`,
       d.name,
     ],
   });
+  return d.noindex ? { ...metadata, robots: { index: false, follow: true } } : metadata;
 }
 
 /** One design, product-page style: the devices on the left, what it is and how to get it on the right. */
@@ -85,8 +86,8 @@ export default async function DesignPage({ params }: Props) {
     <>
       <JsonLd
         data={graph(
-          webPageNode({ path, name: `${label}: ${d.culture} wedding invitation`, description: d.description, breadcrumb: true }),
-          serviceNode({ path, name: `${label} (${d.culture} wedding invitation website)`, description: d.description }),
+          webPageNode({ path, name: `${label}: ${d.culture} ${demoOccasion(d)} invitation`, description: d.description, breadcrumb: true }),
+          serviceNode({ path, name: `${label} (${d.culture} ${demoOccasion(d)} invitation website)`, description: d.description }),
           breadcrumbNode(path, crumbs)
         )}
       />
@@ -108,7 +109,7 @@ export default async function DesignPage({ params }: Props) {
 
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.14em] text-coral">
-                {d.culture} wedding invitation · {d.lang}
+                {d.culture} {demoOccasion(d)} invitation · {d.lang}
               </p>
               <h1 className="mt-3 font-display text-5xl font-medium leading-[1.02] tracking-[-0.04em] sm:text-6xl">
                 {label}
@@ -125,7 +126,7 @@ export default async function DesignPage({ params }: Props) {
               </ul>
 
               <p className="mt-8 text-sm text-ink-soft">
-                {pkg.name} · <span className="font-display text-2xl font-semibold text-ink">{pkg.priceLabel}</span> · ready in {pkg.deliveryHours} hours
+                <span className="font-display text-2xl font-semibold text-ink">{pkg.priceLabel}</span> · ready in {pkg.deliveryHours} hours
                 {client && " · made to look like this one, with your names"}
               </p>
 

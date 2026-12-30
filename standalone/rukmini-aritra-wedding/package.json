@@ -1,0 +1,22 @@
+{
+  "name": "bengali-1",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && rm -rf ../../public/to-rukmini-aritra-wedding && cp -R out ../../public/to-rukmini-aritra-wedding && perl -pi -e 's/<html lang=\"en\"/<html lang=\"bn\"/' ../../public/to-rukmini-aritra-wedding/bn/index.html",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.9.0"
+  }
+}

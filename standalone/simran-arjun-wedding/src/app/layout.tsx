@@ -5,6 +5,8 @@ const SITE_URL = 'https://aaiyeji.in/to-simran-arjun-wedding/';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://aaiyeji.in'),
+  alternates: { canonical: "https://aaiyeji.in/to-simran-arjun-wedding" },
+  icons: { icon: "/brand-assets/aaiyeji-favicon.svg" },
   robots: { index: false, follow: true },
   title: 'ਸਿਮਰਨ ਤੇ ਅਰਜੁਨ | ਵਿਆਹ ਦਾ ਸੱਦਾ',
   description:
@@ -19,7 +21,7 @@ export const metadata: Metadata = {
         url: '/to-simran-arjun-wedding/assets/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Simran and Arjun — Punjabi Wedding Invitation',
+        alt: 'Simran and Arjun | Punjabi Wedding Invitation',
       },
     ],
   },
@@ -28,9 +30,6 @@ export const metadata: Metadata = {
     title: 'ਸਿਮਰਨ ਤੇ ਅਰਜੁਨ | ਵਿਆਹ ਦਾ ਸੱਦਾ',
     description: 'Saturday, 20 February 2027 · Phulwari Haveli, Ludhiana',
     images: ['/to-simran-arjun-wedding/assets/og-image.jpg'],
-  },
-  icons: {
-    icon: '/to-simran-arjun-wedding/assets/22-diya.webp',
   },
 };
 
