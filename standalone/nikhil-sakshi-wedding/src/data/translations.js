@@ -1,9 +1,9 @@
 export const TRANSLATIONS = {
   en: {
-    metaTitle: 'Sakshi & Nikhil — Royal Wedding Invitation | 27 January 2027',
+    metaTitle: 'Nikhil & Sakshi — Royal Wedding Invitation | 27 January 2027',
     door: {
       eyebrow: 'Wedding Invitation',
-      names: 'Sakshi & Nikhil',
+      names: 'Nikhil & Sakshi',
       date: '27 January 2027 · Gwalior',
       openBtn: 'Tap to Open',
     },
@@ -94,7 +94,7 @@ export const TRANSLATIONS = {
     gallery: {
       eyebrow: 'Our Moments',
       heading: 'Portrait Gallery',
-      subtitle: 'Sakshi & Nikhil — a few moments before forever.',
+      subtitle: 'Nikhil & Sakshi — a few moments before forever.',
       tabs: {
         couple: 'The Couple',
         bride: 'The Bride',
@@ -128,7 +128,7 @@ export const TRANSLATIONS = {
     footer: {
       thankYou: 'Thank You',
       closing: 'With love and blessings, we look forward to celebrating with you.',
-      names: 'Sakshi & Nikhil',
+      names: 'Nikhil & Sakshi',
       date: '27 JANUARY 2027 · GWALIOR',
       lanternBtn: 'Send a Wish Lantern',
       lanternSent: 'Your wish lantern is rising into the night sky',
@@ -136,10 +136,10 @@ export const TRANSLATIONS = {
     },
   },
   hi: {
-    metaTitle: 'साक्षी एवं निखिल — शाही विवाह निमंत्रण | 27 जनवरी 2027',
+    metaTitle: 'निखिल एवं साक्षी — शाही विवाह निमंत्रण | 27 जनवरी 2027',
     door: {
       eyebrow: 'विवाह निमंत्रण',
-      names: 'साक्षी एवं निखिल',
+      names: 'निखिल एवं साक्षी',
       date: '27 जनवरी 2027 · ग्वालियर',
       openBtn: 'खोलने के लिए टैप करें',
     },
@@ -230,7 +230,7 @@ export const TRANSLATIONS = {
     gallery: {
       eyebrow: 'यादगार पल',
       heading: 'चित्र गैलरी',
-      subtitle: 'Sakshi & Nikhil — एक नई शुरुआत से पहले के सुंदर पल।',
+      subtitle: 'Nikhil & Sakshi — एक नई शुरुआत से पहले के सुंदर पल।',
       tabs: {
         couple: 'वर-वधू',
         bride: 'वधू',
@@ -264,7 +264,7 @@ export const TRANSLATIONS = {
     footer: {
       thankYou: 'धन्यवाद',
       closing: 'स्नेह और आशीर्वाद सहित, हम आपके साथ उत्सव मनाने की प्रतीक्षा कर रहे हैं।',
-      names: 'साक्षी एवं निखिल',
+      names: 'निखिल एवं साक्षी',
       date: '27 जनवरी 2027 · ग्वालियर',
       lanternBtn: 'शुभकामना दीप छोड़ें',
       lanternSent: 'आपका शुभकामना दीप आकाश में उड़ रहा है',

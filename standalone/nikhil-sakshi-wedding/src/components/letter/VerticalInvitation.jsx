@@ -150,7 +150,7 @@ export default function VerticalInvitation({ t, language = 'hi' }) {
   }, []);
 
   // Compute separate language route URLs cleanly for both standalone (`/`, `/en`)
-  // and subpath hosting (`/to-sakshi-nikhil-wedding`, `/to-sakshi-nikhil-wedding/en`)
+  // and subpath hosting (`/to-nikhil-sakshi-wedding`, `/to-nikhil-sakshi-wedding/en`)
   const { hiHref, enHref } = useMemo(() => {
     const currentPath = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') : '';
     const basePath = currentPath.replace(/\/(en|hi)$/, '') || '';
@@ -167,14 +167,14 @@ export default function VerticalInvitation({ t, language = 'hi' }) {
     eyebrowHero: isHi
       ? 'जैन परिवार का स्नेहिल आमंत्रण'
       : 'The Jain Family Cordially Invites You to the Wedding Ceremony of',
-    coupleDisplayA: isHi ? 'साक्षी' : 'Sakshi',
-    coupleDisplayB: isHi ? 'निखिल' : 'Nikhil',
+    coupleDisplayA: isHi ? 'निखिल' : 'Nikhil',
+    coupleDisplayB: isHi ? 'साक्षी' : 'Sakshi',
     dateDisplay: isHi ? WEDDING_DATA.date.hi : WEDDING_DATA.date.en,
     locDisplay: isHi ? WEDDING_DATA.location.displayHi : WEDDING_DATA.location.displayEn,
     scrollCue: isHi ? 'आमंत्रण देखने के लिए नीचे स्क्रॉल करें' : 'Scroll to explore the invitation',
-    viewCouple: isHi ? 'साक्षी और निखिल का चित्र देखें' : 'View portrait of Sakshi & Nikhil',
+    viewCouple: isHi ? 'निखिल और साक्षी का चित्र देखें' : 'View portrait of Nikhil & Sakshi',
     portraitsEyebrow: isHi ? 'मान मंदिर महल · शाही चित्र दीर्घा' : 'Man Mandir Palace · Portrait Gallery',
-    portraitsHeading: isHi ? 'वधू एवं वर' : 'The Bride & The Groom',
+    portraitsHeading: isHi ? 'वर एवं वधू' : 'The Groom & The Bride',
     portraitsCopy: isHi
       ? 'ग्वालियर किले और मान मंदिर महल की नक्काशीदार बलुआ पत्थर विरासत के बीच, दो हृदय और दो परिवार एक नई शुरुआत का उत्सव मना रहे हैं।'
       : 'Amidst the carved sandstone heritage of Gwalior Fort and Man Mandir Palace, two hearts and two families unite to celebrate forever.',
@@ -196,7 +196,7 @@ export default function VerticalInvitation({ t, language = 'hi' }) {
     finaleQuote: isHi
       ? 'आपकी उपस्थिति हमारे इस पावन उत्सव को और भी अविस्मरणीय बनाएगी।'
       : 'Your presence will make our celebration even more special.',
-    finaleSig: isHi ? 'साक्षी एवं निखिल' : 'Sakshi & Nikhil',
+    finaleSig: isHi ? 'निखिल एवं साक्षी' : 'Nikhil & Sakshi',
     invitedBy: isHi
       ? 'सादर आमंत्रण: मधु जैन एवं समस्त परिवार जन'
       : 'Invited by Madhu Jain & entire family',
@@ -211,16 +211,16 @@ export default function VerticalInvitation({ t, language = 'hi' }) {
 
   const individualPortraits = [
     {
-      src: CLIENT_PHOTOS.bride,
-      role: copy.brideRole,
-      name: copy.coupleDisplayA,
-      objectPosition: '50% 6%',
-    },
-    {
       src: CLIENT_PHOTOS.groom,
       role: copy.groomRole,
-      name: copy.coupleDisplayB,
+      name: copy.coupleDisplayA,
       objectPosition: '50% 20%',
+    },
+    {
+      src: CLIENT_PHOTOS.bride,
+      role: copy.brideRole,
+      name: copy.coupleDisplayB,
+      objectPosition: '50% 6%',
     },
   ];
 
@@ -319,7 +319,7 @@ export default function VerticalInvitation({ t, language = 'hi' }) {
               {copy.locDisplay}
             </motion.p>
 
-            {/* Primary Emotional Centerpiece: Real Photograph of Sakshi & Nikhil Together */}
+            {/* Primary Emotional Centerpiece: Real Photograph of Nikhil & Sakshi Together */}
             <HeroStageReveal className="vi-hero-portrait-wrap" delay={0.28}>
               <button
                 type="button"
@@ -331,7 +331,7 @@ export default function VerticalInvitation({ t, language = 'hi' }) {
                 <div className="vi-hero-portrait__arch">
                   <img
                     src={coupleHero.src}
-                    alt="Sakshi & Nikhil"
+                    alt="Nikhil & Sakshi"
                     style={{ objectPosition: coupleHero.objectPosition }}
                     width="1195"
                     height="1316"
@@ -477,22 +477,22 @@ export default function VerticalInvitation({ t, language = 'hi' }) {
 
                 <div className="vi-family-grid">
                   <StationeryReveal delay={0.12} className="vi-family-col">
-                    <span className="vi-family-label">{copy.brideFamLabel}</span>
+                    <span className="vi-family-label">{copy.groomFamLabel}</span>
                     <p className="vi-family-names">
-                      <span className="vi-name-chunk">Sumat Kumar Jain</span>{' '}
+                      <span className="vi-name-chunk">Late Dr. Sunil Kumar Jain</span>{' '}
                       <span className="vi-name-amp">&amp;</span>{' '}
-                      <span className="vi-name-chunk">Krishna Jain</span>
+                      <span className="vi-name-chunk">Madhu Jain</span>
                     </p>
                   </StationeryReveal>
 
                   <span className="vi-family-sep" aria-hidden="true" />
 
                   <StationeryReveal delay={0.18} className="vi-family-col">
-                    <span className="vi-family-label">{copy.groomFamLabel}</span>
+                    <span className="vi-family-label">{copy.brideFamLabel}</span>
                     <p className="vi-family-names">
-                      <span className="vi-name-chunk">Late Dr. Sunil Kumar Jain</span>{' '}
+                      <span className="vi-name-chunk">Sumat Kumar Jain</span>{' '}
                       <span className="vi-name-amp">&amp;</span>{' '}
-                      <span className="vi-name-chunk">Madhu Jain</span>
+                      <span className="vi-name-chunk">Krishna Jain</span>
                     </p>
                   </StationeryReveal>
                 </div>
@@ -713,8 +713,8 @@ export default function VerticalInvitation({ t, language = 'hi' }) {
                   src={ROYAL_ASSETS.haldiCelebration}
                   alt={
                     isHi
-                      ? 'हल्दी समारोह में साक्षी और निखिल परिवार के साथ'
-                      : 'Sakshi and Nikhil celebrating Haldi surrounded by family applying turmeric amidst marigold decorations'
+                      ? 'हल्दी समारोह में निखिल और साक्षी परिवार के साथ'
+                      : 'Nikhil and Sakshi celebrating Haldi surrounded by family applying turmeric amidst marigold decorations'
                   }
                   className="vi-haldi-celebration__img"
                   width="1024"

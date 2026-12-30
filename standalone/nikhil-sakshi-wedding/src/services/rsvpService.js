@@ -13,7 +13,7 @@ export function buildRsvpMessage({ guestName, attendance, guestCount }, language
       return [
         'नमस्ते!',
         '',
-        `मैं ${cleanName} हूँ, और मुझे 27 जनवरी 2027 को साक्षी एवं निखिल के विवाह समारोह में शामिल होकर अत्यंत प्रसन्नता होगी।`,
+        `मैं ${cleanName} हूँ, और मुझे 27 जनवरी 2027 को निखिल एवं साक्षी के विवाह समारोह में शामिल होकर अत्यंत प्रसन्नता होगी।`,
         '',
         `शामिल होने वाले मेहमानों की संख्या: ${count}`,
         '',
@@ -24,7 +24,7 @@ export function buildRsvpMessage({ guestName, attendance, guestCount }, language
     return [
       'Hello!',
       '',
-      `I am ${cleanName}, and I would be delighted to attend the wedding of Sakshi & Nikhil on 27 January 2027.`,
+      `I am ${cleanName}, and I would be delighted to attend the wedding of Nikhil & Sakshi on 27 January 2027.`,
       '',
       `Number of guests attending: ${count}`,
       '',
@@ -36,7 +36,7 @@ export function buildRsvpMessage({ guestName, attendance, guestCount }, language
     return [
       'नमस्ते!',
       '',
-      `मैं ${cleanName} हूँ। दुर्भाग्यवश, मैं 27 जनवरी 2027 को साक्षी एवं निखिल के विवाह समारोह में शामिल नहीं हो पाऊँगा/पाऊँगी।`,
+      `मैं ${cleanName} हूँ। दुर्भाग्यवश, मैं 27 जनवरी 2027 को निखिल एवं साक्षी के विवाह समारोह में शामिल नहीं हो पाऊँगा/पाऊँगी।`,
       '',
       'वर-वधू को इस शुभ अवसर की हार्दिक शुभकामनाएँ!',
       '',
@@ -47,7 +47,7 @@ export function buildRsvpMessage({ guestName, attendance, guestCount }, language
   return [
     'Hello!',
     '',
-    `I am ${cleanName}. Unfortunately, I will not be able to attend the wedding of Sakshi & Nikhil on 27 January 2027.`,
+    `I am ${cleanName}. Unfortunately, I will not be able to attend the wedding of Nikhil & Sakshi on 27 January 2027.`,
     '',
     'Wishing the couple a wonderful celebration!',
     '',

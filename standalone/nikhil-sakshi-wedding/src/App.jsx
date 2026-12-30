@@ -5,8 +5,8 @@ import Home from './pages/Home';
 
 /**
  * Resolves invitation language from URL pathname:
- *  - Default base route (`/` or `/to-sakshi-nikhil-wedding`) -> Hindi (`hi`)
- *  - `/en` (or `/to-sakshi-nikhil-wedding/en`)               -> English (`en`)
+ *  - Default base route (`/` or `/to-nikhil-sakshi-wedding`) -> Hindi (`hi`)
+ *  - `/en` (or `/to-nikhil-sakshi-wedding/en`)               -> English (`en`)
  * Separate routes are used rather than an in-page language toggle.
  */
 function resolveLanguageFromPath(fallback = 'hi') {
