@@ -425,3 +425,17 @@ document.querySelectorAll("[data-carousel]").forEach((carousel) => {
   addEventListener("resize", layout, { passive: true });
   layout();
 });
+
+// ---- Opening screen subtle scroll-down cue ----
+const heroScroll = document.querySelector(".hero-scroll");
+const inviteSection = document.querySelector(".sec.invite");
+if (heroScroll) {
+  const syncHeroScroll = () => {
+    heroScroll.classList.toggle("is-hidden", scrollY > 70);
+  };
+  addEventListener("scroll", syncHeroScroll, { passive: true });
+  syncHeroScroll();
+  heroScroll.addEventListener("click", () => {
+    inviteSection?.scrollIntoView({ behavior: "smooth" });
+  });
+}
