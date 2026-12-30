@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --navy: #080e1c;
+  --royal: #14233e;
+  --champagne: #d6b878;
+  --ivory: #f1e9d8;
+  --bronze: #8c7046;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--navy);
+  color: var(--ivory);
+}
+
+body {
+  background-color: var(--navy);
+  color: var(--ivory);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle 35mm cinema film grain — pure SVG noise, zero network load */
+.film-grain {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+}
+
+.champagne-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(214, 184, 120, 0) 0%,
+    rgba(214, 184, 120, 0.72) 50%,
+    rgba(214, 184, 120, 0) 100%
+  );
+}
+
+.cinema-title-gold {
+  background: linear-gradient(180deg, #f7ebd0 0%, #d6b878 52%, #a68548 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.palace-glow-ring {
+  box-shadow:
+    0 0 0 1px rgba(214, 184, 120, 0.48),
+    0 12px 42px -12px rgba(214, 184, 120, 0.28),
+    inset 0 1px 0 rgba(241, 233, 216, 0.2);
+}
+
+.cinema-link {
+  position: relative;
+}
+.cinema-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: #d6b878;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cinema-link:hover::after,
+.cinema-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+::selection {
+  background-color: rgba(214, 184, 120, 0.3);
+  color: #f1e9d8;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #050912;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(214, 184, 120, 0.32);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(214, 184, 120, 0.58);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-lantern-sway,
+  .animate-lantern-glow,
+  .animate-star-twinkle,
+  .animate-haze-drift {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-oswald: "Oswald", Impact, sans-serif;
+  --font-inter: "Inter", system-ui, sans-serif;
+  --burgundy: #3b101c;
+  --cinema: #130d10;
+  --velvet: #751d2b;
+  --gold: #c5a46d;
+  --champagne: #e8d7b8;
+  --ivory: #f7f0e6;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--cinema);
+  color: var(--ivory);
+}
+
+body {
+  background-color: var(--cinema);
+  color: var(--ivory);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Vintage 35mm cinema grain overlay */
+.cinema-grain {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.34'/%3E%3C/svg%3E");
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+}
+
+/* Realistic pleated burgundy velvet theatre curtain fabric texture */
+.velvet-curtain {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #22060e 0%,
+      #591422 4.5%,
+      #751d2b 8%,
+      #3b101c 11.5%,
+      #1a040a 15%
+    );
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.55);
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(197, 164, 109, 0) 0%,
+    rgba(197, 164, 109, 0.78) 50%,
+    rgba(197, 164, 109, 0) 100%
+  );
+}
+
+.marquee-gold-text {
+  background: linear-gradient(180deg, #fff3dc 0%, #e8d7b8 42%, #c5a46d 82%, #8e6f3c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 35mm Film Sprocket perforations for the horizontal reel */
+.sprocket-track {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 12px,
+    rgba(247, 240, 230, 0.16) 12px,
+    rgba(247, 240, 230, 0.16) 28px,
+    transparent 28px,
+    transparent 44px
+  );
+}
+
+/* Perforated vintage admission ticket edge */
+.ticket-notch-y {
+  -webkit-mask-image:
+    radial-gradient(circle 12px at 0 50%, transparent 98%, #000 100%),
+    radial-gradient(circle 12px at 100% 50%, transparent 98%, #000 100%);
+  -webkit-mask-composite: destination-in;
+  mask-image:
+    radial-gradient(circle 12px at 0 50%, transparent 98%, #000 100%),
+    radial-gradient(circle 12px at 100% 50%, transparent 98%, #000 100%);
+  mask-composite: intersect;
+}
+
+.cinema-link {
+  position: relative;
+}
+.cinema-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: #c5a46d;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cinema-link:hover::after,
+.cinema-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+::selection {
+  background: rgba(197, 164, 109, 0.34);
+  color: #f7f0e6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-spot-left,
+  .animate-spot-right,
+  .animate-projector-flicker {
+    animation: none !important;
+  }
+}

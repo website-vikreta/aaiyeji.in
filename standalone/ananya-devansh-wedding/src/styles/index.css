@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F7EEE5;
+    color: #435A46;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: "DM Sans", system-ui, sans-serif;
+    overflow-x: hidden;
+    background-color: #F7EEE5;
+  }
+}
+
+/* Subtle watercolor paper grain overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(67, 90, 70, 0.04) 1px, transparent 0),
+    radial-gradient(rgba(185, 154, 101, 0.035) 1px, transparent 0);
+  background-size: 28px 28px, 42px 42px;
+  background-position: 0 0, 14px 21px;
+}
+
+/* 3D perspective stage for 2.5D hero layers */
+.perspective-stage {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Gentle continuous cloud & bird sway */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(14px, -8px, 0);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-16px, 6px, 0);
+  }
+}
+
+@keyframes wingBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(8px, -10px, 0) rotate(3deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 11s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 13s ease-in-out infinite;
+}
+
+.animate-wing-bob {
+  animation: wingBob 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-wing-bob {
+    animation: none !important;
+  }
+}
