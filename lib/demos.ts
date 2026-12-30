@@ -30,6 +30,18 @@ export type Demo = {
  */
 export const demos: Demo[] = [
   {
+    slug: "rutika-devang",
+    name: "Konkan Sunset",
+    couple: "Rutika & Devang",
+    lang: "Marathi + English",
+    culture: "Marathi",
+    description: "Carved wooden doors open onto a Konkan verandah at sunset, followed by a countdown, the couple's story from Pune to Mumbai, wedding and reception cards and an RSVP.",
+    features: ["Carved door reveal", "Live countdown", "Wedding + reception", "RSVP"],
+    bg: "#8a3f22",
+    light: true,
+    kind: "client",
+  },
+  {
     slug: "khushbu-jitesh",
     name: "Velvet Curtain",
     couple: "Jitesh & Khushbu",
@@ -171,18 +183,6 @@ export const demos: Demo[] = [
     features: ["Wax-seal envelope", "Scratch-to-reveal date", "Four functions"],
     bg: "#efe0c4",
     light: false,
-    kind: "client",
-  },
-  {
-    slug: "rutika-devang",
-    name: "Konkan Sunset",
-    couple: "Rutika & Devang",
-    lang: "Marathi + English",
-    culture: "Marathi",
-    description: "Carved wooden doors open onto a Konkan verandah at sunset, followed by a countdown, the couple's story from Pune to Mumbai, wedding and reception cards and an RSVP.",
-    features: ["Carved door reveal", "Live countdown", "Wedding + reception", "RSVP"],
-    bg: "#8a3f22",
-    light: true,
     kind: "client",
   },
   {
@@ -798,7 +798,7 @@ export const demoOccasion = (d: Demo) => (d.occasion ?? "Wedding").toLowerCase()
 /** Package tier a design is built on ("royal" or "signature"). */
 export const demoTier = (d: Demo): PackageId => d.tier ?? "signature";
 
-/** Featured 12 invitations (Jitesh & Khushbu first, then remaining clients + Chintan & Aishwarya) shown in the homepage hero and #designs. */
+/** Featured 12 invitations (Rutika & Devang first, then remaining clients + Chintan & Aishwarya) shown in the homepage hero and #designs. */
 export const heroDemos = demos.slice(0, 12);
 
 /** Fictional samples only: footer and "How it works" reel. */
