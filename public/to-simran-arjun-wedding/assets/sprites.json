@@ -1,0 +1,228 @@
+{
+  "icons": [
+    {
+      "file": "icon-01.webp",
+      "width": 198,
+      "height": 391
+    },
+    {
+      "file": "icon-02.webp",
+      "width": 297,
+      "height": 280
+    },
+    {
+      "file": "icon-03.webp",
+      "width": 136,
+      "height": 365
+    },
+    {
+      "file": "icon-04.webp",
+      "width": 126,
+      "height": 365
+    },
+    {
+      "file": "icon-05.webp",
+      "width": 294,
+      "height": 262
+    },
+    {
+      "file": "icon-06.webp",
+      "width": 240,
+      "height": 356
+    },
+    {
+      "file": "icon-07.webp",
+      "width": 267,
+      "height": 379
+    },
+    {
+      "file": "icon-08.webp",
+      "width": 275,
+      "height": 236
+    },
+    {
+      "file": "icon-09.webp",
+      "width": 305,
+      "height": 193
+    },
+    {
+      "file": "icon-10.webp",
+      "width": 232,
+      "height": 262
+    },
+    {
+      "file": "icon-11.webp",
+      "width": 265,
+      "height": 301
+    },
+    {
+      "file": "icon-12.webp",
+      "width": 238,
+      "height": 338
+    },
+    {
+      "file": "icon-13.webp",
+      "width": 297,
+      "height": 233
+    }
+  ],
+  "petals": [
+    {
+      "file": "petal-01.webp",
+      "width": 167,
+      "height": 121
+    },
+    {
+      "file": "petal-02.webp",
+      "width": 210,
+      "height": 190
+    },
+    {
+      "file": "petal-03.webp",
+      "width": 166,
+      "height": 172
+    },
+    {
+      "file": "petal-04.webp",
+      "width": 112,
+      "height": 159
+    },
+    {
+      "file": "petal-05.webp",
+      "width": 162,
+      "height": 194
+    },
+    {
+      "file": "petal-06.webp",
+      "width": 113,
+      "height": 165
+    },
+    {
+      "file": "petal-07.webp",
+      "width": 180,
+      "height": 164
+    },
+    {
+      "file": "petal-08.webp",
+      "width": 172,
+      "height": 156
+    },
+    {
+      "file": "petal-09.webp",
+      "width": 166,
+      "height": 127
+    },
+    {
+      "file": "petal-10.webp",
+      "width": 179,
+      "height": 147
+    },
+    {
+      "file": "petal-11.webp",
+      "width": 86,
+      "height": 46
+    },
+    {
+      "file": "petal-12.webp",
+      "width": 158,
+      "height": 128
+    },
+    {
+      "file": "petal-13.webp",
+      "width": 130,
+      "height": 142
+    },
+    {
+      "file": "petal-14.webp",
+      "width": 111,
+      "height": 125
+    },
+    {
+      "file": "petal-15.webp",
+      "width": 214,
+      "height": 182
+    },
+    {
+      "file": "petal-16.webp",
+      "width": 166,
+      "height": 133
+    },
+    {
+      "file": "petal-17.webp",
+      "width": 182,
+      "height": 150
+    },
+    {
+      "file": "petal-18.webp",
+      "width": 151,
+      "height": 120
+    },
+    {
+      "file": "petal-19.webp",
+      "width": 172,
+      "height": 128
+    },
+    {
+      "file": "petal-20.webp",
+      "width": 109,
+      "height": 186
+    },
+    {
+      "file": "petal-21.webp",
+      "width": 105,
+      "height": 121
+    },
+    {
+      "file": "petal-22.webp",
+      "width": 71,
+      "height": 52
+    },
+    {
+      "file": "petal-23.webp",
+      "width": 203,
+      "height": 181
+    },
+    {
+      "file": "petal-24.webp",
+      "width": 175,
+      "height": 153
+    },
+    {
+      "file": "petal-25.webp",
+      "width": 169,
+      "height": 156
+    },
+    {
+      "file": "petal-26.webp",
+      "width": 164,
+      "height": 117
+    },
+    {
+      "file": "petal-27.webp",
+      "width": 175,
+      "height": 134
+    }
+  ],
+  "corners": [
+    {
+      "file": "corner-01.webp",
+      "width": 528,
+      "height": 512
+    },
+    {
+      "file": "corner-02.webp",
+      "width": 526,
+      "height": 511
+    },
+    {
+      "file": "corner-03.webp",
+      "width": 537,
+      "height": 518
+    },
+    {
+      "file": "corner-04.webp",
+      "width": 537,
+      "height": 511
+    }
+  ]
+}

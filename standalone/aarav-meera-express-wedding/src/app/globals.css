@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --font-libre: "Libre Baskerville", Georgia, serif;
+  --font-barlow: "Barlow Condensed", Impact, sans-serif;
+  --font-inter: "Inter", system-ui, sans-serif;
+  --rail-green: #234a3a;
+  --rail-forest: #142e26;
+  --rail-rust: #a84d38;
+  --rail-cream: #f3e9d5;
+  --rail-aged: #dccbaa;
+  --rail-brass: #b18a50;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--rail-cream);
+  color: var(--rail-forest);
+}
+
+body {
+  background-color: var(--rail-cream);
+  color: var(--rail-forest);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.aged-paper {
+  background-color: #f3e9d5;
+  background-image:
+    radial-gradient(rgba(177, 138, 80, 0.08) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(35, 74, 58, 0.045) 0.6px, transparent 0.6px),
+    linear-gradient(180deg, rgba(243, 233, 213, 0.96) 0%, rgba(220, 203, 170, 0.36) 50%, rgba(243, 233, 213, 0.98) 100%);
+  background-size: 26px 26px, 38px 38px, 100% 100%;
+}
+
+/* Split-flap mechanical railway board character cell */
+.flap-tile {
+  position: relative;
+  background: linear-gradient(180deg, #1b382d 0%, #142e26 49%, #0d211b 50%, #163228 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 233, 213, 0.14),
+    0 2px 4px rgba(0, 0, 0, 0.35);
+}
+.flap-tile::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(8, 18, 14, 0.72);
+}
+
+/* Wooden railway sleepers along route track */
+.rail-track-sleepers {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 10px,
+    rgba(177, 138, 80, 0.38) 10px,
+    rgba(177, 138, 80, 0.38) 14px
+  );
+}
+
+.rail-link {
+  position: relative;
+}
+.rail-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rail-link:hover::after,
+.rail-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+::selection {
+  background: rgba(177, 138, 80, 0.34);
+  color: #142e26;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-clock-sweep,
+  .animate-steam-rise,
+  .animate-chug-slow {
+    animation: none !important;
+  }
+}

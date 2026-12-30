@@ -113,13 +113,21 @@ serve the same page at both `/to-{slug}` and `/to-{slug}/en`.
 | `/preview/to-ragi-saurabh-wedding` | Bollywood Premiere — Ragi & Saurabh |
 | `/to-khushbu-jitesh-wedding` | Royal Curtain — Jitesh & Khushbu |
 | `/to-ajinkya-sakshi-wedding` | Kailash Blessings — Ajinkya & Sakshi (Marathi + English at `/en`) |
+| `/to-simran-arjun-wedding` | Phulwari Haveli — Simran & Arjun (Punjabi + English) |
+| `/to-ananya-devansh-wedding` | Pink City Palace — Ananya & Devansh |
+| `/to-aadhya-arjun-wedding` | Enchanted Forest — Aadhya & Arjun |
+| `/to-meera-aarav-wedding` | Royal Garden Gate — Meera & Aarav |
+| `/to-rhea-kabir-wedding` | Lanterns of Udaipur — Rhea & Kabir |
+| `/to-tara-ishaan-wedding` | The Wedding Journal — Tara & Ishaan |
+| `/to-aarav-meera-bollywood-wedding` | Cinema Premiere — Aarav & Meera |
+| `/to-aarav-meera-express-wedding` | Love Express — Aarav & Meera |
 
 | App type | Invites | Edit | Build |
 | -------- | ------- | ---- | ----- |
-| Vite (React or plain JS) | 27 | `index.html`/`src/` and `public/` (vishal-bhakti and ajinkya-sakshi also have `en/index.html`) | `npm install && npm run build` (writes `public/to-{slug}`) |
-| Next static export | 22 | `src/` or `app/` | `npm install && npm run build`, then copy `out/` to `public/to-{slug}/` (ragi-saurabh copies itself to `public/preview/`) |
+| Vite (React or plain JS) | 29 | `index.html`/`src/` and `public/` (vishal-bhakti and ajinkya-sakshi also have `en/index.html`) | `npm install && npm run build` (writes `public/to-{slug}`) |
+| Next static export | 28 | `src/` or `app/` | `npm install && npm run build`, then copy `out/` to `public/to-{slug}/` (ragi-saurabh copies itself to `public/preview/`) |
 | Plain static | 1 | `index.html`, `script.js`, `style.css` | copy into `public/to-aarya-siddharth-wedding/` |
-| **Total** | **50** | | |
+| **Total** | **58** | | |
 
 All committed photographic and decorative raster artwork is WebP (with AVIF
 responsive variants where an invitation emits them). Source images live beside

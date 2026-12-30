@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --color-ivory: #fbf6ee;
+  --color-parchment: #f3eadf;
+  --color-gold: #c69b4a;
+  --color-marigold: #e6a92e;
+  --color-sage: #6b7d56;
+  --color-blush: #d48a8a;
+  --color-espresso: #2b241e;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-ivory);
+  color: var(--color-espresso);
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-espresso);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tactile handmade cotton-rag parchment grain — zero network request */
+.paper-grain {
+  background-color: #fbf6ee;
+  background-image:
+    radial-gradient(rgba(198, 155, 74, 0.05) 0.6px, transparent 0.6px),
+    radial-gradient(rgba(107, 125, 86, 0.035) 0.6px, transparent 0.6px),
+    linear-gradient(180deg, rgba(251, 246, 238, 0.96) 0%, rgba(243, 234, 223, 0.55) 50%, rgba(251, 246, 238, 0.98) 100%);
+  background-size: 28px 28px, 42px 42px, 100% 100%;
+  background-position: 0 0, 14px 18px, 0 0;
+}
+
+.paper-vignette {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 252, 246, 0.85) 0%, rgba(243, 234, 223, 0.45) 55%, rgba(230, 216, 198, 0.55) 100%);
+}
+
+/* Mughal scalloped arch border helper for subtle engraved cards */
+.stationery-frame {
+  border: 1px solid rgba(198, 155, 74, 0.36);
+  box-shadow:
+    inset 0 0 0 6px rgba(251, 246, 238, 0.92),
+    inset 0 0 0 7px rgba(198, 155, 74, 0.22),
+    0 24px 60px -26px rgba(43, 36, 30, 0.16);
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(198, 155, 74, 0) 0%,
+    rgba(198, 155, 74, 0.68) 50%,
+    rgba(198, 155, 74, 0) 100%
+  );
+}
+
+.gold-text-foil {
+  background: linear-gradient(125deg, #8b6524 0%, #c69b4a 35%, #e2c57e 52%, #b58835 76%, #7d5b20 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wax-seal-surface {
+  background: radial-gradient(
+    circle at 32% 28%,
+    #e5c882 0%,
+    #c69b4a 38%,
+    #a57a2f 74%,
+    #7a561c 100%
+  );
+  box-shadow:
+    0 18px 34px -10px rgba(43, 36, 30, 0.45),
+    0 0 0 1px rgba(255, 244, 214, 0.35),
+    inset 0 2px 6px rgba(255, 242, 204, 0.55),
+    inset 0 -6px 12px rgba(78, 50, 12, 0.55);
+}
+
+.ink-link {
+  position: relative;
+}
+.ink-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ink-link:hover::after,
+.ink-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Soft cutout blending enhancement for watercolor edges on parchment */
+.watercolor-blend {
+  filter: drop-shadow(0 18px 26px rgba(43, 36, 30, 0.08));
+}
+
+/* Selection styling */
+::selection {
+  background-color: rgba(212, 138, 138, 0.28);
+  color: #2b241e;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f3eadf;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(198, 155, 74, 0.45);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(198, 155, 74, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-sway-gentle,
+  .animate-sway-reverse,
+  .animate-lantern-pulse,
+  .animate-flame-flicker,
+  .animate-flutter,
+  .animate-float-petal {
+    animation: none !important;
+  }
+}
