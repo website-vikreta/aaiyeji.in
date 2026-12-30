@@ -128,6 +128,7 @@ const nextConfig: NextConfig = {
       // Keep previously shared /to-sakshi-nikhil-wedding links working after swapping to groom-first slug.
       { source: "/to-sakshi-nikhil-wedding", destination: "/to-nikhil-sakshi-wedding", permanent: false },
       { source: "/to-sakshi-nikhil-wedding/:path*", destination: "/to-nikhil-sakshi-wedding/:path*", permanent: false },
+      { source: "/demo/sakshi-nikhil", destination: "/demo/nikhil-sakshi", permanent: false },
     ];
   },
   async rewrites() {
