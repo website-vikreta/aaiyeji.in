@@ -8,6 +8,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Phone } from "@/components/site/ui";
 import { heroDemos as demos, demoHref, demoOccasion } from "@/lib/demos";
 import { openEnquiry } from "@/lib/site";
+import { track } from "@/lib/analytics";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -103,7 +104,19 @@ export function Hero() {
   /** Clicking a phone: open it if it is centred, else bring it to the centre, then carry on ticking. */
   const select = (i: number) => {
     const x = Math.round(dist(i, ring.current.p));
-    if (x === 0) return window.open(demoHref(demos[i]), "_blank", "noopener");
+    if (x === 0) {
+      const href = demoHref(demos[i]);
+      const label = `Open invite: ${demos[i].slug}`;
+      track("cta_click", {
+        cta_label: label,
+        cta_href: href,
+        cta_type: "link",
+        cta_section: "top",
+        page_path: location.pathname,
+      });
+      window.clarity?.("event", `click: ${label}`);
+      return window.open(href, "_blank", "noopener");
+    }
     move(x);
   };
 
@@ -230,6 +243,7 @@ export function Hero() {
                 key={d.slug}
                 type="button"
                 tabIndex={-1}
+                data-no-track
                 aria-label={`Open the ${d.name} live demo`}
                 onClick={() => select(i)}
                 // Server-rendered starting slot (narrow / md+), so phones sit in the fan before JS takes over.

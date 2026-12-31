@@ -66,6 +66,7 @@ export function Devices({ d, eager = false }: { d: Demo; eager?: boolean }) {
 /** Filter chips + design cards. With `limit`, shows that many and links to the full /demo page. */
 export function DesignGrid({ limit, initialFilter = "All", showFilters = true }: { limit?: number; initialFilter?: string; showFilters?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
+  const sentinelRef = useRef<HTMLDivElement>(null);
   const [filter, setFilter] = useState(filters.includes(initialFilter) ? initialFilter : "All");
   const [step, setStep] = useState(9);
   const [batches, setBatches] = useState(1);
@@ -81,6 +82,24 @@ export function DesignGrid({ limit, initialFilter = "All", showFilters = true }:
 
   const all = demos.filter((d) => matches(d, filter));
   const list = limit ? all.slice(0, limit) : all.slice(0, batches * step);
+  const hasMore = !limit && list.length < all.length;
+
+  // Automatically reveal the next batch as soon as the last row enters view.
+  useEffect(() => {
+    if (!hasMore) return;
+    const node = sentinelRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setBatches((b) => b + 1);
+        }
+      },
+      { rootMargin: "0px 0px 300px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hasMore, list.length, filter]);
 
   // Cards (re)enter whenever the filter or visible count changes; only ones not yet seen animate.
   useGSAP(
@@ -151,18 +170,7 @@ export function DesignGrid({ limit, initialFilter = "All", showFilters = true }:
         ))}
       </ul>
 
-      {!limit && list.length < all.length && (
-        <div className="mt-14 text-center">
-          <button
-            type="button"
-            onClick={() => setBatches((b) => b + 1)}
-            className="group inline-flex h-12 items-center gap-2 rounded-full border border-ink/15 bg-white px-6 text-sm font-semibold text-ink shadow-[0_12px_30px_-18px_rgb(59_26_40/0.4)] transition-colors hover:border-ink"
-          >
-            See more ({all.length - list.length} left)
-            <ArrowRight className="size-4 rotate-90 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
-          </button>
-        </div>
-      )}
+      {hasMore && <div ref={sentinelRef} aria-hidden="true" className="h-px w-full" />}
 
       {limit && all.length > limit && (
         <div className="mt-14 text-center">
