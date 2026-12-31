@@ -73,7 +73,7 @@ export const reels: Reel[] = [
     invite: "/to-pruthviraj-tejal-wedding/en/",
   },
   {
-    src: "/site/demos/sakshi-nikhil.webp",
+    src: "/site/demos/nikhil-sakshi.webp",
     title: "Nikhil & Sakshi",
     relation: "Gwalior, Madhya Pradesh",
     invite: "/to-nikhil-sakshi-wedding/",
