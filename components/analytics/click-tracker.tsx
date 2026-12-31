@@ -13,9 +13,11 @@ export function ClickTracker() {
     const onClick = (e: MouseEvent) => {
       const el = (e.target as Element | null)?.closest<HTMLElement>("a, button, [role='button']");
       if (!el || el.closest("[data-no-track]")) return; // e.g. calendar days: not a conversion
-      const label = (el.dataset.track || el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
-      if (!label) return;
       const href = el.getAttribute("href") ?? "";
+      const inviteMatch = href.match(/^\/(?:preview\/)?to-([a-z0-9-]+?)(?:-wedding)?(?:\/|$)/i);
+      const rawLabel = (el.dataset.track || el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
+      const label = inviteMatch ? `Open invite: ${inviteMatch[1]}` : rawLabel;
+      if (!label) return;
       const ctaType = /^https:\/\/wa\.me\/\d+/.test(href) ? "whatsapp" : href.startsWith("mailto:") ? "email" : href.startsWith("tel:") ? "phone" : el.tagName === "A" ? "link" : "button";
       const ctaSection = el.closest("dialog") ? "enquiry-dialog" : (el.closest("section[id], header, footer")?.getAttribute("id") ?? el.closest("header, footer")?.tagName.toLowerCase() ?? "");
       const shared = {
