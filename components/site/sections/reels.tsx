@@ -93,8 +93,10 @@ function slide(row: HTMLElement, desktop: boolean, count: number) {
         [window, "scroll", release],
       ];
   // The ‹ › arrows on both sides: one card back or forward.
+  // They sit outside the row's clipping wrapper, so look them up from the section.
   row
-    .parentElement!.querySelectorAll<HTMLButtonElement>("[data-dir]")
+    .closest("section")!
+    .querySelectorAll<HTMLButtonElement>("[data-dir]")
     .forEach((b) =>
       on.push([
         b,
