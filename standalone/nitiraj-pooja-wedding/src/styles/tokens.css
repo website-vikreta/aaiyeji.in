@@ -1,0 +1,53 @@
+/* ============================================================
+   Nitiraj & Pooja — Cold-Press Canvas × Cobalt Royal Blue Theme
+   Directly inspired by the hand-painted watercolor wedding canvas
+   ============================================================ */
+
+:root {
+  /* Primary Palette — Cool Tactile Cold-Press Canvas & Vivid Cobalt Ink */
+  --ivory-white: #edf2f8;
+  --pure-white: #ffffff;
+  --royal-blue: #1f56a8;
+  --deep-navy: #143974;
+  --powder-blue: #dce7f6;
+  --soft-sky: #f2f6fc;
+
+  /* Ink & Surface Hierarchy */
+  --ink-primary: #143974;
+  --ink-heading: #1f56a8;
+  --ink-body: #2c4668;
+  --ink-muted: #556d8c;
+  --border-subtle: rgba(31, 86, 168, 0.16);
+  --border-blue: rgba(31, 86, 168, 0.3);
+  --border-gold: rgba(185, 145, 66, 0.42);
+
+  /* Watercolor Accents from the Hand-Painted Illustration */
+  --antique-gold: #b99142;
+  --antique-gold-soft: #d9be83;
+  --blush-pink: #d88ca4;
+  --muted-lavender: #9c7bb8;
+  --botanical-green: #6b886c;
+
+  /* Legacy Aliases */
+  --astral-navy: #143974;
+  --astral-royal: #1f56a8;
+  --astral-gold: #b99142;
+  --astral-gold-light: #1f56a8;
+  --astral-ivory: #edf2f8;
+  --warm-ivory: #edf2f8;
+
+  /* Typography — Marathi Devanagari Serif + Flowing Cobalt Canvas Calligraphy */
+  --font-mr-serif: 'Noto Serif Devanagari', Georgia, serif;
+  --font-mr-sans: 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-en-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-en-script: 'Alex Brush', 'Great Vibes', cursive;
+  --font-en-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Layout & Motion */
+  --container-max: 1180px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --shadow-card: 0 14px 38px rgba(20, 57, 116, 0.08), 0 2px 8px rgba(31, 86, 168, 0.05);
+  --shadow-soft: 0 6px 20px rgba(20, 57, 116, 0.07);
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}

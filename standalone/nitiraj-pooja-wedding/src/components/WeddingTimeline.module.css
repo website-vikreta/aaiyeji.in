@@ -1,0 +1,174 @@
+/* ============================================================
+   Section 4 — Dynamic Scroll-Driven Royal-Blue Wedding Timeline
+   ============================================================ */
+
+.section {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  padding: clamp(40px, 6vw, 76px) 0 clamp(56px, 8vw, 96px);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto clamp(36px, 5.5vw, 58px);
+  gap: 8px;
+}
+
+.headingWithShankh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.5vw, 20px);
+}
+
+.shankhSmall {
+  width: clamp(36px, 8vw, 52px);
+  height: auto;
+  opacity: 0.72;
+  flex-shrink: 0;
+}
+
+.venueSummary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 6px auto 0;
+  padding: 8px 20px;
+  border-radius: var(--radius-pill);
+  background: rgba(219, 232, 246, 0.56);
+  border: 1px solid rgba(31, 86, 168, 0.16);
+  color: var(--deep-navy);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.daysStack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(52px, 7vw, 84px);
+}
+
+.dayHeader {
+  text-align: center;
+  margin-bottom: clamp(26px, 4.5vw, 42px);
+}
+
+.dayBadge {
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--soft-sky);
+  border: 1px solid rgba(23, 74, 133, 0.2);
+  font-family: var(--font-mr-serif);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--royal-blue);
+  line-height: 1.5;
+}
+
+:global(body[data-lang='en']) .dayBadge {
+  font-family: var(--font-en-serif);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+}
+
+.dayDate {
+  margin: 8px 0 2px;
+  font-family: var(--font-mr-serif);
+  font-size: clamp(1.65rem, 5vw, 2.35rem);
+  font-weight: 700;
+  color: var(--royal-blue);
+  line-height: 1.44;
+}
+
+:global(body[data-lang='en']) .dayDate {
+  font-family: var(--font-en-serif);
+  font-variant-numeric: lining-nums;
+}
+
+.dayWeekday {
+  display: block;
+  font-family: var(--font-mr-serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--antique-gold);
+  line-height: 1.5;
+}
+
+:global(body[data-lang='en']) .dayWeekday {
+  font-family: var(--font-en-serif);
+  font-style: italic;
+  font-size: 1.12rem;
+}
+
+/* Vertical Timeline Container */
+.eventsFlow {
+  position: relative;
+  max-width: 1060px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 4vw, 38px);
+  padding-left: 26px;
+}
+
+/* Dynamic Scroll-Driven Spine Track */
+.timelineTrack {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 8px;
+  width: 3px;
+  border-radius: 999px;
+  background: rgba(23, 74, 133, 0.14);
+  z-index: 1;
+}
+
+.timelineProgress {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  transform-origin: top center;
+  background: linear-gradient(
+    180deg,
+    var(--royal-blue) 0%,
+    #2565ad 55%,
+    var(--antique-gold) 100%
+  );
+  box-shadow: 0 0 12px rgba(23, 74, 133, 0.28);
+  will-change: transform;
+}
+
+.timelineOrb {
+  position: absolute;
+  left: 50%;
+  width: 13px;
+  height: 13px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf8 0%, var(--antique-gold) 55%, var(--royal-blue) 100%);
+  box-shadow:
+    0 0 0 4px rgba(220, 234, 246, 0.85),
+    0 0 14px rgba(23, 74, 133, 0.45);
+  z-index: 4;
+  will-change: top;
+}
+
+@media (min-width: 820px) {
+  .eventsFlow {
+    padding-left: 0;
+  }
+
+  .timelineTrack {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

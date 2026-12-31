@@ -1,0 +1,211 @@
+/* ============================================================
+   Stationery Event Cards — Frameless Actual Ceremony Art
+   ============================================================ */
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* Circular Royal-Blue & Antique-Gold Timeline Node */
+.timelineMarker {
+  position: absolute;
+  left: -25px;
+  top: 32px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(242, 246, 252, 0.94);
+  border: 2px solid var(--royal-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  box-shadow: 0 0 0 4px rgba(235, 241, 248, 0.85);
+}
+
+.markerDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--antique-gold);
+}
+
+/* Open Borderless Translucent Watercolor Event Spread — Zero Placard Box */
+.eventCard {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: clamp(18px, 3.6vw, 26px) clamp(14px, 3.2vw, 24px);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.08) 65%,
+    transparent 100%
+  );
+  border-radius: var(--radius-card);
+  border: 1px solid transparent;
+  transition: transform 0.3s var(--ease-cinematic), background-color 0.28s ease;
+}
+
+.eventCard:hover {
+  transform: translateY(-2px);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.16) 72%,
+    transparent 100%
+  );
+}
+
+@media (min-width: 820px) {
+  .row {
+    justify-content: flex-start;
+  }
+
+  .flipped {
+    justify-content: flex-end;
+  }
+
+  .timelineMarker {
+    left: 50%;
+    top: 50%;
+    margin-left: -8px;
+    margin-top: -8px;
+  }
+
+  .eventCard {
+    width: calc(50% - 38px);
+    grid-template-columns: 140px 1fr;
+    gap: 22px;
+    padding: 26px 28px;
+  }
+}
+
+.visualCol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Clean actual ceremony illustration — zero circular clip or ring */
+.artImg {
+  width: clamp(118px, 34vw, 148px);
+  height: auto;
+  object-fit: contain;
+  animation: gentleArtFloat 7s ease-in-out infinite;
+}
+
+@media (min-width: 820px) {
+  .artImg {
+    width: 124px;
+  }
+}
+
+.sangeetFlute {
+  width: clamp(138px, 40vw, 168px);
+}
+
+@media (min-width: 820px) {
+  .sangeetFlute {
+    width: 128px;
+  }
+}
+
+.copyCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+@media (min-width: 820px) {
+  .copyCol {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+.title {
+  margin: 0 0 8px;
+  font-family: var(--font-mr-serif);
+  font-size: clamp(1.42rem, 4.5vw, 1.72rem);
+  font-weight: 700;
+  color: var(--royal-blue);
+  line-height: 1.44;
+}
+
+:global(body[data-lang='en']) .title {
+  font-family: var(--font-en-serif);
+  font-size: clamp(1.58rem, 3.2vw, 1.85rem);
+  line-height: 1.22;
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+@media (min-width: 820px) {
+  .metaRow {
+    justify-content: flex-start;
+  }
+}
+
+.timePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--powder-blue);
+  color: var(--deep-navy);
+  font-family: var(--font-mr-serif);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.44;
+}
+
+.dateText {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.description {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+  color: var(--ink-body);
+  line-height: 1.74;
+}
+
+.venueLine {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--royal-blue);
+  line-height: 1.45;
+}
+
+@keyframes gentleArtFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}

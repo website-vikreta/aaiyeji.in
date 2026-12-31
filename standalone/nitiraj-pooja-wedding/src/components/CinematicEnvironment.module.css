@@ -1,0 +1,79 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Cool cold-press watercolor canvas paper matching the reference card */
+.canvasBase {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #f1f5fb 0%,
+    #e8eff8 34%,
+    #eef3fa 66%,
+    #e3ecf7 100%
+  );
+}
+
+/* Soft periwinkle, muted lavender & blush rose watercolor washes */
+.watercolourBlooms {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 56% 42% at 10% 14%, rgba(31, 86, 168, 0.08) 0%, transparent 66%),
+    radial-gradient(ellipse 52% 38% at 90% 18%, rgba(156, 123, 184, 0.09) 0%, transparent 66%),
+    radial-gradient(ellipse 50% 38% at 86% 76%, rgba(216, 140, 164, 0.1) 0%, transparent 66%),
+    radial-gradient(ellipse 56% 42% at 14% 84%, rgba(31, 86, 168, 0.08) 0%, transparent 68%),
+    radial-gradient(ellipse 54% 44% at 50% 50%, rgba(255, 255, 255, 0.56) 0%, transparent 74%);
+}
+
+/* Refined cobalt & antique-gold diamond lotus filigree (delicate, never overpowering) */
+.subtleLattice {
+  position: absolute;
+  inset: 0;
+  opacity: 0.65;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none'%3E%3Cpath d='M60 6 C75 26, 94 45, 114 60 C94 75, 75 94, 60 114 C45 94, 26 75, 6 60 C26 45, 45 26, 60 6 Z' stroke='%231F56A8' stroke-opacity='0.09' stroke-width='0.95'/%3E%3Cpath d='M60 40 C66 50, 66 56, 60 60 C54 56, 54 50, 60 40 Z' fill='%231F56A8' fill-opacity='0.045' stroke='%231F56A8' stroke-opacity='0.1' stroke-width='0.7'/%3E%3Cpath d='M60 80 C66 70, 66 64, 60 60 C54 64, 54 70, 60 80 Z' fill='%231F56A8' fill-opacity='0.045' stroke='%231F56A8' stroke-opacity='0.1' stroke-width='0.7'/%3E%3Cpath d='M40 60 C50 54, 56 54, 60 60 C56 66, 50 66, 40 60 Z' fill='%231F56A8' fill-opacity='0.045' stroke='%231F56A8' stroke-opacity='0.1' stroke-width='0.7'/%3E%3Cpath d='M80 60 C70 54, 64 54, 60 60 C64 66, 70 66, 80 60 Z' fill='%231F56A8' fill-opacity='0.045' stroke='%231F56A8' stroke-opacity='0.1' stroke-width='0.7'/%3E%3Ccircle cx='60' cy='60' r='2.4' fill='%23B99142' fill-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 120px;
+}
+
+/* Perfectly Dead-Centered Peacock Feather Watermark (zero transform conflict!) */
+.centeredFeatherStage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.centeredFeatherImg {
+  width: clamp(320px, 52vw, 680px);
+  height: auto;
+  display: block;
+  opacity: 0.068;
+  mix-blend-mode: multiply;
+  filter: saturate(0.72) contrast(1.04);
+  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .centeredFeatherImg {
+    width: 86vw;
+    opacity: 0.06;
+  }
+}
+
+/* Authentic Tactile Cold-Press Watercolor Paper Stipple Texture */
+.canvasGrain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0.065;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23c)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
