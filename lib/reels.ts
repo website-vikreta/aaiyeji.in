@@ -24,10 +24,10 @@ export const reels: Reel[] = [
     invite: "/to-rutika-abhishek-wedding/en/",
   },
   {
-    src: "/site/clients/dhaval-vaishali/cover-720.webp",
-    title: "Dhaval & Vaishali",
-    relation: "Bharuch, Gujarat",
-    invite: "/to-dhaval-vaishali-wedding/en/",
+    src: "/site/demos/ajinkya-sakshi.webp",
+    title: "Ajinkya & Sakshi",
+    relation: "Baramati, Maharashtra",
+    invite: "/to-ajinkya-sakshi-wedding/en/",
   },
   {
     src: "/site/clients/vishal-bhakti/cover-720.webp",
@@ -36,10 +36,46 @@ export const reels: Reel[] = [
     invite: "/to-vishal-bhakti-wedding/",
   },
   {
+    src: "/site/demos/khushbu-jitesh.webp",
+    title: "Jitesh & Khushbu",
+    relation: "East Champaran, Bihar",
+    invite: "/to-khushbu-jitesh-wedding/",
+  },
+  {
     src: "/site/clients/leena-vijay/cover-720.webp",
     title: "Leena & Vijay",
     relation: "Butibori, Nagpur",
     quote: "We are truly happy with this invitation site. It looks very beautiful and elegant. Thank you for your wonderful work and creativity.",
     invite: "/to-leena-vijay-wedding/",
+  },
+  {
+    src: "/site/demos/rutika-devang.webp",
+    title: "Rutika & Devang",
+    relation: "Pune & Mumbai, Maharashtra",
+    invite: "/to-rutika-devang-wedding/",
+  },
+  {
+    src: "/site/clients/dhaval-vaishali/cover-720.webp",
+    title: "Dhaval & Vaishali",
+    relation: "Bharuch, Gujarat",
+    invite: "/to-dhaval-vaishali-wedding/en/",
+  },
+  {
+    src: "/site/demos/ragi-saurabh.webp",
+    title: "Ragi & Saurabh",
+    relation: "Rajkot, Gujarat",
+    invite: "/preview/to-ragi-saurabh-wedding/",
+  },
+  {
+    src: "/site/demos/pruthviraj-tejal.webp",
+    title: "Pruthviraj & Tejal",
+    relation: "Jamner, Jalgaon",
+    invite: "/to-pruthviraj-tejal-wedding/en/",
+  },
+  {
+    src: "/site/demos/sakshi-nikhil.webp",
+    title: "Nikhil & Sakshi",
+    relation: "Gwalior, Madhya Pradesh",
+    invite: "/to-nikhil-sakshi-wedding/",
   },
 ];

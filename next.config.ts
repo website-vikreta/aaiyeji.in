@@ -112,6 +112,37 @@ for (const slug of languageRouteInvites) {
   }
 }
 
+// Standalone invites live in public/ and bypass app/(site)/layout.tsx (and often
+// Next middleware on Netlify's CDN), so inject Clarity directly into their built
+// HTML on production builds only. Non-production runs strip any previous block so
+// local dev stays clean and git diffs stay empty.
+const deployContext = process.env.CONTEXT || process.env.VERCEL_ENV || "";
+const rawClarityId = (process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID ?? "").trim();
+const validClarityId =
+  deployContext === "production" && /^[A-Z0-9]+$/i.test(rawClarityId) ? rawClarityId : "";
+const clarityBlockRe = /<!-- aaiyeji-clarity -->[\s\S]*?<!-- \/aaiyeji-clarity -->/g;
+const claritySnippet = validClarityId
+  ? `<!-- aaiyeji-clarity --><script id="microsoft-clarity">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${validClarityId}");</script><!-- /aaiyeji-clarity -->`
+  : "";
+
+const inviteDirs = [
+  ...twoLanguageInvites,
+  ...languageRouteInvites,
+  ...singlePageInvites,
+].map((slug) => `to-${slug}`);
+inviteDirs.push("preview/to-ragi-saurabh-wedding", "preview/to-chandni-mitesh-wedding");
+
+for (const dirName of inviteDirs) {
+  for (const rel of ["index.html", "en/index.html", "mr/index.html", "hi/index.html", "bn/index.html"]) {
+    const file = path.join(process.cwd(), "public", dirName, rel);
+    if (!fs.existsSync(file)) continue;
+    const html = fs.readFileSync(file, "utf8");
+    const cleaned = html.replace(clarityBlockRe, "");
+    const nextHtml = claritySnippet ? cleaned.replace(/<\/head>/i, `${claritySnippet}</head>`) : cleaned;
+    if (nextHtml !== html) fs.writeFileSync(file, nextHtml);
+  }
+}
+
 const page = (source: string, destination: string) => [
   { source, destination },
   { source: `${source}/`, destination },
