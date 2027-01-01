@@ -9,6 +9,7 @@ import { ArrowRight, ArrowUpRight, Eye } from "lucide-react";
 import { demos, demoHref, demoOccasion, demoTier, designLabel, type Demo } from "@/lib/demos";
 import { packages } from "@/lib/pricing";
 import { openEnquiry } from "@/lib/site";
+import { DemoButton } from "@/components/site/demo-dialog";
 import { Phone } from "@/components/site/ui";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -162,9 +163,9 @@ export function DesignGrid({ limit, initialFilter = "All", showFilters = true }:
             <p className="mt-2 line-clamp-2 min-h-[2.85rem] text-sm max-sm:hidden leading-relaxed text-ink-soft">{d.description}</p>
             <div className="mt-auto flex items-center justify-between gap-4 pt-4 sm:justify-start sm:pt-5">
               <ChooseDesign d={d} />
-              <a href={demoHref(d)} target="_blank" rel="noopener" className="inline-flex h-10 items-center gap-1 text-sm font-semibold underline decoration-line underline-offset-4 transition-colors hover:decoration-coral">
+              <DemoButton href={demoHref(d)} className="inline-flex h-10 items-center gap-1 text-sm font-semibold underline decoration-line underline-offset-4 transition-colors hover:decoration-coral">
                 {d.kind === "client" ? "Open invite" : "Live demo"} <ArrowUpRight className="size-4 text-coral" aria-hidden="true" />
-              </a>
+              </DemoButton>
             </div>
           </li>
         ))}

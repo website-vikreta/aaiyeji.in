@@ -933,7 +933,6 @@ export const linkPreviews = [
     description: "You are warmly invited to the wedding of Leena & Vijay. 17 January 2027, Aai Sabhagruh, Butibori.",
     cover: "/to-leena-vijay-wedding/img/og-en.jpg",
     href: "/to-leena-vijay-wedding/en/",
-    path: "aaiyeji.in/to-leena-vijay-wedding",
   },
   {
     couple: "Rutika & Abhishek",
@@ -941,7 +940,6 @@ export const linkPreviews = [
     description: "The wedding of Rutika & Abhishek. Sunday, 27 December 2026, Star Lawns, Bhusawal.",
     cover: "/site/clients/rutika-abhishek/og-cover-en.jpg",
     href: "/to-rutika-abhishek-wedding/en/",
-    path: "aaiyeji.in/to-rutika-abhishek-wedding",
   },
   {
     couple: "Dhaval & Vaishali",
@@ -949,7 +947,6 @@ export const linkPreviews = [
     description: "You are warmly invited to the wedding of Dhaval & Vaishali. 2 February 2027, Ankleshwar.",
     cover: "/site/clients/dhaval-vaishali/og.jpg",
     href: "/to-dhaval-vaishali-wedding/en/",
-    path: "aaiyeji.in/to-dhaval-vaishali-wedding",
   },
   {
     couple: "Chintan & Aishwarya",
@@ -957,6 +954,5 @@ export const linkPreviews = [
     description: "Carved doors that swing open in 3D, silk curtains that part onto a rose garden, a scratch-to-reveal date, event cards, a live countdown and a WhatsApp RSVP, in Hindi and English.",
     cover: "/to-chintan-aishwarya-wedding/img/og-en.jpg",
     href: "/to-chintan-aishwarya-wedding/",
-    path: "aaiyeji.in/to-chintan-aishwarya-wedding",
   },
 ];

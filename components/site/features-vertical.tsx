@@ -14,6 +14,7 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
+import { DemoButton } from "@/components/site/demo-dialog";
 import { Phone } from "@/components/site/ui";
 import { demoHref, linkPreviews } from "@/lib/demos";
 
@@ -298,7 +299,7 @@ export function FeaturesVertical() {
                   <p className="mt-1 text-[11px] text-ink-soft/80">aaiyeji.in</p>
                 </div>
               </div>
-              <p className="truncate px-1.5 pb-0.5 pt-1.5 text-[13px] text-[#016694] underline">{pv.path}</p>
+              <p className="truncate px-1.5 pb-0.5 pt-1.5 text-[13px] text-[#016694] underline">aaiyeji.in/to-your-wedding</p>
               <p className="flex items-center justify-end gap-1 px-1 text-[10px] text-ink-soft">
                 12:45 <CheckCheck className="size-3.5 text-[#53bdeb]" aria-hidden="true" />
               </p>
@@ -425,7 +426,7 @@ export function FeaturesVertical() {
           poster="/site/features/site-demo-poster.webp"
           label="Jitesh & Khushbu wedding website preview"
           bg="#f1f3f4"
-          browserUrl="aaiyeji.in/to-khushbu-jitesh-wedding"
+          browserUrl="aaiyeji.in/to-your-wedding"
           clickHref="/demo"
           playbackRate={1.5}
         />
@@ -478,14 +479,12 @@ export function FeaturesVertical() {
                 </h2>
                 <p className="mt-4 max-w-md text-[15px] leading-relaxed text-ink-soft sm:text-base">{item.body}</p>
                 <div className="mt-6">
-                  <a
+                  <DemoButton
                     href={item.ctaHref}
-                    target="_blank"
-                    rel="noopener"
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink underline decoration-line underline-offset-4 transition-colors hover:text-coral hover:decoration-coral"
                   >
                     {item.ctaLabel} <ArrowUpRight className="size-4" aria-hidden="true" />
-                  </a>
+                  </DemoButton>
                 </div>
               </div>
             </article>

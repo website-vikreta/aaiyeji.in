@@ -247,6 +247,9 @@ div[id="enquire"] {
     transform: translateY(24px) scale(0.98);
   }
 }
+html:has(.demo-dialog[open]) {
+  overflow: hidden;
+}
 .enquiry-dialog::backdrop {
   transition: opacity 0.35s ease, overlay 0.35s allow-discrete, display 0.35s allow-discrete;
   opacity: 0;

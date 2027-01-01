@@ -32,6 +32,22 @@ export function openEnquiry(prefill: Partial<Record<PickField, string>> = {}) {
   window.dispatchEvent(new Event("aaiyeji:open"));
 }
 
+/** "khushbu-jitesh" from "/to-khushbu-jitesh-wedding/en/". */
+export const inviteSlug = (href: string) => href.match(/^\/(?:preview\/)?to-([a-z0-9-]+?)(?:-wedding)?(?:\/|$)/i)?.[1];
+
+const DEMO = "aaiyeji:demo";
+
+/** Show a live invite in the phone popup (DemoDialog) instead of opening its URL. */
+export function openDemo(href: string) {
+  window.dispatchEvent(new CustomEvent(DEMO, { detail: href }));
+}
+
+export function onOpenDemo(cb: (href: string) => void) {
+  const h = (e: Event) => cb((e as CustomEvent<string>).detail);
+  window.addEventListener(DEMO, h);
+  return () => window.removeEventListener(DEMO, h);
+}
+
 export function onPick(cb: (field: PickField, value: string) => void) {
   const h = (e: Event) => {
     const { field, value } = (e as CustomEvent<{ field: PickField; value: string }>).detail;

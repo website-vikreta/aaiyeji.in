@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, CalendarHeart, Check, CheckCheck, Languages, MapPin, Navigation, UsersRound } from "lucide-react";
+import { DemoButton } from "@/components/site/demo-dialog";
 import { Phone, WhatsAppIcon } from "@/components/site/ui";
 import { demoHref, linkPreviews } from "@/lib/demos";
 
@@ -124,9 +125,9 @@ export function Features() {
                 {b.title}
               </h3>
               <p className="mt-3 text-sm leading-relaxed opacity-95">{b.body}</p>
-              <a href={demoHref(b.demo)} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold underline decoration-current/30 underline-offset-4 transition-[text-decoration-color] hover:decoration-current">
+              <DemoButton href={demoHref(b.demo)} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold underline decoration-current/30 underline-offset-4 transition-[text-decoration-color] hover:decoration-current">
                 Live demo: {b.demo.name} <ArrowUpRight className="size-4" aria-hidden="true" />
-              </a>
+              </DemoButton>
             </div>
             <div className={`relative h-[16rem] shrink-0 sm:h-[17rem] ${wide ? "lg:h-auto lg:min-h-[24rem] lg:w-1/2" : "mt-auto"}`}>
               <div className={`f-phone absolute left-1/2 -translate-x-1/2 ${wide ? "-bottom-44 w-[12.5rem] lg:-bottom-40 lg:w-[14rem]" : "-bottom-32 w-[11.5rem]"}`}>
@@ -169,9 +170,9 @@ export function Features() {
             Your cover, in every chat
           </h3>
           <p className="mt-3 text-sm leading-relaxed opacity-95">Share the link and it opens as a proper card: your photo, your names, your date. Not a bare blue link in the family group.</p>
-          <a href={pv.href} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold underline decoration-current/30 underline-offset-4 transition-[text-decoration-color] hover:decoration-current">
+          <DemoButton href={pv.href} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold underline decoration-current/30 underline-offset-4 transition-[text-decoration-color] hover:decoration-current">
             See {pv.couple}&apos;s invite <ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
+          </DemoButton>
         </div>
         <div className="relative flex flex-1 items-center justify-center px-5 pb-7 sm:px-8 lg:py-7 lg:pl-0">
           <div className="w-full max-w-[22rem] rounded-[1.5rem] bg-[#efe7dd] p-3 text-ink shadow-2xl sm:p-4">
@@ -186,7 +187,7 @@ export function Features() {
                   <p className="mt-1 text-[11px] text-ink-soft/80">aaiyeji.in</p>
                 </div>
               </div>
-              <p className="truncate px-1.5 pb-0.5 pt-1.5 text-[13px] text-[#027eb5] underline">{pv.path}</p>
+              <p className="truncate px-1.5 pb-0.5 pt-1.5 text-[13px] text-[#027eb5] underline">aaiyeji.in/to-your-wedding</p>
               <p className="flex items-center justify-end gap-1 px-1 text-[10px] text-ink-soft">
                 12:45 <CheckCheck className="size-3.5 text-[#53bdeb]" aria-hidden="true" />
               </p>

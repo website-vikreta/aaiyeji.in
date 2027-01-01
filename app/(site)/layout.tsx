@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SiteAnalytics } from "@/components/analytics/site-analytics";
+import { DemoDialog } from "@/components/site/demo-dialog";
 import { siteConfig } from "@/lib/site-config";
 import { JsonLd } from "@/components/seo/json-ld";
 import { graph, organizationNode, siteRobots, websiteNode } from "@/lib/seo";
@@ -107,6 +108,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         {children}
+        <DemoDialog />
       </body>
     </html>
   );

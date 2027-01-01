@@ -7,7 +7,7 @@ import { useGSAP } from "@gsap/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Phone } from "@/components/site/ui";
 import { heroDemos as demos, demoHref, demoOccasion } from "@/lib/demos";
-import { openEnquiry } from "@/lib/site";
+import { openDemo, openEnquiry } from "@/lib/site";
 import { track } from "@/lib/analytics";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -110,12 +110,12 @@ export function Hero() {
       track("cta_click", {
         cta_label: label,
         cta_href: href,
-        cta_type: "link",
+        cta_type: "button",
         cta_section: "top",
         page_path: location.pathname,
       });
       window.clarity?.("event", `click: ${label}`);
-      return window.open(href, "_blank", "noopener");
+      return openDemo(href);
     }
     move(x);
   };
@@ -275,7 +275,7 @@ export function Hero() {
         <ul className="sr-only">
           {demos.map((d) => (
             <li key={d.slug}>
-              <a href={demoHref(d)}>{d.name} live demo</a>
+              <a href={`/demo/${d.slug}`}>{d.name} design</a>
             </li>
           ))}
         </ul>

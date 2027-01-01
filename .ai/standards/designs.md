@@ -57,5 +57,5 @@ The price on every design page is Signature ₹1,999 and comes from `lib/pricing
 
 1. `npx tsc --noEmit` passes.
 2. `/demo` at 390 px and 1280 px: the card shows both screenshots, the badge reads right, the new culture chip (if any) filters correctly.
-3. `/demo/<slug>` opens, "Live demo" opens the live invite, "Choose this" opens the enquiry form with the design picked.
+3. `/demo/<slug>` opens, "Live demo" opens the live invite in the phone popup (never link to an invite URL from the site; use `DemoButton`), "Choose this" opens the enquiry form with the design picked.
 4. Verify `khushbu-jitesh` is still first in `demos`, the new client entry sits at the end of the client group, and homepage hero (`heroDemos`) and `#designs` look right; if it is `kind: "demo"`, check the footer's "Popular designs" too.
