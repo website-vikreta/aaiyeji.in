@@ -28,7 +28,7 @@ export function StatusBar({ light = false, className = "" }: { light?: boolean; 
  * same phone works from a 70px thumbnail to a full-width card; only the screen content changes.
  * Children fill the screen below the status bar; pass `bare` to draw the whole screen yourself.
  */
-export function Phone({ children, bg = "#fff", light = false, bare = false, tall = 19.3 / 9, className = "" }: { children: React.ReactNode; bg?: string; light?: boolean; bare?: boolean; /** Screen height / width. */ tall?: number; className?: string }) {
+export function Phone({ children, bg = "#fff", light = false, bare = false, className = "" }: { children: React.ReactNode; bg?: string; light?: boolean; bare?: boolean; className?: string }) {
   return (
     <div className={`@container ${className}`}>
       <div className="relative rounded-[20cqw] bg-[linear-gradient(145deg,#8a8a8e,#3a3a3c_30%,#636366_55%,#2c2c2e_80%,#8a8a8e)] p-[1.25cqw] text-[4.6cqw] leading-none shadow-[0_40px_80px_-30px_rgb(27_20_36/0.6)]">
@@ -37,7 +37,7 @@ export function Phone({ children, bg = "#fff", light = false, bare = false, tall
         <span aria-hidden="true" className="absolute -left-[1.25cqw] top-[34%] h-[7%] w-[1.25cqw] rounded-l-sm bg-[#4a4a4c]" />
         <span aria-hidden="true" className="absolute -right-[1.25cqw] top-[28%] h-[10%] w-[1.25cqw] rounded-r-sm bg-[#4a4a4c]" />
         <div className="rounded-[18.7cqw] bg-black p-[2.5cqw]">
-          <div className="relative overflow-hidden rounded-[16cqw]" style={{ background: bg, aspectRatio: 1 / tall }}>
+          <div className="relative aspect-[9/19.3] overflow-hidden rounded-[16cqw]" style={{ background: bg }}>
             <span aria-hidden="true" className="absolute left-1/2 top-[3.75cqw] z-30 h-[7.7cqw] w-[29%] -translate-x-1/2 rounded-full bg-black" />
             {bare ? (
               children

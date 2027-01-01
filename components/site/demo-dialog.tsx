@@ -1,36 +1,26 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, X } from "lucide-react";
+import { X } from "lucide-react";
 import { Phone } from "@/components/site/ui";
-import { demos, demoTier, designLabel } from "@/lib/demos";
-import { packages } from "@/lib/pricing";
-import { inviteSlug, onOpenDemo, openDemo, openEnquiry } from "@/lib/site";
+import { demos } from "@/lib/demos";
+import { inviteSlug, onOpenDemo, openDemo } from "@/lib/site";
 
 const SCREEN = 390; // the invite always lays out at this phone width, then the whole phone is scaled to fit
 const PHONE = SCREEN / 0.925; // Phone's rim and bezel take 7.5% of its width
-const RIM = PHONE - SCREEN;
-const MIN_TALL = 16 / 9;
-const MAX_TALL = 19.3 / 9;
+const TALL = (SCREEN * 19.3) / 9 + PHONE - SCREEN; // Phone's real iPhone proportions
 
-/** Largest phone that fits the window, leaving room for the button below it. */
-function fit() {
-  const w = innerWidth - 32;
-  const h = innerHeight - 112;
-  const scale = Math.min(1, w / PHONE, h / (SCREEN * MIN_TALL + RIM));
-  const tall = Math.min(MAX_TALL, Math.max(MIN_TALL, (h / scale - RIM) / SCREEN));
-  return { scale, tall };
-}
+/** Largest phone that fits the window with a small margin. */
+const fit = () => Math.min(1, (innerWidth - 32) / PHONE, (innerHeight - 32) / TALL);
 
 /** Native modal showing a live invite inside the phone, so its own URL never opens; opened via openDemo(). */
 export function DemoDialog() {
   const ref = useRef<HTMLDialogElement>(null);
-  const chosen = useRef(false);
   const [href, setHref] = useState<string | null>(null);
-  const [{ scale, tall }, setSize] = useState({ scale: 1, tall: MIN_TALL });
+  const [scale, setScale] = useState(1);
 
   useEffect(() => {
-    const resize = () => setSize(fit());
+    const resize = () => setScale(fit());
     const off = onOpenDemo((next) => {
       resize();
       setHref(next);
@@ -55,51 +45,53 @@ export function DemoDialog() {
       aria-label={label}
       data-lenis-prevent
       onClick={(e) => e.target === e.currentTarget && close()}
-      onClose={() => {
-        setHref(null); // drops the iframe, which also stops its music
-        if (chosen.current && d) openEnquiry({ package: packages.find((p) => p.id === demoTier(d))?.name, design: designLabel(d) });
-        chosen.current = false;
-      }}
-      className="enquiry-dialog demo-dialog studio m-auto max-h-none max-w-none flex-col items-center gap-4 overflow-visible bg-transparent p-0 backdrop:bg-plum/70 backdrop:backdrop-blur-sm open:flex"
+      onClose={() => setHref(null)} // drops the iframe, which also stops its music
+      className="enquiry-dialog demo-dialog studio m-auto max-h-none max-w-none overflow-visible bg-transparent p-0 outline-none backdrop:bg-plum/70 backdrop:backdrop-blur-sm"
     >
       {href && (
-        <>
-          <div className="relative" style={{ width: PHONE * scale, height: (SCREEN * tall + RIM) * scale }}>
-            <div className="origin-top-left" style={{ width: PHONE, transform: `scale(${scale})` }}>
-              <Phone bg={d?.bg} light={d?.light} tall={tall}>
-                <div className="relative h-full">
-                  <p role="status" className={`absolute inset-0 grid place-items-center text-base ${d?.light ? "text-white" : "text-ink"}`}>
-                    Opening the invite...
-                  </p>
-                  <iframe
-                    key={href}
-                    src={href}
-                    title={label}
-                    allow="autoplay; fullscreen; clipboard-write; web-share"
-                    className="absolute inset-0 size-full border-0"
+        <div className="relative" style={{ width: PHONE * scale, height: TALL * scale }}>
+          <div className="origin-top-left" style={{ width: PHONE, transform: `scale(${scale})` }}>
+            <Phone bg={d?.bg} light={d?.light}>
+              {/* Slimmer status bar than the mockups: it ends just below the Dynamic Island. */}
+                <div className="relative -mt-[4cqw] h-[calc(100%+4cqw)]">
+                <p role="status" className={`absolute inset-0 grid place-items-center text-base ${d?.light ? "text-white" : "text-ink"}`}>
+                  Opening the invite...
+                </p>
+                <iframe
+                  key={href}
+                  src={href}
+                  title={label}
+                  allow="autoplay; fullscreen; clipboard-write; web-share"
+                  className="absolute inset-0 size-full border-0"
+                  onLoad={(e) => {
+                    const win = e.currentTarget.contentWindow;
                     // Key presses inside the invite never reach this page, so listen for Esc there too.
-                    onLoad={(e) => e.currentTarget.contentWindow?.addEventListener("keydown", (k) => k.key === "Escape" && close())}
-                  />
-                </div>
-              </Phone>
-            </div>
-            <button type="button" onClick={close} aria-label="Close demo" className="absolute -right-2 -top-2 z-10 grid size-11 place-items-center rounded-full bg-white text-ink shadow-lg transition-colors hover:bg-coral hover:text-white">
-              <X className="size-5" aria-hidden="true" />
-            </button>
+                    win?.addEventListener("keydown", (k) => k.key === "Escape" && close());
+                    // Some invites fetch their song only on the first tap, and add it just after load:
+                    // fetch it as soon as it appears, so it starts with the opening.
+                    const doc = e.currentTarget.contentDocument;
+                    if (!doc) return;
+                    const warm = () => {
+                      const songs = doc.querySelectorAll("audio");
+                      songs.forEach((a) => {
+                        if (a.preload !== "none" || !a.paused) return;
+                        a.preload = "auto";
+                        a.load();
+                      });
+                      if (songs.length) watch.disconnect();
+                    };
+                    const watch = new MutationObserver(warm);
+                    watch.observe(doc, { childList: true, subtree: true });
+                    warm();
+                  }}
+                />
+              </div>
+            </Phone>
           </div>
-          {d && (
-            <button
-              type="button"
-              onClick={() => {
-                chosen.current = true;
-                close();
-              }}
-              className="inline-flex h-12 items-center gap-1.5 rounded-full bg-coral px-6 font-semibold text-white shadow-lg transition-colors hover:bg-ink"
-            >
-              Choose this <ArrowRight className="size-4" aria-hidden="true" />
-            </button>
-          )}
-        </>
+          <button type="button" onClick={close} aria-label="Close demo" className="absolute -right-2 -top-2 z-10 grid size-11 place-items-center rounded-full bg-white text-ink shadow-lg transition-colors hover:bg-coral hover:text-white">
+            <X className="size-5" aria-hidden="true" />
+          </button>
+        </div>
       )}
     </dialog>
   );
