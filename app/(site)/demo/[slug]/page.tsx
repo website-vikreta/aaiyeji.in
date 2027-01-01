@@ -11,6 +11,7 @@ import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { ChooseDesign, Devices } from "@/components/site/design-grid";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
+import { DemoButton } from "@/components/site/demo-dialog";
 import { demos, demoHref, demoOccasion, demoTier } from "@/lib/demos";
 import { packages } from "@/lib/pricing";
 import { getLandingPageForCulture } from "@/lib/landing-pages";
@@ -132,9 +133,9 @@ export default async function DesignPage({ params }: Props) {
 
               <div className="mt-5 flex flex-wrap items-center gap-4">
                 <ChooseDesign d={d} className="h-12 px-6" />
-                <a href={demoHref(d)} target="_blank" rel="noopener" className="inline-flex h-12 items-center gap-1.5 rounded-full border border-ink/15 bg-white px-6 font-semibold transition-colors hover:border-ink">
+                <DemoButton href={demoHref(d)} className="inline-flex h-12 items-center gap-1.5 rounded-full border border-ink/15 bg-white px-6 font-semibold transition-colors hover:border-ink">
                   {client ? "Open invite" : "Live demo"} <ArrowUpRight className="size-4 text-coral" aria-hidden="true" />
-                </a>
+                </DemoButton>
               </div>
 
               <p className="mt-6 text-sm text-ink-soft">

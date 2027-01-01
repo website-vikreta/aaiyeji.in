@@ -9,6 +9,7 @@ import { ArrowRight, ArrowUpRight, Eye } from "lucide-react";
 import { demos, demoHref, demoOccasion, demoTier, designLabel, type Demo } from "@/lib/demos";
 import { packages } from "@/lib/pricing";
 import { openEnquiry } from "@/lib/site";
+import { DemoButton } from "@/components/site/demo-dialog";
 import { Phone } from "@/components/site/ui";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -18,7 +19,7 @@ const matches = (d: Demo, f: string) =>
   f === "All" || d.culture === f;
 
 /** Opens the enquiry form with both this design and its matching package tier preselected. */
-export function ChooseDesign({ d, className = "h-10 px-4 text-sm" }: { d: Demo; className?: string }) {
+export function ChooseDesign({ d, className = "" }: { d: Demo; className?: string }) {
   const pkg = packages.find((p) => p.id === demoTier(d));
   return (
     <button type="button" onClick={() => openEnquiry({ package: pkg?.name, design: designLabel(d) })} className={`inline-flex items-center gap-1.5 rounded-full bg-ink font-semibold text-white transition-colors duration-300 hover:bg-coral ${className}`}>
@@ -161,10 +162,12 @@ export function DesignGrid({ limit, initialFilter = "All", showFilters = true }:
             </div>
             <p className="mt-2 line-clamp-2 min-h-[2.85rem] text-sm max-sm:hidden leading-relaxed text-ink-soft">{d.description}</p>
             <div className="mt-auto flex items-center justify-between gap-4 pt-4 sm:justify-start sm:pt-5">
-              <ChooseDesign d={d} />
-              <a href={demoHref(d)} target="_blank" rel="noopener" className="inline-flex h-10 items-center gap-1 text-sm font-semibold underline decoration-line underline-offset-4 transition-colors hover:decoration-coral">
+              <Link href={`/demo/${d.slug}`} aria-label={`Explore ${d.kind === "client" ? `${d.couple}'s invitation` : `the ${d.name} design`}`} className="inline-flex h-10 items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-semibold text-white transition-colors duration-300 hover:bg-coral">
+                Explore <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+              <DemoButton href={demoHref(d)} className="inline-flex h-10 items-center gap-1 text-sm font-semibold underline decoration-line underline-offset-4 transition-colors hover:decoration-coral">
                 {d.kind === "client" ? "Open invite" : "Live demo"} <ArrowUpRight className="size-4 text-coral" aria-hidden="true" />
-              </a>
+              </DemoButton>
             </div>
           </li>
         ))}

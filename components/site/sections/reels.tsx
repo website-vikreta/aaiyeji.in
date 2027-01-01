@@ -5,8 +5,9 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { DemoButton } from "@/components/site/demo-dialog";
 import { InstagramIcon } from "@/components/site/ui";
-import { reels } from "@/lib/reels";
+import { reels, type Reel } from "@/lib/reels";
 import { instagramUrl } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -17,6 +18,16 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  * Mobile: one card centred, a quick snap to the next every 2.4s, swipe to move, press and hold to stop.
  */
 const COPIES = 4;
+
+/** The whole card: an invite opens in the phone popup, anything else on Instagram. */
+function ReelCard({ r, hidden, children }: { r: Reel; hidden: boolean; children: React.ReactNode }) {
+  const props = { tabIndex: hidden ? -1 : undefined, className: "group relative block aspect-[9/16] w-full overflow-hidden rounded-[2.25rem] bg-plum" };
+  return r.invite ? (
+    <DemoButton href={r.invite} {...props}>{children}</DemoButton>
+  ) : (
+    <a href={r.href ?? instagramUrl} target="_blank" rel="noopener" {...props}>{children}</a>
+  );
+}
 
 function slide(row: HTMLElement, desktop: boolean, count: number) {
   const [first, second] = row.children as unknown as HTMLElement[];
@@ -56,7 +67,11 @@ function slide(row: HTMLElement, desktop: boolean, count: number) {
   let startX = 0;
   let swiped = false;
   // A swipe must not also open the invite under the finger.
-  const noClick = (e: Event) => swiped && e.preventDefault();
+  const noClick = (e: Event) => {
+    if (!swiped) return;
+    e.preventDefault();
+    e.stopPropagation();
+  };
   if (!desktop) row.addEventListener("click", noClick, true);
   let hold: ReturnType<typeof setTimeout> | undefined;
   const release = () => {
@@ -202,13 +217,7 @@ export function Reels() {
                   aria-hidden={i >= reels.length}
                   className="w-[17rem] shrink-0 sm:w-[19rem] xl:w-[min(calc((100vw-5rem)/5),24rem)]"
                 >
-                  <a
-                    href={r.invite ?? r.href ?? instagramUrl}
-                    target="_blank"
-                    rel="noopener"
-                    tabIndex={i >= reels.length ? -1 : undefined}
-                    className="group relative block aspect-[9/16] overflow-hidden rounded-[2.25rem] bg-plum"
-                  >
+                  <ReelCard r={r} hidden={i >= reels.length}>
                     {/\.(mp4|webm|mov)$/i.test(r.src) ? (
                       <video
                         src={r.src}
@@ -254,7 +263,7 @@ export function Reels() {
                     ) : (
                       <InstagramIcon className="absolute right-5 top-5 size-5 text-white drop-shadow transition-transform duration-300 group-hover:scale-110" />
                     )}
-                  </a>
+                  </ReelCard>
                 </li>
               ))}
           </ul>

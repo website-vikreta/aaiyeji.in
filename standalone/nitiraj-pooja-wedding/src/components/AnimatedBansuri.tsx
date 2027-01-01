@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { MASTER_ASSETS } from '../data/masterAssets';
 import styles from './AnimatedBansuri.module.css';
 
 interface AnimatedBansuriProps {
@@ -57,7 +58,7 @@ export const AnimatedBansuri: React.FC<AnimatedBansuriProps> = ({
     >
       <div className={styles.floatBody}>
         <img
-          src="/assets/divine/krishna-divine-flute.webp"
+          src={MASTER_ASSETS.krishnaFlute}
           alt={alt}
           className={styles.fluteImg}
           loading={immediate ? 'eager' : 'lazy'}

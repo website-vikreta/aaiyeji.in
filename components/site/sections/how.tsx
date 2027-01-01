@@ -119,7 +119,7 @@ function ShareVisual() {
             </span>
             <span className="block px-1 pt-1">
               Yes! Here&apos;s our invite 💌
-              <span className="block text-[9px] text-[#027eb5] underline">aaiyeji.in/to-swanandi-aarav-wedding</span>
+              <span className="block text-[9px] text-[#027eb5] underline">aaiyeji.in/to-your-wedding</span>
               <Meta time="10:42" read />
             </span>
           </div>
