@@ -52,7 +52,15 @@ export const reels: Reel[] = [
     src: "/site/demos/rutika-devang.webp",
     title: "Rutika & Devang",
     relation: "Pune & Mumbai, Maharashtra",
+    quote: "Also she was patient with me, and majhi vision pn neat kalli tila. So very much happy with everything.",
     invite: "/to-rutika-devang-wedding/",
+  },
+  {
+    src: "/site/demos/dhurya-jawal.webp",
+    title: "Dhurya's Jawal",
+    relation: "Raver, Jalgaon",
+    quote: "Website, video, invitation card khup chan banavle tumhi.",
+    invite: "/to-dhurya-jawal/",
   },
   {
     src: "/site/clients/dhaval-vaishali/cover-720.webp",
