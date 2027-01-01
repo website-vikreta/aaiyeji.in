@@ -1,0 +1,46 @@
+.wrapper {
+  position: relative;
+  display: inline-block;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.floatBody {
+  position: relative;
+  display: block;
+  transform-origin: center center;
+  animation: bansuriHover 7.6s ease-in-out infinite;
+}
+
+.fluteImg {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  animation: fluteGoldShimmer 6.2s ease-in-out infinite;
+}
+
+@keyframes fluteGoldShimmer {
+  0%,
+  100% {
+    filter: brightness(1) saturate(1.02) contrast(1);
+  }
+  50% {
+    filter: brightness(1.09) saturate(1.14) contrast(1.03);
+  }
+}
+
+.motesLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8ea 0%, #ebd08c 55%, transparent 100%);
+  box-shadow: 0 0 12px 2px rgba(233, 154, 50, 0.65);
+  opacity: 0;
+  animation: noteFloat 3.8s ease-in-out infinite;
+}
