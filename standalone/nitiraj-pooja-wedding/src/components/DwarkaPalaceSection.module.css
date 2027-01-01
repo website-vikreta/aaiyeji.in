@@ -1,0 +1,43 @@
+/* ============================================================
+   Section 3 — Botanical Editorial Prelude to Celebrations
+   ============================================================ */
+
+.section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(44px, 6.5vw, 76px) 0 clamp(16px, 3vw, 32px);
+  text-align: center;
+}
+
+.contentOverlay {
+  position: relative;
+  z-index: 3;
+}
+
+.captionBlock {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.heading {
+  margin-top: 6px;
+}
+
+.divider {
+  width: clamp(170px, 40vw, 250px);
+  height: auto;
+  margin: 14px auto 12px;
+  mix-blend-mode: multiply;
+}
+
+.caption {
+  margin: 0 auto;
+  max-width: 560px;
+  font-family: var(--font-mr-serif);
+  font-size: clamp(1.02rem, 2.8vw, 1.2rem);
+  color: var(--ink-body);
+  line-height: 1.84;
+}

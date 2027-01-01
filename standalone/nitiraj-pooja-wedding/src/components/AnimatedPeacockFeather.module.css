@@ -1,0 +1,42 @@
+.wrapper {
+  position: relative;
+  display: inline-block;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.swayAnchor {
+  position: relative;
+  display: block;
+  transform-origin: 18% 86%;
+  animation: featherPendulum 7.4s ease-in-out infinite;
+}
+
+.flipped {
+  transform-origin: 82% 86%;
+}
+
+.flipped .featherImg {
+  transform: scaleX(-1);
+}
+
+.featherImg {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.iridescentGlow {
+  animation: featherIridescence 6.5s ease-in-out infinite;
+}
+
+@keyframes featherIridescence {
+  0%,
+  100% {
+    filter: brightness(1) saturate(1.02);
+  }
+  50% {
+    filter: brightness(1.1) saturate(1.16);
+  }
+}

@@ -1,0 +1,140 @@
+/* ============================================================
+   Section 1 — Open Borderless Couple Introduction (No White Placard)
+   ============================================================ */
+
+.section {
+  position: relative;
+  width: 100%;
+  padding: clamp(32px, 5vw, 60px) 0 clamp(44px, 6vw, 72px);
+  text-align: center;
+}
+
+.openSpread {
+  position: relative;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 36px) clamp(12px, 3vw, 32px);
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.garland {
+  width: clamp(210px, 52vw, 360px);
+  height: auto;
+  margin-bottom: 10px;
+  opacity: 0.88;
+}
+
+.heading {
+  margin-top: 4px;
+}
+
+.ornamentLine {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.5vw, 22px);
+  margin: clamp(12px, 2.5vw, 20px) auto;
+}
+
+.jewelIcon {
+  width: clamp(46px, 9vw, 68px);
+  height: auto;
+  opacity: 0.85;
+}
+
+.coatIcon {
+  width: clamp(42px, 8vw, 60px);
+  height: auto;
+  opacity: 0.85;
+}
+
+.lotusDivider {
+  width: clamp(165px, 40vw, 250px);
+  height: auto;
+  margin: clamp(12px, 2.5vw, 20px) auto;
+  mix-blend-mode: multiply;
+}
+
+.namesPair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 0 18px;
+}
+
+@media (min-width: 680px) {
+  .namesPair {
+    flex-direction: row;
+    gap: 18px;
+  }
+}
+
+.fullName {
+  margin: 0;
+  font-family: var(--font-mr-serif);
+  font-size: clamp(1.48rem, 4.6vw, 2.08rem);
+  font-weight: 700;
+  color: var(--deep-navy);
+  line-height: 1.48;
+}
+
+:global(body[data-lang='en']) .fullName {
+  font-family: var(--font-en-serif);
+  font-size: clamp(1.7rem, 3.8vw, 2.3rem);
+}
+
+.ampSymbol {
+  font-family: var(--font-en-script);
+  font-size: 1.85rem;
+  color: var(--antique-gold);
+}
+
+.metaBar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(31, 86, 168, 0.14);
+}
+
+@media (min-width: 640px) {
+  .metaBar {
+    flex-direction: row;
+    gap: 18px;
+    border-radius: var(--radius-pill);
+  }
+}
+
+.metaItem {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mr-serif);
+  font-size: clamp(0.96rem, 2.6vw, 1.08rem);
+  font-weight: 600;
+  color: var(--royal-blue);
+  line-height: 1.5;
+}
+
+.metaSep {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .metaSep {
+    display: block;
+    width: 1px;
+    height: 18px;
+    background: rgba(31, 86, 168, 0.24);
+  }
+}

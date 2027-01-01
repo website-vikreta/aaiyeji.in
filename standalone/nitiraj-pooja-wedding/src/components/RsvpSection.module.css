@@ -1,0 +1,316 @@
+/* ============================================================
+   Section 7 — Responsive 2-Col Desktop / 1-Col Mobile RSVP Card
+   ============================================================ */
+
+.section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(48px, 7vw, 88px) 0;
+  background: transparent;
+}
+
+.inner {
+  position: relative;
+  z-index: 3;
+}
+
+.rsvpCard {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: clamp(26px, 4.8vw, 48px) clamp(18px, 4.8vw, 48px);
+  background: rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(31, 86, 168, 0.14);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(26px, 4.5vw, 48px);
+  align-items: center;
+}
+
+@media (min-width: 920px) {
+  .rsvpCard {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: clamp(40px, 5vw, 64px);
+    padding: clamp(42px, 5vw, 58px) clamp(38px, 5vw, 58px);
+  }
+}
+
+.introCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+@media (min-width: 920px) {
+  .introCol {
+    align-items: flex-start;
+    text-align: left;
+    padding-right: 28px;
+    border-right: 1px solid var(--border-subtle);
+  }
+}
+
+.eyebrow {
+  margin-top: 2px;
+}
+
+.heading {
+  margin-top: 4px;
+}
+
+.lotusDivider {
+  width: clamp(160px, 38vw, 220px);
+  height: auto;
+  margin: 14px 0 12px;
+  mix-blend-mode: multiply;
+}
+
+.deadlineNote {
+  margin: 4px 0 16px;
+  padding: 7px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--soft-sky);
+  font-family: var(--font-mr-serif);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--royal-blue);
+  line-height: 1.55;
+}
+
+.contactPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(31, 86, 168, 0.2);
+  color: var(--deep-navy);
+  text-decoration: none;
+  font-family: var(--font-mr-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.contactPill:hover {
+  background: var(--powder-blue);
+  border-color: var(--royal-blue);
+}
+
+.formCol {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+}
+
+.fieldGroup,
+.fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-family: var(--font-mr-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--deep-navy);
+  line-height: 1.5;
+}
+
+:global(body[data-lang='en']) .label {
+  font-family: var(--font-en-serif);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.86rem;
+}
+
+.lineInput {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 4px;
+  border: 0;
+  border-bottom: 1.5px solid rgba(23, 74, 133, 0.28);
+  border-radius: 0;
+  background: transparent;
+  color: var(--deep-navy);
+  font-size: 16px;
+  line-height: 1.55;
+  transition: border-color 0.25s ease;
+}
+
+.lineInput::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.72;
+}
+
+.lineInput:focus {
+  outline: none;
+  border-bottom-color: var(--royal-blue);
+}
+
+.lineInput:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.inputInvalid {
+  border-bottom-color: #c23b5a;
+}
+
+.choiceRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 460px) {
+  .choiceRow {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.choicePill {
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(31, 86, 168, 0.22);
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--deep-navy);
+  font-family: var(--font-mr-serif);
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.48;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.choicePill:hover {
+  background: var(--soft-sky);
+}
+
+.choiceSelected {
+  background: linear-gradient(135deg, var(--royal-blue) 0%, var(--deep-navy) 100%);
+  border-color: var(--royal-blue);
+  color: var(--pure-white);
+  box-shadow: 0 6px 16px rgba(23, 74, 133, 0.22);
+}
+
+.confirmGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--soft-sky);
+  cursor: pointer;
+  font-family: var(--font-mr-serif);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--deep-navy);
+  line-height: 1.5;
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--royal-blue);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.errorText {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #b82d4c;
+  line-height: 1.45;
+}
+
+.submitBtn {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.feedback {
+  width: 100%;
+  padding: 24px 20px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.savedBox {
+  background: var(--soft-sky);
+  border: 1px solid rgba(23, 74, 133, 0.26);
+  color: var(--deep-navy);
+}
+
+.feedback h3 {
+  margin: 4px 0 0;
+  font-family: var(--font-mr-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--royal-blue);
+  line-height: 1.5;
+}
+
+.feedback p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-body);
+  line-height: 1.72;
+}
+
+.summaryBox {
+  width: 100%;
+  margin: 8px 0;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--pure-white);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+}
+
+.summaryBox pre {
+  margin: 0;
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.68;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--deep-navy);
+}
+
+.feedbackActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}

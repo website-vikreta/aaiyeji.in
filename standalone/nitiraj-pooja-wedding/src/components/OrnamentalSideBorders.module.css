@@ -1,0 +1,189 @@
+/* ============================================================
+   Slender Vertical Flute & Peacock Feather Page Borders (6 Motifs)
+   Consistent framing across both desktop and mobile viewports
+   ============================================================ */
+
+.rail {
+  position: fixed;
+  top: clamp(20px, 3vw, 32px);
+  bottom: clamp(20px, 3vw, 32px);
+  width: 22px;
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 8px;
+  opacity: 0.82;
+}
+
+.leftRail {
+  left: 4px;
+}
+
+.rightRail {
+  right: 4px;
+}
+
+@media (min-width: 768px) {
+  .rail {
+    width: 36px;
+    opacity: 0.88;
+  }
+
+  .leftRail {
+    left: 10px;
+  }
+
+  .rightRail {
+    right: 10px;
+  }
+}
+
+@media (min-width: 1120px) {
+  .rail {
+    width: 48px;
+    opacity: 0.92;
+  }
+
+  .leftRail {
+    left: 16px;
+  }
+
+  .rightRail {
+    right: 16px;
+  }
+}
+
+.hairline {
+  width: 1px;
+  flex: 1;
+  min-height: 16px;
+  max-height: 64px;
+  background: linear-gradient(
+    180deg,
+    rgba(23, 74, 133, 0) 0%,
+    rgba(23, 74, 133, 0.34) 50%,
+    rgba(182, 141, 64, 0.48) 100%
+  );
+}
+
+.goldDiamond {
+  width: 4px;
+  height: 4px;
+  margin-block: 2px;
+  transform: rotate(45deg);
+  border: 1px solid var(--antique-gold);
+  background: var(--powder-blue);
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .goldDiamond {
+    width: 6px;
+    height: 6px;
+    margin-block: 4px;
+  }
+}
+
+.motif {
+  width: 20px;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .motif {
+    width: 34px;
+  }
+}
+
+@media (min-width: 1120px) {
+  .motif {
+    width: 44px;
+  }
+}
+
+.featherMotif {
+  animation: sideFeatherSway 8.5s ease-in-out infinite;
+}
+
+.fluteMotif {
+  width: 24px;
+  transform: rotate(82deg);
+  margin-block: 6px;
+  animation: sideFluteFloat 9.5s ease-in-out infinite;
+}
+
+@media (min-width: 768px) {
+  .fluteMotif {
+    width: 40px;
+    margin-block: 10px;
+  }
+}
+
+@media (min-width: 1120px) {
+  .fluteMotif {
+    width: 50px;
+    margin-block: 12px;
+  }
+}
+
+.featherMotif.mirrored {
+  animation: sideFeatherSwayMirrored 8.5s ease-in-out infinite;
+}
+
+.fluteMotif.mirrored {
+  transform: scaleX(-1) rotate(82deg);
+  animation: sideFluteFloatMirrored 9.5s ease-in-out infinite;
+}
+
+@keyframes sideFeatherSway {
+  0%,
+  100% {
+    transform: rotate(-14deg) translateY(0);
+    opacity: 0.84;
+  }
+  50% {
+    transform: rotate(-8deg) translateY(-3px);
+    opacity: 1;
+  }
+}
+
+@keyframes sideFeatherSwayMirrored {
+  0%,
+  100% {
+    transform: scaleX(-1) rotate(-14deg) translateY(0);
+    opacity: 0.84;
+  }
+  50% {
+    transform: scaleX(-1) rotate(-8deg) translateY(-3px);
+    opacity: 1;
+  }
+}
+
+@keyframes sideFluteFloat {
+  0%,
+  100% {
+    transform: rotate(80deg) translateY(0);
+    opacity: 0.86;
+  }
+  50% {
+    transform: rotate(84deg) translateY(-3px);
+    opacity: 1;
+  }
+}
+
+@keyframes sideFluteFloatMirrored {
+  0%,
+  100% {
+    transform: scaleX(-1) rotate(80deg) translateY(0);
+    opacity: 0.86;
+  }
+  50% {
+    transform: scaleX(-1) rotate(84deg) translateY(-3px);
+    opacity: 1;
+  }
+}

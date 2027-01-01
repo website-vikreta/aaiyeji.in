@@ -16,6 +16,7 @@ const twoLanguageInvites = [
   "rutika-devang-wedding",
   "ishani-aryaman-wedding",
   "pruthviraj-tejal-wedding",
+  "nitiraj-pooja-wedding",
 ];
 
 // Invites with their own generated language pages (index.html, mr/index.html, en/index.html)
@@ -133,7 +134,15 @@ const inviteDirs = [
 inviteDirs.push("preview/to-ragi-saurabh-wedding", "preview/to-chandni-mitesh-wedding");
 
 for (const dirName of inviteDirs) {
-  for (const rel of ["index.html", "en/index.html", "mr/index.html", "hi/index.html", "bn/index.html"]) {
+  for (const rel of [
+    "index.html",
+    "en/index.html",
+    "mr/index.html",
+    "hi/index.html",
+    "bn/index.html",
+    "reception/index.html",
+    "reception/en/index.html",
+  ]) {
     const file = path.join(process.cwd(), "public", dirName, rel);
     if (!fs.existsSync(file)) continue;
     const html = fs.readFileSync(file, "utf8");
@@ -187,6 +196,8 @@ const nextConfig: NextConfig = {
       ]),
       ...page("/to-nikhil-sakshi-wedding/hi", "/to-nikhil-sakshi-wedding/index.html"),
       ...page("/to-rukmini-aritra-wedding/bn", "/to-rukmini-aritra-wedding/bn/index.html"),
+      ...page("/to-nitiraj-pooja-wedding/reception", "/to-nitiraj-pooja-wedding/reception/index.html"),
+      ...page("/to-nitiraj-pooja-wedding/reception/en", "/to-nitiraj-pooja-wedding/reception/en/index.html"),
       // Private preview (Next static export with basePath /preview/to-ragi-saurabh-wedding)
       ...page("/preview/to-ragi-saurabh-wedding", "/preview/to-ragi-saurabh-wedding/index.html"),
       ...page("/preview/to-ragi-saurabh-wedding/en", "/preview/to-ragi-saurabh-wedding/index.html"),

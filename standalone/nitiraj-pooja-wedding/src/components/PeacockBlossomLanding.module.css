@@ -1,0 +1,434 @@
+/* ============================================================
+   PeacockBlossomLanding — Cold-Press Canvas Stationery Cover
+   Expansive low-opacity joined hands + 4-corner botanicals +
+   5 solid curtain-parting peacock feather pieces
+   ============================================================ */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  padding: max(20px, env(safe-area-inset-top)) 20px max(22px, env(safe-area-inset-bottom));
+}
+
+.overlayOpening {
+  pointer-events: none;
+  cursor: default;
+}
+
+/* Exact match to CinematicEnvironment cold-press canvas base */
+.coverBackdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 56% 42% at 10% 14%, rgba(31, 86, 168, 0.08) 0%, transparent 66%),
+    radial-gradient(ellipse 52% 38% at 90% 18%, rgba(156, 123, 184, 0.09) 0%, transparent 66%),
+    radial-gradient(ellipse 50% 38% at 86% 76%, rgba(216, 140, 164, 0.1) 0%, transparent 66%),
+    linear-gradient(180deg, #f1f5fb 0%, #e8eff8 34%, #eef3fa 66%, #e3ecf7 100%);
+}
+
+/* Subtle diamond lotus lattice matching the invite background */
+.coverLattice {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.52;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none'%3E%3Cpath d='M60 6 C75 26, 94 45, 114 60 C94 75, 75 94, 60 114 C45 94, 26 75, 6 60 C26 45, 45 26, 60 6 Z' stroke='%231F56A8' stroke-opacity='0.09' stroke-width='0.95'/%3E%3Ccircle cx='60' cy='60' r='2.2' fill='%23B99142' fill-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 120px;
+}
+
+/* Matching cold-press watercolor paper stipple texture */
+.coverGrain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.065;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23c)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Expansive Watercolor Joined-Hands Background sweeping cleanly beyond the central feather */
+.coverHandsBg {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.coverHandsImg {
+  width: clamp(620px, 92vw, 1260px);
+  max-width: none;
+  height: auto;
+  display: block;
+  opacity: 0.25;
+  filter: saturate(0.92);
+}
+
+@media (max-width: 767px) {
+  .coverHandsImg {
+    width: 136vw;
+    opacity: 0.22;
+  }
+}
+
+/* Swaying Temple Bells flanking upper cover */
+.coverBell {
+  position: absolute;
+  top: 0;
+  width: clamp(32px, 5vw, 48px);
+  z-index: 4;
+  opacity: 0.78;
+}
+
+.coverBellLeft {
+  left: clamp(78px, 16vw, 220px);
+}
+
+.coverBellRight {
+  right: clamp(78px, 16vw, 220px);
+}
+
+/* 4-Corner Symmetric Botanical Florals */
+.cornerFloral {
+  position: absolute;
+  width: clamp(102px, 19vw, 224px);
+  height: auto;
+  z-index: 3;
+  mix-blend-mode: multiply;
+  opacity: 0.88;
+  pointer-events: none;
+}
+
+.cornerTL {
+  top: clamp(4px, 1.6vw, 14px);
+  left: clamp(4px, 1.6vw, 14px);
+}
+
+.cornerTR {
+  top: clamp(4px, 1.6vw, 14px);
+  right: clamp(4px, 1.6vw, 14px);
+  transform: scaleX(-1);
+}
+
+.cornerBottom {
+  width: clamp(84px, 15vw, 175px);
+  opacity: 0.72;
+}
+
+.cornerBL {
+  bottom: clamp(4px, 1.6vw, 14px);
+  left: clamp(4px, 1.6vw, 14px);
+  transform: scaleY(-1);
+}
+
+.cornerBR {
+  bottom: clamp(4px, 1.6vw, 14px);
+  right: clamp(4px, 1.6vw, 14px);
+  transform: scale(-1, -1);
+}
+
+.content {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 660px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(10px, 2.2vh, 20px);
+}
+
+.topCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.krishnaCrest {
+  width: clamp(72px, 14vw, 96px);
+  height: auto;
+}
+
+.mantra {
+  margin: 0;
+  font-family: var(--font-mr-serif);
+  font-size: clamp(1.04rem, 2.9vw, 1.24rem);
+  font-weight: 700;
+  color: var(--royal-blue);
+  line-height: 1.54;
+}
+
+.krishnaTag {
+  margin: 0;
+  font-family: var(--font-mr-serif);
+  font-size: clamp(0.9rem, 2.3vw, 1.04rem);
+  font-weight: 600;
+  color: var(--antique-gold);
+  line-height: 1.5;
+}
+
+:global(body[data-lang='en']) .krishnaTag {
+  font-family: var(--font-en-script);
+  font-size: clamp(1.65rem, 3.6vw, 2.15rem);
+  color: var(--royal-blue);
+  line-height: 1.2;
+}
+
+/* Central Interactive Feather & 5-Part Curtain Stage */
+.featherStage {
+  position: relative;
+  width: clamp(220px, 52vw, 315px);
+  height: clamp(220px, 52vw, 315px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.featherButton {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  will-change: transform, opacity;
+}
+
+.haloOuter {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  border: 1px solid rgba(185, 145, 66, 0.48);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.54) 0%,
+    rgba(220, 231, 246, 0.24) 58%,
+    rgba(220, 231, 246, 0) 76%
+  );
+}
+
+.eyePulseRing {
+  position: absolute;
+  left: 57.7%;
+  top: 44.6%;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(31, 86, 168, 0.45);
+  z-index: 3;
+  pointer-events: none;
+  animation: eyeRipple 3.2s ease-out infinite;
+}
+
+.centerFeatherImg {
+  position: relative;
+  z-index: 2;
+  width: 88%;
+  height: auto;
+  object-fit: contain;
+  transform-origin: 24% 80%;
+  animation: coverFeatherSway 5.8s ease-in-out infinite;
+}
+
+/* 5 Solid Dissected Peacock Feather Pieces */
+.dissectLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.partImg {
+  position: absolute;
+  height: auto;
+  object-fit: contain;
+  will-change: transform, opacity;
+}
+
+.partLeftWing {
+  width: 58%;
+  left: 4%;
+  top: 10%;
+}
+
+.partRightWing {
+  width: 56%;
+  right: 4%;
+  top: 14%;
+}
+
+.partFullEye {
+  width: 42%;
+  top: 19%;
+  left: 34%;
+}
+
+.partBottomStem {
+  width: 78%;
+  bottom: 6%;
+  left: 6%;
+}
+
+.partQuillStem {
+  width: 34%;
+  bottom: 12%;
+  right: 14%;
+}
+
+/* Lower Cobalt Calligraphy, Botanical Divider & Minimal Host Line */
+.bottomCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.lotusDivider {
+  width: clamp(148px, 34vw, 210px);
+  height: auto;
+  mix-blend-mode: multiply;
+  margin-bottom: 2px;
+}
+
+.coupleTitle {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-mr-serif);
+  font-size: clamp(1.85rem, 6.4vw, 2.55rem);
+  font-weight: 700;
+  color: var(--royal-blue);
+  line-height: 1.38;
+  letter-spacing: 0.01em;
+}
+
+@media (min-width: 640px) {
+  .coupleTitle {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 14px;
+  }
+}
+
+:global(body[data-lang='en']) .coupleTitle {
+  font-family: var(--font-en-script);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 7.6vw, 4rem);
+  line-height: 1.15;
+}
+
+.namePart {
+  display: block;
+}
+
+.conj {
+  color: var(--antique-gold);
+  font-size: 0.66em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.datesSub {
+  margin: 2px 0 0;
+  font-family: var(--font-mr-serif);
+  font-size: clamp(0.98rem, 2.8vw, 1.14rem);
+  font-weight: 700;
+  color: var(--deep-navy);
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+}
+
+:global(body[data-lang='en']) .datesSub {
+  font-family: var(--font-en-sans);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: clamp(0.84rem, 1.9vw, 0.96rem);
+}
+
+.metaRule {
+  width: 64px;
+  height: 1px;
+  margin: 4px 0 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(185, 145, 66, 0.7) 50%,
+    transparent 100%
+  );
+}
+
+.venueHostLine {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  font-family: var(--font-mr-serif);
+  font-size: clamp(0.84rem, 2.4vw, 0.96rem);
+  font-weight: 600;
+  color: var(--ink-body);
+  line-height: 1.55;
+  padding-inline: 12px;
+}
+
+:global(body[data-lang='en']) .venueHostLine {
+  font-family: var(--font-en-serif);
+  font-size: clamp(0.96rem, 2vw, 1.08rem);
+  letter-spacing: 0.06em;
+}
+
+.sepDot {
+  color: var(--antique-gold);
+  font-weight: 700;
+}
+
+@keyframes eyeRipple {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+@keyframes coverFeatherSway {
+  0%,
+  100% {
+    transform: rotate(-4deg) translateY(0);
+  }
+  50% {
+    transform: rotate(3.5deg) translateY(-5px);
+  }
+}
