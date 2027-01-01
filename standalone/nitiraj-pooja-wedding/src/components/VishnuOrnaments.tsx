@@ -1,4 +1,5 @@
 import React from 'react';
+import { MASTER_ASSETS } from '../data/masterAssets';
 
 /**
  * Subtle Vishnu-inspired Hindu mythological vector ornaments:
@@ -76,7 +77,7 @@ export const VishnuDivider: React.FC<{
     >
       {withFeather && (
         <img
-          src="/assets/divine/divine-peacock-feather.webp"
+          src={MASTER_ASSETS.peacockFeather}
           alt=""
           loading="lazy"
           style={{
