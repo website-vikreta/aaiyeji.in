@@ -24,7 +24,7 @@ Marathi invitation website (`site/`, plain HTML, no build) and a 35 s film. Chil
 
 ## Details from the client's card
 - मुलगा: चि. धुर्य. आई-वडील: सौ. प्रियंका व पवन शैलेंद्र पाटील
-- मिती माघ शु. ६, शके १९४७ (changed back from १९४८ on request, 2027-01-01; the first printed cards say १९४८), शुक्रवार, दि. १२-०२-२०२७
+- मिती माघ शु. ६, शके १९४८ (correct for Feb 2027, शके changes at गुढीपाडवा; printed cards also say १९४८), शुक्रवार, दि. १२-०२-२०२७
 - स्थळ: अग्रसेन भवन, रावेर
 - स्नेहभोजन: १२-०२-२०२७, सकाळी ११ ते दुपारी २ (**ceremony time not given**)
 - आगमनाभिलाषी: सौ. पुष्पलता वाणी, गोपाल गणपती वाणी
