@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   INVITATION_CONTENT,
@@ -9,6 +9,7 @@ import {
 import { CinematicEnvironment } from './components/CinematicEnvironment';
 import { OrnamentalSideBorders } from './components/OrnamentalSideBorders';
 import { FloatingPetals } from './components/FloatingPetals';
+import { BackgroundMusic, BackgroundMusicHandle } from './components/BackgroundMusic';
 import { PeacockBlossomLanding } from './components/PeacockBlossomLanding';
 import { HeroSection } from './components/HeroSection';
 import { CoupleIntroduction } from './components/CoupleIntroduction';
@@ -38,6 +39,7 @@ export const App: React.FC = () => {
   const [route, setRoute] = useState<RouteState>(detectRoute);
   const [isOpening, setIsOpening] = useState(false);
   const [invitationOpened, setInvitationOpened] = useState(false);
+  const musicRef = useRef<BackgroundMusicHandle>(null);
   const { lang, variant } = route;
   const content =
     variant === 'reception'
@@ -73,10 +75,20 @@ export const App: React.FC = () => {
           venueShort={
             lang === 'mr' ? 'स्टार रिसॉर्ट, भुसावळ' : 'Star Resort, Bhusawal'
           }
-          onStartOpening={() => setIsOpening(true)}
+          onStartOpening={() => {
+            setIsOpening(true);
+            musicRef.current?.startPlayback();
+          }}
           onOpened={() => setInvitationOpened(true)}
         />
       )}
+
+      {/* Ambient Radha-Krishna Background Music (starts on feather tap) */}
+      <BackgroundMusic
+        ref={musicRef}
+        lang={lang}
+        visible={isOpening || invitationOpened}
+      />
 
       {/* Rich Powder-Blue Damask, Giant Low-Opacity Peacock Feather Watermark & Petals */}
       <CinematicEnvironment />

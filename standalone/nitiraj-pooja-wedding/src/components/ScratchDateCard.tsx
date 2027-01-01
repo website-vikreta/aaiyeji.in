@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Sparkles } from 'lucide-react';
 import { Language } from '../data/content';
 import styles from './ScratchDateCard.module.css';
 
@@ -152,10 +151,7 @@ export const ScratchDateCard: React.FC<ScratchDateCardProps> = ({ dates, lang })
       <div className={`${styles.card} ${revealed ? styles.cardRevealed : ''}`}>
         {/* Revealed Date Layer Underneath */}
         <div className={styles.dateUnderlay} aria-live="polite">
-          <span className={styles.saveTag}>
-            <Sparkles size={13} strokeWidth={2} aria-hidden="true" />
-            <span>{revealedTag}</span>
-          </span>
+          <span className={styles.saveTag}>{revealedTag}</span>
           <p className={styles.datesText}>{dates}</p>
         </div>
 

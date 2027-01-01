@@ -12,6 +12,7 @@ export const MASTER_ASSETS = {
   dwarkaVenueBackdrop: `${BASE}assets/divine/dwarka-master-desktop.webp`,
   floralCorner: `${BASE}assets/floral-corner.webp`,
   lotusDivider: `${BASE}assets/lotus-divider.webp`,
+  backgroundMusic: `${BASE}assets/audio/radha-krishna-theme.mp3`,
   featherParts: {
     quillStem: `${BASE}assets/divine/feather-parts/concentric-1.webp`,
     leftWing: `${BASE}assets/divine/feather-parts/radial-1.webp`,

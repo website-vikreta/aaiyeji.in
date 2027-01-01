@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { MASTER_ASSETS } from '../data/masterAssets';
 import styles from './AnimatedPeacockFeather.module.css';
 
 interface AnimatedPeacockFeatherProps {
@@ -49,7 +50,7 @@ export const AnimatedPeacockFeather: React.FC<AnimatedPeacockFeatherProps> = ({
     >
       <div className={`${styles.swayAnchor} ${flip ? styles.flipped : ''}`}>
         <img
-          src="/assets/divine/divine-peacock-feather.webp"
+          src={MASTER_ASSETS.peacockFeather}
           alt={alt}
           className={`${styles.featherImg} ${withSheen ? styles.iridescentGlow : ''}`}
           loading={immediate ? 'eager' : 'lazy'}
