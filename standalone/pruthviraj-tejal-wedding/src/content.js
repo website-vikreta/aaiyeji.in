@@ -4,6 +4,7 @@ const B = import.meta.env.BASE_URL;
 // All copy and details live here. Values marked SAMPLE are placeholders until the family sends real ones.
 // Real (from the family): couple, parents, native places, venue, Ganeshji Pujan 10 Feb, Mehndi 12 Feb, Haldi 13 Feb, Vivah 16 Feb 2027 5:31 PM.
 export const C = {
+  paywall: true,   // true = everything after the scratch heart is locked. Paid? Set false and rebuild
   shaadi: '2027-02-16T17:31:00+05:30',   // countdown + calendar file use this
   whatsapp: '',                            // RSVP + blessings go here: digits with country code. Empty = WhatsApp asks whom to send to
   // "Glimpses" polaroid slider, shown in this order (the family's Drive folder 01 to 11): { src, en, hi } or just a path.
@@ -41,6 +42,7 @@ export const C = {
     rsvpE: 'Kindly reply', rsvpH: 'Will You Join Us?', rsvpP: 'Your presence would make our day complete',
     fName: 'Your name', fPhone: 'Phone number', fAtt: 'Will you be there?', fYes: 'Joyfully accept', fNo: 'Regretfully decline',
     fGuests: 'Number of guests', fMsg: 'A message for the couple', fMsgPh: 'Your blessings & wishes…', fSend: 'Send RSVP',
+    payH: 'Pay ₹1,999 to unlock the full invitation', payP: 'Events, venue, story and photos are waiting inside.', payBtn: 'Message us to unlock',
     thanksE: 'With love & gratitude', thanksH: 'Thank You',
     thanksP: 'Please come with your family and bless the newlyweds with your love. That is our heartfelt wish.',
     withLove: 'With love,', fam: '& the Thakur family', blessBtn: 'Leave us a blessing', blessMsg: 'Blessings to Pruthviraj & Tejal! '
@@ -69,6 +71,7 @@ export const C = {
     rsvpE: 'कृपया बताएँ', rsvpH: 'क्या आप आएँगे?', rsvpP: 'आपकी उपस्थिति से हमारा दिन पूरा होगा',
     fName: 'आपका नाम', fPhone: 'फ़ोन नंबर', fAtt: 'क्या आप आएँगे?', fYes: 'सहर्ष स्वीकार', fNo: 'खेद सहित असमर्थ',
     fGuests: 'अतिथियों की संख्या', fMsg: 'जोड़े के लिए संदेश', fMsgPh: 'आपका आशीर्वाद और शुभकामनाएँ…', fSend: 'RSVP भेजें',
+    payH: 'पूरा निमंत्रण अनलॉक करने के लिए ₹1,999 का भुगतान करें', payP: 'कार्यक्रम, समारोह स्थल, कहानी और तस्वीरें अंदर हैं।', payBtn: 'अनलॉक के लिए मैसेज करें',
     thanksE: 'प्यार और आभार सहित', thanksH: 'धन्यवाद',
     thanksP: 'आप सह परिवार पधारकर नवयुगल को अपना स्नेह एवं शुभाशीष प्रदान करे, यह हमारी हार्दिक अभिलाषा है ।',
     withLove: 'सप्रेम,', fam: 'एवं ठाकूर परिवार', blessBtn: 'अपना आशीर्वाद दें', blessMsg: 'पृथ्वीराज और तेजल को ढेर सारा आशीर्वाद! '
