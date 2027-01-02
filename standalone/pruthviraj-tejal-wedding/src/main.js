@@ -214,6 +214,9 @@ $('#shots').innerHTML = P.map((p) => `<div class="shot"><img class="bg" src="${p
 
 setLang(lang);
 
+// ponytail: visual lock only, the details are still in the page source. Real payment + server check if that matters
+if (C.paywall) { body.classList.add('paywalled'); $('#pay').hidden = false; $('#events').inert = true; }
+
 // the lace mask needs the events' place on the page (main.js sets it whenever the page changes size)
 const lace = $('.lace'), evs = $('#events');
 const layLace = () => {
