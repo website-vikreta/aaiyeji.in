@@ -54,6 +54,18 @@
         <button class="btn sage" id="saveDate" type="button" data-k="saveBtn" hidden></button>
       </section>
 
+      <!-- paywall: shown only while C.paywall is set (content.js); everything below it is locked -->
+      <section class="pay" id="pay" aria-labelledby="payH" hidden>
+        <div class="pay-card">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg>
+          <h2 id="payH" data-k="payH"></h2>
+          <p data-k="payP"></p>
+          <a class="btn sage" href="https://ig.me/m/aaiyeji.in" target="_blank" rel="noopener" data-k="payBtn"></a>
+          <p class="pay-id">@aaiyeji.in</p>
+        </div>
+        <footer class="credit"><span>Made with love by <a href="https://aaiyeji.in" target="_blank" rel="noopener">Aaiyeji.in</a></span></footer>
+      </section>
+
       <!-- 3. the celebrations: one card per function -->
       <div id="events"></div>
 
